@@ -1,3 +1,11 @@
+## 0.12.3 — complete spoken event narration (28 Nov 2026)
+
+- Fixes the narration path so each event speaks its year, full event title and complete catalogued description before advancing.
+- Removes the two-sentence / 360-character client truncation; sends the full description (up to 1,400 characters) to the voice Worker.
+- Raises the Worker description limit to 1,400 characters and hashes the complete spoken text into a v6 audio cache key. Old year-only clips and clips from earlier descriptions cannot be replayed.
+- Synchronises both tracked Worker source copies and updates the browser module cache-buster.
+- Keeps event progression locked until narration audio ends or fails.
+
 ## 0.12.1 — narration, mobile transport and historical-count qualification (28 Nov 2026)
 
 - Tightens the illustrated guide's mouth envelope response to reduce visible lag against the narration waveform.
