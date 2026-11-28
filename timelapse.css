@@ -328,3 +328,20 @@
  #tlyear{font-size:18px;min-width:4ch}
  .tlyear-neighbour{font-size:11px;min-width:2.6ch}
 }
+
+
+/* v0.12.1 — mobile chronology and transport-bar overflow guard */
+@media(max-width:700px){
+  #tlbar{min-width:0;width:100%;box-sizing:border-box}
+  #tlchronology{min-width:0;max-width:100%;overflow:visible;gap:3px}
+  #tlchronology #tlyear{flex:0 0 auto;min-width:4ch;text-align:center}
+  #tlchronology .tlyear-neighbour{flex:1 1 0;min-width:0;text-align:center}
+  #tlmore{min-width:0}
+  #tlmore>summary{min-width:68px;white-space:nowrap}
+}
+@media(max-width:390px){
+  #tlbar{gap:4px}
+  #tlchronology{gap:2px}
+  #tlchronology #tlyear{font-size:18px;min-width:3.8ch}
+  #tlchronology .tlyear-neighbour{font-size:10px}
+}

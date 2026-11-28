@@ -1,3 +1,10 @@
+## 0.12.1 — narration, mobile transport and historical-count qualification (28 Nov 2026)
+
+- Tightens the illustrated guide's mouth envelope response to reduce visible lag against the narration waveform.
+- Clears pending narration and unloads the active clip when automatic narration is switched off, preventing a stale pending flag from blocking event progression.
+- Adds mobile transport-bar width guards for the chronology and Options control.
+- Qualifies the Stewart-plan count: 44 reconstructed outlines from up to 59 apparent numbered references; the numbering is provisional and must not be presented as 59 confirmed parcels. Records the possible 30/50 handwriting ambiguity.
+
 ## 0.12.0 — Character guide and narration-locked event rail (27 Nov 2026)
 
 - Replaces the procedural ghost with the user-supplied illustrated character as a floating, camera-facing guide in the 3D world; mouth movement is driven by the live narration waveform.

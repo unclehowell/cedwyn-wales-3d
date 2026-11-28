@@ -358,6 +358,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const voiceAudio = el('audio'); voiceAudio.id = 'tlvoiceaudio'; voiceAudio.preload = 'none'; voiceAudio.crossOrigin = 'anonymous';
   voiceAudio.playsInline = true; voiceAudio.setAttribute('playsinline', ''); voiceAudio.setAttribute('webkit-playsinline', '');
   voiceAudio.addEventListener('error', () => { voicePending = false; narrationStatus.textContent = 'Audio failed to load · tap Hear headline to retry'; hearNowBtn.textContent = '🔊 Retry'; });
+  voiceAudio.addEventListener('playing', () => { voicePending = false; });
   voiceAudio.addEventListener('ended', () => { voicePending = false; if (playing) dwell = 0; });
   root.append(voiceAudio);
 
@@ -424,7 +425,10 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       // Graceful fallback for browsers without Web Audio: use the real media clock, never an idle loop.
       amplitude = 0.16 + 0.16 * Math.abs(Math.sin(voiceAudio.currentTime * 14));
     }
-    guideLevel += (amplitude - guideLevel) * (amplitude > guideLevel ? 0.56 : 0.22);
+    // Fast attack and release keep the mouth envelope close to the actual audio waveform.
+    // The previous slow release left the mouth visibly trailing behind short spoken syllables.
+    const envelope = amplitude > guideLevel ? 0.82 : 0.48;
+    guideLevel += (amplitude - guideLevel) * envelope;
     guideMouth.scale.set(0.17, speaking ? 0.025 + guideLevel * 0.15 : 0.025, 1);
     guide.position.y = Math.sin(now * 0.00135) * 0.045;
     guide.rotation.z = Math.sin(now * 0.0009) * 0.018;
@@ -595,7 +599,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   narrationBtn.addEventListener('click', () => {
     narrationOn = !narrationOn;
     narrationBtn.textContent = narrationOn ? 'Auto narration: On' : 'Auto narration: Off';
-    if (!narrationOn) { voiceAudio.pause(); narrationStatus.textContent = 'Auto narration off · use Hear to play a headline'; }
+    if (!narrationOn) { voicePending = false; voiceAudio.pause(); voiceAudio.removeAttribute('src'); voiceAudio.load(); narrationStatus.textContent = 'Auto narration off · use Hear to play a headline'; }
     else { narrationStatus.textContent = 'Auto narration on · tap Hear headline to test'; }
   });
 
