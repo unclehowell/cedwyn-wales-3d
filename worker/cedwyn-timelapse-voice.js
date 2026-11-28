@@ -89,16 +89,12 @@ export default {
     if(!headline) return json({error:"Unknown event ID",received:id,valid:Object.keys(EVENT_TITLES)},404,origin);
     const suppliedYear=(url.searchParams.get("year")||"").slice(0,12);
     const suppliedTitle=(url.searchParams.get("title")||"").replace(/[\r\n\t]+/g," ").trim().slice(0,180);
-    // Accept the complete event description (up to 1,400 chars), not a short teaser.
-    const suppliedSummary=(url.searchParams.get("summary")||"").replace(/[\r\n\t]+/g," ").trim().slice(0,1400);
+    const suppliedSummary=(url.searchParams.get("summary")||"").replace(/[\r\n\t]+/g," ").trim().slice(0,360);
     const title=suppliedTitle || headline.replace(/^(?:By\s+)?\d{4}(?:[–-]\d{2,4})?\s*·\s*/, "");
     const year=suppliedYear || (headline.match(/^\d{4}/)||["Today"])[0];
     const narration=[year,title,suppliedSummary].filter(Boolean).join(". ");
     const text=narration.replace(/(\d)–(\d)/g,"$1 to $2").replace(/\bWGR\b/g,"W G R").replace(/\bBP\b/g,"B P");
-    const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
-    const cacheHash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
-    // Hash the complete narration text so a changed description cannot reuse stale, shortened audio.
-    const cacheKey=new Request("https://cedwyn-voice-cache.invalid/v6/"+encodeURIComponent(id)+"/"+cacheHash+"?model=aura1-helios");
+    const cacheKey=new Request("https://cedwyn-voice-cache.invalid/v5/"+encodeURIComponent(id)+"?model=aura1-helios");
     const cached=await caches.default.match(cacheKey);
     if(cached) {
       const h=new Headers(cached.headers); h.set("Access-Control-Allow-Origin",origin||"*");
