@@ -603,7 +603,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   function setPlaying(p) {
  playing=p;
  if(!p){voiceAudio.pause();if(voiceAudio.currentTime>0&&!voiceAudio.ended)narrationStatus.textContent='Paused · resume to continue this narration';}
- else if(voiceAudio.src&&!voiceAudio.ended&&(voicePending||voiceAudio.currentTime>0)&&voiceAudio.paused){
+ else if(voiceAudio.src&&!voiceAudio.ended&&voiceAudio.paused){
   const resume=voiceAudio.play();if(resume&&typeof resume.catch==='function')resume.catch(err=>{voicePending=false;narrationStatus.textContent='Audio could not resume · use Hear to retry';console.warn('Timelapse audio resume:',err);});
  }
  play.textContent=p?'Ⅱ Pause':'▶ Play';play.setAttribute('aria-pressed',String(p));
@@ -648,10 +648,11 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   }
   play.addEventListener('click', () => {
  audioUnlocked=true;if(!on)setMode(true);if(playing){setPlaying(false);return;}
- const resumeCurrent=currentEvent>=0&&dwell>0&&voiceAudio.src&&!voiceAudio.ended&&(voicePending||voiceAudio.currentTime>0);
+ const resumeCurrent=currentEvent>=0&&!!voiceAudio.src&&!voiceAudio.ended;
  if(t>=END-0.01&&idx>=EV.length){t=START;idx=0;dwell=0;closeModal();applyInstant(-1);split=false;redraw();updateLegend();}
- if(!resumeCurrent&&dwell<=0&&idx<EV.length){const nextIndex=idx;t=EV[nextIndex].t;trigger(nextIndex);idx=nextIndex+1;}
- else if(!resumeCurrent&&dwell>0&&currentEvent<0&&idx<EV.length){const nextIndex=idx;t=EV[nextIndex].t;trigger(nextIndex);idx=nextIndex+1;}
+ if(resumeCurrent){dwell=Math.max(dwell,dwellFor(EV[currentEvent]));idx=Math.max(idx,currentEvent+1);}
+    else if(dwell<=0&&idx<EV.length){const nextIndex=idx;t=EV[nextIndex].t;trigger(nextIndex);idx=nextIndex+1;}
+ else if(dwell>0&&currentEvent<0&&idx<EV.length){const nextIndex=idx;t=EV[nextIndex].t;trigger(nextIndex);idx=nextIndex+1;}
  setPlaying(true);last=performance.now();
  });
   exit.addEventListener('click', () => setMode(!on));
