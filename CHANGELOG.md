@@ -1,3 +1,11 @@
+## 0.13.0 — playback, mobile layout and spectral guide overhaul (29 Nov 2026)
+
+- Playback starts only after an explicit Play action; the initial auto-run no longer races ahead before mobile audio is unlocked.
+- Pause pauses the current narration and resume continues that same audio position instead of advancing to another event.
+- A readable minimum event dwell prevents the 5× setting from behaving like fast-forward when narration is unavailable or disabled.
+- Replaces the tiny illustrated guide with a cinematic, high-detail spectral portrait and a soft animated atmospheric halo.
+- Adds a map-first mobile layout: compact top layer controls, a separated bottom transport dock, a compact event caption, and a scrollable event sheet. Safe-area insets and narrow screens are handled explicitly.
+
 ## 0.12.3 — complete spoken event narration (28 Nov 2026)
 
 - Fixes the narration path so each event speaks its year, full event title and complete catalogued description before advancing.
