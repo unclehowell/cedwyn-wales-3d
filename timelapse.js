@@ -604,6 +604,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
  playing=p;
  if(!p){voiceAudio.pause();if(voiceAudio.currentTime>0&&!voiceAudio.ended)narrationStatus.textContent='Paused · resume to continue this narration';}
  else if(voiceAudio.src&&!voiceAudio.ended&&voiceAudio.paused){
+  voicePending=true;
   const resume=voiceAudio.play();if(resume&&typeof resume.catch==='function')resume.catch(err=>{voicePending=false;narrationStatus.textContent='Audio could not resume · use Hear to retry';console.warn('Timelapse audio resume:',err);});
  }
  play.textContent=p?'Ⅱ Pause':'▶ Play';play.setAttribute('aria-pressed',String(p));
