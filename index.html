@@ -20,7 +20,7 @@
         <label><input type="radio" name="era" value="today" checked> Today</label>
         <label><input type="radio" name="era" value="1841"> 1841 tithe</label></div>
       <div class="row"><label><input type="checkbox" id="ctr" checked> Contours (2 m, 10 m bold)</label></div>
-      <div class="row"><label><input type="checkbox" id="trees" checked> LiDAR trees &amp; hedges</label></div>
+      <div class="row"><label><input type="checkbox" id="trees" checked> LiDAR trees & hedges</label></div>
       <div class="row"><label><input type="checkbox" id="lbl" checked> Labels</label></div>
       <div class="row"><b>Time</b> <input type="range" id="hour" min="0" max="24" step="0.25"> <span id="hourv"></span>
         <button id="now" type="button">Now</button></div>
@@ -48,7 +48,7 @@
       <table>
         <thead><tr><th scope="col">Part</th><th scope="col">Evidence</th><th scope="col">Best guess</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Location</th><td>1841 tithe plot 209, recorded as “Courtyard &amp;c”. The traced plot outline supplies the placement area.</td><td>The H3 resolution 15 cell containing the plot centroid is used as the model origin.</td></tr>
+          <tr><th scope="row">Location</th><td>1841 tithe plot 209, recorded as “Courtyard &c”. The traced plot outline supplies the placement area.</td><td>The H3 resolution 15 cell containing the plot centroid is used as the model origin.</td></tr>
           <tr><th scope="row">Orientation</th><td>The 1974 measured survey gives a long-axis bearing of 089° true.</td><td>The source model’s south-facing arrangement is retained, with its long axis aligned to the survey bearing towards the church.</td></tr>
           <tr><th scope="row">Exterior</th><td>House photographs and the measured survey inform the visible form.</td><td>Elements not visible in those sources are reconstructed as a coherent exterior rather than presented as measured detail.</td></tr>
           <tr><th scope="row">Ground level</th><td>The model base is placed at the LiDAR digital terrain model height sampled at its H3 origin.</td><td>The sample represents the plot origin; local variation across the footprint remains in the underlying terrain.</td></tr>
@@ -78,5 +78,6 @@
 </script>
 <script type="module" src="timelapse.js?v=0.14.0"></script>
 <script type="module" src="timelapse-extras.js?v=1.0.0"></script>
+<script type="module" src="house-model.js?v=1.0.0"></script>
 </body>
 </html>
