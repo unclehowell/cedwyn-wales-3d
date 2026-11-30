@@ -635,10 +635,12 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   function setPlaying(p) {
  playing=p;
  if(!p){if(readStartedAt&&!readPausedAt)readPausedAt=performance.now();voiceAudio.pause();if(voiceAudio.currentTime>0&&!voiceAudio.ended)narrationStatus.textContent='Paused · resume to continue this narration';}
- else if(voiceAudio.src&&!voiceAudio.ended&&voiceAudio.paused){
+ else {
   if(readPausedAt){readStartedAt+=performance.now()-readPausedAt;readPausedAt=0;}
-  voicePending=true;
-  const resume=voiceAudio.play();if(resume&&typeof resume.catch==='function')resume.catch(err=>{voicePending=false;narrationStatus.textContent='Audio could not resume · use Hear to retry';console.warn('Timelapse audio resume:',err);});
+  if(voiceAudio.src&&!voiceAudio.ended&&voiceAudio.paused){
+   voicePending=true;
+   const resume=voiceAudio.play();if(resume&&typeof resume.catch==='function')resume.catch(err=>{voicePending=false;narrationStatus.textContent='Audio could not resume · use Hear to retry';console.warn('Timelapse audio resume:',err);});
+  }
  }
  play.textContent=p?'Ⅱ Pause':'▶ Play';play.setAttribute('aria-pressed',String(p));
 }
@@ -665,7 +667,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     narrateHeadline(e.id); dwellTotal = dwell = dwellFor(e); updateYearTriplet();
   }
   function seek(nt) { // scrub to a year, no modal; manual seeking pauses and clears the old event dwell
-    if (playing) setPlaying(false); readStartedAt = readPausedAt = readDuration = 0; dwell = 0; dwellTotal = 1;
+    if (playing) setPlaying(false); voiceSequence++; voicePending = false; voiceAudio.pause(); voiceAudio.removeAttribute('src'); voiceAudio.load(); readStartedAt = readPausedAt = readDuration = 0; dwell = 0; dwellTotal = 1;
     t = Math.max(START, Math.min(END, nt)); let k = -1; EV.forEach((e, i) => { if (e.t <= t) k = i; }); idx = k + 1; currentEvent = k; closeModal(); updateBanner(k); applyInstant(k); updateYearTriplet();
     if (k < splitIdx) { split = false; redraw(); updateLegend(); }
   }
