@@ -2,7 +2,7 @@
 
 - Adds a separately narrated 1875 Bute rent-book event for John Williams at the Toll House, New Road; explicitly keeps the adjacent “Cottage & Garden” line with its separate occupier.
 - Keeps the Toll House off-map until its location is established. The 1875 stop displays the 1824 historic-plan outlines neutrally rather than projecting c.1841 occupier data onto 1875.
-- Expands the 1824 narration to distinguish the separate “late Thos. Williams” 10a 3r 39p entry from the main tenant line (read as John Gedrick).
+- Expands the 1824 narration to distinguish the separate 10a 3r 39p entry and “Late Thomas Williams” property/owner notation from the main tenant line (read as John Gedrick), while flagging the exact source-page placement for confirmation.
 - Narrates the family's identification of John Williams and the possibility of concurrent Great House, church-side cottage and Toll House arrangements without treating one tenancy as excluding another.
 - Marks the 1875 relationship as dashed / provisional; no parcel geometry, title, freehold or exact Toll House location is inferred.
 
