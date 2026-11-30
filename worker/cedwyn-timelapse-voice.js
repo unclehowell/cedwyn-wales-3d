@@ -9,6 +9,7 @@ const EVENT_TITLES = {
   "e1793":"1793 · the Earl of Bute acquires the manorial lordship",
   "e1824":"1824 · plan 19 names Cedfin or Ty Mawr Farm",
   "e1841":"1841 · John Williams occupies 36 parcels across Llandough and Leckwith",
+  "e1875":"1875 · John Williams at the Toll House, New Road",
   "e1877":"1877 · the farm is divided into Parcel A and Parcel B",
   "e1916":"1916 · a Bute yearly agricultural tenancy to the Williams family",
   "e1926":"1926 · the remaining Bute estate is reorganised as Mountjoy Limited",
