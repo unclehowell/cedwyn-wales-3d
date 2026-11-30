@@ -520,6 +520,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     const titleNode = el('span', 'tlbanner-title', titleText);
     readProgress = el('progress', 'tlread-progress');
     readProgress.max = 100; readProgress.value = 0;
+    titleNode.style.cssText = 'display:block;min-width:0;white-space:normal;overflow:hidden;text-overflow:ellipsis;line-height:1.25;max-height:3.8em';
     readProgress.setAttribute('aria-label', 'Narration reading progress');
     readProgress.style.cssText = 'display:block;width:100%;height:3px;margin-top:4px;accent-color:currentColor';
     titleNode.append(readProgress);
@@ -576,6 +577,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   // Calling HTMLMediaElement.play() before awaiting anything preserves mobile user activation.
   function speakHeadline(eventId, force = false) {
     if ((!narrationOn && !force) || !eventId) return;
+    const requestSequence = ++voiceSequence;
     enableVoiceMeter();
     const event = EV.find(item => item.id === eventId);
     const year = event ? (event.id === 'now' ? 'Today' : String(Math.floor(event.t))) : '';
@@ -592,8 +594,10 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     const attempt = voiceAudio.play();
     if (attempt && typeof attempt.then === 'function') {
       attempt.then(() => {
+        if (requestSequence !== voiceSequence) return;
         narrationStatus.textContent = 'Playing · illustrated guide speaking in sync'; hearNowBtn.textContent = '🔊 Playing';
       }).catch(err => {
+        if (requestSequence !== voiceSequence) return;
         voicePending = false;
         narrationStatus.textContent = 'Tap Hear headline to allow audio (' + (err && err.name ? err.name : 'blocked') + ')'; hearNowBtn.textContent = '🔊 Retry';
         console.warn('Timelapse AI audio playback:', err);
@@ -622,7 +626,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   narrationBtn.addEventListener('click', () => {
     narrationOn = !narrationOn;
     narrationBtn.textContent = narrationOn ? 'Auto narration: On' : 'Auto narration: Off';
-    if (!narrationOn) { voicePending = false; voiceAudio.pause(); voiceAudio.removeAttribute('src'); voiceAudio.load(); narrationStatus.textContent = 'Auto narration off · use Hear to play a headline'; }
+    if (!narrationOn) { voiceSequence++; voicePending = false; voiceAudio.pause(); voiceAudio.removeAttribute('src'); voiceAudio.load(); narrationStatus.textContent = 'Auto narration off · use Hear to play a headline'; }
     else { narrationStatus.textContent = 'Auto narration on · tap Hear headline to test'; }
   });
 
