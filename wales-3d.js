@@ -1,5 +1,6 @@
 // Wales 3D world v0.5.0 (v0.5.0: 1877–present timelapse hooks: window.__w3d, ovl.custom, world.gate) — Llandough / Leckwith / the Cedwyn estate on real LiDAR terrain. 
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Sky } from './vendor/Sky.js?v=0.160.0';
 import { mergeGeometries } from './vendor/BufferGeometryUtils.js?v=0.160.0';
@@ -177,7 +178,7 @@ async function loadHeights(meta) {
 }
 const getJ = u => fetch(D + u + '?v=0.2.1').then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 
-const world = { buildings: null, labels: [], trees: null, shrubs: null, ghost: null, rain: null, anchors: {} };
+const world = { buildings: null, labels: [], trees: null, shrubs: null, ghost: null, rain: null, anchors: {}, houseModel: null, houseTimelineGate: null, housePlacement: null, houseModelStatus: 'pending', houseLabel: null };
 
 function buildTerrain(hTex, cTex) {
   const eTex = new THREE.Texture(); // filled by the 1841 layer
@@ -321,6 +322,77 @@ function loadH3() {
   return new Promise((ok, no) => { const s = document.createElement('script'); s.src = new URL('vendor/h3-js.umd.js?v=4.1.0', import.meta.url).href;
     s.onload = () => (window.h3 && window.h3.polygonToCells) ? ok(h3lib = window.h3) : no(new Error('h3-js did not load'));
     s.onerror = () => no(new Error('h3-js did not load')); document.head.appendChild(s); });
+}
+
+function syncHouseVisibility() {
+  if (!world.houseModel) return;
+  world.houseModel.visible = world.houseTimelineGate === null
+    ? state.era === '1841'
+    : world.houseTimelineGate;
+}
+function setHouseVisible(visible) {
+  world.houseTimelineGate = visible === null ? null : !!visible;
+  syncHouseVisibility();
+}
+function polygonCentroid(points) {
+  let twiceArea = 0, cx = 0, cz = 0;
+  for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+    const cross = points[j][0] * points[i][1] - points[i][0] * points[j][1];
+    twiceArea += cross;
+    cx += (points[j][0] + points[i][0]) * cross;
+    cz += (points[j][1] + points[i][1]) * cross;
+  }
+  if (Math.abs(twiceArea) < 1e-6) throw new Error('Plot 209 has no usable polygon area');
+  return [cx / (3 * twiceArea), cz / (3 * twiceArea)];
+}
+function loadHouseModel(parcelRecords) {
+  const plot = parcelRecords.find(p => String(p.plot) === '209' || p.no === 'T209');
+  if (!plot || !Array.isArray(plot.p) || plot.p.length < 3) {
+    world.houseModelStatus = 'plot-209-geometry-missing';
+    info('Tŷ Mawr placement is unavailable because the plot 209 outline could not be loaded.');
+    return;
+  }
+  let [cx, cz];
+  try {
+    [cx, cz] = polygonCentroid(plot.p);
+    const [lat, lon] = xzToLL(cx, cz);
+    const h3cell = h3lib.latLngToCell(lat, lon, 15);
+    const [cellLat, cellLon] = h3lib.cellToLatLng(h3cell);
+    const [x, z] = llToXZ(cellLat, cellLon);
+    const ground = hAt(x, z); // LiDAR DTM surface, not canopy/DSM height
+    const url = new URL('/argentina-3d/models/tymawr.glb?v=0.2.3', location.origin).href;
+    world.housePlacement = { plot: '209', label: plot.name || 'Courtyard &c', h3: h3cell, h3Resolution: 15, x, z, ground, orientationTrue: 89 };
+    new GLTFLoader().load(url, gl => {
+      gl.scene.traverse(node => {
+        if (!node.isMesh) return;
+        node.castShadow = true; node.receiveShadow = true;
+        node.userData.tyMawrModel = true;
+      });
+      gl.scene.position.set(x, ground, z);
+      // Model front is south-facing in its source layout; a 089° true long axis is 1° off east-west.
+      gl.scene.rotation.y = Math.PI / 180;
+      gl.scene.userData.tyMawrModel = true;
+      scene.add(gl.scene);
+      world.houseModel = gl.scene;
+      world.houseModelStatus = 'loaded';
+      if (world.houseLabel) {
+        world.houseLabel.userData.x = x; world.houseLabel.userData.z = z;
+        world.houseLabel.position.set(x, ground + (world.houseLabel.userData.dy || 22), z);
+      }
+      views.tymawr = [x, z, 240, 24, 150];
+      syncHouseVisibility();
+      perf.houseModel = 'loaded';
+    }, undefined, error => {
+      world.houseModelStatus = 'fallback';
+      perf.houseModel = 'fallback';
+      console.warn('Tŷ Mawr model could not load; the mapped building layer remains available.', error);
+      info('Tŷ Mawr model could not load. The mapped building layer remains available.');
+    });
+  } catch (error) {
+    world.houseModelStatus = 'placement-error';
+    console.warn('Tŷ Mawr placement could not be resolved.', error);
+    info('Tŷ Mawr placement could not be resolved from the plot 209 H3 centre.');
+  }
 }
 const h3v = { mesh: null, cx: 1e9, cz: 1e9, r: 0, res: 0, vex: 0, n: 0, tick: 0 };
 function updateH3(force) {
@@ -471,6 +543,7 @@ function applyEra() {
   terrainMat.uniforms.era.value = on ? 1 : 0;
   if (world.buildings) { const m = world.buildings.mesh.material; m.opacity = on ? 0.13 : 1; m.depthWrite = !on; m.needsUpdate = true; }
   info(on ? '1841: tithe parcels on today’s ground. Modern buildings shown faded; the farmhouse and church stand solid.' : '');
+  syncHouseVisibility();
   document.querySelectorAll('input[name=era]').forEach(r => r.checked = r.value === state.era);
 }
 function applyLayers() {
@@ -543,6 +616,7 @@ function startAudio() {
 
 // ---------- UI ----------
 function wireUi() {
+  $('#tymawrEvidenceOpen').onclick = () => { const dialog = $('#tymawrEvidence'); if (dialog && !dialog.open) dialog.showModal(); };
   document.querySelectorAll('input[name=era]').forEach(r => r.onchange = () => applyPatch({ era: r.value }));
   $('#ctr').onchange = e => applyPatch({ contours: e.target.checked });
   $('#trees').onchange = e => { state.trees = e.target.checked; applyLayers(); };
@@ -557,7 +631,19 @@ function wireUi() {
   let down = null;
   canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY, performance.now()]; });
   canvas.addEventListener('pointerup', e => { if (!down) return; const moved = Math.hypot(e.clientX - down[0], e.clientY - down[1]), dt = performance.now() - down[2]; down = null;
-    if (moved > 8 || dt > 600 || !state.parcels) return; const h = groundHit(e.clientX, e.clientY); showParcel(h ? parcelAt(h[0], h[1]) || null : null); });
+    if (moved > 8 || dt > 600) return;
+    if (world.houseModel && world.houseModel.visible) {
+      const rect = canvas.getBoundingClientRect();
+      ndc.set((e.clientX - rect.left) / rect.width * 2 - 1, -(e.clientY - rect.top) / rect.height * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      if (ray.intersectObject(world.houseModel, true).length) {
+        const dialog = $('#tymawrEvidence'); if (dialog && !dialog.open) dialog.showModal();
+        return;
+      }
+    }
+    if (!state.parcels) return;
+    const h = groundHit(e.clientX, e.clientY); showParcel(h ? parcelAt(h[0], h[1]) || null : null);
+  });
   $('#vex').onchange = e => { state.vex = +e.target.value; applyVex(); };
   $('#snd').onclick = e => { state.sound = !state.sound; if (state.sound && !audio.ctx) startAudio(); if (audio.ctx && audio.ctx.state === 'suspended') audio.ctx.resume();
     e.target.textContent = state.sound ? 'Sound on' : 'Sound off'; e.target.setAttribute('aria-pressed', state.sound); audio.update(); };
@@ -605,10 +691,10 @@ let backend;
     buildTerrain(hTex, cTex);
     const meta = wj.meta;
     const anchor = [meta.anchor.os[0] - 317000, 174000 - meta.anchor.os[1]];
-    // farmhouse = the building whose footprint holds the anchor point; church = OSM place of worship nearest the farmhouse
+    // Keep the church solid in the 1841 view; the Tŷ Mawr GLB replaces the modern farmhouse footprint.
     const inside = (pt, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
     const ch = (meta.churches || []).slice().sort((p, q) => Math.hypot(p[0] - anchor[0], p[1] - anchor[1]) - Math.hypot(q[0] - anchor[0], q[1] - anchor[1]))[0];
-    wj.buildings.forEach(b => { if (inside(anchor, b.p) || (ch && inside([ch[0], ch[1]], b.p))) b.keep1841 = true; });
+    wj.buildings.forEach(b => { if (ch && inside([ch[0], ch[1]], b.p)) b.keep1841 = true; });
     world.blist = wj.buildings; world.buildings = buildBuildings(wj.buildings);
     world.anchors.tymawr = anchor; if (ch) world.anchors.church = [ch[0], ch[1]];
     const ely = wj.rivers.filter(r => /ely/i.test(r.n || '') && r.c === 'river').flatMap(r => r.p);
@@ -624,7 +710,7 @@ let backend;
       (h, i) => [1.3 + 0.5 * hash(i), h * 0.55, h * 0.45], (c, i) => c.setRGB(0.09 + 0.05 * hash(i), 0.14 + 0.06 * hash(i + 1), 0.04));
     build1841(pj); buildOverlay(p59, h3j);
     // labels
-    label('Tŷ Mawr (Great House)', anchor[0], anchor[1], 22, 1.1);
+    world.houseLabel = label('Tŷ Mawr (Great House)', anchor[0], anchor[1], 22, 1.1);
     if (ch) label(ch[2] || 'Church', ch[0], ch[1], 30, 0.9);
     if (world.anchors.ely) label('River Ely', world.anchors.ely[0], world.anchors.ely[1], 24, 0.9);
     label('Cardiff ↗', 1400, -1700, 60, 0.85); label('Penarth ↘', 1500, 1500, 60, 0.85); label('Leckwith', -1150, -900, 50, 0.85);
@@ -645,12 +731,12 @@ let backend;
     backend = createBackend({ THREE, scene, camera, renderer, state, applyPatch, parseSteer, flyTo, simDate });
     await backend.init();
     applySky(); applyEra(); applyLayers(); syncUi(); wireUi(); syncToggles();
-    loadH3().then(() => updateH3(true)).catch(e => { console.warn(e); info('The H3 cells could not load on this device.'); });
+    loadH3().then(() => { updateH3(true); loadHouseModel(pj); }).catch(e => { console.warn(e); info('The H3 cells could not load on this device; the Tŷ Mawr model could not be placed.'); world.houseModelStatus = 'h3-unavailable'; });
     $('#w3dload').classList.add('done'); perf.loadMs = Math.round(performance.now() - t0);
     perf.buildings = wj.buildings.length; perf.trees = world.trees.count; perf.shrubs = world.shrubs.count;
     requestAnimationFrame(frame);
     // v0.5.0: hand the live scene to the timelapse (timelapse.js)
-    window.__w3d = { THREE, scene, camera, controls, state, ovl, world, hAt, llToXZ, flyTo, views, drawOverlay, applyBld, perf };
+    window.__w3d = { THREE, scene, camera, controls, state, ovl, world, hAt, llToXZ, flyTo, views, drawOverlay, applyBld, setHouseVisible, perf };
     window.dispatchEvent(new CustomEvent('w3d:ready'));
   } catch (err) { console.error(err); $('#w3dload').textContent = 'The 3D view could not start on this device: ' + (err.message || err); window.__w3derr = String(err && err.stack || err); }
 })();

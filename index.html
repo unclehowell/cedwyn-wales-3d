@@ -7,11 +7,11 @@
 <meta name="description" content="Explore Llandough, Leckwith and the Cedwyn estate in a narrated 3D historical tour. Select each compact event banner to open its linked archive record.">
 <meta name="theme-color" content="#1b2330">
 <script type="importmap">{"imports":{"three":"/_ext/cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"/_ext/cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<link rel="stylesheet" href="wales-3d.css?v=0.5.0"><link rel="stylesheet" href="timelapse.css?v=0.12.0"><link rel="stylesheet" href="timelapse-overhaul.css?v=0.13.0"><script>window.__cedwynLP="/wales/"</script><script src="/_cedwyn/ghf/ghf-boot.js?v=2.1.8"></script>
+<link rel="stylesheet" href="wales-3d.css?v=0.5.1"><link rel="stylesheet" href="timelapse.css?v=0.12.0"><link rel="stylesheet" href="timelapse-overhaul.css?v=0.13.0"><script>window.__cedwynLP="/wales/"</script><script src="/_cedwyn/ghf/ghf-boot.js?v=2.1.8"></script>
 </head>
 <body class="w3d">
 <main class="w3dw" data-scope="wales online">
-<div id="w3d" data-version="0.13.0">
+<div id="w3d" data-version="0.15.0">
   <canvas id="w3dc" aria-label="3D view of Llandough and Leckwith"></canvas>
   <div id="w3dtop">
     <span id="w3dttl" role="group" aria-label="Show or hide"><button id="tgh3" class="tg" type="button" aria-pressed="true" title="Show or hide the Uber H3 cells">Uber H3</button><button id="tgbld" class="tg" type="button" aria-pressed="true" title="Show or hide the buildings">buildings</button></span>
@@ -33,13 +33,30 @@
         <div class="pbtn"><button id="pall" type="button">All</button><button id="pnone" type="button">None</button></div>
         <p class="small">Plan numbers 1–59 of the c.1824 estate plan, traced through the 1841 tithe map (Tithe H3). 44 parcel outlines are drawn: 1–4 as one homestead group, A and B unread; 18 and 46–59 are not placed. Tap a parcel on the ground for its details.</p>
         <ul id="plist"></ul></details>
-      <div class="row go"><b>Go to</b> <button data-go="tymawr" type="button">Tŷ Mawr</button><button data-go="church" type="button">Church</button><button data-go="ely" type="button">River Ely</button><button data-go="estate" type="button">Whole estate</button><button data-go="wide" type="button">Whole area</button></div>
+      <div class="row go"><b>Go to</b> <button data-go="tymawr" type="button">Tŷ Mawr</button><button id="tymawrEvidenceOpen" type="button" aria-haspopup="dialog">House evidence</button><button data-go="church" type="button">Church</button><button data-go="ely" type="button">River Ely</button><button data-go="estate" type="button">Whole estate</button><button data-go="wide" type="button">Whole area</button></div>
       <form id="steer" class="row" autocomplete="off"><input id="steert" placeholder="Steer the world: “dusk, heavy rain”, “go back to 1840”" aria-label="Steer the world"><button type="submit">Go</button></form>
       <div id="steero" class="row small"></div>
     </details>
   </div>
   <div id="w3dinfo" class="small" aria-live="polite"></div>
   <div id="w3dpar" hidden aria-live="polite"></div>
+  <dialog id="tymawrEvidence" class="w3d-evidence" aria-labelledby="tymawrEvidenceTitle" aria-describedby="tymawrEvidenceIntro">
+    <form method="dialog" class="w3d-evidence-close"><button type="submit" aria-label="Close house evidence panel">Close</button></form>
+    <h2 id="tymawrEvidenceTitle">Tŷ Mawr · Evidence / Best guess</h2>
+    <p id="tymawrEvidenceIntro">The house model reuses the same GLB asset as the Argentina reconstruction. It is shown in the 1841 view and during timeline stops before the demolition event.</p>
+    <div class="w3d-evidence-scroll">
+      <table>
+        <thead><tr><th scope="col">Part</th><th scope="col">Evidence</th><th scope="col">Best guess</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Location</th><td>1841 tithe plot 209, recorded as “Courtyard &amp;c”. The traced plot outline supplies the placement area.</td><td>The H3 resolution 15 cell containing the plot centroid is used as the model origin.</td></tr>
+          <tr><th scope="row">Orientation</th><td>The 1974 measured survey gives a long-axis bearing of 089° true.</td><td>The source model’s south-facing arrangement is retained, with its long axis aligned to the survey bearing towards the church.</td></tr>
+          <tr><th scope="row">Exterior</th><td>House photographs and the measured survey inform the visible form.</td><td>Elements not visible in those sources are reconstructed as a coherent exterior rather than presented as measured detail.</td></tr>
+          <tr><th scope="row">Ground level</th><td>The model base is placed at the LiDAR digital terrain model height sampled at its H3 origin.</td><td>The sample represents the plot origin; local variation across the footprint remains in the underlying terrain.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="w3d-evidence-note">This is a 3D interpretation. The Evidence and Best guess columns distinguish source-led features from reconstructed detail.</p>
+  </dialog>
   <div id="w3dload">Loading LiDAR terrain…</div>
   <footer id="w3dcred"><details><summary>Data: Welsh Government LiDAR · OpenStreetMap · 1841 tithe · H3</summary>
     Terrain and tree heights: Welsh Government LiDAR 2020–22, 1 m DTM and DSM (DataMapWales), Open Government Licence v3.0, © Crown copyright.
@@ -50,7 +67,7 @@
 </div>
 </main>
 <script type="module">
-  import('./wales-3d.js?v=0.5.1').catch(error => {
+  import('./wales-3d.js?v=0.5.2').catch(error => {
     const loader = document.getElementById('w3dload');
     if (loader) {
       loader.classList.add('error');

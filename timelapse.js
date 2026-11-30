@@ -648,10 +648,13 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     const wasPlan = planMode; cur = foldTo(k); curNote = noteFor(k); split = k >= splitIdx;
     planMode = k >= histPlanIdx && k < splitIdx; historyInfo = k >= histIdx && k < splitIdx;
     if (planMode && !wasPlan) W.flyTo('tl_history'); else if (!planMode && wasPlan) W.flyTo('tl_aerial');
-    const dem = demIdx >= 0 && k >= demIdx, mod = modIdx >= 0 && k >= modIdx; houseState(dem, mod); setModern(mod, false); syncSoldiers(k, false); flash = null; flashOn = false; redraw(); updateLegend();
+    const dem = demIdx >= 0 && k >= demIdx, mod = modIdx >= 0 && k >= modIdx;
+    if (W.setHouseVisible) W.setHouseVisible(demIdx < 0 || k < demIdx);
+    houseState(dem, mod); setModern(mod, false); syncSoldiers(k, false); flash = null; flashOn = false; redraw(); updateLegend();
   }
   function trigger(i) {
-    const e = EV[i]; currentEvent = i; cur = foldTo(i); curNote = noteFor(i); split = i >= splitIdx;
+    const e = EV[i]; currentEvent = i;
+    if (W.setHouseVisible) W.setHouseVisible(demIdx < 0 || i < demIdx); cur = foldTo(i); curNote = noteFor(i); split = i >= splitIdx;
     planMode = i >= histPlanIdx && i < splitIdx; historyInfo = i >= histIdx && i < splitIdx; if (i === 0) { split = false; applyInstant(0); split = false; redraw(); updateLegend(); }
     if (i === 0 || i === splitIdx) W.flyTo('tl_aerial');
     if (i === histPlanIdx || i === histIdx) W.flyTo('tl_history');
@@ -682,7 +685,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     on = m; root.classList.toggle('tl', m); stage.visible = m; soldierLayer.visible = !!m; guideLayer.visible = !!m; legend.hidden = !m; banner.hidden = !m || currentEvent < 0;
     if (world.labels) world.labels.forEach(l => { l.visible = !m && W.state.labels; }); bar.querySelectorAll('#tltrack,#tlchronology,#tlback,#tlfwd,#tlmore').forEach(n => n.hidden = !m);
     exit.textContent = m ? 'Exit' : '⏱ Timelapse'; exit.title = m ? 'Leave the timelapse and return to the normal world' : 'Open the 1535 → today land, lordship and occupation timelapse';
-    if (m) { ovl.custom = parOn.checked ? custom : () => {}; seek(t); } else { setPlaying(false); closeModal(); ovl.custom = null; world.gate = undefined; bmat().forEach(mm => { mm.opacity = 1; }); W.applyBld(); redraw(); }
+    if (m) { ovl.custom = parOn.checked ? custom : () => {}; seek(t); } else { setPlaying(false); if (W.setHouseVisible) W.setHouseVisible(null); closeModal(); ovl.custom = null; world.gate = undefined; bmat().forEach(mm => { mm.opacity = 1; }); W.applyBld(); redraw(); }
     root.classList.toggle('tl', true);
   }
   play.addEventListener('click', () => {
