@@ -7,7 +7,7 @@
 <meta name="description" content="Explore Llandough, Leckwith and the Cedwyn estate in a narrated 3D historical tour. Select each compact event banner to open its linked archive record.">
 <meta name="theme-color" content="#1b2330">
 <script type="importmap">{"imports":{"three":"/_ext/cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"/_ext/cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<link rel="stylesheet" href="wales-3d.css?v=0.5.1"><link rel="stylesheet" href="timelapse.css?v=0.12.0"><link rel="stylesheet" href="timelapse-overhaul.css?v=0.13.0"><script>window.__cedwynLP="/wales/"</script><script src="/_cedwyn/ghf/ghf-boot.js?v=2.1.8"></script>
+<link rel="stylesheet" href="wales-3d.css?v=0.5.2"><link rel="stylesheet" href="timelapse.css?v=0.12.0"><link rel="stylesheet" href="timelapse-overhaul.css?v=0.13.0"><script>window.__cedwynLP="/wales/"</script><script src="/_cedwyn/ghf/ghf-boot.js?v=2.1.8"></script>
 </head>
 <body class="w3d">
 <main class="w3dw" data-scope="wales online">
@@ -44,6 +44,7 @@
     <form method="dialog" class="w3d-evidence-close"><button type="submit" aria-label="Close house evidence panel">Close</button></form>
     <h2 id="tymawrEvidenceTitle">Tŷ Mawr · Evidence / Best guess</h2>
     <p id="tymawrEvidenceIntro">The house model reuses the same GLB asset as the Argentina reconstruction. It is shown in the 1841 view and during timeline stops before the demolition event.</p>
+    <p><button id="tymawrInteriorOpen" class="w3d-evidence-action" type="button" aria-haspopup="dialog" aria-controls="tymawrInteriorProxy">View the interior proxy</button></p>
     <div class="w3d-evidence-scroll">
       <table>
         <thead><tr><th scope="col">Part</th><th scope="col">Evidence</th><th scope="col">Best guess</th></tr></thead>
@@ -57,6 +58,39 @@
     </div>
     <p class="w3d-evidence-note">This is a 3D interpretation. The Evidence and Best guess columns distinguish source-led features from reconstructed detail.</p>
   </dialog>
+  <dialog id="tymawrInteriorProxy" class="w3d-evidence w3d-interior" aria-labelledby="tymawrInteriorTitle" aria-describedby="tymawrInteriorIntro">
+    <form method="dialog" class="w3d-evidence-close"><button type="submit" aria-label="Close interior proxy">Close</button></form>
+    <p class="w3d-proxy-flag">PROXY · NOT A MEASURED TŶ MAWR INTERIOR</p>
+    <h2 id="tymawrInteriorTitle">Tŷ Mawr · interior proxy</h2>
+    <p id="tymawrInteriorIntro">A simplified, not-to-scale layout based on the Brynwell twin-house arrangement and the recorded cross-passage, hall and end-chimney plan type. It is an interpretive aid, not a measured room plan.</p>
+    <figure class="w3d-interior-figure">
+      <svg viewBox="0 0 620 410" role="img" aria-labelledby="tymawrPlanTitle tymawrPlanDesc" xmlns="http://www.w3.org/2000/svg">
+        <title id="tymawrPlanTitle">Schematic Tŷ Mawr interior proxy</title>
+        <desc id="tymawrPlanDesc">A long rectangular house plan with a through-passage across the centre, a hall to one side and an end chimney. Dashed boundaries mark conjectural partitions.</desc>
+        <rect x="58" y="55" width="500" height="300" rx="2" class="plan-wall"/>
+        <rect x="58" y="173" width="500" height="64" class="plan-passage"/>
+        <path d="M58 173H190 M304 173H558 M58 237H190 M304 237H558" class="plan-partition"/>
+        <path d="M190 55V173 M190 237V355 M430 55V173 M430 237V355" class="plan-guess"/>
+        <rect x="447" y="90" width="75" height="45" rx="3" class="plan-hearth"/>
+        <path d="M447 135h75" class="plan-chimney"/>
+        <path d="M38 205h20m-8 -8 8 8 -8 8 M558 205h22m-8 -8 8 8 -8 8" class="plan-arrow"/>
+        <text x="310" y="113" class="plan-label">Hall · Best guess</text>
+        <text x="310" y="211" class="plan-passage-label">Through-passage</text>
+        <text x="484" y="114" class="plan-chimney-label">End chimney</text>
+        <text x="124" y="112" class="plan-muted">Other room use</text>
+        <text x="124" y="282" class="plan-muted">Room partition</text>
+        <text x="310" y="386" class="plan-small">Schematic only · orientation and dimensions are not fixed</text>
+      </svg>
+      <figcaption>Dashed internal divisions are illustrative, not a transcription of a measured plan.</figcaption>
+    </figure>
+    <div class="w3d-interior-key">
+      <div><span class="w3d-evidence-tag">Evidence</span><strong>Cross-passage plan</strong><p>The house is described as a cross-passage, end-chimney type; the Brynwell twin material shows a passage through the middle.</p></div>
+      <div><span class="w3d-evidence-tag">Best guess</span><strong>Hall position</strong><p>The hall is placed beside the passage as a simple proxy for the arrangement described in the Brynwell tour material.</p></div>
+      <div><span class="w3d-evidence-tag">Evidence</span><strong>End-chimney form</strong><p>The end-chimney plan type is recorded for the house.</p></div>
+      <div><span class="w3d-evidence-tag">Best guess</span><strong>Chimney footprint and partitions</strong><p>The illustrated hearth footprint, wall thicknesses and internal divisions are schematic; their exact sizes and positions are not established here.</p></div>
+    </div>
+    <p class="w3d-evidence-note">The exterior model remains available. This proxy does not assert an exact interior layout, room size or orientation.</p>
+  </dialog>
   <div id="w3dload">Loading LiDAR terrain…</div>
   <footer id="w3dcred"><details><summary>Data: Welsh Government LiDAR · OpenStreetMap · 1841 tithe · H3</summary>
     Terrain and tree heights: Welsh Government LiDAR 2020–22, 1 m DTM and DSM (DataMapWales), Open Government Licence v3.0, © Crown copyright.
@@ -67,7 +101,7 @@
 </div>
 </main>
 <script type="module">
-  import('./wales-3d.js?v=0.5.2').catch(error => {
+  import('./wales-3d.js?v=0.5.3').catch(error => {
     const loader = document.getElementById('w3dload');
     if (loader) {
       loader.classList.add('error');
