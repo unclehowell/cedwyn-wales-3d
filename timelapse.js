@@ -646,7 +646,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
 }
   function applyInstant(k) { // state of the world after events 0..k, no animation
     const wasPlan = planMode; cur = foldTo(k); curNote = noteFor(k); split = k >= splitIdx;
-    planMode = k >= histPlanIdx && k < splitIdx; historyInfo = k >= histIdx && k < splitIdx;
+    planMode = k >= histPlanIdx && k < splitIdx; historyInfo = k >= histIdx && k < splitIdx && EV[k] && EV[k].mapMode !== 'historic-outline-only';
     if (planMode && !wasPlan) W.flyTo('tl_history'); else if (!planMode && wasPlan) W.flyTo('tl_aerial');
     const dem = demIdx >= 0 && k >= demIdx, mod = modIdx >= 0 && k >= modIdx;
     if (W.setHouseVisible) W.setHouseVisible(demIdx < 0 || k < demIdx);
@@ -655,7 +655,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   function trigger(i) {
     const e = EV[i]; currentEvent = i;
     if (W.setHouseVisible) W.setHouseVisible(demIdx < 0 || i < demIdx); cur = foldTo(i); curNote = noteFor(i); split = i >= splitIdx;
-    planMode = i >= histPlanIdx && i < splitIdx; historyInfo = i >= histIdx && i < splitIdx; if (i === 0) { split = false; applyInstant(0); split = false; redraw(); updateLegend(); }
+    planMode = i >= histPlanIdx && i < splitIdx; historyInfo = i >= histIdx && i < splitIdx && EV[i].mapMode !== 'historic-outline-only'; if (i === 0) { split = false; applyInstant(0); split = false; redraw(); updateLegend(); }
     if (i === 0 || i === splitIdx) W.flyTo('tl_aerial');
     if (i === histPlanIdx || i === histIdx) W.flyTo('tl_history');
     if (e.demolish) { houseState(false, false); demoAt = performance.now(); startDust(); W.flyTo('tl_house'); }

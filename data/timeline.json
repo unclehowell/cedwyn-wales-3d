@@ -208,7 +208,7 @@
       "category": "Estate survey · identity and extent",
       "status": "solid",
       "reason": null,
-      "text": "David Stewart's survey of the Bute Glamorgan estates labels plan 19 “Cedfin or Ty Mawr Farm”, with an area of about 107 acres. The wider reconstructed estate plan contains 59 identified plot references, 44 with drawable outlines; these are now shown as a separate historic layer. Fifteen are unread or not placed and remain listed rather than being given invented boundaries. This 1824 plan framework is distinct from the later 1841 tithe apportionment and from the 1877 Parcel A and Parcel B division.",
+      "text": "David Stewart's survey of the Bute Glamorgan estates labels plan 19 “Cedfin or Ty Mawr Farm”, with an area of about 107 acres. A separate 10a 3r 39p entry is associated with a property/owner notation read as “Late Thomas Williams”. The exact placement of that notation in the 1824 survey and/or associated rent-book sequence still needs page-level confirmation; it is a separate line from the main tenant entry (read in the timeline as John Gedrick) and must not be merged with it. The wider reconstructed estate plan contains 59 identified plot references, 44 with drawable outlines; these are shown as a separate historic layer. Fifteen are unread or not placed and remain listed rather than being given invented boundaries. This 1824 plan framework is distinct from the later 1841 tithe apportionment and the 1877 Parcel A and Parcel B division.",
       "sources": [
         {
           "t": "EV-0211 · David Stewart estate survey, plan 19, 1824",
@@ -250,6 +250,22 @@
           "u": "https://cedwyn.bucklerfamily.estate/parcels/"
         }
       ]
+    },
+    {
+      "id": "e1875",
+      "t": 1875,
+      "date": "1875",
+      "title": "1875 · John Williams at the Toll House, New Road",
+      "category": "Rent-book occupation · separate property and possible concurrent holding",
+      "status": "dashed",
+      "reason": "The rent-book entry is visible in a user-supplied image; archival reference, full page context and exact Toll House location have not yet been established.",
+      "text": "A 1875 Bute rent-book entry names John Williams as occupier of the Toll House, New Road. This is a separate property entry: it must not be joined to the adjacent “Cottage & Garden” line, which belongs to another occupier. The Toll House is not yet placed on this 3D map, so no point or parcel boundary is invented for it. The same John Williams is identified by the family as the great-grandfather associated with the Williams family at Tŷ Mawr. The rent-book entry does not, by itself, prove or disprove a simultaneous interest in Great House Farm. Other mid-nineteenth-century rent-book entries place John Williams at the cottage beside the church while a different tenant occupies Great House for a period; those are separate occupation relationships, not mutually exclusive evidence. The 1824 “late Thos. Williams” property/owner entry also remains a separate strand. The map therefore shows the wider historic plan references in neutral outline, while keeping the Toll House off-map and the Great House connection provisional until the relevant parcel-level records are matched.",
+      "sources": [
+        {
+          "t": "Bute Estate rent book, 1875 · entry shown in the user-supplied image"
+        }
+      ],
+      "mapMode": "historic-outline-only"
     },
     {
       "id": "e1877",
