@@ -691,10 +691,10 @@ let backend;
     buildTerrain(hTex, cTex);
     const meta = wj.meta;
     const anchor = [meta.anchor.os[0] - 317000, 174000 - meta.anchor.os[1]];
-    // farmhouse = the building whose footprint holds the anchor point; church = OSM place of worship nearest the farmhouse
+    // Keep the church solid in the 1841 view; the Tŷ Mawr GLB replaces the modern farmhouse footprint.
     const inside = (pt, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
     const ch = (meta.churches || []).slice().sort((p, q) => Math.hypot(p[0] - anchor[0], p[1] - anchor[1]) - Math.hypot(q[0] - anchor[0], q[1] - anchor[1]))[0];
-    wj.buildings.forEach(b => { if (inside(anchor, b.p) || (ch && inside([ch[0], ch[1]], b.p))) b.keep1841 = true; });
+    wj.buildings.forEach(b => { if (ch && inside([ch[0], ch[1]], b.p)) b.keep1841 = true; });
     world.blist = wj.buildings; world.buildings = buildBuildings(wj.buildings);
     world.anchors.tymawr = anchor; if (ch) world.anchors.church = [ch[0], ch[1]];
     const ely = wj.rivers.filter(r => /ely/i.test(r.n || '') && r.c === 'river').flatMap(r => r.p);
