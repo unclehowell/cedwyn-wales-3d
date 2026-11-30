@@ -349,17 +349,34 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     b.addEventListener('click', ev => { ev.stopPropagation(); seekEvent(i); }); b.addEventListener('pointerdown', ev => ev.stopPropagation()); track.append(b); return b; });
   track.append(head);
   const ends = el('div'); ends.id = 'tlends'; ends.append(el('span', null, '1535'), el('span', null, 'today')); ends.style.top = '-2px'; track.append(ends);
-  const speed = el('select'); speed.id = 'tlspd'; speed.setAttribute('aria-label', 'Speed'); [['1', '1×'], ['2', '2×'], ['4', '4×'], ['5', '5×']].forEach(([v, t]) => { const o = el('option', null, t); o.value = v; if (v === '5') o.selected = true; speed.append(o); });
+  const speed = el('select'); speed.id = 'tlspd'; speed.setAttribute('aria-label', 'Speed'); [['1', '1×'], ['2', '2×'], ['4', '4×'], ['5', '5×']].forEach(([v, t]) => { const o = el('option', null, t); o.value = v; if (v === '1') o.selected = true; speed.append(o); });
   const speedL = el('label', 'tloption'); speedL.append(el('span', null, 'Speed'), speed);
   const loopL = el('label', 'tloption'); const loop = el('input'); loop.type = 'checkbox'; loop.checked = true; loopL.append(loop, 'Loop');
   const parL = el('label', 'tloption'); const parOn = el('input'); parOn.type = 'checkbox'; parOn.checked = true; parL.append(parOn, 'Parcels');
   let narrationOn = true, audioUnlocked = false, currentEvent = -1, voiceSequence = 0;
+  let readStartedAt = 0, readPausedAt = 0, readDuration = 0, readProgress = null;
   const VOICE_ENDPOINT = 'https://cedwyn-timelapse-voice.righteous.workers.dev/speak';
   const voiceAudio = el('audio'); voiceAudio.id = 'tlvoiceaudio'; voiceAudio.preload = 'none'; voiceAudio.crossOrigin = 'anonymous';
   voiceAudio.playsInline = true; voiceAudio.setAttribute('playsinline', ''); voiceAudio.setAttribute('webkit-playsinline', '');
-  voiceAudio.addEventListener('error', () => { voicePending = false; narrationStatus.textContent = 'Audio failed to load · tap Hear headline to retry'; hearNowBtn.textContent = '🔊 Retry'; });
+  voiceAudio.addEventListener('error', () => {
+    voicePending = false;
+    if (playing && currentEvent >= 0) {
+      dwellTotal = dwell = Math.max(dwell, readTime(EV[currentEvent]));
+      readStartedAt = performance.now(); readPausedAt = 0;
+      if (readProgress) readProgress.value = 0;
+    }
+    narrationStatus.textContent = 'Audio failed to load · tap Hear headline to retry';
+    hearNowBtn.textContent = '🔊 Retry';
+  });
   voiceAudio.addEventListener('playing', () => { voicePending = false; });
-  voiceAudio.addEventListener('ended', () => { voicePending = false; if (playing) dwell = 0; });
+  voiceAudio.addEventListener('ended', () => {
+    voicePending = false;
+    if (readProgress) readProgress.value = 100;
+    if (playing && currentEvent >= 0) {
+      const elapsed = readStartedAt ? (performance.now() - readStartedAt) / 1000 : readTime(EV[currentEvent]);
+      dwellTotal = dwell = Math.max(0, readTime(EV[currentEvent]) - elapsed) + POST_GAP;
+    }
+  });
   root.append(voiceAudio);
 
   // ---------- floating illustrated tour guide ----------
@@ -487,7 +504,12 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   }
   // ---------- modal ----------
   let modalIdx = -1, dwell = 0, dwellTotal = 1, bar2 = null;
-  function dwellFor(e) { return Math.max(7, (e.dwell || (6.5 + e.text.length / 110)) / Number(speed.value)); }
+  const READ_WPS = 3, READ_SETTLE = 3, POST_GAP = 3;
+  function readTime(e) {
+    const words = ((e.title || '') + ' ' + (e.text || '')).trim().split(/\s+/).filter(Boolean).length;
+    return READ_SETTLE + words / READ_WPS;
+  }
+  function dwellFor(e) { return Math.max(readTime(e), (e.dwell || (6.5 + String(e.text || '').length / 110)) / Number(speed.value)); }
   let voicePending = false;
   function updateBanner(i) {
     const e = Number.isInteger(i) && i >= 0 ? EV[i] : null;
@@ -495,9 +517,15 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     const yearLabel = e.id === 'now' ? 'Today' : String(Math.floor(e.t));
     const titleText = e.title.replace(/^(?:By\s+)?\d{4}(?:[–-]\d{2,4})?\s*·\s*/, '').replace(/^Today\s*·\s*/, '');
     banner.classList.toggle('dashed', e.status === 'dashed');
+    const titleNode = el('span', 'tlbanner-title', titleText);
+    readProgress = el('progress', 'tlread-progress');
+    readProgress.max = 100; readProgress.value = 0;
+    readProgress.setAttribute('aria-label', 'Narration reading progress');
+    readProgress.style.cssText = 'display:block;width:100%;height:3px;margin-top:4px;accent-color:currentColor';
+    titleNode.append(readProgress);
     banner.replaceChildren(
       el('span', 'tlbanner-year', yearLabel),
-      el('span', 'tlbanner-title', titleText),
+      titleNode,
       el('span', 'tlbanner-open', 'View record ›')
     );
     banner.setAttribute('aria-label', 'Open ' + e.date + ': ' + e.title);
@@ -576,7 +604,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     // Do not call the voice Worker just because the page was opened: a cache miss can invoke
     // Workers AI. The visitor's first explicit Hear/Play gesture unlocks narration for the tour.
     if (!audioUnlocked) {
-      narrationStatus.textContent = 'Tap Hear to enable narration · the guide will then follow each event';
+      narrationStatus.textContent = 'Reading title and full description · tap Hear to enable narration';
       hearNowBtn.textContent = '🔊 Hear';
       return;
     }
@@ -602,8 +630,9 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   let on = false, playing = false, t = START, idx = 0, last = performance.now(), flashT = 0;
   function setPlaying(p) {
  playing=p;
- if(!p){voiceAudio.pause();if(voiceAudio.currentTime>0&&!voiceAudio.ended)narrationStatus.textContent='Paused · resume to continue this narration';}
+ if(!p){if(readStartedAt&&!readPausedAt)readPausedAt=performance.now();voiceAudio.pause();if(voiceAudio.currentTime>0&&!voiceAudio.ended)narrationStatus.textContent='Paused · resume to continue this narration';}
  else if(voiceAudio.src&&!voiceAudio.ended&&voiceAudio.paused){
+  if(readPausedAt){readStartedAt+=performance.now()-readPausedAt;readPausedAt=0;}
   voicePending=true;
   const resume=voiceAudio.play();if(resume&&typeof resume.catch==='function')resume.catch(err=>{voicePending=false;narrationStatus.textContent='Audio could not resume · use Hear to retry';console.warn('Timelapse audio resume:',err);});
  }
@@ -626,10 +655,13 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     const ids = Object.keys(e.set || {}); flash = ids.length ? { ids, until: performance.now() + 2600 } : null; flashOn = !!flash; flashT = performance.now();
     syncSoldiers(i, true); redraw(); updateLegend();
     if (!modal.hidden) closeModal();
-    updateBanner(i); narrateHeadline(e.id); dwellTotal = dwell = dwellFor(e); updateYearTriplet();
+    updateBanner(i);
+    readDuration = readTime(e); readStartedAt = performance.now(); readPausedAt = 0;
+    if (readProgress) readProgress.value = 0;
+    narrateHeadline(e.id); dwellTotal = dwell = dwellFor(e); updateYearTriplet();
   }
   function seek(nt) { // scrub to a year, no modal; manual seeking pauses and clears the old event dwell
-    if (playing) setPlaying(false); dwell = 0; dwellTotal = 1;
+    if (playing) setPlaying(false); readStartedAt = readPausedAt = readDuration = 0; dwell = 0; dwellTotal = 1;
     t = Math.max(START, Math.min(END, nt)); let k = -1; EV.forEach((e, i) => { if (e.t <= t) k = i; }); idx = k + 1; currentEvent = k; closeModal(); updateBanner(k); applyInstant(k); updateYearTriplet();
     if (k < splitIdx) { split = false; redraw(); updateLegend(); }
   }
@@ -670,6 +702,9 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     updateGuide(now);
     if (world.labels) world.labels.forEach(l => { l.visible = false; });
     if (playing) {
+      if (readStartedAt && readDuration > 0 && readProgress) {
+        readProgress.value = Math.min(95, Math.max(0, ((now - readStartedAt) / 1000 / readDuration) * 95));
+      }
       const narrationBusy = narrationOn && audioUnlocked && (voicePending || (!voiceAudio.paused && !voiceAudio.ended));
       if (narrationBusy) {
         // 5× controls the normal dwell, but cannot cut off an event's spoken description.
@@ -678,6 +713,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
         dwell -= dt;
         if (bar2 && !modal.hidden) bar2.style.transform = `scaleX(${Math.max(0, dwell / dwellTotal)})`;
         if (dwell <= 0) {
+          if (readProgress) readProgress.value = 100;
           dwell = 0;
           if (idx < EV.length) { t = EV[idx].t; trigger(idx++); }
           else endOfRun();
