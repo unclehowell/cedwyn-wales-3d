@@ -46,6 +46,7 @@ const MODEL = "@cf/deepgram/aura-1";
 const SPEAKER = "helios";
 const ALLOWED_ORIGINS = new Set([
   "https://feature-timelapse-1877-prese.cedwyn-wales-3d.pages.dev",
+  "https://feature-1800s-multi-property.cedwyn-wales-3d.pages.dev",
   "https://cedwyn-wales-3d.pages.dev",
   "https://bucklerfamily.estate",
   "https://www.bucklerfamily.estate"
