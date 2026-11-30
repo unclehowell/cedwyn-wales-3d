@@ -617,6 +617,7 @@ function startAudio() {
 // ---------- UI ----------
 function wireUi() {
   $('#tymawrEvidenceOpen').onclick = () => { const dialog = $('#tymawrEvidence'); if (dialog && !dialog.open) dialog.showModal(); };
+  $('#tymawrInteriorOpen').onclick = () => { const dialog = $('#tymawrInteriorProxy'); if (dialog && !dialog.open) dialog.showModal(); };
   document.querySelectorAll('input[name=era]').forEach(r => r.onchange = () => applyPatch({ era: r.value }));
   $('#ctr').onchange = e => applyPatch({ contours: e.target.checked });
   $('#trees').onchange = e => { state.trees = e.target.checked; applyLayers(); };
