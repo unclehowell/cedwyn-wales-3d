@@ -352,7 +352,7 @@ function loadHouseModel(parcelRecords) {
     info('Tŷ Mawr placement is unavailable because the plot 209 outline could not be loaded.');
     return;
   }
-  let [cx, cz];
+  let cx, cz;
   try {
     [cx, cz] = polygonCentroid(plot.p);
     const [lat, lon] = xzToLL(cx, cz);
