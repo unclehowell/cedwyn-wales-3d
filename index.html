@@ -11,7 +11,7 @@
 </head>
 <body class="w3d">
 <main class="w3dw" data-scope="wales online">
-<div id="w3d" data-version="0.16.0">
+<div id="w3d" data-version="0.16.1">
   <canvas id="w3dc" aria-label="3D view of Llandough and Leckwith"></canvas>
   <div id="w3dtop">
     <span id="w3dttl" role="group" aria-label="Show or hide"><button id="tgh3" class="tg" type="button" aria-pressed="false" title="Show or hide the Uber H3 cells">Uber H3</button><button id="tgbld" class="tg" type="button" aria-pressed="true" title="Show or hide the buildings">buildings</button></span>
@@ -666,27 +666,62 @@ export function applyPatch(p) {
 }
 function syncUi() { $('#hour').value = state.hour == null ? (simDate().getHours() + simDate().getMinutes() / 60) : state.hour; }
 
-// ---------- audio (procedural; no recordings needed) ----------
-const audio = { ctx: null, nodes: {}, update() {} };
+// ---------- audio: original quiet classical score ----------
+// The old noise-buffer wind and river loops are deliberately removed. This is a soft,
+// original piano-like motif generated locally; no external recording or music service.
+const audio = { ctx: null, nodes: {}, timer: null, step: 0, update() {} };
 function startAudio() {
   const ctx = audio.ctx = new (window.AudioContext || window.webkitAudioContext)();
-  const len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
-  let b = 0; for (let i = 0; i < len; i++) { b = 0.97 * b + 0.03 * (Math.random() * 2 - 1); d[i] = b * 3; }
-  const mk = (f, q) => { const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q; const g = ctx.createGain(); g.gain.value = 0; s.connect(bp).connect(g).connect(ctx.destination); s.start(); return g; };
-  audio.nodes.wind = mk(420, 0.6); audio.nodes.rain = mk(2600, 0.4); audio.nodes.wind.gain.value = 0.09;
-  // the River Ely: positional water noise
-  const ws = ctx.createBufferSource(); ws.buffer = buf; ws.loop = true; const wf = ctx.createBiquadFilter(); wf.type = 'highpass'; wf.frequency.value = 900;
-  const pan = ctx.createPanner(); pan.panningModel = 'HRTF'; pan.distanceModel = 'exponential'; pan.refDistance = 60; pan.rolloffFactor = 1.4;
-  const wg = ctx.createGain(); wg.gain.value = 0; ws.connect(wf).connect(wg).connect(pan).connect(ctx.destination); ws.start(); audio.nodes.ely = pan; audio.nodes.river = wg;
-  if (world.anchors.ely) { pan.positionX.value = world.anchors.ely[0]; pan.positionY.value = hAt(...world.anchors.ely); pan.positionZ.value = world.anchors.ely[1]; }
-  audio.update = () => { if (!audio.ctx) return; const on = state.sound ? 1 : 0, alt = Math.max(0, camera.position.y - hAt(camera.position.x, camera.position.z));
-    audio.nodes.wind.gain.setTargetAtTime(on * (0.05 + Math.min(0.25, alt / 2000)) * 1, ctx.currentTime, 0.4);
-    audio.nodes.rain.gain.setTargetAtTime(0, ctx.currentTime, 0.4); audio.nodes.river.gain.setTargetAtTime(on * 0.5, ctx.currentTime, 0.8); };
-  // a bell at the church on the hour (synthesised)
-  let lastHour = -1;
-  setInterval(() => { if (!state.sound || !world.anchors.church) return; const d = simDate(); if (d.getMinutes() === 0 && d.getHours() !== lastHour) { lastHour = d.getHours(); bell((d.getHours() % 12) || 12); } }, 5000);
-  function bell(n) { const p = ctx.createPanner(); p.refDistance = 120; p.positionX.value = world.anchors.church[0]; p.positionZ.value = world.anchors.church[1]; p.connect(ctx.destination);
-    for (let i = 0; i < n; i++) { const t = ctx.currentTime + i * 2.2; [1, 2.0, 2.76, 5.4].forEach((m, j) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 392 * m; g.gain.setValueAtTime(0.25 / (j + 1), t); g.gain.exponentialRampToValueAtTime(0.0001, t + 3.5); o.connect(g).connect(p); o.start(t); o.stop(t + 3.6); }); } }
+  const master = ctx.createGain(); master.gain.value = 0.11; master.connect(ctx.destination);
+  const music = ctx.createGain(); music.gain.value = state.sound ? 1 : 0; music.connect(master);
+  audio.nodes.music = music;
+
+  // A slow four-chord progression in C major: Cmaj7, Am7, Fmaj7, Gsus4.
+  const chords = [
+    [261.63, 392.00, 493.88, 587.33],
+    [220.00, 329.63, 440.00, 523.25],
+    [174.61, 261.63, 349.23, 440.00],
+    [196.00, 293.66, 392.00, 493.88]
+  ];
+  const pattern = [0, 1, 2, 1, 3, 2, 1, 2];
+  const note = (frequency, start, duration, level) => {
+    const envelope = ctx.createGain();
+    envelope.gain.setValueAtTime(0.0001, start);
+    envelope.gain.exponentialRampToValueAtTime(Math.max(0.0002, level), start + 0.09);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    const fundamental = ctx.createOscillator();
+    fundamental.type = 'sine';
+    fundamental.frequency.setValueAtTime(frequency, start);
+    const harmonic = ctx.createOscillator();
+    harmonic.type = 'triangle';
+    harmonic.frequency.setValueAtTime(frequency * 2, start);
+    const harmonicGain = ctx.createGain(); harmonicGain.gain.value = 0.12;
+    fundamental.connect(envelope);
+    harmonic.connect(harmonicGain).connect(envelope);
+    envelope.connect(music);
+    fundamental.start(start); harmonic.start(start);
+    fundamental.stop(start + duration + 0.03); harmonic.stop(start + duration + 0.03);
+  };
+
+  audio.step = 0;
+  const playStep = () => {
+    if (!state.sound || ctx.state !== 'running') return;
+    const chordIndex = Math.floor(audio.step / 8) % chords.length;
+    const chord = chords[chordIndex];
+    const now = ctx.currentTime + 0.035;
+    const noteIndex = pattern[audio.step % pattern.length];
+    note(chord[noteIndex], now, 1.45, 0.020);
+    if (audio.step % 8 === 0) note(chord[0] / 2, now, 3.2, 0.010);
+    audio.step++;
+  };
+  if (audio.timer) clearInterval(audio.timer);
+  playStep();
+  audio.timer = setInterval(playStep, 920);
+  audio.update = () => {
+    if (!audio.ctx || !audio.nodes.music) return;
+    audio.nodes.music.gain.setTargetAtTime(state.sound ? 1 : 0, ctx.currentTime, 0.45);
+  };
+  audio.update();
 }
 
 // ---------- UI ----------
@@ -847,7 +882,7 @@ let backend;
 
 
 </script>
-<script type="module" src="timelapse.js?v=0.15.0"></script>
+<script type="module" src="timelapse.js?v=0.16.1"></script>
 <script type="module" src="timelapse-extras.js?v=1.0.0"></script>
 <script type="module" src="house-model.js?v=1.0.0"></script>
 </body>

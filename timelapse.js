@@ -1,4 +1,4 @@
-// Wales 3D world v0.11.0 — a 5× event-to-event narrated historical tour with a compact record banner.
+// Wales 3D world v0.16.1 — quiet classical score and waveform-driven speaking guide.
 // The 3D world stays orbitable. The bottom banner shows only the selected event year and title; tapping it opens
 // the linked event record. Playback jumps directly between catalogued events rather than spending time in empty years.
 // Data: timeline.json, family-parcels.geojson and parcels59.json (59 historical plan references; 44 drawn outlines).
@@ -380,11 +380,12 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   root.append(voiceAudio);
 
   // ---------- floating illustrated tour guide ----------
-  // The supplied character is a camera-facing plane in the 3D scene. A separate mouth
-  // overlay follows the live TTS waveform, so it only appears to speak when audio is active.
-  const guideLayer = new THREE.Group(); guideLayer.visible = false; scene.add(guideLayer);
+  // This is a fictional, uncredited Victorian-style guide illustration, not a portrait
+  // of a named Llandough resident or a person identified in the historical record.
+  const guideLayer = new THREE.Group(); guideLayer.visible = false;
+  guideLayer.name = 'Fictional illustrated tour guide'; scene.add(guideLayer);
+  guideLayer.userData.identity = 'Fictional illustrated guide; no historical identity assigned';
   const guide = new THREE.Group(); guideLayer.add(guide);
-  // Cinematic spectral guide portrait, kept as a lightweight camera-facing sprite.
   const guideTexture=new THREE.TextureLoader().load('ghost-guide.webp');guideTexture.colorSpace=THREE.SRGBColorSpace;guideTexture.anisotropy=4;
   const glowCanvas=document.createElement('canvas');glowCanvas.width=256;glowCanvas.height=256;
   const glowContext=glowCanvas.getContext('2d'),glowGradient=glowContext.createRadialGradient(128,128,12,128,128,126);
@@ -395,6 +396,41 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   guideGlow.scale.set(4.2,4.2,1);guideGlow.renderOrder=9999;guide.add(guideGlow);
   const guideImage=new THREE.Sprite(new THREE.SpriteMaterial({map:guideTexture,transparent:true,depthTest:false,depthWrite:false,opacity:0.88}));
   guideImage.scale.set(2.35,3.52,1);guideImage.position.y=-0.02;guideImage.renderOrder=10000;guide.add(guideImage);
+
+  // The portrait itself is a static image. This transparent, full-frame overlay draws
+  // a small mouth in the face position and opens/closes it from the real narration level.
+  const guideMouthCanvas=document.createElement('canvas');guideMouthCanvas.width=128;guideMouthCanvas.height=192;
+  const guideMouthContext=guideMouthCanvas.getContext('2d');
+  const guideMouthTexture=new THREE.CanvasTexture(guideMouthCanvas);guideMouthTexture.colorSpace=THREE.SRGBColorSpace;
+  const guideMouth=new THREE.Sprite(new THREE.SpriteMaterial({map:guideMouthTexture,transparent:true,depthTest:false,depthWrite:false}));
+  guideMouth.scale.copy(guideImage.scale);guideMouth.position.copy(guideImage.position);guideMouth.position.z=0.015;
+  guideMouth.renderOrder=10001;guide.add(guideMouth);
+  let guideMouthOpen=0, lastMouthBucket=-1, lastMouthSpeaking=false;
+  function drawGuideMouth(level,speaking) {
+    const open=speaking?Math.max(0,Math.min(1,(level-0.018)/0.24)):0;
+    const bucket=Math.round(open*12);
+    if(bucket===lastMouthBucket && speaking===lastMouthSpeaking)return;
+    lastMouthBucket=bucket;lastMouthSpeaking=speaking;guideMouthOpen=bucket/12;
+    guideMouthContext.clearRect(0,0,128,192);
+    if(guideMouthOpen>0.04) {
+      // Mouth placement is aligned to the portrait's lips (128 × 192 source image).
+      const width=3.6+guideMouthOpen*1.2, height=0.7+guideMouthOpen*4.4;
+      guideMouthContext.save();
+      guideMouthContext.shadowColor='rgba(12,8,8,0.55)';guideMouthContext.shadowBlur=1;
+      guideMouthContext.fillStyle='rgba(28,18,17,0.96)';
+      guideMouthContext.beginPath();guideMouthContext.ellipse(64,56,width,height,0,0,Math.PI*2);guideMouthContext.fill();
+      guideMouthContext.shadowBlur=0;
+      guideMouthContext.strokeStyle='rgba(92,53,48,0.86)';guideMouthContext.lineWidth=0.9;
+      guideMouthContext.beginPath();guideMouthContext.ellipse(64,56,width,height,0,0,Math.PI*2);guideMouthContext.stroke();
+      if(guideMouthOpen>0.35) {
+        guideMouthContext.fillStyle='rgba(221,196,180,0.62)';
+        guideMouthContext.fillRect(61,56+height*0.52,6,0.65);
+      }
+      guideMouthContext.restore();
+    }
+    guideMouthTexture.needsUpdate=true;
+  }
+
   let guidePhone = matchMedia('(max-width: 700px)').matches;
   const guideOffset = new THREE.Vector3();
   addEventListener('resize', () => { guidePhone = matchMedia('(max-width: 700px)').matches; });
@@ -447,13 +483,14 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     // The previous slow release left the mouth visibly trailing behind short spoken syllables.
     const envelope = amplitude > guideLevel ? 0.82 : 0.48;
     guideLevel += (amplitude - guideLevel) * envelope;
+    drawGuideMouth(guideLevel,speaking);
     guide.position.y = Math.sin(now * 0.0011) * 0.055;
     guide.rotation.z = Math.sin(now * 0.00075) * 0.014;
     guideImage.material.opacity = speaking ? 0.96 : 0.78 + Math.sin(now * 0.0014) * 0.035;
     guideGlow.material.opacity = speaking ? 0.28 + guideLevel * 0.12 : 0.15 + Math.sin(now * 0.0012) * 0.025;
   }
 
-  const narrationStatus = el('small', 'tlnarrationstatus', 'Tap Hear to enable narration · illustrated guide follows the audio');
+  const narrationStatus = el('small', 'tlnarrationstatus', 'Fictional illustrated guide · mouth follows live narration');
   const hearNowBtn = el('button', 'tlvoicebtn', '🔊 Hear');
   hearNowBtn.id = 'tlvoice'; hearNowBtn.type = 'button'; hearNowBtn.title = 'Enable narration and play the current event';
   voiceAudio.addEventListener('ended', () => { hearNowBtn.textContent = '🔊 Hear'; narrationStatus.textContent = 'Ready · illustrated guide follows the next narration'; });
@@ -744,7 +781,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   }
   requestAnimationFrame(frameTl);
 
-  window.__tl = { seek, seekEvent, play: () => { if (!playing) play.click(); }, stop: () => { if (playing) play.click(); }, events: EV, get t() { return t; }, get on() { return on; }, get guideTalking() { return !voiceAudio.paused && !voiceAudio.ended; }, get guideLevel() { return guideLevel; }, get guideVisible() { return guideLayer.visible; }, get guideTextureReady() { return !!(guideTexture.image && guideTexture.image.complete); }, get guideTextureSize() { return guideTexture.image ? [guideTexture.image.naturalWidth, guideTexture.image.naturalHeight] : null; }, get guidePosition() { return guideLayer.position.toArray(); } };
+  window.__tl = { seek, seekEvent, play: () => { if (!playing) play.click(); }, stop: () => { if (playing) play.click(); }, events: EV, get t() { return t; }, get on() { return on; }, get guideTalking() { return !voiceAudio.paused && !voiceAudio.ended; }, get guideLevel() { return guideLevel; }, get guideMouthOpen() { return guideMouthOpen; }, get guideIdentity() { return guideLayer.userData.identity; }, get guideVisible() { return guideLayer.visible; }, get guideTextureReady() { return !!(guideTexture.image && guideTexture.image.complete); }, get guideTextureSize() { return guideTexture.image ? [guideTexture.image.naturalWidth, guideTexture.image.naturalHeight] : null; }, get guidePosition() { return guideLayer.position.toArray(); } };
   setMode(Q.get('tl') !== '0'); if (Q.get('tl') === '0') { year.hidden = true; }
   if (on) {
     applyInstant(-1); split = false; redraw(); updateLegend(); idx = 0; currentEvent = 0; updateBanner(0); updateYearTriplet(); setPlaying(false);
