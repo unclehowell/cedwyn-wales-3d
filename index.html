@@ -61,9 +61,7 @@
     <div class="w3d-load-card">
       <div class="w3d-loader" aria-hidden="true"></div>
       <strong>Preparing the Wales 3D world</strong>
-      <p id="w3dloadstatus">Start the soundscape first. The map will load once audio is running.</p>
-      <button id="w3dstart" type="button">Start with sound</button>
-      <button id="w3dskip" type="button">Continue without sound</button>
+      <p id="w3dloadstatus">Loading the 3D world and starting the soundscape…</p>
     </div>
   </div>
   <footer id="w3dcred"><details><summary>Data: Welsh Government LiDAR · OpenStreetMap · 1841 tithe · H3</summary>
@@ -755,28 +753,28 @@ let backend;
   try {
     const loader = $('#w3dload'), loaderStatus = $('#w3dloadstatus');
     const setLoadStatus = message => { if (loaderStatus) loaderStatus.textContent = message; };
-    // Audio is deliberately unlocked and started in a real user gesture BEFORE any map data is fetched.
-    await new Promise(resolve => {
-      const start = $('#w3dstart'), skip = $('#w3dskip');
-      start.onclick = async () => {
-        start.disabled = true; setLoadStatus('Starting the ambient soundscape…');
-        try {
-          if (!audio.ctx) startAudio();
-          await audio.ctx.resume();
-          if (audio.ctx.state !== 'running') throw new Error('The browser has not enabled audio yet. Tap to retry.');
-          audio.nodes.wind.gain.setTargetAtTime(0.09, audio.ctx.currentTime, 0.25);
-          start.hidden = true; skip.hidden = true; loader.classList.add('loading');
-          setLoadStatus('Soundscape running. Loading LiDAR terrain, buildings and historical layers…');
-          resolve();
-        } catch (error) {
-          setLoadStatus('Audio could not start: ' + (error.message || error) + ' Tap Retry sound.');
-          start.textContent = 'Retry sound'; start.disabled = false;
-        }
-      };
-      skip.onclick = () => { state.sound = false; start.hidden = true; skip.hidden = true; loader.classList.add('loading'); setLoadStatus('Loading the 3D world without sound…'); resolve(); };
-    });
-    resize();
+    // Start the world immediately and request audio on page load. Browsers may block audible
+    // autoplay until the visitor interacts; in that case, silently wait for the first gesture
+    // and resume automatically without showing a start/skip choice.
+    loader.classList.add('loading');
     setLoadStatus('Loading terrain index and map data…');
+    try {
+      if (!audio.ctx) startAudio();
+      audio.ctx.resume().then(() => {
+        if (audio.ctx && audio.ctx.state === 'running' && state.sound) audio.update();
+      }).catch(() => {});
+    } catch (error) {
+      console.warn('Automatic sound start was blocked; will retry on first interaction.', error);
+    }
+    const unlockAudio = () => {
+      if (!state.sound || !audio.ctx || audio.ctx.state === 'running') return;
+      audio.ctx.resume().then(() => {
+        if (audio.ctx && audio.ctx.state === 'running' && state.sound) audio.update();
+      }).catch(error => console.warn('Audio remains unavailable:', error));
+    };
+    document.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
+    document.addEventListener('keydown', unlockAudio, { once: true });
+    resize();
     const man = await getJ('world.json');
     const [hTex, cTex, bl, rl, tb, sb, pj, p59, h3j] = await Promise.all([
       loadHeights(man.meta),
