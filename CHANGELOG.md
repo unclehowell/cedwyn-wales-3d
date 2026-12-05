@@ -1,3 +1,10 @@
+## 0.16.1 — quiet classical score and speaking guide (5 Dec 2026)
+
+- Removes the broadband wind and river-noise loops completely.
+- Adds a very quiet original piano-like classical progression, generated locally with Web Audio; the Sound control mutes it.
+- Adds a transparent animated mouth overlay to the fictional Victorian-style guide portrait. Its opening follows the live narration waveform, with a media-clock fallback.
+- Makes the guide's fictional, unidentified status explicit in the code and narration UI.
+
 ## 0.13.0 — playback, mobile layout and spectral guide overhaul (29 Nov 2026)
 
 - Playback starts only after an explicit Play action; the initial auto-run no longer races ahead before mobile audio is unlocked.
