@@ -1,4 +1,4 @@
-// Wales 3D world v0.11.0 — a 5× event-to-event narrated historical tour with a compact record banner.
+// Wales 3D world v0.16.1 — quiet classical score and waveform-driven speaking guide.
 // The 3D world stays orbitable. The bottom banner shows only the selected event year and title; tapping it opens
 // the linked event record. Playback jumps directly between catalogued events rather than spending time in empty years.
 // Data: timeline.json, family-parcels.geojson and parcels59.json (59 historical plan references; 44 drawn outlines).
