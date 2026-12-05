@@ -7,14 +7,14 @@
 <meta name="description" content="Explore Llandough, Leckwith and the Cedwyn estate in a narrated 3D historical tour. Select each compact event banner to open its linked archive record.">
 <meta name="theme-color" content="#1b2330">
 <script type="importmap">{"imports":{"three":"/_ext/cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"/_ext/cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<link rel="stylesheet" href="wales-3d.css?v=0.5.1"><link rel="stylesheet" href="timelapse.css?v=0.12.0"><link rel="stylesheet" href="timelapse-overhaul.css?v=0.13.0"><script>window.__cedwynLP="/wales/"</script><script src="/_cedwyn/ghf/ghf-boot.js?v=2.1.8"></script>
+<link rel="stylesheet" href="wales-3d.css?v=0.5.2"><link rel="stylesheet" href="timelapse.css?v=0.12.0"><link rel="stylesheet" href="timelapse-overhaul.css?v=0.14.0"><script>window.__cedwynLP="/wales/"</script><script src="/_cedwyn/ghf/ghf-boot.js?v=2.1.8"></script>
 </head>
 <body class="w3d">
 <main class="w3dw" data-scope="wales online">
-<div id="w3d" data-version="0.15.0">
+<div id="w3d" data-version="0.16.0">
   <canvas id="w3dc" aria-label="3D view of Llandough and Leckwith"></canvas>
   <div id="w3dtop">
-    <span id="w3dttl" role="group" aria-label="Show or hide"><button id="tgh3" class="tg" type="button" aria-pressed="true" title="Show or hide the Uber H3 cells">Uber H3</button><button id="tgbld" class="tg" type="button" aria-pressed="true" title="Show or hide the buildings">buildings</button></span>
+    <span id="w3dttl" role="group" aria-label="Show or hide"><button id="tgh3" class="tg" type="button" aria-pressed="false" title="Show or hide the Uber H3 cells">Uber H3</button><button id="tgbld" class="tg" type="button" aria-pressed="true" title="Show or hide the buildings">buildings</button></span>
     <details id="w3dctl"><summary>Layers</summary>
       <div class="row"><b>Era</b>
         <label><input type="radio" name="era" value="today" checked> Today</label>
@@ -25,7 +25,7 @@
       <div class="row"><b>Time</b> <input type="range" id="hour" min="0" max="24" step="0.25"> <span id="hourv"></span>
         <button id="now" type="button">Now</button></div>
       <div class="row"><b>Relief</b> <input type="range" id="vex" min="1" max="3" step="0.25" value="1"> <span id="vexv">×1</span></div>
-      <div class="row"><button id="snd" type="button" aria-pressed="false">Sound off</button></div>
+      <div class="row"><button id="snd" type="button" aria-pressed="true">Sound on</button></div>
       <div class="row"><b>Uber H3</b> <select id="h3res" aria-label="Uber H3 resolution"><option value="14" selected>res 14</option><option value="15">res 15</option></select>
         <span class="small">cells round the view centre</span></div>
       <div class="row"><label><input type="checkbox" id="paron" checked> Cedwyn estate plan parcels</label></div>
@@ -67,7 +67,7 @@
 </div>
 </main>
 <script type="module">
-  import('./wales-3d.js?v=0.5.2').catch(error => {
+  import('./wales-3d.js?v=0.5.3').catch(error => {
     const loader = document.getElementById('w3dload');
     if (loader) {
       loader.classList.add('error');
@@ -76,7 +76,7 @@
     console.error('Wales 3D engine module failed to load', error);
   });
 </script>
-<script type="module" src="timelapse.js?v=0.14.0"></script>
+<script type="module" src="timelapse.js?v=0.15.0"></script>
 <script type="module" src="timelapse-extras.js?v=1.0.0"></script>
 <script type="module" src="house-model.js?v=1.0.0"></script>
 </body>

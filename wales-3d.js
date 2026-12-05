@@ -39,7 +39,7 @@ const sky = new Sky(); sky.scale.setScalar(30000); scene.add(sky);
 const su = sky.material.uniforms; su.turbidity.value = 2; su.rayleigh.value = 1.0; su.mieCoefficient.value = 0.002; su.mieDirectionalG.value = 0.8;
 
 // ---------- state ----------
-const state = { era: 'today', hour: null, weather: 'clear', contours: true, trees: true, labels: true, vex: 1, sound: false, h3: true, h3res: 14, bld: true, parcels: true, hidden: new Set(), sel: null };
+const state = { era: 'today', hour: null, weather: 'clear', contours: true, trees: true, labels: true, vex: 1, sound: true, h3: false, h3res: 14, bld: true, parcels: true, hidden: new Set(), sel: null };
 
 // ---------- sun from real date/time (NOAA approximation) ----------
 function sunPos(date) {
@@ -731,6 +731,18 @@ let backend;
     backend = createBackend({ THREE, scene, camera, renderer, state, applyPatch, parseSteer, flyTo, simDate });
     await backend.init();
     applySky(); applyEra(); applyLayers(); syncUi(); wireUi(); syncToggles();
+    const soundButton = $('#snd');
+    if (soundButton) { soundButton.textContent = state.sound ? 'Sound on' : 'Sound off'; soundButton.setAttribute('aria-pressed', String(state.sound)); }
+    if (state.sound) {
+      try {
+        startAudio(); audio.update();
+        const resumeAmbient = () => {
+          if (!state.sound || !audio.ctx || audio.ctx.state !== 'suspended') return;
+          audio.ctx.resume().then(() => audio.update()).catch(error => console.warn('Ambient audio resume:', error));
+        };
+        if (audio.ctx.state === 'suspended') ['pointerdown', 'keydown', 'touchstart'].forEach(type => window.addEventListener(type, resumeAmbient, { once: true, passive: true }));
+      } catch (error) { console.warn('Ambient audio could not start:', error); }
+    }
     loadH3().then(() => { updateH3(true); loadHouseModel(pj); }).catch(e => { console.warn(e); info('The H3 cells could not load on this device; the Tŷ Mawr model could not be placed.'); world.houseModelStatus = 'h3-unavailable'; });
     $('#w3dload').classList.add('done'); perf.loadMs = Math.round(performance.now() - t0);
     perf.buildings = wj.buildings.length; perf.trees = world.trees.count; perf.shrubs = world.shrubs.count;
