@@ -61,3 +61,17 @@ body:not(.w3d-solo) .w3dw #w3d{height:calc(100dvh - 64px)}
 #w3d .w3d-evidence tbody th{width:17%;background:#ece8de}
 #w3d .w3d-evidence-note{color:#4b5564;font-style:italic}
 @media(max-width:420px){#w3d .w3d-evidence{padding:10px;width:calc(100vw - 24px);max-height:84dvh}#w3d .w3d-evidence h2{font-size:17px}#w3d .w3d-evidence table{font-size:11px}#w3d .w3d-evidence th,#w3d .w3d-evidence td{padding:5px}}
+
+
+/* v0.5.5 — deliberate audio-first loading gate */
+#w3dload{padding:24px;box-sizing:border-box;text-align:center;background:radial-gradient(ellipse at 50% 42%,#26384d 0%,#172333 58%,#101722 100%)}
+#w3dload.loading .w3d-load-card{opacity:.96}
+.w3d-load-card{width:min(440px,calc(100vw - 40px));display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 24px;border:1px solid rgba(190,215,245,.2);border-radius:20px;background:rgba(8,15,26,.76);box-shadow:0 20px 70px rgba(0,0,0,.38);backdrop-filter:blur(16px)}
+.w3d-load-card strong{font-size:clamp(18px,4vw,23px);line-height:1.25;color:#f4f6fb}
+.w3d-load-card p{margin:0;color:#c5d0df;font-size:14px;line-height:1.5}
+.w3d-load-card button{min-height:46px;padding:9px 18px;border:1px solid #9fc5ef;border-radius:10px;background:#d9eaff;color:#152438;font:600 14px system-ui;cursor:pointer}
+.w3d-load-card button:disabled{opacity:.65}
+#w3dskip{background:transparent;color:#d9eaff;border-color:rgba(190,215,245,.35);font-weight:500}
+.w3d-loader{width:42px;height:42px;border:3px solid rgba(195,220,250,.2);border-top-color:#a8d1ff;border-right-color:#a8d1ff;border-radius:50%;animation:w3d-spin .85s linear infinite}
+#w3dload.loading .w3d-loader{width:54px;height:54px}
+@keyframes w3d-spin{to{transform:rotate(360deg)}}

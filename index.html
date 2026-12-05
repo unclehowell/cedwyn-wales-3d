@@ -7,7 +7,7 @@
 <meta name="description" content="Explore Llandough, Leckwith and the Cedwyn estate in a narrated 3D historical tour. Select each compact event banner to open its linked archive record.">
 <meta name="theme-color" content="#1b2330">
 <script type="importmap">{"imports":{"three":"/_ext/cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"/_ext/cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<link rel="stylesheet" href="wales-3d.css?v=0.5.2"><link rel="stylesheet" href="timelapse.css?v=0.12.0"><link rel="stylesheet" href="timelapse-overhaul.css?v=0.14.0"><script>window.__cedwynLP="/wales/"</script><script src="/_cedwyn/ghf/ghf-boot.js?v=2.1.8"></script>
+<link rel="stylesheet" href="wales-3d.css?v=0.5.5"><link rel="stylesheet" href="timelapse.css?v=0.12.0"><link rel="stylesheet" href="timelapse-overhaul.css?v=0.15.0"><script>window.__cedwynLP="/wales/"</script><script src="/_cedwyn/ghf/ghf-boot.js?v=2.1.8"></script>
 </head>
 <body class="w3d">
 <main class="w3dw" data-scope="wales online">
@@ -57,7 +57,15 @@
     </div>
     <p class="w3d-evidence-note">This is a 3D interpretation. The Evidence and Best guess columns distinguish source-led features from reconstructed detail.</p>
   </dialog>
-  <div id="w3dload">Loading LiDAR terrain…</div>
+  <div id="w3dload" role="status" aria-live="polite">
+    <div class="w3d-load-card">
+      <div class="w3d-loader" aria-hidden="true"></div>
+      <strong>Preparing the Wales 3D world</strong>
+      <p id="w3dloadstatus">Start the soundscape first. The map will load once audio is running.</p>
+      <button id="w3dstart" type="button">Start with sound</button>
+      <button id="w3dskip" type="button">Continue without sound</button>
+    </div>
+  </div>
   <footer id="w3dcred"><details><summary>Data: Welsh Government LiDAR · OpenStreetMap · 1841 tithe · H3</summary>
     Terrain and tree heights: Welsh Government LiDAR 2020–22, 1 m DTM and DSM (DataMapWales), Open Government Licence v3.0, © Crown copyright.
     Buildings, roads, rivers and woodland: © OpenStreetMap contributors, ODbL. Building heights from LiDAR where OpenStreetMap has none.
@@ -67,7 +75,7 @@
 </div>
 </main>
 <script type="module">
-  import('/wales-engine.js?v=0.5.4').catch(error => {
+  import('/wales-engine.js?v=0.5.5').catch(error => {
     const loader = document.getElementById('w3dload');
     if (loader) {
       loader.classList.add('error');

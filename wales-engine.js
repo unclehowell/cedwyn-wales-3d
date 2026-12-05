@@ -598,15 +598,15 @@ function startAudio() {
   const len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
   let b = 0; for (let i = 0; i < len; i++) { b = 0.97 * b + 0.03 * (Math.random() * 2 - 1); d[i] = b * 3; }
   const mk = (f, q) => { const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q; const g = ctx.createGain(); g.gain.value = 0; s.connect(bp).connect(g).connect(ctx.destination); s.start(); return g; };
-  audio.nodes.wind = mk(420, 0.6); audio.nodes.rain = mk(2600, 0.4);
+  audio.nodes.wind = mk(420, 0.6); audio.nodes.rain = mk(2600, 0.4); audio.nodes.wind.gain.value = 0.09;
   // the River Ely: positional water noise
   const ws = ctx.createBufferSource(); ws.buffer = buf; ws.loop = true; const wf = ctx.createBiquadFilter(); wf.type = 'highpass'; wf.frequency.value = 900;
   const pan = ctx.createPanner(); pan.panningModel = 'HRTF'; pan.distanceModel = 'exponential'; pan.refDistance = 60; pan.rolloffFactor = 1.4;
-  const wg = ctx.createGain(); wg.gain.value = 0.5; ws.connect(wf).connect(wg).connect(pan).connect(ctx.destination); ws.start(); audio.nodes.ely = pan;
+  const wg = ctx.createGain(); wg.gain.value = 0; ws.connect(wf).connect(wg).connect(pan).connect(ctx.destination); ws.start(); audio.nodes.ely = pan; audio.nodes.river = wg;
   if (world.anchors.ely) { pan.positionX.value = world.anchors.ely[0]; pan.positionY.value = hAt(...world.anchors.ely); pan.positionZ.value = world.anchors.ely[1]; }
   audio.update = () => { if (!audio.ctx) return; const on = state.sound ? 1 : 0, alt = Math.max(0, camera.position.y - hAt(camera.position.x, camera.position.z));
     audio.nodes.wind.gain.setTargetAtTime(on * (0.05 + Math.min(0.25, alt / 2000)) * 1, ctx.currentTime, 0.4);
-    audio.nodes.rain.gain.setTargetAtTime(0, ctx.currentTime, 0.4); wg.gain.value = on * 0.5; };
+    audio.nodes.rain.gain.setTargetAtTime(0, ctx.currentTime, 0.4); audio.nodes.river.gain.setTargetAtTime(on * 0.5, ctx.currentTime, 0.8); };
   // a bell at the church on the hour (synthesised)
   let lastHour = -1;
   setInterval(() => { if (!state.sound || !world.anchors.church) return; const d = simDate(); if (d.getMinutes() === 0 && d.getHours() !== lastHour) { lastHour = d.getHours(); bell((d.getHours() % 12) || 12); } }, 5000);
@@ -676,7 +676,30 @@ function frame(now) {
 let backend;
 (async function boot() {
   try {
+    const loader = $('#w3dload'), loaderStatus = $('#w3dloadstatus');
+    const setLoadStatus = message => { if (loaderStatus) loaderStatus.textContent = message; };
+    // Audio is deliberately unlocked and started in a real user gesture BEFORE any map data is fetched.
+    await new Promise(resolve => {
+      const start = $('#w3dstart'), skip = $('#w3dskip');
+      start.onclick = async () => {
+        start.disabled = true; setLoadStatus('Starting the ambient soundscape…');
+        try {
+          if (!audio.ctx) startAudio();
+          await audio.ctx.resume();
+          if (audio.ctx.state !== 'running') throw new Error('The browser has not enabled audio yet. Tap to retry.');
+          audio.nodes.wind.gain.setTargetAtTime(0.09, audio.ctx.currentTime, 0.25);
+          start.hidden = true; skip.hidden = true; loader.classList.add('loading');
+          setLoadStatus('Soundscape running. Loading LiDAR terrain, buildings and historical layers…');
+          resolve();
+        } catch (error) {
+          setLoadStatus('Audio could not start: ' + (error.message || error) + ' Tap Retry sound.');
+          start.textContent = 'Retry sound'; start.disabled = false;
+        }
+      };
+      skip.onclick = () => { state.sound = false; start.hidden = true; skip.hidden = true; loader.classList.add('loading'); setLoadStatus('Loading the 3D world without sound…'); resolve(); };
+    });
     resize();
+    setLoadStatus('Loading terrain index and map data…');
     const man = await getJ('world.json');
     const [hTex, cTex, bl, rl, tb, sb, pj, p59, h3j] = await Promise.all([
       loadHeights(man.meta),
@@ -686,6 +709,7 @@ let backend;
       fetch(D + 'trees.bin?v=0.2.0').then(r => r.arrayBuffer()),
       fetch(D + 'shrubs.bin?v=0.2.0').then(r => r.arrayBuffer()),
       getJ('parcels1841.json'), getJ('parcels59.json'), Promise.resolve(null)]);
+    setLoadStatus('Building the 3D terrain and landscape…');
     const wj = { meta: man.meta, buildings: bl, rivers: rl };
     cTex.flipY = false; cTex.colorSpace = THREE.NoColorSpace; cTex.anisotropy = 4; cTex.needsUpdate = true;
     buildTerrain(hTex, cTex);
@@ -725,31 +749,24 @@ let backend;
     if (Q.get('cam')) { const [x, z, d, e, a] = Q.get('cam').split(',').map(Number); if ([x, z, d, e, a].every(Number.isFinite)) { const az = a * Math.PI / 180, el = e * Math.PI / 180; // v0.2.1: fixed review cameras, ?cam=x,z,dist,elev,az
       controls.target.set(x, hAt(x, z), z); camera.position.set(x + Math.sin(az) * Math.cos(el) * d, hAt(x, z) + Math.sin(el) * d, z + Math.cos(az) * Math.cos(el) * d); } }
     if (Q.get('era') === '1841') state.era = '1841';
-    if (Q.get('h3') === '0') state.h3 = false; if (Q.get('bld') === '0') state.bld = false;
+    // H3 grid is opt-in only. A stale query string must never turn it on by default.
+    state.h3 = false; if (Q.get('bld') === '0') state.bld = false;
     if (Q.get('h3res') && +Q.get('h3res') >= 14 && +Q.get('h3res') <= 15) { state.h3res = +Q.get('h3res'); $('#h3res').value = String(state.h3res); }
     if (Q.get('hour')) state.hour = +Q.get('hour'); else if (sunPos(new Date()).alt < 12 * Math.PI / 180) state.hour = 12; // clear daylight by default
     backend = createBackend({ THREE, scene, camera, renderer, state, applyPatch, parseSteer, flyTo, simDate });
     await backend.init();
     applySky(); applyEra(); applyLayers(); syncUi(); wireUi(); syncToggles();
+    if (audio.ctx && audio.ctx.state === 'running') audio.update();
     const soundButton = $('#snd');
     if (soundButton) { soundButton.textContent = state.sound ? 'Sound on' : 'Sound off'; soundButton.setAttribute('aria-pressed', String(state.sound)); }
-    if (state.sound) {
-      try {
-        startAudio(); audio.update();
-        const resumeAmbient = () => {
-          if (!state.sound || !audio.ctx || audio.ctx.state !== 'suspended') return;
-          audio.ctx.resume().then(() => audio.update()).catch(error => console.warn('Ambient audio resume:', error));
-        };
-        if (audio.ctx.state === 'suspended') ['pointerdown', 'keydown', 'touchstart'].forEach(type => window.addEventListener(type, resumeAmbient, { once: true, passive: true }));
-      } catch (error) { console.warn('Ambient audio could not start:', error); }
-    }
+    if (audio.ctx && audio.ctx.state === 'running' && state.sound) audio.update();
     loadH3().then(() => { updateH3(true); loadHouseModel(pj); }).catch(e => { console.warn(e); info('The H3 cells could not load on this device; the Tŷ Mawr model could not be placed.'); world.houseModelStatus = 'h3-unavailable'; });
-    $('#w3dload').classList.add('done'); perf.loadMs = Math.round(performance.now() - t0);
+    setLoadStatus('World ready.'); $('#w3dload').classList.add('done'); perf.loadMs = Math.round(performance.now() - t0);
     perf.buildings = wj.buildings.length; perf.trees = world.trees.count; perf.shrubs = world.shrubs.count;
     requestAnimationFrame(frame);
     // v0.5.0: hand the live scene to the timelapse (timelapse.js)
     window.__w3d = { THREE, scene, camera, controls, state, ovl, world, hAt, llToXZ, flyTo, views, drawOverlay, applyBld, setHouseVisible, perf };
     window.dispatchEvent(new CustomEvent('w3d:ready'));
-  } catch (err) { console.error(err); $('#w3dload').textContent = 'The 3D view could not start on this device: ' + (err.message || err); window.__w3derr = String(err && err.stack || err); }
+  } catch (err) { console.error(err); const loader = $('#w3dload'); loader.classList.remove('done'); loader.innerHTML = '<div class="w3d-load-card"><strong>The 3D view could not start</strong><p></p><button type="button" onclick="location.reload()">Retry loading</button></div>'; loader.querySelector('p').textContent = err.message || String(err); window.__w3derr = String(err && err.stack || err); }
 })();
 
