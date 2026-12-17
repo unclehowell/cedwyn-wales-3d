@@ -1,3 +1,16 @@
+## 0.17.0 — tour completeness: 14 missing stops (17 Dec 2026)
+
+- Timeline grows 40 → 54 stops (data/timeline.json v0.4.0). Added: 1907–08
+  air-rifle club/poaching, 1923–24 Peace Petition, 1933 Aerofilms aerial,
+  1965 school-site conveyance, 1974 Thomas survey, 1974 petition/HTV film,
+  1975 BP Pension Trust → BP Properties conveyance (deed not held, labelled),
+  1983 GGAT warehouse fire correction, 1987 CUCAP aerials, Mar 1988 leave
+  refused, Apr 1988 eviction attempt, Jul 1988 Cadw barn photo, Apr 1989
+  Strasbourg inadmissibility, Apr 1989 listing resurvey.
+- Every new stop is dated, graded solid/dashed per existing status rule, and
+  linked to its catalogue record (EV-/MR- IDs from the 16 Dec scene-evidence
+  map; none invented). Unheld/unviewed material is labelled as such.
+
 ## 0.16.1 — quiet classical score and speaking guide (5 Dec 2026)
 
 - Removes the broadband wind and river-noise loops completely.
