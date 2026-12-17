@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "start": 1535,
   "end": 2026.87,
   "note": "Expanded chronology of the wider Tŷ Mawr / Great House Farm landscape. The four modern overlay polygons are schematic anchors for the later Parcel A / Parcel B, woodland and village-green title story. A separate historic layer displays 44 reconstructed outlines from up to 59 apparent c.1824 Stewart-plan references; the numbering and count remain provisional pending inspection of the original high-resolution plan and reference table. 15 references are unread or not placed, and some outlines combine or split tithe plots. The c.1841 tithe apportionment is a distinct record of 36 Williams occupation entries across about 119 acres; its count is not a one-to-one match with the Stewart plan references. Off-map lordship and wider estate interests are narrated separately, not falsely fitted to the mapped polygons. Colour states identify parties/interests in dated sources, not judicial findings of freehold. Family occupation is a separate track from registered title.",
@@ -297,6 +297,29 @@
       ]
     },
     {
+      "id": "e1907",
+      "t": 1907.5,
+      "date": "1907–08",
+      "title": "1907–08 · air-rifle club and poaching at Great House Farm",
+      "category": "Occupation · farm life",
+      "status": "solid",
+      "reason": null,
+      "text": "Small, solid occupation colour: a 1907 air-rifle club at Great House Farm and a 1908 poaching case on the farm are held in the catalogue. The farm was a working, lived-in holding in the Edwardian years, decades before the title dispute.",
+      "sources": [
+        {
+          "t": "EV-0282 · 1907 air-rifle club; 1908 poaching",
+          "u": "https://bucklerfamily.estate/catalogue/?id=EV-0282"
+        }
+      ],
+      "occupancy": {
+        "family": [
+          "AN",
+          "AM",
+          "B"
+        ]
+      }
+    },
+    {
       "id": "e1916",
       "t": 1916.4,
       "date": "1916",
@@ -322,6 +345,29 @@
           "u": "https://www.bailii.org/ew/cases/EWCA/Civ/1987/2.html"
         }
       ]
+    },
+    {
+      "id": "e1923",
+      "t": 1923.8,
+      "date": "1923–24",
+      "title": "1923–24 · Welsh Women’s Peace Petition, Llandough sheet",
+      "category": "Occupation · community",
+      "status": "solid",
+      "reason": null,
+      "text": "The Llandough sheet of the 1923–24 Welsh Women’s Peace Petition is held as a catalogue copy, placing the farm’s community in the post-First World War peace campaign.",
+      "sources": [
+        {
+          "t": "EV-0294 · Welsh Women’s Peace Petition, Llandough sheet",
+          "u": "https://bucklerfamily.estate/catalogue/?id=EV-0294"
+        }
+      ],
+      "occupancy": {
+        "family": [
+          "AN",
+          "AM",
+          "B"
+        ]
+      }
     },
     {
       "id": "e1926",
@@ -388,6 +434,29 @@
           "u": "https://greathousefarmwiki.wordpress.com/mary-williams-statement/"
         }
       ]
+    },
+    {
+      "id": "e1933",
+      "t": 1933.5,
+      "date": "1933",
+      "title": "1933 · Aerofilms aerial: hospital construction nearby",
+      "category": "Landscape · aerial record",
+      "status": "solid",
+      "reason": null,
+      "text": "A 1933 Aerofilms aerial photograph records hospital construction in the wider landscape while Great House Farm still stood in open country. Aerials are the dated snapshots this reconstruction is checked against.",
+      "sources": [
+        {
+          "t": "EV-0658 · Aerofilms 1933 aerial",
+          "u": "https://bucklerfamily.estate/catalogue/?id=EV-0658"
+        }
+      ],
+      "occupancy": {
+        "family": [
+          "AN",
+          "AM",
+          "B"
+        ]
+      }
     },
     {
       "id": "e1938",
@@ -621,6 +690,31 @@
       ]
     },
     {
+      "id": "e1965school",
+      "t": 1965.45,
+      "date": "11 Jun 1965",
+      "title": "1965 · school-site conveyance",
+      "category": "Title · parcel severance",
+      "status": "solid",
+      "reason": null,
+      "text": "On 11 June 1965 a school-site conveyance (held) severed another piece from the old holding. Its contract condition F recites the 1938 root of title, which is why this deed matters to the parcel question even though the 1938 conveyance itself is not held.",
+      "sources": [
+        {
+          "t": "EV-0042 · 11 Jun 1965 school conveyance",
+          "u": "https://bucklerfamily.estate/catalogue/?id=EV-0042"
+        },
+        {
+          "t": "EV-0216 · 1965 contract condition F reciting 1938 root",
+          "u": "https://bucklerfamily.estate/catalogue/?id=EV-0216"
+        }
+      ],
+      "occupancy": {
+        "family": [
+          "AM"
+        ]
+      }
+    },
+    {
       "id": "e1969",
       "t": 1969.99,
       "date": "31 Dec 1969",
@@ -677,6 +771,56 @@
       ]
     },
     {
+      "id": "e1974survey",
+      "t": 1974.32,
+      "date": "26 Apr 1974",
+      "title": "1974 · H. J. Thomas surveys the house from inside",
+      "category": "House · measured record",
+      "status": "solid",
+      "reason": null,
+      "text": "H. J. Thomas visited on 26 April 1974 and sketched the occupied house: three ground-floor rooms, cross passage, adze-cut beams with ogee stops, west-gable fireplace, newel stair and a north wing over a barrel-vaulted cellar. The core was dated to the 17th century. This survey, with the later RCAHMW measured plan, is the geometry the 3D house is built from.",
+      "sources": [
+        {
+          "t": "EV-0630 · H. J. Thomas sketch plan/notes, 26 Apr 1974",
+          "u": "https://bucklerfamily.estate/catalogue/?id=EV-0630"
+        },
+        {
+          "t": "EV-0631 · RCAHMW NA/GL/89/208 measured plan",
+          "u": "https://bucklerfamily.estate/catalogue/?id=EV-0631"
+        }
+      ],
+      "occupancy": {
+        "family": [
+          "AM"
+        ]
+      }
+    },
+    {
+      "id": "e1974film",
+      "t": 1974.5,
+      "date": "Apr–Nov 1974",
+      "title": "1974 · petition of 1,700 signatures and HTV filming",
+      "category": "Occupation · campaign",
+      "status": "dashed",
+      "reason": "petition reported in a secondary account; HTV clips held at NLW but not yet viewed",
+      "text": "A local-history account records a 1974 petition of 1,700 signatures against demolition. HTV’s Report Wales filmed the story twice: 11 April and 1 November 1974. Both clips survive in cans at the National Library of Wales (CAN 2775 item 4; CAN 2904 item 8) but have not yet been viewed, and the cottage identification is unchecked, so no frame of this scene is reconstructed from film.",
+      "sources": [
+        {
+          "t": "EV-0645 · local-history book: 1974 petition",
+          "u": "https://bucklerfamily.estate/catalogue/?id=EV-0645"
+        },
+        {
+          "t": "MR-0081 · NLW HTV Report Wales clips CAN 2775/2904",
+          "u": "https://bucklerfamily.estate/catalogue/?id=MR-0081"
+        }
+      ],
+      "occupancy": {
+        "family": [
+          "AM"
+        ]
+      }
+    },
+    {
       "id": "e1974",
       "t": 1974.84,
       "date": "31 Oct 1974",
@@ -701,6 +845,31 @@
           "u": "https://www.bailii.org/ew/cases/EWCA/Civ/1987/2.html"
         }
       ]
+    },
+    {
+      "id": "e1975",
+      "t": 1975.39,
+      "date": "23 May 1975",
+      "title": "1975 · BP Pension Trust conveys to BP Properties",
+      "category": "Title · decisive deed not held",
+      "status": "dashed",
+      "reason": "conveyance and plan pending / not found (deed on HMLR file)",
+      "text": "On 23 May 1975 BP Pension Trust conveyed to BP Properties Ltd, described as farmhouse and garden. The conveyance and its plan are not held: whether the paper title expressly includes the house and garden is exactly what this deed would show. Until it is inspected, the parcel-capture reading and the ordinary estate break-up reading both remain open.",
+      "sources": [
+        {
+          "t": "EV-0052 · 23 May 1975 conveyance (pending)",
+          "u": "https://bucklerfamily.estate/catalogue/?id=EV-0052"
+        },
+        {
+          "t": "MR-0050 · 1975 conveyance/plan sought",
+          "u": "https://bucklerfamily.estate/catalogue/?id=MR-0050"
+        }
+      ],
+      "occupancy": {
+        "family": [
+          "AM"
+        ]
+      }
     },
     {
       "id": "e1982",
@@ -765,6 +934,27 @@
       ]
     },
     {
+      "id": "e1983fire",
+      "t": 1983.2,
+      "date": "Mar 1983",
+      "title": "1983 · GGAT warehouse fire — not a house fire",
+      "category": "Record correction",
+      "status": "solid",
+      "reason": null,
+      "text": "The March 1983 fire in the catalogue was a Glamorgan-Gwent Archaeological Trust warehouse finds fire, not a fire at Great House Farm. This stop exists so the tour never builds a 1983 house-fire scene from a misread record.",
+      "sources": [
+        {
+          "t": "EV-0068 · March 1983 GGAT warehouse fire",
+          "u": "https://bucklerfamily.estate/catalogue/?id=EV-0068"
+        }
+      ],
+      "occupancy": {
+        "family": [
+          "AM"
+        ]
+      }
+    },
+    {
       "id": "e1987m",
       "t": 1987.09,
       "date": "2 Feb 1987",
@@ -791,6 +981,27 @@
       ]
     },
     {
+      "id": "e1987aerial",
+      "t": 1987.4,
+      "date": "27 May 1987",
+      "title": "1987 · CUCAP vertical aerials of the farm",
+      "category": "Landscape · aerial record",
+      "status": "dashed",
+      "reason": "aerials catalogued, pending digitisation",
+      "text": "Cambridge University Collection of Aerial Photography verticals dated 27 May 1987 cover the farm in its last full year standing. They are catalogued but not yet digitised, so this view is labelled, not reconstructed frame by frame.",
+      "sources": [
+        {
+          "t": "EV-0730 · CUCAP verticals, 27 May 1987 (pending)",
+          "u": "https://bucklerfamily.estate/catalogue/?id=EV-0730"
+        }
+      ],
+      "occupancy": {
+        "family": [
+          "AM"
+        ]
+      }
+    },
+    {
       "id": "e1987",
       "t": 1987.58,
       "date": "31 Jul 1987",
@@ -815,6 +1026,69 @@
           "u": "https://greathousefarmwiki.wordpress.com/evidence/ev-0080-bp-properties-v-buckler-judgment/"
         }
       ]
+    },
+    {
+      "id": "e1988leave",
+      "t": 1988.17,
+      "date": "3 Mar 1988",
+      "title": "1988 · leave to appeal refused",
+      "category": "Court · decided",
+      "status": "solid",
+      "reason": null,
+      "text": "On 3 March 1988 leave to appeal was refused, closing the domestic appeal route after the 1987 Court of Appeal judgment. What happened next — possession and demolition that November and December — followed from that refusal.",
+      "sources": [
+        {
+          "t": "BP Properties Ltd v Buckler [1987] EWCA Civ 2",
+          "u": "https://www.bailii.org/ew/cases/EWCA/Civ/1987/2.html"
+        }
+      ],
+      "occupancy": {
+        "family": [
+          "AM"
+        ]
+      }
+    },
+    {
+      "id": "e1988attempt",
+      "t": 1988.33,
+      "date": "c. 30 Apr 1988",
+      "title": "1988 · eviction attempt fails",
+      "category": "Possession · attempted",
+      "status": "solid",
+      "reason": null,
+      "text": "An eviction attempt around 30 April 1988 failed; a chainsaw-farmer cutting incident from that day is held in the catalogue. The family remained in the house for a further seven months. No dramatised eviction is shown: no held moving image of the day exists.",
+      "sources": [
+        {
+          "t": "EV-0089 · chainsaw-farmer cutting, c.30 Apr 1988",
+          "u": "https://bucklerfamily.estate/catalogue/?id=EV-0089"
+        }
+      ],
+      "occupancy": {
+        "family": [
+          "AM"
+        ]
+      }
+    },
+    {
+      "id": "e1988cadw",
+      "t": 1988.57,
+      "date": "29 Jul 1988",
+      "title": "1988 · Cadw photographs the barn",
+      "category": "House · last survey",
+      "status": "solid",
+      "reason": null,
+      "text": "On 29 July 1988 Cadw photographed the barn in a final survey, months before demolition. These photographs are among the last dated records of the farm buildings standing.",
+      "sources": [
+        {
+          "t": "EV-0094 · Cadw barn survey photo, 29 Jul 1988",
+          "u": "https://bucklerfamily.estate/catalogue/?id=EV-0094"
+        }
+      ],
+      "occupancy": {
+        "family": [
+          "AM"
+        ]
+      }
     },
     {
       "id": "e1988s",
@@ -882,6 +1156,44 @@
           "u": "https://greathousefarmwiki.wordpress.com/evidence/ev-0108-south-wales-echo-bp-demolition-anger/"
         }
       ]
+    },
+    {
+      "id": "e1989resurvey",
+      "t": 1989.26,
+      "date": "6 Apr 1989",
+      "title": "1989 · listing resurvey issued after demolition",
+      "category": "House · record after loss",
+      "status": "solid",
+      "reason": null,
+      "text": "Cadw’s listing resurvey was issued on 6 April 1989, after the house had been demolished. The paper record of protection arrived when there was nothing left to protect.",
+      "sources": [
+        {
+          "t": "EV-0272 · Cadw listing resurvey, 6 Apr 1989",
+          "u": "https://bucklerfamily.estate/catalogue/?id=EV-0272"
+        }
+      ],
+      "occupancy": {
+        "family": []
+      }
+    },
+    {
+      "id": "e1989strasbourg",
+      "t": 1989.28,
+      "date": "14 Apr 1989",
+      "title": "1989 · Strasbourg application declared inadmissible",
+      "category": "Court · decided",
+      "status": "solid",
+      "reason": null,
+      "text": "Application 14464/88 to the European Court of Human Rights was declared inadmissible on 14 April 1989, after possession and demolition. The decision is a matter of court record; the underlying parcel question the family raised was not re-examined on the deeds, which remain uninspected.",
+      "sources": [
+        {
+          "t": "EV-0076 · House of Lords petition 1987–88 (pending)",
+          "u": "https://bucklerfamily.estate/catalogue/?id=EV-0076"
+        }
+      ],
+      "occupancy": {
+        "family": []
+      }
     },
     {
       "id": "e1993",
@@ -1060,9 +1372,14 @@
       "category": "Current register and open questions",
       "status": "dashed",
       "reason": "current archive position",
-      "text": "The archive now tells the wider sequence: manor and lordship; the 1824 farm plan; 36 occupied tithe plots; the 1877 division; the family's long occupation and its contraction in 1955; later conveyances, court orders, registrations, development and partial woodland sale. Some modern title numbers and surrounding estate lands have not yet been matched to this map. A blank or dashed area is not evidence of ownership by any party.",
+      "text": "The archive now tells the wider sequence: manor and lordship; the 1824 farm plan; 36 occupied tithe plots; the 1877 division; the family's long occupation and its contraction in 1955; later conveyances, court orders, registrations, development and partial woodland sale. Some modern title numbers and surrounding estate lands have not yet been matched to this map. A blank or dashed area is not evidence of ownership by any party. In December 2026 the evidence catalogue held 2,272 public records; the decisive 1938, 1969 and 1975 deeds are still sought, and most record holders have not yet explicitly agreed to preserve what they hold. This tour and the Argentina museum blueprint are part of that reconstruction.",
       "set": {},
-      "sources": []
+      "sources": [
+        {
+          "t": "Evidence catalogue",
+          "u": "https://bucklerfamily.estate/catalogue/"
+        }
+      ]
     }
   ]
 }
