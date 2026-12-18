@@ -1,3 +1,11 @@
+## 0.19.0 — Dartboard institution toggles and data-path fix (18 Dec 2026)
+
+- **Data-path fix (the "source image cannot be decoded" fault).** The site build at `/wales/` keeps only part of `wales/data/`; the 3D world now probes its data bases (meta tag, relative `data/`, then `/wales-3d/data/`) and uses the first whose `world.json` answers. This restores the heightmap tiles and lets the page start.
+- **Dartboard institution toggles.** Every institution named on the Dartboard register (105, from its public data of 17–18 Dec 2026) is listed in a new Institutions dropdown, all shown by default. Each checkbox adds or purges that institution's places, records and stops, and the timeline, ticks, parcel illumination and playback list are rebuilt live (not filtered only at read time). All/None buttons included.
+- **Shared selection.** The selection is written to the URL as `?inst=slug,slug` (absent = all; `inst=-` = none), so a filtered tour can be shared.
+- **Stop model.** Every stop now carries an `inst` id from the Dartboard list, a date and a place. The 54 historical stops are mapped to the Dartboard body that holds or is party to the record; every one of the 105 Dartboard institutions also gets a dated Dartboard-record stop (counts, dates and highest route from the public Dartboard data), so each institution can be shown or hidden.
+- **Version** `0.19.0`; `timelapse.js` and `wales-3d.css` cache-busters bumped; `timelapse-extras.js` reads the live tour length after a rebuild.
+
 ## 0.18.0 — verbatim evidence narration, no anachronistic labels, parcel illumination (18 Dec 2026)
 
 - All 54 stops rewritten as dated-record presentation: what the record states

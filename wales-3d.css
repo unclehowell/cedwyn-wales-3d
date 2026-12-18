@@ -75,3 +75,18 @@ body:not(.w3d-solo) .w3dw #w3d{height:calc(100dvh - 64px)}
 .w3d-loader{width:42px;height:42px;border:3px solid rgba(195,220,250,.2);border-top-color:#a8d1ff;border-right-color:#a8d1ff;border-radius:50%;animation:w3d-spin .85s linear infinite}
 #w3dload.loading .w3d-loader{width:54px;height:54px}
 @keyframes w3d-spin{to{transform:rotate(360deg)}}
+
+/* v0.5.6 — Dartboard institution show/hide toggles */
+#instdd{pointer-events:auto;margin-left:auto;background:rgba(15,20,30,.78);border-radius:8px;max-width:min(92vw,380px);backdrop-filter:blur(4px)}
+#instdd summary{cursor:pointer;padding:5px 10px;font-weight:600;font-size:13px;list-style:none;white-space:nowrap}
+#instdd summary::-webkit-details-marker{display:none}
+#instdd summary::after{content:" \25BE"}
+#instdd[open] summary::after{content:" \25B4"}
+#instdd[open]{max-height:calc(100% - 60px);overflow:auto}
+#instdd .row{padding:4px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#instdd button{background:#2b3648;color:#eef;border:1px solid #4a5870;border-radius:6px;padding:3px 7px;font:inherit;font-size:12px;cursor:pointer}
+#instdd p{margin:4px 10px 6px;opacity:.85;line-height:1.35}
+#instlist{display:grid;gap:1px;padding:0 10px 8px;max-height:46vh;overflow:auto}
+#instlist label{display:flex;gap:6px;align-items:center;min-height:26px;font-size:12px;cursor:pointer}
+#instlist input{margin:0}
+#instdd + #w3dctl{margin-left:0}
