@@ -1,3 +1,11 @@
+## 0.17.1 — ghost guide mouth alignment (17 Dec 2026)
+
+- Animated mouth re-centred on the portrait's lips: measured nose ~(60,44),
+  lips ~(60.5,50.5), chin ~(60,59) in the 128 × 192 ghost-guide.webp; centre
+  moved (64,56) → (60.5,50.5), so it sits under the nose and above the chin
+  instead of low on the chin. Open-mouth height capped (max radius 5.1 → 3.2)
+  and width widened to match the lip span.
+
 ## 0.17.0 — tour completeness: 14 missing stops (17 Dec 2026)
 
 - Timeline grows 40 → 54 stops (data/timeline.json v0.4.0). Added: 1907–08
