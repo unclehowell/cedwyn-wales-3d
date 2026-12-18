@@ -1,4 +1,4 @@
-// Wales 3D world v0.17.1 — quiet classical score and waveform-driven speaking guide.
+// Wales 3D world v0.18.0 — quiet classical score and waveform-driven speaking guide.
 // The 3D world stays orbitable. The bottom banner shows only the selected event year and title; tapping it opens
 // the linked event record. Playback jumps directly between catalogued events rather than spending time in empty years.
 // Data: timeline.json, family-parcels.geojson and parcels59.json (59 historical plan references; 44 drawn outlines).
@@ -11,7 +11,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r => addEventListener('w3d:ready', () => r(window.__w3d), { once: true }));
 
 (async function () {
-  const [W, TL, GJ, HIST] = await Promise.all([ready(), fetch(DATA + 'timeline.json?v=0.9.0').then(r => r.json()), fetch(DATA + 'family-parcels.geojson?v=0.8.0').then(r => r.json()), fetch(DATA + 'parcels59.json?v=0.8.0').then(r => r.json())]);
+  const [W, TL, GJ, HIST] = await Promise.all([ready(), fetch(DATA + 'timeline.json?v=0.10.0').then(r => r.json()), fetch(DATA + 'family-parcels.geojson?v=0.8.0').then(r => r.json()), fetch(DATA + 'parcels59.json?v=0.8.0').then(r => r.json())]);
   const { THREE, scene, camera, controls, world, ovl } = W;
   const root = $('#w3d'); if (!root) return;
   const EV = TL.events, START = TL.start, END = TL.end;
@@ -71,9 +71,9 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       histDrawn.forEach(p => {
         path(p);
         const fill = !historyInfo ? TL.holders.unknown.col : p.familyOccupier ? '#21864e' : p.mixedFamily ? '#a78a44' : '#778493';
-        g.fillStyle = rgba(fill, historyInfo ? (p.familyOccupier ? 0.34 : 0.13) : 0.055);
+        g.fillStyle = rgba(flashOn && p.familyOccupier ? '#fff6a8' : fill, historyInfo ? (p.familyOccupier ? (flashOn?0.62:0.34) : 0.13) : (flashOn?0.30:0.055));
         g.fill('evenodd');
-        g.lineJoin = 'round'; g.lineWidth = historyInfo ? 2.8 : 2.0;
+        g.lineJoin = 'round'; g.lineWidth = flashOn && p.familyOccupier ? 6 : (historyInfo ? 2.8 : 2.0);
         g.strokeStyle = historyInfo ? p.ownerColour : 'rgba(220,230,240,.8)';
         const uncertain = !p.read || p.read === 'unclear' || p.read === 'not read' || p.mixedFamily || p.ownerSet.length > 1;
         g.setLineDash(uncertain ? [10, 7] : []); g.stroke(); g.setLineDash([]);
@@ -90,10 +90,11 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
         g.strokeText(label, X(histCx), Y(histBB.z0 - 45)); g.fillStyle = '#fff'; g.fillText(label, X(histCx), Y(histBB.z0 - 45));
       }
     } else if (!split) {
-      g.beginPath(); polys.forEach(p => p.rings.forEach(r => { r.forEach(([x, z], i) => i ? g.lineTo(X(x), Y(z)) : g.moveTo(X(x), Y(z))); g.closePath(); }));
-      g.fillStyle = rgba(TL.holders.unknown.col, 0.28); g.fill('evenodd');
+      polys.forEach(p => { path(p); const hot = flashOn && flash && flash.ids.includes(p.id);
+        g.fillStyle = hot ? 'rgba(255,246,168,0.72)' : rgba(TL.holders.unknown.col, 0.28); g.fill('evenodd');
+        if (hot) { g.lineJoin='round'; g.lineWidth=9; g.strokeStyle='#fff6a8'; g.stroke(); } });
     } else polys.forEach(p => {
-      const c = cur[p.id], H = TL.holders[c.h]; path(p); g.fillStyle = rgba(H.col, 0.52); g.fill('evenodd');
+      const c = cur[p.id], H = TL.holders[c.h]; path(p); const hot0 = flashOn && flash && flash.ids.includes(p.id); g.fillStyle = hot0 ? 'rgba(255,246,168,0.78)' : rgba(H.col, 0.52); g.fill('evenodd');
       const hot = flashOn && flash && flash.ids.includes(p.id);
       g.lineJoin = 'round'; g.lineWidth = hot ? 9 : 5; g.strokeStyle = hot ? '#fff6a8' : dark(H.col); g.setLineDash(c.s === 'dashed' ? [24, 15] : []); g.stroke(); g.setLineDash([]);
     });
@@ -353,13 +354,15 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const speedL = el('label', 'tloption'); speedL.append(el('span', null, 'Speed'), speed);
   const loopL = el('label', 'tloption'); const loop = el('input'); loop.type = 'checkbox'; loop.checked = true; loopL.append(loop, 'Loop');
   const parL = el('label', 'tloption'); const parOn = el('input'); parOn.type = 'checkbox'; parOn.checked = true; parL.append(parOn, 'Parcels');
-  let narrationOn = true, audioUnlocked = false, currentEvent = -1, voiceSequence = 0;
+  let narrationOn = true, audioUnlocked = false, currentEvent = -1, voiceSequence = 0, lastSpokenId = null;
   let readStartedAt = 0, readPausedAt = 0, readDuration = 0, readProgress = null;
   const VOICE_ENDPOINT = 'https://cedwyn-timelapse-voice.righteous.workers.dev/speak';
   const voiceAudio = el('audio'); voiceAudio.id = 'tlvoiceaudio'; voiceAudio.preload = 'none'; voiceAudio.crossOrigin = 'anonymous';
   voiceAudio.playsInline = true; voiceAudio.setAttribute('playsinline', ''); voiceAudio.setAttribute('webkit-playsinline', '');
   voiceAudio.addEventListener('error', () => {
     voicePending = false;
+    const ev = EV.find(item => item.id === lastSpokenId);
+    if (ev && 'speechSynthesis' in window) { const u = new SpeechSynthesisUtterance((ev.date||'') + '. ' + (ev.narration || ev.text || '')); u.lang = 'en-GB'; speechSynthesis.cancel(); speechSynthesis.speak(u); narrationStatus.textContent = 'Playing narration (device voice)'; return; }
     if (playing && currentEvent >= 0) {
       dwellTotal = dwell = Math.max(dwell, readTime(EV[currentEvent]));
       readStartedAt = performance.now(); readPausedAt = 0;
@@ -582,7 +585,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     hearEvent.addEventListener('click', () => { audioUnlocked = true; narrationOn = true; speakHeadline(e.id, true); });
     modal.append(hearEvent, narrationStatus);
     const detail = el('details', 'tleventdetails'); detail.open = true; detail.append(el('summary', null, 'Record details & archive sources'));
-    const body = el('div', 'tleventbody'); body.append(el('p', null, e.text));
+    const body = el('div', 'tleventbody'); body.append(el('p', null, e.narration || e.text));
     const ch = Object.entries(e.set || {}); if (ch.length) body.append(el('p', 'tlch', 'Mapped party / interest: ' + ch.map(entry => TL.parcels[entry[0]] + ' → ' + TL.holders[entry[1][0]].short + ' [' + (entry[1][1] === 'dashed' ? 'reconstructed / not fully established' : 'source seen') + ']').join('; ') + '.'));
     if (e.occupancy && Array.isArray(e.occupancy.family)) body.append(el('p', 'tlch', 'Williams family occupation shown on: ' + (e.occupancy.family.length ? e.occupancy.family.map(id => TL.parcels[id] || id).join('; ') : 'no longer on the land') + (e.occupancy.note ? '. ' + e.occupancy.note : '') + '.'));
 
@@ -618,13 +621,14 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   // Calling HTMLMediaElement.play() before awaiting anything preserves mobile user activation.
   function speakHeadline(eventId, force = false) {
     if ((!narrationOn && !force) || !eventId) return;
+    lastSpokenId = eventId; if ('speechSynthesis' in window) speechSynthesis.cancel();
     const requestSequence = ++voiceSequence;
     enableVoiceMeter();
     const event = EV.find(item => item.id === eventId);
     const year = event ? (event.id === 'now' ? 'Today' : String(Math.floor(event.t))) : '';
     const title = event ? event.title.replace(/^(?:By\s+)?\d{4}(?:[–-]\d{2,4})?\s*·\s*/, '').replace(/^Today\s*·\s*/, '') : '';
-    const summary = event ? fullNarration(event.text || '') : '';
-    const params = new URLSearchParams({ id: eventId, year, title, summary, v: '4' });
+    const summary = event ? fullNarration(event.narration || event.text || '') : '';
+    const params = new URLSearchParams({ id: eventId, year, title, summary, v: '5' });
     const url = VOICE_ENDPOINT + '?' + params.toString();
     narrationStatus.textContent = 'Loading narration…'; hearNowBtn.textContent = '⏳ Loading';
     voicePending = true;
@@ -702,7 +706,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     if (e.demolish) { houseState(false, false); demoAt = performance.now(); startDust(); W.flyTo('tl_house'); }
     else if (i === demIdx + 1 && demIdx >= 0) W.flyTo('tl_aerial');
     if (e.modern) { house.visible = false; church.visible = false; rubble.visible = false; setModern(true, true); }
-    const ids = Object.keys(e.set || {}); flash = ids.length ? { ids, until: performance.now() + 2600 } : null; flashOn = !!flash; flashT = performance.now();
+    const ids = (e.highlight && e.highlight.length ? e.highlight : Object.keys(e.set || {})); flash = ids.length ? { ids, until: Infinity } : null; flashOn = !!flash; flashT = performance.now();
     syncSoldiers(i, true); redraw(); updateLegend();
     if (!modal.hidden) closeModal();
     updateBanner(i);
@@ -776,7 +780,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     }
     updateYearTriplet(); fill.style.width = pct(t) + '%'; head.style.left = pct(t) + '%'; track.setAttribute('aria-valuenow', Math.floor(t));
     ticks.forEach((b, i) => b.classList.toggle('on', i === currentEvent));
-    if (flash) { if (now > flash.until) { flash = null; flashOn = false; redraw(); } else if (now - flashT > 380) { flashT = now; flashOn = !flashOn; redraw(); } }
+    if (flash && now - flashT > 520) { flashT = now; flashOn = !flashOn; redraw(); }
     if (demoAt) { const p = Math.min(1, (now - demoAt) / 4200); setDemo(p); if (p >= 1) demoAt = 0; }
     if (dust.visible) { const q = (now - dustAt) / 6000; if (q >= 1) dust.visible = false; else { for (let i = 0; i < NP; i++) { dpos[i * 3] += dvel[i * 3] * dt; dpos[i * 3 + 1] += dvel[i * 3 + 1] * dt; dpos[i * 3 + 2] += dvel[i * 3 + 2] * dt; }
       dust.geometry.attributes.position.needsUpdate = true; dust.material.opacity = Math.min(0.55, q * 6) * (1 - q); dust.material.size = 7 + q * 14; } }
