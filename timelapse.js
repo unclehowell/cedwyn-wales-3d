@@ -1,22 +1,59 @@
-// Wales 3D world v0.18.0 — quiet classical score and waveform-driven speaking guide.
+// Wales 3D world v0.19.0 — Dartboard institution show/hide toggles, data-path fallback, quiet classical score and waveform-driven speaking guide.
 // The 3D world stays orbitable. The bottom banner shows only the selected event year and title; tapping it opens
 // the linked event record. Playback jumps directly between catalogued events rather than spending time in empty years.
 // Data: timeline.json, family-parcels.geojson and parcels59.json (59 historical plan references; 44 drawn outlines).
 // Status shown on every event: solid = a record has been seen; dashed = the family's case or a record not yet seen.
 // URL: ?tl=0 starts the normal world with the timelapse off; ?tl=pause opens it paused.
-const DATA = (document.querySelector('meta[name=w3d-data]') || {}).content || new URL('data/', import.meta.url).href;
+let DATA = (document.querySelector('meta[name=w3d-data]') || {}).content || '';
+async function resolveDataBase() {
+  const bases = [...new Set([DATA, new URL('data/', import.meta.url).href, new URL('/wales-3d/data/', location.origin).href].filter(Boolean))];
+  for (const base of bases) {
+    try { const r = await fetch(base + 'world.json', { cache: 'no-store' }); if (r.ok) { DATA = base; return; } } catch (_) {}
+  }
+}
 const Q = new URLSearchParams(location.search);
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r => addEventListener('w3d:ready', () => r(window.__w3d), { once: true }));
 
 (async function () {
-  const [W, TL, GJ, HIST] = await Promise.all([ready(), fetch(DATA + 'timeline.json?v=0.10.0').then(r => r.json()), fetch(DATA + 'family-parcels.geojson?v=0.8.0').then(r => r.json()), fetch(DATA + 'parcels59.json?v=0.8.0').then(r => r.json())]);
+  await resolveDataBase();
+  const [W, TL, GJ, HIST, INST_DATA] = await Promise.all([ready(), fetch(DATA + 'timeline.json?v=0.11.0').then(r => r.json()), fetch(DATA + 'family-parcels.geojson?v=0.8.0').then(r => r.json()), fetch(DATA + 'parcels59.json?v=0.8.0').then(r => r.json()), fetch(DATA + 'institutions.json?v=0.1.0').then(r => r.json()).catch(() => ({ institutions: [] }))]);
   const { THREE, scene, camera, controls, world, ovl } = W;
   const root = $('#w3d'); if (!root) return;
-  const EV = TL.events, START = TL.start, END = TL.end;
-  const histPlanIdx = EV.findIndex(e => e.id === 'e1824'), histIdx = EV.findIndex(e => e.id === 'e1841');
-  const demIdx = EV.findIndex(e => e.demolish), modIdx = EV.findIndex(e => e.modern), splitIdx = EV.findIndex(e => e.id === 'e1877');
+  // Every historical stop is tied to the Dartboard institution that holds or is party to the record.
+  const HIST_INST = {"e1535": "city-of-cardiff-council", "e1543": "city-of-cardiff-council", "e1545": "city-of-cardiff-council", "e1547": "city-of-cardiff-council", "e1667": "media-wales-south-wales-echo", "e1767": "city-of-cardiff-council", "e1793": "city-of-cardiff-council", "e1824": "glamorgan-archives", "e1841": "national-library-of-wales", "e1877": "national-library-of-wales", "e1907": "media-wales-south-wales-echo", "e1916": "glamorgan-archives", "e1923": "national-library-of-wales", "e1926": "glamorgan-archives", "e1928": "mount-stuart-bute-archive", "e1933": "historic-england", "e1938": "companies-house", "e1939": "companies-house", "e1942": "city-of-cardiff-council", "e1949": "ministry-of-justice-hmcts", "e1955": "ministry-of-justice-hmcts", "e1959": "ministry-of-justice-hmcts", "e1961": "city-of-cardiff-council", "e1962": "ministry-of-justice-hmcts", "e1965": "ministry-of-justice-hmcts", "e1965school": "vale-of-glamorgan-council", "e1969": "bp", "e1970": "vale-of-glamorgan-council", "e1974survey": "rcahmw-royal-commission", "e1974film": "itv-archive", "e1974": "bp", "e1975": "bp", "e1982": "hm-land-registry", "e1983": "hm-land-registry", "e1983fire": "heneb-formerly-ggat-historic-environment-record", "e1987m": "hm-land-registry", "e1987aerial": "cambridge-university-collection-of-aerial-photography-cucap", "e1987": "ministry-of-justice-hmcts", "e1988leave": "ministry-of-justice-hmcts", "e1988attempt": "bp", "e1988cadw": "welsh-government-cadw", "e1988s": "bp", "e1988l": "the-national-archives", "e1988": "bp", "e1989resurvey": "welsh-government-cadw", "e1989strasbourg": "parliamentary-archives", "e1993": "persimmon-homes", "e1994b": "persimmon-homes", "e1994": "forest-of-cardiff-registered-charity", "e1995": "persimmon-homes", "e1996p": "persimmon-homes", "e1996h": "persimmon-homes", "e2005": "forest-of-cardiff-registered-charity", "now": "hm-land-registry"};
+  const INST_LIST = (INST_DATA.institutions || []).slice().sort((a, b) => (a.n || 0) - (b.n || 0));
+  const decYear = d => { if (!d) return 2026.98; const y = +d.slice(0, 4), m = +d.slice(5, 7), day = +d.slice(8, 10); return Math.min(2026.98, Math.round((y + (Date.UTC(y, m - 1, day) - Date.UTC(y, 0, 1)) / 86400000 / 365) * 1000) / 1000); };
+  const dartboardStops = INST_LIST.map(b => {
+    const sent = b.sent || 0, recv = b.received || 0, first = b.first, last = b.last;
+    const date = first && last ? (first === last ? last : first + ' – ' + last) : 'date not recorded';
+    let rec = 'Record shown: Dartboard institution register, ' + b.name + ' (' + b.type + ' body, ' + b.group + '). ';
+    if (sent + recv > 0) rec += 'Dartboard correspondence counted: ' + sent + ' sent, ' + recv + ' received; first ' + first + ', latest ' + last + '. ';
+    else rec += 'Dartboard correspondence counted: none yet; dates recorded ' + (first || 'none') + ' to ' + (last || 'none') + '. ';
+    if (b.hiRamp) rec += 'Highest escalation route recorded: ' + b.hiRamp + ' (' + (b.hiCount || 0) + ' entr' + ((b.hiCount || 0) === 1 ? 'y' : 'ies') + ' on that route). ';
+    rec += 'The illuminated areas are the mapped farm areas discussed across the case; they are not an institution boundary.';
+    return { id: 'inst-' + b.id, inst: b.id, date, t: last ? decYear(last) : 2026.98,
+      title: (b.short || b.name) + ' · Dartboard record', category: 'Dartboard correspondence · ' + b.group,
+      status: sent + recv > 0 ? 'solid' : 'dashed', reason: sent + recv > 0 ? null : 'no Dartboard email entries recorded yet',
+      text: rec, narration: rec, place: 'Great House Farm (Tŷ Mawr), Llandough',
+      sources: [{ t: 'Dartboard register · ' + b.name, u: 'https://bucklerfamily.estate/dartboard/' }, { t: 'Dartboard public data (built ' + String((INST_DATA.source || {}).databaseBuilt || '').slice(0, 10) + ')', u: 'https://bucklerfamily.estate/dartboard/agent-index.json' }],
+      highlight: ['AN', 'AM', 'B'] };
+  });
+  const histEvents = TL.events.map(e => { const c = { ...e, inst: e.inst || HIST_INST[e.id] || null, place: e.place || 'Great House Farm (Tŷ Mawr), Llandough' }; if (e.id === 'now') c.t = 2026.99; return c; });
+  const ALL_EV = histEvents.concat(dartboardStops).sort((a, b) => (a.t - b.t) || (a.id === 'now' ? 1 : 0) - (b.id === 'now' ? 1 : 0) || String(a.id).localeCompare(String(b.id)));
+  const START = TL.start, END = 2027.0;
+  const EV = ALL_EV.slice(); // rebuilt in place when Dartboard institutions are toggled
+  let histPlanIdx = -1, histIdx = -1, demIdx = -1, modIdx = -1, splitIdx = -1;
+  function reindexTour() {
+    const atOrAfter = tmin => { const i = EV.findIndex(e => e.t >= tmin); return i < 0 ? EV.length : i; };
+    histPlanIdx = EV.findIndex(e => e.id === 'e1824'); if (histPlanIdx < 0) histPlanIdx = atOrAfter(1824);
+    histIdx = EV.findIndex(e => e.id === 'e1841'); if (histIdx < 0) histIdx = atOrAfter(1841);
+    splitIdx = EV.findIndex(e => e.id === 'e1877'); if (splitIdx < 0) splitIdx = atOrAfter(1877.3);
+    demIdx = EV.findIndex(e => e.demolish); if (demIdx < 0) demIdx = atOrAfter(1988.9);
+    modIdx = EV.findIndex(e => e.modern); if (modIdx < 0) modIdx = atOrAfter(1994);
+  }
+  reindexTour();
 
   // ---------- parcels in world coordinates ----------
   const polys = GJ.features.map(f => {
@@ -229,9 +266,9 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   function placeSoldier(actor, x, z) {
     actor.group.position.set(x, W.hAt(x, z) + 0.35, z); actor.from = actor.to = null; actor.moveAt = 0;
   }
-  const familyStartIdx = EV.findIndex(e => Array.isArray(e.occupancy && e.occupancy.family));
-  const familyExitIdx = demIdx;
-  const familyStartIds = familyStartIdx >= 0
+  let familyStartIdx = EV.findIndex(e => Array.isArray(e.occupancy && e.occupancy.family));
+  let familyExitIdx = demIdx;
+  let familyStartIds = familyStartIdx >= 0
     ? EV[familyStartIdx].occupancy.family.filter(id => polys.some(p => p.id === id)) : [];
   const familyActors = [], britishActors = {}, historicalActors = [];
   let historicalActorsBuilt = false;
@@ -346,8 +383,14 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     skipBack.disabled = k <= 0;
     skipForward.disabled = k >= EV.length - 1;
   }
-  const ticks = EV.map((e, i) => { const b = el('button', 'tltick' + (e.status === 'dashed' ? ' dashed' : '')); b.type = 'button'; b.style.left = pct(e.t) + '%'; b.title = e.title; b.setAttribute('aria-label', e.title);
-    b.addEventListener('click', ev => { ev.stopPropagation(); seekEvent(i); }); b.addEventListener('pointerdown', ev => ev.stopPropagation()); track.append(b); return b; });
+  const tickLayer = el('div'); tickLayer.id = 'tlticklayer'; tickLayer.style.display = 'contents'; track.append(tickLayer);
+  let ticks = [];
+  function rebuildTicks() {
+    tickLayer.replaceChildren();
+    ticks = EV.map((e, i) => { const b = el('button', 'tltick' + (e.status === 'dashed' ? ' dashed' : '')); b.type = 'button'; b.style.left = pct(e.t) + '%'; b.title = e.title; b.setAttribute('aria-label', e.title);
+      b.addEventListener('click', ev => { ev.stopPropagation(); seekEvent(i); }); b.addEventListener('pointerdown', ev => ev.stopPropagation()); tickLayer.append(b); return b; });
+  }
+  rebuildTicks();
   track.append(head);
   const ends = el('div'); ends.id = 'tlends'; ends.append(el('span', null, '1535'), el('span', null, 'today')); ends.style.top = '-2px'; track.append(ends);
   const speed = el('select'); speed.id = 'tlspd'; speed.setAttribute('aria-label', 'Speed'); [['1', '1×'], ['2', '2×'], ['4', '4×'], ['5', '5×']].forEach(([v, t]) => { const o = el('option', null, t); o.value = v; if (v === '1') o.selected = true; speed.append(o); }); speed.value = '1';
@@ -512,6 +555,104 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   legend.open = false; more.open = false;
   const layerDetails = $('#w3dctl'); if (layerDetails) layerDetails.open = false;
   const creditDetails = $('#w3dcred'); if (creditDetails) creditDetails.open = false;
+
+  // ---------- Dartboard institution toggles: show or hide an institution's stops, records and places ----------
+  const INST = INST_LIST;
+  const instState = new Set(INST.map(i => i.id));
+  if (Q.has('inst')) {
+    const raw = Q.get('inst') || '';
+    const wanted = raw === '-' ? [] : raw.split(',').map(v => v.trim()).filter(Boolean);
+    const valid = new Set(INST.map(i => i.id));
+    instState.clear(); wanted.forEach(id => { if (valid.has(id)) instState.add(id); });
+  }
+  const instCss = el('style');
+  instCss.textContent = '#instdd{pointer-events:auto;margin-left:auto;background:rgba(15,20,30,.78);border-radius:8px;max-width:min(92vw,380px);backdrop-filter:blur(4px)}' +
+    '#instdd summary{cursor:pointer;padding:5px 10px;font-weight:600;font-size:13px;list-style:none;white-space:nowrap}' +
+    '#instdd summary::-webkit-details-marker{display:none}#instdd summary::after{content:" \\25BE"}#instdd[open] summary::after{content:" \\25B4"}' +
+    '#instdd[open]{max-height:calc(100% - 60px);overflow:auto}#instdd .row{padding:4px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}' +
+    '#instdd button{background:#2b3648;color:#eef;border:1px solid #4a5870;border-radius:6px;padding:3px 7px;font:inherit;font-size:12px;cursor:pointer}' +
+    '#instdd p{margin:4px 10px 6px;opacity:.85;line-height:1.35}#instlist{display:grid;gap:1px;padding:0 10px 8px;max-height:46vh;overflow:auto}' +
+    '#instlist label{display:flex;gap:6px;align-items:center;min-height:26px;font-size:12px;cursor:pointer}#instlist input{margin:0}' +
+    '#instdd + #w3dctl{margin-left:0}';
+  document.head.append(instCss);
+  let instDD = document.getElementById('instdd');
+  if (!instDD) {
+    instDD = el('details'); instDD.id = 'instdd'; instDD.setAttribute('aria-label', 'Dartboard institutions');
+    instDD.append(el('summary', null, 'Institutions'));
+    const ib = el('div'); ib.id = 'instddbody';
+    const irow = el('div', 'row'); const bAll = el('button', null, 'All'); bAll.id = 'instAll'; bAll.type = 'button';
+    const bNone = el('button', null, 'None'); bNone.id = 'instNone'; bNone.type = 'button';
+    const iCount = el('span', 'small'); iCount.id = 'instcount';
+    irow.append(bAll, bNone, iCount);
+    ib.append(irow, el('p', 'small', 'Show or hide each institution named on the Dartboard. Hiding one rebuilds the tour without its places, records and stops.'));
+    const il = el('div'); il.id = 'instlist'; ib.append(il); instDD.append(ib);
+    const top = $('#w3dtop'), ctl = $('#w3dctl');
+    if (top && ctl) top.insertBefore(instDD, ctl); else if (top) top.append(instDD);
+  }
+  const instList = $('#instlist'), instCount = $('#instcount');
+  const instBoxes = new Map();
+  function syncInstUi() {
+    const n = instState.size, total = INST.length;
+    if (instCount) instCount.textContent = n + ' of ' + total + ' shown';
+    if (instDD) { const sum = instDD.querySelector('summary'); if (sum) sum.textContent = 'Institutions · ' + n + '/' + total; }
+  }
+  function writeInstUrl() {
+    try {
+      const u = new URL(location.href);
+      if (instState.size === INST.length) u.searchParams.delete('inst');
+      else if (instState.size === 0) u.searchParams.set('inst', '-');
+      else u.searchParams.set('inst', INST.filter(i => instState.has(i.id)).map(i => i.id).join(','));
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+  if (instList) {
+    INST.forEach(inst => {
+      const lab = el('label'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = instState.has(inst.id); cb.dataset.inst = inst.id;
+      cb.addEventListener('change', () => {
+        if (cb.checked) instState.add(inst.id); else instState.delete(inst.id);
+        syncInstUi(); writeInstUrl(); rebuildTour();
+      });
+      instBoxes.set(inst.id, cb);
+      lab.title = inst.name + ' · ' + inst.group + (inst.sent || inst.received ? ' · ' + inst.sent + ' sent, ' + inst.received + ' received' : '');
+      lab.append(cb, document.createTextNode(inst.short || inst.name));
+      instList.append(lab);
+    });
+  }
+  function setAllInst(onAll) {
+    instState.clear(); if (onAll) INST.forEach(i => instState.add(i.id));
+    instBoxes.forEach((cb, id) => { cb.checked = !!onAll && instState.has(id); });
+    syncInstUi(); writeInstUrl(); rebuildTour();
+  }
+  const instAllBtn = $('#instAll'), instNoneBtn = $('#instNone');
+  if (instAllBtn) instAllBtn.addEventListener('click', () => setAllInst(true));
+  if (instNoneBtn) instNoneBtn.addEventListener('click', () => setAllInst(false));
+  syncInstUi();
+  function rebuildTour() {
+    const keepT = t;
+    if (playing) setPlaying(false);
+    closeModal();
+    EV.length = 0;
+    ALL_EV.forEach(e => { if (!e.inst || instState.has(e.inst)) EV.push(e); });
+    reindexTour();
+    familyStartIdx = EV.findIndex(e => Array.isArray(e.occupancy && e.occupancy.family));
+    familyExitIdx = demIdx;
+    familyStartIds = familyStartIdx >= 0 ? EV[familyStartIdx].occupancy.family.filter(id => polys.some(p => p.id === id)) : [];
+    while (familyActors.length) removeSoldier(familyActors.pop());
+    Object.keys(britishActors).forEach(k => { removeSoldier(britishActors[k]); delete britishActors[k]; });
+    historicalActors.forEach(removeSoldier); historicalActors.length = 0; historicalActorsBuilt = false;
+    rebuildTicks();
+    if (!EV.length) {
+      currentEvent = -1; t = START; idx = 0; flash = null; flashOn = false;
+      if (on) { cur = foldTo(-1); curNote = {}; split = false; planMode = false; historyInfo = false; redraw(); updateLegend(); }
+      updateBanner(-1); updateYearTriplet(); return;
+    }
+    t = Math.max(START, Math.min(END, keepT));
+    let k = -1; EV.forEach((e, i) => { if (e.t <= t) k = i; });
+    idx = k + 1; currentEvent = k; closeModal();
+    if (on) { applyInstant(k); if (k < splitIdx) { split = false; redraw(); updateLegend(); } updateBanner(k); }
+    else banner.hidden = true;
+    updateYearTriplet();
+  }
   const modal = el('div'); modal.id = 'tlmodal'; modal.hidden = true; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-live', 'polite'); root.append(modal);
   const banner = el('button', 'tlbanner'); banner.id = 'tlbanner'; banner.type = 'button'; banner.hidden = true;
   banner.setAttribute('aria-haspopup', 'dialog'); banner.setAttribute('aria-controls', 'tlmodal'); banner.setAttribute('aria-live', 'polite');
@@ -734,6 +875,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     root.classList.toggle('tl', true);
   }
   play.addEventListener('click', () => {
+ if (!EV.length) return;
  audioUnlocked=true;if(!on)setMode(true);if(playing){setPlaying(false);return;}
  const resumeCurrent=currentEvent>=0&&!!voiceAudio.src&&!voiceAudio.ended;
  if(t>=END-0.01&&idx>=EV.length){t=START;idx=0;dwell=0;closeModal();applyInstant(-1);split=false;redraw();updateLegend();}
@@ -743,7 +885,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
  setPlaying(true);last=performance.now();
  });
   exit.addEventListener('click', () => setMode(!on));
-  parOn.addEventListener('change', () => { if (on) { ovl.custom = parOn.checked ? custom : () => {}; redraw(); } });
+  payOn.addEventListener('change', () => { if (on) { ovl.custom = parOn.checked ? custom : () => {}; redraw(); } });
   const trackT = ev => { const r = track.getBoundingClientRect(); return START + Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * (END - START); };
   let dragging = false; track.addEventListener('pointerdown', ev => { dragging = true; track.setPointerCapture(ev.pointerId); seek(trackT(ev)); });
   track.addEventListener('pointermove', ev => { if (dragging) seek(trackT(ev)); }); track.addEventListener('pointerup', () => { dragging = false; });
@@ -789,9 +931,10 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   }
   requestAnimationFrame(frameTl);
 
-  window.__tl = { seek, seekEvent, play: () => { if (!playing) play.click(); }, stop: () => { if (playing) play.click(); }, events: EV, get t() { return t; }, get on() { return on; }, get guideTalking() { return !voiceAudio.paused && !voiceAudio.ended; }, get guideLevel() { return guideLevel; }, get guideMouthOpen() { return guideMouthOpen; }, get guideIdentity() { return guideLayer.userData.identity; }, get guideVisible() { return guideLayer.visible; }, get guideTextureReady() { return !!(guideTexture.image && guideTexture.image.complete); }, get guideTextureSize() { return guideTexture.image ? [guideTexture.image.naturalWidth, guideTexture.image.naturalHeight] : null; }, get guidePosition() { return guideLayer.position.toArray(); } };
+  window.__tl = { seek, seekEvent, play: () => { if (!playing) play.click(); }, stop: () => { if (playing) play.click(); }, events: EV, rebuildTour, get t() { return t; }, get on() { return on; }, get guideTalking() { return !voiceAudio.paused && !voiceAudio.ended; }, get guideLevel() { return guideLevel; }, get guideMouthOpen() { return guideMouthOpen; }, get guideIdentity() { return guideLayer.userData.identity; }, get guideVisible() { return guideLayer.visible; }, get guideTextureReady() { return !!(guideTexture.image && guideTexture.image.complete); }, get guideTextureSize() { return guideTexture.image ? [guideTexture.image.naturalWidth, guideTexture.image.naturalHeight] : null; }, get guidePosition() { return guideLayer.position.toArray(); } };
+  rebuildTour();
   setMode(Q.get('tl') !== '0'); if (Q.get('tl') === '0') { year.hidden = true; }
-  if (on) {
+  if (on && EV.length) {
     applyInstant(-1); split = false; redraw(); updateLegend(); idx = 0; currentEvent = 0; updateBanner(0); updateYearTriplet(); setPlaying(false);
     // Request the opening narration on page load. Browsers that block audible autoplay
     // will resume it from the first Play tap; no separate audio-enable step is required.
