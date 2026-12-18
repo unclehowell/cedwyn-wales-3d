@@ -22,11 +22,11 @@ const chapterOf = t => { let c = CHAPTERS[0]; CHAPTERS.forEach(x => { if (t >= x
 function boot() {
   const TLH = window.__tl, W = window.__w3d, root = $('#w3d'), track = $('#tltrack'), modal = $('#tlmodal');
   if (!TLH || !W || !root || !track || !modal) return false;
-  const EV = TLH.events, N = EV.length, START = 1535, END = EV[N - 1].t;
+  const EV = TLH.events, START = 1535; const tourEnd = () => (EV.length ? EV[EV.length - 1].t : 2027.0); const END = 2027.0;
   const pct = t => Math.max(0, Math.min(100, (t - START) / (END - START) * 100));
   const playBtn = $('#tlplay'), isPlaying = () => playBtn && playBtn.getAttribute('aria-pressed') === 'true';
   const currentIdx = () => { const ts = [...track.querySelectorAll('.tltick')]; return ts.findIndex(b => b.classList.contains('on')); };
-  const go = i => { if (i < 0 || i >= N) return; TLH.seekEvent(i); if (isPlaying()) playBtn.click(); };   // step manually: pause on the event
+  const go = i => { if (i < 0 || i >= EV.length) return; TLH.seekEvent(i); if (isPlaying()) playBtn.click(); };   // step manually: pause on the event
 
   // ---- styles ----
   const css = el('style'); css.textContent = `
@@ -56,18 +56,18 @@ function boot() {
     const i = currentIdx(); if (i < 0) return; const e = EV[i], ch = chapterOf(e.t);
     const nav = el('div', 'tlxnav');
     const prev = el('button', null, '◀ Previous'); prev.type = 'button'; prev.disabled = i === 0; prev.addEventListener('click', () => go(i - 1));
-    const next = el('button', null, 'Next ▶'); next.type = 'button'; next.disabled = i >= N - 1; next.addEventListener('click', () => go(i + 1));
+    const next = el('button', null, 'Next ▶'); next.type = 'button'; next.disabled = i >= EV.length - 1; next.addEventListener('click', () => go(i + 1));
     const copy = el('button', null, '🔗 Copy link'); copy.type = 'button';
     copy.addEventListener('click', () => { copyText(linkFor(e.id)).then(() => { copy.textContent = '✓ Link copied'; }, () => { copy.textContent = 'Copy failed'; }); setTimeout(() => { copy.textContent = '🔗 Copy link'; }, 2200); });
     const chip = el('span', 'tlxc'); const dot = el('i'); dot.style.background = ch.col; chip.append(dot, ch.name);
-    nav.append(prev, next, copy, chip, el('span', 'tlxn', 'Event ' + (i + 1) + ' of ' + N));
+    nav.append(prev, next, copy, chip, el('span', 'tlxn', 'Event ' + (i + 1) + ' of ' + EV.length));
     const heading = modal.querySelector('h3'); (heading ? heading.parentNode : modal).insertBefore(nav, modal.querySelector('.tlhear') || modal.querySelector('.tleventdetails'));
   }
   // the modal is rebuilt for each event and the bar marks the open event a frame later, so add the row after two frames (and on a slow poll)
   new MutationObserver(() => requestAnimationFrame(() => requestAnimationFrame(addNav))).observe(modal, { childList: true });
   setInterval(addNav, 300);
   addEventListener('keydown', ev => { if (ev.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(ev.target.tagName)) return;
-    if (ev.key === ']' || ev.key === '[') { const i = currentIdx(), j = i < 0 ? EV.findIndex(e => e.t >= TLH.t) : i + (ev.key === ']' ? 1 : -1); go(Math.max(0, Math.min(N - 1, j))); ev.preventDefault(); } });
+    if (ev.key === ']' || ev.key === '[') { const i = currentIdx(), j = i < 0 ? EV.findIndex(e => e.t >= TLH.t) : i + (ev.key === ']' ? 1 : -1); go(Math.max(0, Math.min(EV.length - 1, j))); ev.preventDefault(); } });
 
   // ---- deep links: #id in, hash follows the story ----
   let lastHash = '';
@@ -89,7 +89,7 @@ function boot() {
     const rows = [['id', 'year', 'date', 'chapter', 'category', 'record_status', 'status_reason', 'title', 'text', 'archive_records']];
     EV.forEach(e => rows.push([e.id, Math.floor(e.t), e.date, chapterOf(e.t).name, e.category || '', e.status === 'dashed' ? 'reconstructed / not established' : 'source record seen', e.reason || '', e.title, e.text,
       (e.sources || []).map(s => s.t + ' <' + s.u + '>').join(' | ')]));
-    const blob = new Blob(['﻿' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const blob = new Blob(['\uFEFF' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const a = el('a'); a.href = URL.createObjectURL(blob); a.download = 'tymawr-chronology-1535-today.csv'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   });
   body.append(orbitL, csvBtn);
