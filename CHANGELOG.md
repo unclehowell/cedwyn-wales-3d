@@ -1,3 +1,17 @@
+## 0.18.0 — verbatim evidence narration, no anachronistic labels, parcel illumination (18 Dec 2026)
+
+- All 54 stops rewritten as dated-record presentation: what the record states
+  or shows, and what is not held. No narrative interpretation; no invented
+  quotations. Later records describing earlier years are dated as later records.
+- Anachronism sweep: VG41 appears only from its 16 June 1970 registration;
+  earlier stops say "the green south of the house". Catalogue IDs removed from
+  narration; title numbers used only from their registration dates; Parcel A/B
+  map labels no longer used in narration/titles.
+- Every stop has narration text; voice cache bumped and device-voice fallback
+  added if voice audio fails, so no stop is silent.
+- Parcels discussed in a stop are illuminated (pulsing fill + outline) for the
+  whole stop, in historic-plan, pre-split and split views.
+
 ## 0.17.1 — ghost guide mouth alignment (17 Dec 2026)
 
 - Animated mouth re-centred on the portrait's lips: measured nose ~(60,44),
