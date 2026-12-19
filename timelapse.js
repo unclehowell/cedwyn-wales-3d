@@ -605,7 +605,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       register.append(list); body.append(register);
     }
     if (e.sources && e.sources.length) { body.append(el('div', 'tld', 'Archive records')); const ul = el('ul');
-      e.sources.forEach(s => { const li = el('li'), a = el('a', null, s.t); a.href = s.u; a.target = '_blank'; a.rel = 'noopener'; li.append(a); ul.append(li); }); body.append(ul); }
+      e.sources.forEach(s => { const li = el('li'); if (s.u) { const a = el('a', null, s.t); a.href = s.u; a.target = '_blank'; a.rel = 'noopener'; li.append(a); } else { li.append(el('span', null, s.t)); } ul.append(li); }); body.append(ul); }
     const nx = el('button', 'tlnext', 'Next event ▸'); nx.type = 'button'; nx.addEventListener('click', () => { dwell = 0.001; }); body.append(nx);
     detail.append(body); modal.append(detail);
     bar2 = el('div', 'tlbar2'); modal.append(bar2);
