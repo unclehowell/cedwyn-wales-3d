@@ -1,3 +1,14 @@
+## 0.20.0 — realistic figure scale, Netflix auto-hiding player (19 Dec 2026)
+
+- Standard-bearer figures rescaled from ~19 m to ~1.8 m (flags ~1 m wide,
+  poles ~2.3 m) so people stand proportionate beside the ~7 m house.
+- Single floating bottom player: draggable progress row over settings, play,
+  back and next round controls (48 px touch targets); year/title banner at
+  top expands to full text.
+- While playing and untouched for 3.5 seconds, controls and text overlay
+  fade out for a clean full-screen tour; tap, move or key brings them back.
+  Chrome stays visible while paused or with settings/modal/text open.
+
 ## 0.18.0 — verbatim evidence narration, no anachronistic labels, parcel illumination (18 Dec 2026)
 
 - All 54 stops rewritten as dated-record presentation: what the record states

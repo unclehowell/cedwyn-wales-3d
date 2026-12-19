@@ -214,13 +214,13 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     }
     soldierMesh(group, soldierGeometry.pole, soldierMaterials.boots, 1.3, 4.25, -0.05);
     const flagGroup = new THREE.Group(); flagGroup.position.set(1.3, plant ? 4.3 : 6.1, -0.05); group.add(flagGroup);
-    const flag = new THREE.Sprite(family ? flags.welsh : flags.union); flag.position.set(2.3, 0, 0); flag.scale.set(6.2, 3.9, 1); flagGroup.add(flag);
-    group.scale.setScalar(figureScale || 3.0);
+    const flag = new THREE.Sprite(family ? flags.welsh : flags.union); flag.position.set(1.75, 0, 0); flag.scale.set(3.4, 2.15, 1); flagGroup.add(flag);
+    group.scale.setScalar(figureScale || 0.29); // ~1.8 m figure beside the ~7 m house; flags ~1 m wide
     const pos = anchor || pointForParcel(parcelId, slot, family ? 1 : 0);
-    group.position.set(pos[0], W.hAt(pos[0], pos[1]) + (plant ? -1.2 : 0), pos[1]); soldierLayer.add(group);
+    group.position.set(pos[0], W.hAt(pos[0], pos[1]) + (plant ? -0.35 : 0), pos[1]); soldierLayer.add(group);
     return { group, flag, flagGroup, kind, parcelId, holder, slot: slot || 0, targetId: parcelId,
       from: null, to: null, moveAt: 0, moveMs: 0, plantAt: plant ? performance.now() : 0,
-      flagStartY: plant ? 4.3 : 6.1, flagTargetY: 6.1, flagScaleY: 3.9, phase: (slot || 0) * 1.7 + (family ? 0.4 : 1.2) };
+      flagStartY: plant ? 4.3 : 6.1, flagTargetY: 6.1, flagScaleY: 2.15, phase: (slot || 0) * 1.7 + (family ? 0.4 : 1.2) };
   }
   function moveSoldier(actor, x, z, duration) {
     actor.from = actor.group.position.clone(); actor.to = new THREE.Vector3(x, W.hAt(x, z) + 0.35, z);
@@ -287,11 +287,11 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
         const spread = 4.5;
         if (p.familyOccupier) {
           historicalActors.push(createSoldier('family', 'historic-family-' + p.id, n, 'Williams family · occupier c.1841',
-            false, [p.c[0] - spread, p.c[1] - spread], 1.65));
+            false, [p.c[0] - spread, p.c[1] - spread], 0.29));
         }
         p.ownerSet.forEach((owner, k) => {
           historicalActors.push(createSoldier('british', 'historic-owner-' + p.id, n, owner,
-            !!animate, [p.c[0] + spread + k * 2, p.c[1] + spread], 1.65));
+            !!animate, [p.c[0] + spread + k * 2, p.c[1] + spread], 0.29));
         });
       });
       historicalActorsBuilt = true;
@@ -516,6 +516,21 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   banner.setAttribute('aria-haspopup', 'dialog'); banner.setAttribute('aria-controls', 'tlmodal'); banner.setAttribute('aria-live', 'polite');
   banner.title = 'Show or hide the full text'; banner.setAttribute('aria-expanded','false'); root.append(banner);
   banner.addEventListener('click', ev => { if (ev.target.closest('a')) return; banner.classList.toggle('expanded'); banner.setAttribute('aria-expanded', String(banner.classList.contains('expanded'))); });
+
+  // Netflix-style auto-hide: while playing and untouched for 3.5s, controls and
+  // text overlay fade out for a clean full-screen tour; any tap/move/key brings
+  // them back. Never hide while paused, settings/modal open, or text expanded.
+  let chromeTimer = 0;
+  function showChrome() {
+    root.classList.remove('tl-idle');
+    clearTimeout(chromeTimer);
+    chromeTimer = setTimeout(() => {
+      if (playing && modal.hidden && !more.open && !banner.classList.contains('expanded') && !dragging) root.classList.add('tl-idle');
+    }, 3500);
+  }
+  ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown'].forEach(ev =>
+    root.addEventListener(ev, showChrome, { passive: true, capture: true }));
+  showChrome();
 
 
   function updateLegend() {
@@ -791,7 +806,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   }
   requestAnimationFrame(frameTl);
 
-  window.__tl = { seek, seekEvent, play: () => { if (!playing) play.click(); }, stop: () => { if (playing) play.click(); }, events: EV, get t() { return t; }, get on() { return on; }, get guideTalking() { return !voiceAudio.paused && !voiceAudio.ended; }, get guideLevel() { return guideLevel; }, get guideMouthOpen() { return guideMouthOpen; }, get guideIdentity() { return guideLayer.userData.identity; }, get guideVisible() { return guideLayer.visible; }, get guideTextureReady() { return !!(guideTexture.image && guideTexture.image.complete); }, get guideTextureSize() { return guideTexture.image ? [guideTexture.image.naturalWidth, guideTexture.image.naturalHeight] : null; }, get guidePosition() { return guideLayer.position.toArray(); } };
+  window.__tl = { seek, seekEvent, play: () => { if (!playing) play.click(); }, stop: () => { if (playing) play.click(); }, events: EV, get t() { return t; }, get on() { return on; }, get guideTalking() { return !voiceAudio.paused && !voiceAudio.ended; }, get guideLevel() { return guideLevel; }, get guideMouthOpen() { return guideMouthOpen; }, get guideIdentity() { return guideLayer.userData.identity; }, get guideVisible() { return guideLayer.visible; }, get chromeIdle() { return root.classList.contains('tl-idle'); }, showChrome, get guideTextureReady() { return !!(guideTexture.image && guideTexture.image.complete); }, get guideTextureSize() { return guideTexture.image ? [guideTexture.image.naturalWidth, guideTexture.image.naturalHeight] : null; }, get guidePosition() { return guideLayer.position.toArray(); } };
   setMode(Q.get('tl') !== '0'); if (Q.get('tl') === '0') { year.hidden = true; }
   if (on) {
     applyInstant(-1); split = false; redraw(); updateLegend(); idx = 0; currentEvent = 0; updateBanner(0); updateYearTriplet(); setPlaying(false);
