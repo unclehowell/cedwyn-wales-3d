@@ -418,7 +418,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     if(guideMouthOpen>0.04) {
       // Mouth placement measured on the 128 × 192 masked-guide frame: the mask's
       // mouth slit is centred ~(64.5,40.8); the dark slit opens with narration level.
-      const mouthX=64.5, mouthY=40.8;
+      const mouthX=63.8, mouthY=44.6;
       const width=5.2+guideMouthOpen*1.4, height=0.7+guideMouthOpen*3.0;
       guideMouthContext.save();
       guideMouthContext.shadowColor='rgba(12,8,8,0.55)';guideMouthContext.shadowBlur=1;
