@@ -373,8 +373,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       readStartedAt = performance.now(); readPausedAt = 0;
       if (readProgress) readProgress.value = 0;
     }
-    narrationStatus.textContent = 'Audio failed to load · tap Hear headline to retry';
-    hearNowBtn.textContent = 'Retry';
+    if (!fallbackSpeak(lastNarrationText)) { narrationStatus.textContent = 'Audio failed to load · tap Hear headline to retry'; hearNowBtn.textContent = 'Retry'; }
   });
   voiceAudio.addEventListener('playing', () => { voicePending = false; });
   voiceAudio.addEventListener('ended', () => {
@@ -626,6 +625,25 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
 
   // Play the CORS-enabled voice Worker audio directly from the user's tap.
   // Calling HTMLMediaElement.play() before awaiting anything preserves mobile user activation.
+
+  let lastNarrationText = '';
+  function fallbackSpeak(text) {
+    if (!text || !('speechSynthesis' in window)) return false;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = 0.96;
+      const v = speechSynthesis.getVoices().find(v => /en[-_]GB/i.test(v.lang) && /male|daniel|george|arthur/i.test(v.name))
+        || speechSynthesis.getVoices().find(v => /en[-_]GB/i.test(v.lang));
+      if (v) u.voice = v;
+      u.onend = () => { voicePending = false; hearNowBtn.textContent = 'Hear'; };
+      voicePending = true;
+      narrationStatus.textContent = 'Playing · masked horseman guide';
+      hearNowBtn.textContent = 'Playing';
+      speechSynthesis.speak(u);
+      return true;
+    } catch (err) { console.warn('Narration fallback unavailable:', err); return false; }
+  }
   function speakHeadline(eventId, force = false) {
     if ((!narrationOn && !force) || !eventId) return;
     const requestSequence = ++voiceSequence;
@@ -634,6 +652,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     const year = event ? (event.id === 'now' ? 'Today' : String(Math.floor(event.t))) : '';
     const title = event ? event.title.replace(/^(?:By\s+)?\d{4}(?:[–-]\d{2,4})?\s*·\s*/, '').replace(/^Today\s*·\s*/, '') : '';
     const summary = event ? fullNarration(event.text || '') : '';
+    lastNarrationText = [year, title, summary].filter(Boolean).join('. ');
     const params = new URLSearchParams({ id: eventId, year, title, summary, v: '4' });
     const url = VOICE_ENDPOINT + '?' + params.toString();
     narrationStatus.textContent = 'Loading narration…'; hearNowBtn.textContent = 'Loading';
@@ -650,6 +669,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       }).catch(err => {
         if (requestSequence !== voiceSequence) return;
         voicePending = false;
+        if (err && err.name !== 'NotAllowedError' && fallbackSpeak(lastNarrationText)) return;
         narrationStatus.textContent = 'Autoplay was blocked by the browser · press Play once to start narration'; hearNowBtn.textContent = 'Retry';
         console.warn('Timelapse AI audio playback:', err);
       });

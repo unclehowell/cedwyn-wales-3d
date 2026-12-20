@@ -151,11 +151,27 @@
 .tlnf-stop:hover,.tlnf-stop.current{background:rgba(255,255,255,.20)!important}
 #w3d #tlmodal{background:rgba(72,72,72,.96)!important;color:#fff!important;border:1px solid rgba(242,242,242,.45)!important}
 #w3d #tlmodal .tlmodal-year{color:#fff!important}#w3d #tlmodal .tlmodal-desc{color:#f2f2f2!important}
-</style><script>window.__cedwynLP="/wales/"</script><script src="/_cedwyn/ghf/ghf-boot.js?v=2.1.8"></script>
+</style><script>window.__cedwynLP="/wales/"</script><script src="https://bucklerfamily.estate/_cedwyn/ghf/ghf-boot.js?v=2.1.8"></script>
 </head>
 <body class="w3d">
+<style>
+/* v0.24.0 standard bucklerfamily.estate chrome, minimal settings */
+html,body{margin:0;height:100dvh}body.w3d{display:flex;flex-direction:column;background:#1b2330;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.bfe-header{flex:0 0 52px;display:flex;align-items:center;gap:18px;padding:0 16px;background:#141b27;color:#fff;border-bottom:1px solid rgba(255,255,255,.14);z-index:40}
+.bfe-header a{color:#fff;text-decoration:none;font-size:14px}.bfe-brand{font-weight:700;font-size:16px;white-space:nowrap}
+.bfe-nav{display:flex;gap:14px;overflow:auto;white-space:nowrap}.bfe-nav a{opacity:.88}.bfe-nav a:hover{opacity:1;text-decoration:underline}
+.bfe-footer{flex:0 0 34px;display:flex;align-items:center;justify-content:center;gap:14px;background:#141b27;color:#cfd8e6;border-top:1px solid rgba(255,255,255,.14);font-size:12px;z-index:40}
+.bfe-footer a{color:#cfd8e6}
+main.w3dw{flex:1 1 auto;min-height:0}#w3d{height:100%!important;min-height:0!important}
+#w3d #tlbar.tlnf{position:absolute!important}
+#w3d #tlbanner{position:absolute!important}
+#w3dsettings .w3d-hide{display:none!important}
+@media(max-width:640px){.bfe-nav a:nth-child(n+4){display:none}.bfe-header{gap:12px;padding:0 12px}}
+</style>
+<header class="bfe-header"><a class="bfe-brand" href="https://bucklerfamily.estate/">bucklerfamily.estate</a><nav class="bfe-nav" aria-label="Webapps"><a href="https://bucklerfamily.estate/wales-3d/" aria-current="page">Wales 3D</a><a href="https://bucklerfamily.estate/catalogue/">Catalogue</a><a href="https://bucklerfamily.estate/chronology/">Chronology</a><a href="https://bucklerfamily.estate/familytree/">Family tree</a><a href="https://bucklerfamily.estate/theories/">Theories</a><a href="https://bucklerfamily.estate/preservation/">Preservation</a></nav></header>
+
 <main class="w3dw" data-scope="wales online">
-<div id="w3d" data-version="0.23.1">
+<div id="w3d" data-version="0.24.0">
   <canvas id="w3dc" aria-label="3D view of Llandough and Leckwith"></canvas>
   <div id="w3dtop">
     <button id="w3dsettingsbtn" type="button" aria-haspopup="dialog" aria-controls="w3dsettings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L14.9 3h-4l-.4 3a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 3h4l.4-3a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg></button>
@@ -1092,5 +1108,18 @@ let backend;
 <script type="module" src="timelapse-extras.js?v=1.0.0"></script>
 <script type="module" src="house-model.js?v=1.0.1"></script>
 
-<script>(function(){var bar,timer;function playing(){var p=document.getElementById('tlplay');return p&&p.getAttribute('aria-pressed')==='true';}function show(){if(!bar)return;bar.classList.remove('tl-idle');clearTimeout(timer);timer=setTimeout(function(){if(playing())bar.classList.add('tl-idle');},2600);}function init(){bar=document.getElementById('tlbar');if(!bar){setTimeout(init,400);return;}['pointerdown','pointermove','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,show,{passive:true});});new MutationObserver(show).observe(document.getElementById('tlplay'),{attributes:true,attributeFilter:['aria-pressed']});show();}init();})();</script></body>
+<script>(function(){var bar,timer;function playing(){var p=document.getElementById('tlplay');return p&&p.getAttribute('aria-pressed')==='true';}function show(){if(!bar)return;bar.classList.remove('tl-idle');clearTimeout(timer);timer=setTimeout(function(){if(playing())bar.classList.add('tl-idle');},2600);}function init(){bar=document.getElementById('tlbar');if(!bar){setTimeout(init,400);return;}['pointerdown','pointermove','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,show,{passive:true});});new MutationObserver(show).observe(document.getElementById('tlplay'),{attributes:true,attributeFilter:['aria-pressed']});show();}init();})();</script><footer class="bfe-footer"><span>Great House Farm · Tŷ Mawr · Cedwyn estate</span><a href="https://bucklerfamily.estate/">Home</a></footer>
+<script>
+(function(){
+ // If ghf-boot injected its own chrome, drop the inline fallback to avoid duplicates.
+ setTimeout(function(){var extra=document.querySelectorAll('header:not(.bfe-header),footer:not(.bfe-footer)');
+  if(extra.length){document.querySelector('.bfe-header')?.remove();document.querySelector('.bfe-footer')?.remove();}},1200);
+ // Minimal settings: era, labels, sound, go-to only. Everything else is slop here.
+ var keep=/^(Era|Labels|Sound|Go to)/;
+ document.querySelectorAll('#w3dsettings .row,#w3dsettings #w3dttl').forEach(function(el){
+  if(!keep.test(el.textContent.trim()))el.classList.add('w3d-hide');});
+ var tl=document.getElementById('w3dtlsettings'); if(tl)tl.classList.add('w3d-hide');
+})();
+</script>
+</body>
 </html>
