@@ -1,3 +1,9 @@
+## 0.23.1 — white/grey centre controls (20 Dec 2026)
+
+- Back/skip and play/pause are inline white SVG icons on translucent grey,
+  with white borders; no black or orange glyphs or backgrounds anywhere in
+  the tour controls. Volume/action/settings icons likewise white/grey SVG.
+
 ## 0.23.0 — full-horse guide, white/grey controls, no duplicates (20 Dec 2026)
 
 - Owner's full-horse green-screen image chroma-keyed transparent, replacing

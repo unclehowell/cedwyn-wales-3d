@@ -325,14 +325,19 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   // ---------- UI ----------
   root.classList.add('tl');
   const bar = el('div'); bar.id = 'tlbar'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Timelapse 1535 to today');
-  const play = el('button', null, '▶'); play.id = 'tlplay'; play.type = 'button'; play.setAttribute('aria-pressed', 'false'); play.title = 'Play or pause the tour (space)'; play.setAttribute('aria-label', 'Play or pause the tour');
+  const svgIcon = paths => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + paths + '</svg>';
+  const playIcon = playing => svgIcon(playing
+    ? '<rect x="6" y="4" width="4.5" height="16" rx="1" fill="currentColor"/><rect x="13.5" y="4" width="4.5" height="16" rx="1" fill="currentColor"/>'
+    : '<path d="M8 5v14l11-7z" fill="currentColor"/>');
+  const seekIcon = forward => svgIcon('<path d="' + (forward ? 'M12 5a7 7 0 1 1-6.3 4' : 'M12 5a7 7 0 1 0 6.3 4') + '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="' + (forward ? 'M18.8 3.8v5h-5' : 'M5.2 3.8v5h5') + '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>');
+  const play = el('button'); play.id = 'tlplay'; play.type = 'button'; play.innerHTML = playIcon(false); play.setAttribute('aria-pressed', 'false'); play.title = 'Play or pause the tour (space)'; play.setAttribute('aria-label', 'Play or pause the tour');
   const chronology = el('div'); chronology.id = 'tlchronology'; chronology.setAttribute('aria-label', 'Previous, current and next event years');
   const previousYear = el('span', 'tlyear-neighbour', '—'); previousYear.id = 'tlprevyear';
   const year = el('span', null, '1535'); year.id = 'tlyear'; year.setAttribute('aria-live', 'off');
   const nextYear = el('span', 'tlyear-neighbour', '—'); nextYear.id = 'tlnextyear';
   chronology.append(previousYear, year, nextYear);
-  const skipBack = el('button', 'tlskip'); skipBack.id = 'tlback'; skipBack.type = 'button'; skipBack.innerHTML = '<span class="tlnf-seek-arrow">↺</span><span class="tlnf-seek-num">10</span>'; skipBack.title = 'Back 10 seconds'; skipBack.setAttribute('aria-label', 'Back 10 seconds');
-  const skipForward = el('button', 'tlskip'); skipForward.id = 'tlfwd'; skipForward.type = 'button'; skipForward.innerHTML = '<span class="tlnf-seek-arrow">↻</span><span class="tlnf-seek-num">10</span>'; skipForward.title = 'Forward 10 seconds'; skipForward.setAttribute('aria-label', 'Forward 10 seconds');
+  const skipBack = el('button', 'tlskip'); skipBack.id = 'tlback'; skipBack.type = 'button'; skipBack.innerHTML = seekIcon(false) + '<span class="tlnf-seek-num">10</span>'; skipBack.title = 'Back 10 seconds'; skipBack.setAttribute('aria-label', 'Back 10 seconds');
+  const skipForward = el('button', 'tlskip'); skipForward.id = 'tlfwd'; skipForward.type = 'button'; skipForward.innerHTML = seekIcon(true) + '<span class="tlnf-seek-num">10</span>'; skipForward.title = 'Forward 10 seconds'; skipForward.setAttribute('aria-label', 'Forward 10 seconds');
   let nfTitle = null, nfTime = null, nextStopBtn = null, stopsPanel = null;
   const track = el('div'); track.id = 'tltrack'; track.setAttribute('role', 'slider'); track.setAttribute('aria-label', 'Year'); track.setAttribute('aria-valuemin', START); track.setAttribute('aria-valuemax', Math.floor(END)); track.tabIndex = 0;
   const fill = el('div'); fill.id = 'tlfill'; const head = el('div'); head.id = 'tlhead'; track.append(fill);
@@ -369,7 +374,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       if (readProgress) readProgress.value = 0;
     }
     narrationStatus.textContent = 'Audio failed to load · tap Hear headline to retry';
-    hearNowBtn.textContent = '🔊 Retry';
+    hearNowBtn.textContent = 'Retry';
   });
   voiceAudio.addEventListener('playing', () => { voicePending = false; });
   voiceAudio.addEventListener('ended', () => {
@@ -389,7 +394,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   guideLayer.name = 'Fictional illustrated tour guide'; scene.add(guideLayer);
   guideLayer.userData.identity = 'Fictional illustrated guide; no historical identity assigned';
   const guide = new THREE.Group(); guideLayer.add(guide);
-  const guideTexture=new THREE.TextureLoader().load('masked-guide.webp?v=0.23.0');guideTexture.colorSpace=THREE.SRGBColorSpace;guideTexture.anisotropy=4;
+  const guideTexture=new THREE.TextureLoader().load('masked-guide.webp?v=0.23.1');guideTexture.colorSpace=THREE.SRGBColorSpace;guideTexture.anisotropy=4;
   const glowCanvas=document.createElement('canvas');glowCanvas.width=256;glowCanvas.height=256;
   const glowContext=glowCanvas.getContext('2d'),glowGradient=glowContext.createRadialGradient(128,128,12,128,128,126);
   glowGradient.addColorStop(0,'rgba(177,218,255,0.28)');glowGradient.addColorStop(0.42,'rgba(126,185,239,0.12)');glowGradient.addColorStop(1,'rgba(80,140,210,0)');
@@ -469,9 +474,9 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   }
 
   const narrationStatus = el('small', 'tlnarrationstatus', 'Masked horseman guide · head turns as he speaks');
-  const hearNowBtn = el('button', 'tlvoicebtn', '🔊 Hear');
+  const hearNowBtn = el('button', 'tlvoicebtn', 'Hear');
   hearNowBtn.id = 'tlvoice'; hearNowBtn.type = 'button'; hearNowBtn.title = 'Enable narration and play the current event';
-  voiceAudio.addEventListener('ended', () => { hearNowBtn.textContent = '🔊 Hear'; narrationStatus.textContent = 'Ready · masked horseman guide follows the next narration'; });
+  voiceAudio.addEventListener('ended', () => { hearNowBtn.textContent = 'Hear'; narrationStatus.textContent = 'Ready · masked horseman guide follows the next narration'; });
   const narrationBtn = el('button', 'tloptionbtn', 'Auto narration: On'); narrationBtn.type = 'button';
   narrationBtn.title = 'Turn automatic narration on or off';
   const exit = el('button', 'tloptionbtn', 'Exit'); exit.type = 'button'; exit.title = 'Leave the timelapse and return to the normal world';
@@ -482,10 +487,10 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const nfTop = el('div', 'tlnf-top');
   const nfLeft = el('div', 'tlnf-left');
   const volumeWrap = el('label', 'tlnf-volume');
-  const volumeIcon = el('span', null, '🔊'); volumeIcon.setAttribute('aria-hidden', 'true');
+  const volumeIcon = el('span'); const speakerIcon = muted => svgIcon('<path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>' + (muted ? '<path d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : '<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>')); volumeIcon.innerHTML = speakerIcon(false); volumeIcon.setAttribute('aria-hidden', 'true');
   const volume = el('input'); volume.type = 'range'; volume.min = '0'; volume.max = '1'; volume.step = '0.01'; volume.value = '1';
   volume.setAttribute('aria-label', 'Volume');
-  volume.addEventListener('input', () => { voiceAudio.volume = Number(volume.value); voiceAudio.muted = Number(volume.value) === 0; volumeIcon.textContent = voiceAudio.muted ? '🔇' : '🔊'; });
+  volume.addEventListener('input', () => { voiceAudio.volume = Number(volume.value); voiceAudio.muted = Number(volume.value) === 0; volumeIcon.innerHTML = speakerIcon(voiceAudio.muted); });
   volumeWrap.append(volumeIcon, volume);
   nfLeft.append(volumeWrap);
   nfTitle = el('div', 'tlnf-title', 'Wales in 3D'); nfTitle.id = 'tlnftitle';
@@ -500,11 +505,11 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   nfTime = el('span', 'tlnf-time', '—'); nfTime.id = 'tlnftime'; nfTime.setAttribute('aria-label', 'Time remaining');
   nfScrub.append(track, nfTime);
   const nfActions = el('div', 'tlnf-actions');
-  const mkAction = (icon, label) => { const b = el('button', 'tlnf-action'); b.type = 'button'; b.append(el('span', 'tlnf-action-icon', icon), el('span', null, label)); return b; };
-  const stopsBtn = mkAction('▦', 'Stops');
-  const audioBtn = mkAction('💬', 'Audio & Subtitles');
-  const shareBtn = mkAction('⬆', 'Share');
-  nextStopBtn = mkAction('⏭', 'Next Stop');
+  const mkAction = (icon, label) => { const b = el('button', 'tlnf-action'); b.type = 'button'; const i = el('span', 'tlnf-action-icon'); i.innerHTML = icon; b.append(i, el('span', null, label)); return b; };
+  const stopsBtn = mkAction(svgIcon('<rect x="4" y="4" width="7" height="7" fill="currentColor"/><rect x="13" y="4" width="7" height="7" fill="currentColor"/><rect x="4" y="13" width="7" height="7" fill="currentColor"/><rect x="13" y="13" width="7" height="7" fill="currentColor"/>'), 'Stops');
+  const audioBtn = mkAction(svgIcon('<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12h4M13 12h4M7 15.5h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'), 'Audio & Subtitles');
+  const shareBtn = mkAction(svgIcon('<path d="M12 16V4m0 0L7 9m5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 13v7h14v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'), 'Share');
+  nextStopBtn = mkAction(svgIcon('<path d="M6 5v14l9-7z" fill="currentColor"/><rect x="16" y="5" width="3" height="14" fill="currentColor"/>'), 'Next Stop');
   nfActions.append(stopsBtn, audioBtn, shareBtn, nextStopBtn);
   nfBottom.append(nfScrub, nfActions);
   stopsPanel = el('div', 'tlnf-stops'); stopsPanel.hidden = true;
@@ -631,7 +636,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     const summary = event ? fullNarration(event.text || '') : '';
     const params = new URLSearchParams({ id: eventId, year, title, summary, v: '4' });
     const url = VOICE_ENDPOINT + '?' + params.toString();
-    narrationStatus.textContent = 'Loading narration…'; hearNowBtn.textContent = '⏳ Loading';
+    narrationStatus.textContent = 'Loading narration…'; hearNowBtn.textContent = 'Loading';
     voicePending = true;
     voiceAudio.pause();
     voiceAudio.removeAttribute('src');
@@ -641,11 +646,11 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     if (attempt && typeof attempt.then === 'function') {
       attempt.then(() => {
         if (requestSequence !== voiceSequence) return;
-        narrationStatus.textContent = 'Playing · masked horseman guide'; hearNowBtn.textContent = '🔊 Playing';
+        narrationStatus.textContent = 'Playing · masked horseman guide'; hearNowBtn.textContent = 'Playing';
       }).catch(err => {
         if (requestSequence !== voiceSequence) return;
         voicePending = false;
-        narrationStatus.textContent = 'Autoplay was blocked by the browser · press Play once to start narration'; hearNowBtn.textContent = '🔊 Retry';
+        narrationStatus.textContent = 'Autoplay was blocked by the browser · press Play once to start narration'; hearNowBtn.textContent = 'Retry';
         console.warn('Timelapse AI audio playback:', err);
       });
     }
@@ -655,7 +660,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     // Workers AI. The visitor's first explicit Hear/Play gesture unlocks narration for the tour.
     if (!audioUnlocked) {
       narrationStatus.textContent = 'Reading title and full description · tap Hear to enable narration';
-      hearNowBtn.textContent = '🔊 Hear';
+      hearNowBtn.textContent = 'Hear';
       return;
     }
     speakHeadline(eventId);
@@ -688,7 +693,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
    const resume=voiceAudio.play();if(resume&&typeof resume.catch==='function')resume.catch(err=>{voicePending=false;narrationStatus.textContent='Audio could not resume · use Hear to retry';console.warn('Timelapse audio resume:',err);});
   }
  }
- play.textContent=p?'⏸':'▶';play.setAttribute('aria-pressed',String(p));
+ play.innerHTML=playIcon(p);play.setAttribute('aria-pressed',String(p));
 }
   function applyInstant(k) { // state of the world after events 0..k, no animation
     const wasPlan = planMode; cur = foldTo(k); curNote = noteFor(k); split = k >= splitIdx;
