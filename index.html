@@ -46,13 +46,13 @@
 #w3d #tlchronology .tlyear-neighbour{display:none!important}
 #w3d #tlchronology #tlyear{min-width:4ch;font-size:13px!important;font-weight:600;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8)}
 #w3d #tlbar>#tltrack{height:40px!important;min-width:32px!important}
-#w3d #tltrack::before{top:19px!important;height:3px!important;border-radius:2px!important;background:rgba(255,255,255,.35)!important}
-#w3d #tlfill{top:19px!important;height:3px!important;border-radius:2px!important;background:#e50914!important}
-#w3d #tlhead{top:15px!important;width:11px!important;height:11px!important;margin-left:-5px!important;border-radius:50%!important;background:#e50914!important;box-shadow:0 1px 5px rgba(0,0,0,.7)!important}
+#w3d #tltrack::before{top:19px!important;height:3px!important;border-radius:2px!important;background:rgba(190,190,190,.45)!important}
+#w3d #tlfill{top:19px!important;height:3px!important;border-radius:2px!important;background:#f2f2f2!important}
+#w3d #tlhead{top:15px!important;width:11px!important;height:11px!important;margin-left:-5px!important;border-radius:50%!important;background:#f2f2f2!important;box-shadow:0 1px 5px rgba(0,0,0,.7)!important}
 #w3d #tltrack .tltick{display:none!important}
 #w3d #tlends{display:none!important}
 
-/* v0.22.0 Netflix-layout tour controls (owner reference 20 Dec 2026) */
+/* v0.23.0 white/grey, no duplicate controls. v0.22.0 Netflix-layout tour controls (owner reference 20 Dec 2026) */
 #w3d.tl #w3dtop{display:none!important}
 #w3d #tlbar.tlnf{position:fixed!important;inset:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;z-index:30!important;display:block!important;padding:0!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;pointer-events:none;transition:opacity .35s ease;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 #w3d #tlbar.tlnf.tl-idle{opacity:0;pointer-events:none;transform:none}
@@ -62,7 +62,7 @@
 .tlnf-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) 20px 42px;background:linear-gradient(rgba(0,0,0,.72),transparent)}
 .tlnf-left{display:flex;align-items:center;gap:20px;min-width:170px}
 .tlnf-icon{width:44px;height:44px;min-height:44px;font-size:25px;line-height:1;padding:0;display:grid;place-items:center}
-.tlnf-icon.active{color:#1f7ae0!important}
+
 .tlnf-volume{display:flex;align-items:center;gap:8px;pointer-events:auto;font-size:18px;text-shadow:0 1px 5px rgba(0,0,0,.85)}
 .tlnf-volume input{width:110px;accent-color:#fff;height:3px;cursor:pointer}
 .tlnf-title{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 22px);transform:translateX(-50%);max-width:46vw;text-align:center;font-size:19px;font-weight:500;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.9)}
@@ -75,9 +75,9 @@
 .tlnf-bottom{position:absolute;left:0;right:0;bottom:0;padding:48px 22px calc(env(safe-area-inset-bottom) + 16px);background:linear-gradient(transparent,rgba(0,0,0,.82) 48%)}
 .tlnf-scrub{display:flex;align-items:center;gap:16px}
 #w3d #tlbar.tlnf #tltrack{position:relative;flex:1 1 auto;width:auto!important;min-width:40px!important;height:30px!important;pointer-events:auto;cursor:pointer}
-#w3d #tlbar.tlnf #tltrack::before{top:14px!important;height:3px!important;background:rgba(255,255,255,.38)!important;border-radius:2px!important}
-#w3d #tlbar.tlnf #tlfill{top:14px!important;height:3px!important;background:#e50914!important;border-radius:2px!important}
-#w3d #tlbar.tlnf #tlhead{top:7px!important;width:17px!important;height:17px!important;margin-left:-8px!important;background:#e50914!important;border-radius:50%!important;box-shadow:0 1px 6px rgba(0,0,0,.75)!important}
+#w3d #tlbar.tlnf #tltrack::before{top:14px!important;height:3px!important;background:rgba(190,190,190,.45)!important;border-radius:2px!important}
+#w3d #tlbar.tlnf #tlfill{top:14px!important;height:3px!important;background:#f2f2f2!important;border-radius:2px!important}
+#w3d #tlbar.tlnf #tlhead{top:7px!important;width:17px!important;height:17px!important;margin-left:-8px!important;background:#f2f2f2!important;border-radius:50%!important;box-shadow:0 1px 6px rgba(0,0,0,.75)!important}
 .tlnf-time{flex:0 0 auto;font-size:16px;font-variant-numeric:tabular-nums;text-shadow:0 1px 5px rgba(0,0,0,.9)}
 .tlnf-actions{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,44px);margin-top:12px;flex-wrap:wrap}
 .tlnf-action{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:500;padding:8px 4px;min-height:44px}
@@ -116,11 +116,12 @@
  .tlnf-actions{margin-top:4px}.tlnf-action{min-height:38px;padding:5px 2px}
  #w3d #tlbanner{bottom:calc(env(safe-area-inset-bottom) + 108px)!important}
 }
+#w3d #tlmodal .tlmodal-year{font-size:28px;font-weight:600;color:#fff;margin:0 0 10px}#w3d #tlmodal .tlmodal-desc{font-size:16px;line-height:1.55;color:#e8e8e8;margin:0}
 </style><script>window.__cedwynLP="/wales/"</script><script src="/_cedwyn/ghf/ghf-boot.js?v=2.1.8"></script>
 </head>
 <body class="w3d">
 <main class="w3dw" data-scope="wales online">
-<div id="w3d" data-version="0.22.0">
+<div id="w3d" data-version="0.23.0">
   <canvas id="w3dc" aria-label="3D view of Llandough and Leckwith"></canvas>
   <div id="w3dtop">
     <button id="w3dsettingsbtn" type="button" aria-haspopup="dialog" aria-controls="w3dsettings" title="Settings" aria-label="Settings">&#9881;</button>

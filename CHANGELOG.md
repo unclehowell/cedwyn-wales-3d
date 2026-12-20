@@ -1,3 +1,15 @@
+## 0.23.0 — full-horse guide, white/grey controls, no duplicates (20 Dec 2026)
+
+- Owner's full-horse green-screen image chroma-keyed transparent, replacing
+  the cropped guide; slightly bigger.
+- Play/pause and bottom bar white/grey; scrubber white on grey, no red.
+- Centre ↺10/↻10 seek ±10s within the stop, crossing to previous/next stop
+  at the ends so they always move the tour.
+- No duplicate controls: top Stops/Audio icons and settings Exit removed;
+  Stops / Audio & Subtitles / Share / Next Stop appear once, bottom row.
+- Expanded scene modal shows year and description only; tap to close.
+  Worker bfe-wales-3d v1.0.12.
+
 ## 0.22.0 — Netflix-layout controls; horseman head turns (20 Dec 2026)
 
 - Tour controls rebuilt to the owner's Netflix reference layout, portrait and

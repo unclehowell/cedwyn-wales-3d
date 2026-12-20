@@ -1,4 +1,5 @@
-// Wales 3D tour v0.18.0 — Netflix-layout controls; masked horseman guide, head turns instead of a mouth.
+// Wales 3D tour v0.23.0 — white/grey Netflix-layout controls, no duplicate controls;
+// full-horse masked guide (owner green-screen image), head turns instead of a mouth.
 // The 3D world stays orbitable. The bottom banner shows only the selected event year and title; tapping it opens
 // the linked event record. Playback jumps directly between catalogued events rather than spending time in empty years.
 // Data: timeline.json, family-parcels.geojson and parcels59.json (59 historical plan references; 44 drawn outlines).
@@ -388,7 +389,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   guideLayer.name = 'Fictional illustrated tour guide'; scene.add(guideLayer);
   guideLayer.userData.identity = 'Fictional illustrated guide; no historical identity assigned';
   const guide = new THREE.Group(); guideLayer.add(guide);
-  const guideTexture=new THREE.TextureLoader().load('masked-guide.webp?v=0.22.0');guideTexture.colorSpace=THREE.SRGBColorSpace;guideTexture.anisotropy=4;
+  const guideTexture=new THREE.TextureLoader().load('masked-guide.webp?v=0.23.0');guideTexture.colorSpace=THREE.SRGBColorSpace;guideTexture.anisotropy=4;
   const glowCanvas=document.createElement('canvas');glowCanvas.width=256;glowCanvas.height=256;
   const glowContext=glowCanvas.getContext('2d'),glowGradient=glowContext.createRadialGradient(128,128,12,128,128,126);
   glowGradient.addColorStop(0,'rgba(177,218,255,0.28)');glowGradient.addColorStop(0.42,'rgba(126,185,239,0.12)');glowGradient.addColorStop(1,'rgba(80,140,210,0)');
@@ -397,7 +398,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const guideGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture,transparent:true,depthTest:false,depthWrite:false,opacity:0.2}));
   guideGlow.scale.set(4.9,4.9,1);guideGlow.renderOrder=9999;guide.add(guideGlow);
   const guideImage=new THREE.Sprite(new THREE.SpriteMaterial({map:guideTexture,transparent:true,depthTest:false,depthWrite:false,opacity:0.88}));
-  guideImage.scale.set(2.62,3.92,1);guideImage.position.y=-0.02;guideImage.renderOrder=10000;guide.add(guideImage);
+  guideImage.scale.set(2.72,4.76,1);guideImage.position.y=-0.02;guideImage.renderOrder=10000;guide.add(guideImage);
 
   // No animated mouth (owner 20 Dec 2026): the horseman turns his head slightly
   // left, right and down from time to time instead. The guide is one sprite, so the
@@ -435,8 +436,8 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     const distance = Math.max(23, camera.near + 15);
     const halfHeight = distance * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
     const halfWidth = halfHeight * camera.aspect;
-    guideOffset.set(halfWidth * (guidePhone ? 0.60 : 0.45), -halfHeight * (guidePhone ? 0.13 : 0.23), -distance);
-    guide.scale.setScalar(halfHeight * (guidePhone ? 0.175 : 0.215));
+    guideOffset.set(halfWidth * (guidePhone ? 0.58 : 0.44), -halfHeight * (guidePhone ? 0.10 : 0.20), -distance);
+    guide.scale.setScalar(halfHeight * (guidePhone ? 0.19 : 0.235));
     camera.updateMatrixWorld(true);
     guideLayer.position.copy(guideOffset).applyMatrix4(camera.matrixWorld);
     guideLayer.quaternion.copy(camera.quaternion);
@@ -475,22 +476,18 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   narrationBtn.title = 'Turn automatic narration on or off';
   const exit = el('button', 'tloptionbtn', 'Exit'); exit.type = 'button'; exit.title = 'Leave the timelapse and return to the normal world';
   const more = el('details'); more.id = 'tlmore'; more.append(el('summary', null, 'Options'));
-  const moreBody = el('div'); moreBody.className = 'tlmorebody'; moreBody.append(speedL, loopL, parL, narrationBtn, exit); more.append(moreBody);
+  const moreBody = el('div'); moreBody.className = 'tlmorebody'; moreBody.append(speedL, loopL, parL, narrationBtn); // no Exit here: the top-right × is the single close control more.append(moreBody);
   // ---------- Netflix-layout overlay (owner reference 20 Dec 2026) ----------
   bar.classList.add('tlnf');
   const nfTop = el('div', 'tlnf-top');
   const nfLeft = el('div', 'tlnf-left');
-  const stopsIconBtn = el('button', 'tlnf-icon', '▦'); stopsIconBtn.type = 'button';
-  stopsIconBtn.title = 'Stops'; stopsIconBtn.setAttribute('aria-label', 'Stops');
-  const audioIconBtn = el('button', 'tlnf-icon active', '▷'); audioIconBtn.type = 'button';
-  audioIconBtn.title = 'Audio & Subtitles'; audioIconBtn.setAttribute('aria-label', 'Audio and subtitles');
   const volumeWrap = el('label', 'tlnf-volume');
   const volumeIcon = el('span', null, '🔊'); volumeIcon.setAttribute('aria-hidden', 'true');
   const volume = el('input'); volume.type = 'range'; volume.min = '0'; volume.max = '1'; volume.step = '0.01'; volume.value = '1';
   volume.setAttribute('aria-label', 'Volume');
   volume.addEventListener('input', () => { voiceAudio.volume = Number(volume.value); voiceAudio.muted = Number(volume.value) === 0; volumeIcon.textContent = voiceAudio.muted ? '🔇' : '🔊'; });
   volumeWrap.append(volumeIcon, volume);
-  nfLeft.append(stopsIconBtn, audioIconBtn, volumeWrap);
+  nfLeft.append(volumeWrap);
   nfTitle = el('div', 'tlnf-title', 'Wales in 3D'); nfTitle.id = 'tlnftitle';
   const closeBtn = el('button', 'tlnf-close', '×'); closeBtn.type = 'button';
   closeBtn.title = 'Close tour'; closeBtn.setAttribute('aria-label', 'Close tour');
@@ -507,7 +504,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const stopsBtn = mkAction('▦', 'Stops');
   const audioBtn = mkAction('💬', 'Audio & Subtitles');
   const shareBtn = mkAction('⬆', 'Share');
-  nextStopBtn = mkAction('▶', 'Next Stop');
+  nextStopBtn = mkAction('⏭', 'Next Stop');
   nfActions.append(stopsBtn, audioBtn, shareBtn, nextStopBtn);
   nfBottom.append(nfScrub, nfActions);
   stopsPanel = el('div', 'tlnf-stops'); stopsPanel.hidden = true;
@@ -520,13 +517,11 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     stopsPanel.append(b);
   });
   const toggleStops = () => { stopsPanel.hidden = !stopsPanel.hidden; };
-  stopsIconBtn.addEventListener('click', toggleStops);
   stopsBtn.addEventListener('click', toggleStops);
   const openAudioSettings = () => {
     const d = document.getElementById('w3dsettings');
     if (d && typeof d.showModal === 'function' && !d.open) d.showModal();
   };
-  audioIconBtn.addEventListener('click', openAudioSettings);
   audioBtn.addEventListener('click', openAudioSettings);
   shareBtn.addEventListener('click', async () => {
     const shareData = { title: document.title, text: nfTitle.textContent, url: location.href };
@@ -609,38 +604,13 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     banner.hidden = false;
   }
   function showModal(i, open = true) {
+    // Owner 20 Dec 2026: expanded scene shows year and description only —
+    // no controls, no metadata. Tap anywhere on it to close.
     const e = EV[i]; modalIdx = i; modal.hidden = !open; modal.className = e.status === 'dashed' ? 'dashed' : ''; modal.replaceChildren();
-    const x = el('button', 'tlx', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.addEventListener('click', closeModal);
-    modal.append(x, el('div', 'tld', e.date + (e.category ? ' · ' + e.category : '')), el('h3', null, e.title),
-      el('span', 'tlst', e.status === 'dashed' ? 'Reconstructed / source gap' + (e.reason ? ' · ' + e.reason : '') : 'Source record seen'));
-    const hearEvent = el('button', 'tlhear', '🔊 Hear this headline'); hearEvent.type = 'button';
-    hearEvent.addEventListener('click', () => { audioUnlocked = true; narrationOn = true; speakHeadline(e.id, true); });
-    modal.append(hearEvent, narrationStatus);
-    const detail = el('details', 'tleventdetails'); detail.open = true; detail.append(el('summary', null, 'Record details & archive sources'));
-    const body = el('div', 'tleventbody'); body.append(el('p', null, e.text));
-    const ch = Object.entries(e.set || {}); if (ch.length) body.append(el('p', 'tlch', 'Mapped party / interest: ' + ch.map(entry => TL.parcels[entry[0]] + ' → ' + TL.holders[entry[1][0]].short + ' [' + (entry[1][1] === 'dashed' ? 'reconstructed / not fully established' : 'source seen') + ']').join('; ') + '.'));
-    if (e.occupancy && Array.isArray(e.occupancy.family)) body.append(el('p', 'tlch', 'Williams family occupation shown on: ' + (e.occupancy.family.length ? e.occupancy.family.map(id => TL.parcels[id] || id).join('; ') : 'no longer on the land') + (e.occupancy.note ? '. ' + e.occupancy.note : '') + '.'));
-
-    if (e.id === 'e1841') {
-      const register = el('details', 'tlparcelregister');
-      register.append(el('summary', null, 'Full historic parcel register · ' + histDrawn.length + ' mapped outlines / ' + histParcels.length + ' total references'));
-      register.append(el('p', null, 'The list preserves every plan reference, including entries without drawable outlines. A plan reference may combine more than one tithe plot; composite rows are not divided into invented geometries. “Landowner” and “occupier” are the joined apportionment fields, not a modern title-register determination.'));
-      const list = el('div', 'tlregisterlist');
-      histParcels.forEach(p => {
-        const row = el('div', 'tlregisterrow');
-        const ident = el('strong', null, 'Plan ' + (p.label || p.id || 'unread') + ' · tithe plot ' + (p.plot || 'not joined'));
-        const use = el('span', null, (p.use || 'Use not stated') + ' · ' + (p.tarea || (p.area != null ? Number(p.area).toFixed(2) + ' ha (reconstructed area)' : 'Area not stated')));
-        const status = p.rings && p.rings.length ? 'Outline mapped' : (p.status || 'Not placed / unread');
-        const detailText = 'Landowner: ' + (p.owner || 'not joined / composite') + ' · Occupier: ' + (p.occ || 'not joined') + ' · ' + status + (p.src ? ' · ' + p.src : '');
-        row.append(ident, use, el('small', null, detailText)); list.append(row);
-      });
-      register.append(list); body.append(register);
-    }
-    if (e.sources && e.sources.length) { body.append(el('div', 'tld', 'Archive records')); const ul = el('ul');
-      e.sources.forEach(s => { const li = el('li'), a = el('a', null, s.t); a.href = s.u; a.target = '_blank'; a.rel = 'noopener'; li.append(a); ul.append(li); }); body.append(ul); }
-    const nx = el('button', 'tlnext', 'Next event ▸'); nx.type = 'button'; nx.addEventListener('click', () => { dwell = 0.001; }); body.append(nx);
-    detail.append(body); modal.append(detail);
-    bar2 = el('div', 'tlbar2'); modal.append(bar2);
+    const yearLabel = e.id === 'now' ? 'Today' : String(Math.floor(e.t));
+    modal.append(el('h3', 'tlmodal-year', yearLabel), el('p', 'tlmodal-desc', e.text || ''));
+    modal.onclick = closeModal;
+    bar2 = null;
   }
   function closeModal() { modal.hidden = true; modalIdx = -1; }
 
@@ -752,14 +722,26 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   }
   function seekEvent(i) { if (i < 0 || i >= EV.length) return; if (!on) setMode(true); if (playing) setPlaying(false); dwell = 0; closeModal(); applyInstant(i - 1); if (i < splitIdx) { split = false; } t = EV[i].t; idx = i + 1; trigger(i); }
   function seekSeconds(delta) {
+    // ±10 seconds within the current stop's narration/dwell. Forward past the
+    // end advances to the next stop; back past the start returns to the
+    // previous stop, so the buttons always visibly move the tour.
+    if (currentEvent < 0) { if (delta > 0 && EV.length) seekEvent(0); return; }
+    const total = dwellTotal > 0 ? dwellTotal : dwellFor(EV[currentEvent]);
+    const elapsed = Math.max(0, total - dwell);
+    const target = elapsed + delta;
+    if (target >= total) { seekEvent(Math.min(EV.length - 1, currentEvent + 1)); return; }
+    if (target < 0) { seekEvent(Math.max(0, currentEvent - 1)); return; }
+    dwell = Math.max(0.05, total - target);
+    if (readStartedAt) readStartedAt = performance.now() - target * 1000 - (readPausedAt ? (performance.now() - readPausedAt) : 0);
+    if (readProgress && readDuration > 0) readProgress.value = Math.min(100, target / readDuration * 100);
     if (voiceAudio.src && Number.isFinite(voiceAudio.duration) && voiceAudio.duration > 0) {
       voiceAudio.currentTime = Math.max(0, Math.min(voiceAudio.duration, voiceAudio.currentTime + delta));
     }
-    dwell = Math.max(0.05, dwell - delta);
-    if (readStartedAt) readStartedAt -= delta * 1000;
+    if (nfTime) { nfTime.style.transform = 'scale(1.25)'; setTimeout(() => { nfTime.style.transform = ''; }, 180); }
   }
-  skipBack.addEventListener('click', () => seekSeconds(-10));
-  skipForward.addEventListener('click', () => seekSeconds(10));
+  [skipBack, skipForward, play].forEach(b => b.addEventListener('pointerdown', ev => ev.stopPropagation()));
+  skipBack.addEventListener('click', ev => { ev.stopPropagation(); seekSeconds(-10); });
+  skipForward.addEventListener('click', ev => { ev.stopPropagation(); seekSeconds(10); });
   function endOfRun() {
     if (loop.checked) { t = START; idx = 0; closeModal(); applyInstant(-1); split = false; redraw(); updateLegend(); trigger(0); idx = 1; }
     else { setPlaying(false); }
