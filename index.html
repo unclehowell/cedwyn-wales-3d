@@ -7,18 +7,134 @@
 <meta name="description" content="Explore Llandough, Leckwith and the Cedwyn estate in a narrated 3D historical tour. Select each compact event banner to open its linked archive record.">
 <meta name="theme-color" content="#1b2330">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<link rel="stylesheet" href="wales-3d.css?v=0.5.5"><link rel="stylesheet" href="timelapse.css?v=0.12.0"><link rel="stylesheet" href="timelapse-overhaul.css?v=0.20.0"><script>window.__cedwynLP="/wales/"</script><script src="/_cedwyn/ghf/ghf-boot.js?v=2.1.8"></script>
+<link rel="stylesheet" href="wales-3d.css?v=0.5.5"><link rel="stylesheet" href="timelapse.css?v=0.12.0"><link rel="stylesheet" href="timelapse-overhaul.css?v=0.15.0"><style>
+/* v0.17.0 - one settings icon with a modal; media-player controls */
+#w3dtop{justify-content:flex-end;z-index:12}
+#w3dsettingsbtn{pointer-events:auto;width:46px;height:46px;flex:none;border-radius:50%;border:1px solid rgba(194,216,245,.35);background:rgba(8,14,24,.82);color:#dfe9f7;font-size:22px;line-height:1;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#w3dsettingsbtn:focus-visible{outline:2px solid #9cc7ff;outline-offset:2px}
+#w3dsettings{color:#eef;background:rgba(10,16,26,.97);border:1px solid #3a4a61;border-radius:14px;padding:12px 14px;width:min(92vw,430px);max-width:calc(100vw - 20px);max-height:84dvh;box-shadow:0 18px 52px rgba(0,0,0,.5)}
+#w3dsettings::backdrop{background:rgba(5,10,18,.72);backdrop-filter:blur(3px)}
+#w3dsettings h2{font-size:17px;margin:4px 0 8px}
+#w3dsettings .w3d-settings-scroll{overflow:auto;max-height:66dvh;display:flex;flex-direction:column;gap:6px}
+#w3dsettings #w3dctl,#w3dsettings #w3dctl[open]{pointer-events:auto;margin:0;width:100%;background:none;max-width:none;max-height:none;overflow:visible;backdrop-filter:none}
+#w3dsettings #w3dctl .row b{min-width:0}
+#w3dsettings #w3dctl>summary{display:none}
+#w3dsettings #w3dctl .row{padding:5px 2px}
+#w3dsettings #w3dttl{justify-content:flex-start;background:none;padding:3px 2px;backdrop-filter:none}
+#w3dsettings #tlmore>summary{display:none}
+#w3dsettings .tlmorebody{display:flex;flex-direction:column;gap:8px;padding:4px 2px}
+#w3dsettings #tlvoice,#w3dsettings .tloptionbtn,#w3dsettings .tlxbtn{min-height:42px;border-radius:8px;background:#2b3648;color:#eef;border:1px solid #4a5870;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+#w3dsettings .tloption{display:flex;gap:8px;align-items:center;min-height:36px;font-size:13px}
+#w3dsettings #tllegend{margin-top:4px}
+#w3d #tlbar,#w3d.tl #tlbar{position:fixed!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 8px)!important;left:8px!important;right:8px!important;z-index:20!important;display:flex!important;flex-wrap:nowrap;align-items:center;gap:8px;grid-template-columns:none;padding:8px 10px}
+#w3d #tlbar>#tlback,#w3d #tlbar>#tlfwd{flex:0 0 46px;width:46px!important;min-width:46px!important;height:44px!important;font-size:18px;padding:0;grid-column:auto!important;grid-row:auto!important}
+#w3d #tlbar>#tlplay{flex:0 0 56px;width:56px!important;min-width:56px!important;height:44px!important;font-size:20px;padding:0;grid-column:auto!important;grid-row:auto!important}
+#w3d #tlbar>#tlchronology{flex:0 0 auto;width:auto!important;min-width:0!important;overflow:visible!important;grid-column:auto!important;grid-row:auto!important}
+@media(max-width:560px){#w3d #tlchronology .tlyear-neighbour{display:none}#w3d #tlchronology #tlyear{min-width:4ch;font-size:18px}}
+#w3d #tlbar>#tltrack{flex:1 1 60px;width:auto!important;min-width:40px!important;height:40px!important;grid-column:auto!important;grid-row:auto!important;position:relative}
+#w3d #tlbar>#tlback{order:1}#w3d #tlbar>#tlplay{order:2}#w3d #tlbar>#tlchronology{order:3}#w3d #tlbar>#tltrack{order:4;flex:1 1 60px!important}#w3d #tlbar>#tlfwd{order:5}
+@media(max-width:560px){#w3d #tltrack .tltick,#w3d #tltrack #tlends{display:none!important}#w3d #tlbar>#tltrack{height:44px!important}}
+
+/* v0.18.0 Netflix-like minimal media controls */
+#w3d #tlbar,#w3d.tl #tlbar{left:0!important;right:0!important;bottom:0!important;gap:2px!important;padding:22px 10px calc(env(safe-area-inset-bottom) + 4px)!important;background:linear-gradient(transparent,rgba(0,0,0,.78) 45%)!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;transition:opacity .35s ease,transform .35s ease}
+#w3d #tlbar.tl-idle{opacity:0;pointer-events:none;transform:translateY(6px)}
+#w3d #tlbar>button{background:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.8);border-radius:50%}
+#w3d #tlbar>#tlback,#w3d #tlbar>#tlfwd{flex:0 0 40px;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;font-size:16px!important}
+#w3d #tlbar>#tlplay{flex:0 0 44px;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;font-size:20px!important}
+#w3d #tlbar>button:active{background:rgba(255,255,255,.18)!important}
+#w3d #tlbar>button:disabled{opacity:.35}
+#w3d #tlchronology .tlyear-neighbour{display:none!important}
+#w3d #tlchronology #tlyear{min-width:4ch;font-size:13px!important;font-weight:600;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+#w3d #tlbar>#tltrack{height:40px!important;min-width:32px!important}
+#w3d #tltrack::before{top:19px!important;height:3px!important;border-radius:2px!important;background:rgba(255,255,255,.35)!important}
+#w3d #tlfill{top:19px!important;height:3px!important;border-radius:2px!important;background:#e50914!important}
+#w3d #tlhead{top:15px!important;width:11px!important;height:11px!important;margin-left:-5px!important;border-radius:50%!important;background:#e50914!important;box-shadow:0 1px 5px rgba(0,0,0,.7)!important}
+#w3d #tltrack .tltick{display:none!important}
+#w3d #tlends{display:none!important}
+
+/* v0.22.0 Netflix-layout tour controls (owner reference 20 Dec 2026) */
+#w3d.tl #w3dtop{display:none!important}
+#w3d #tlbar.tlnf{position:fixed!important;inset:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;z-index:30!important;display:block!important;padding:0!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;pointer-events:none;transition:opacity .35s ease;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#w3d #tlbar.tlnf.tl-idle{opacity:0;pointer-events:none;transform:none}
+#w3d #tlbar.tlnf button{pointer-events:auto;background:none;border:0;box-shadow:none;color:#fff;cursor:pointer;text-shadow:0 1px 5px rgba(0,0,0,.85);font-family:inherit}
+#w3d #tlbar.tlnf button:focus-visible,#w3d #tlbar.tlnf input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#w3d #tlbar.tlnf button:disabled{opacity:.35;cursor:default}
+.tlnf-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) 20px 42px;background:linear-gradient(rgba(0,0,0,.72),transparent)}
+.tlnf-left{display:flex;align-items:center;gap:20px;min-width:170px}
+.tlnf-icon{width:44px;height:44px;min-height:44px;font-size:25px;line-height:1;padding:0;display:grid;place-items:center}
+.tlnf-icon.active{color:#1f7ae0!important}
+.tlnf-volume{display:flex;align-items:center;gap:8px;pointer-events:auto;font-size:18px;text-shadow:0 1px 5px rgba(0,0,0,.85)}
+.tlnf-volume input{width:110px;accent-color:#fff;height:3px;cursor:pointer}
+.tlnf-title{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 22px);transform:translateX(-50%);max-width:46vw;text-align:center;font-size:19px;font-weight:500;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.tlnf-close{width:48px;height:48px;min-height:48px;font-size:38px;font-weight:200;line-height:1;padding:0;margin-left:auto}
+.tlnf-centre{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);display:flex;align-items:center;justify-content:center;gap:clamp(56px,17vw,250px)}
+#w3d #tlbar.tlnf>#tlplay,.tlnf-centre>#tlplay{position:static!important;flex:0 0 auto;width:92px!important;min-width:92px!important;height:92px!important;min-height:92px!important;font-size:72px!important;line-height:1;padding:0 0 0 8px;border-radius:50%}
+.tlnf-centre .tlskip{flex:0 0 auto;width:66px!important;min-width:66px!important;height:66px!important;min-height:66px!important;border:2.5px solid #fff!important;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;line-height:1}
+.tlnf-seek-arrow{font-size:25px;line-height:.85}
+.tlnf-seek-num{font-size:16px;font-weight:600;line-height:1}
+.tlnf-bottom{position:absolute;left:0;right:0;bottom:0;padding:48px 22px calc(env(safe-area-inset-bottom) + 16px);background:linear-gradient(transparent,rgba(0,0,0,.82) 48%)}
+.tlnf-scrub{display:flex;align-items:center;gap:16px}
+#w3d #tlbar.tlnf #tltrack{position:relative;flex:1 1 auto;width:auto!important;min-width:40px!important;height:30px!important;pointer-events:auto;cursor:pointer}
+#w3d #tlbar.tlnf #tltrack::before{top:14px!important;height:3px!important;background:rgba(255,255,255,.38)!important;border-radius:2px!important}
+#w3d #tlbar.tlnf #tlfill{top:14px!important;height:3px!important;background:#e50914!important;border-radius:2px!important}
+#w3d #tlbar.tlnf #tlhead{top:7px!important;width:17px!important;height:17px!important;margin-left:-8px!important;background:#e50914!important;border-radius:50%!important;box-shadow:0 1px 6px rgba(0,0,0,.75)!important}
+.tlnf-time{flex:0 0 auto;font-size:16px;font-variant-numeric:tabular-nums;text-shadow:0 1px 5px rgba(0,0,0,.9)}
+.tlnf-actions{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,44px);margin-top:12px;flex-wrap:wrap}
+.tlnf-action{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:500;padding:8px 4px;min-height:44px}
+.tlnf-action .tlnf-action-icon{font-size:21px;line-height:1}
+#w3d #tlchronology{display:none!important}
+#w3d #tlbanner{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 126px)!important;transform:translateX(-50%);z-index:25!important;width:min(780px,92vw)!important;max-width:92vw!important;text-align:center;background:rgba(0,0,0,.55)!important;border:0!important;border-radius:8px!important;color:#fff!important;padding:8px 14px!important;backdrop-filter:blur(4px)}
+#w3d #tlbanner.tlnf-subs-off{display:none!important}
+.tlnf-stops{position:absolute;left:16px;top:calc(env(safe-area-inset-top) + 72px);width:min(380px,88vw);max-height:min(62dvh,560px);overflow:auto;background:rgba(8,10,14,.94);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px;pointer-events:auto;box-shadow:0 18px 52px rgba(0,0,0,.55)}
+.tlnf-stops[hidden]{display:none!important}
+.tlnf-stops h2{font-size:16px;margin:4px 6px 10px}
+.tlnf-stop{display:block;width:100%;text-align:left;padding:9px 8px;border-radius:8px;font-size:14px;line-height:1.35}
+.tlnf-stop:hover,.tlnf-stop.current{background:rgba(255,255,255,.14)}
+@media(orientation:portrait){
+ .tlnf-top{padding:calc(env(safe-area-inset-top) + 10px) 12px 36px}
+ .tlnf-left{gap:8px;min-width:0}
+ .tlnf-icon{width:40px;height:40px;min-height:40px;font-size:22px}
+ .tlnf-volume{gap:5px;font-size:15px}.tlnf-volume input{width:58px}
+ .tlnf-title{top:calc(env(safe-area-inset-top) + 54px);max-width:88vw;font-size:16px}
+ .tlnf-close{width:42px;height:42px;min-height:42px;font-size:33px}
+ .tlnf-centre{gap:clamp(34px,13vw,72px);transform:translateY(-58%)}
+ .tlnf-centre>#tlplay{width:78px!important;min-width:78px!important;height:78px!important;min-height:78px!important;font-size:60px!important}
+ .tlnf-centre .tlskip{width:58px!important;min-width:58px!important;height:58px!important;min-height:58px!important}
+ .tlnf-bottom{padding:42px 14px calc(env(safe-area-inset-bottom) + 12px)}
+ .tlnf-actions{gap:10px 16px;margin-top:8px}
+ .tlnf-action{font-size:13px;gap:6px;padding:7px 2px}
+ .tlnf-action .tlnf-action-icon{font-size:18px}
+ .tlnf-time{font-size:14px}
+ #w3d #tlbanner{bottom:calc(env(safe-area-inset-bottom) + 138px)!important}
+ .tlnf-stops{left:10px;top:calc(env(safe-area-inset-top) + 104px)}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .tlnf-title{font-size:16px;top:calc(env(safe-area-inset-top) + 16px)}
+ .tlnf-centre>#tlplay{width:68px!important;min-width:68px!important;height:68px!important;min-height:68px!important;font-size:52px!important}
+ .tlnf-centre .tlskip{width:54px!important;min-width:54px!important;height:54px!important;min-height:54px!important}
+ .tlnf-bottom{padding-top:34px}
+ .tlnf-actions{margin-top:4px}.tlnf-action{min-height:38px;padding:5px 2px}
+ #w3d #tlbanner{bottom:calc(env(safe-area-inset-bottom) + 108px)!important}
+}
+</style><script>window.__cedwynLP="/wales/"</script><script src="/_cedwyn/ghf/ghf-boot.js?v=2.1.8"></script>
 </head>
 <body class="w3d">
 <main class="w3dw" data-scope="wales online">
-<div id="w3d" data-version="0.20.0">
+<div id="w3d" data-version="0.22.0">
   <canvas id="w3dc" aria-label="3D view of Llandough and Leckwith"></canvas>
   <div id="w3dtop">
+    <button id="w3dsettingsbtn" type="button" aria-haspopup="dialog" aria-controls="w3dsettings" title="Settings" aria-label="Settings">&#9881;</button>
+  </div>
+  <dialog id="w3dsettings" aria-labelledby="w3dsettingsTitle">
+    <form method="dialog" class="w3d-evidence-close"><button type="submit" aria-label="Close settings">Close</button></form>
+    <h2 id="w3dsettingsTitle">Settings</h2>
+    <div class="w3d-settings-scroll">
     <span id="w3dttl" role="group" aria-label="Show or hide"><button id="tgh3" class="tg" type="button" aria-pressed="false" title="Show or hide the Uber H3 cells">Uber H3</button><button id="tgbld" class="tg" type="button" aria-pressed="true" title="Show or hide the buildings">buildings</button></span>
-    <details id="w3dctl"><summary>Layers</summary>
+    <details id="w3dctl" open><summary>Layers</summary>
       <div class="row"><b>Era</b>
         <label><input type="radio" name="era" value="today" checked> Today</label>
         <label><input type="radio" name="era" value="1841"> 1841 tithe</label></div>
+      <div class="row"><label><input type="checkbox" id="roads" checked> Roads</label><br><span class="small">Present-day mapped roads (OpenStreetMap); ochre: Tŷ Mawr through-drive (approximate reconstruction).</span></div>
       <div class="row"><label><input type="checkbox" id="ctr" checked> Contours (2 m, 10 m bold)</label></div>
       <div class="row"><label><input type="checkbox" id="trees" checked> LiDAR trees & hedges</label></div>
       <div class="row"><label><input type="checkbox" id="lbl" checked> Labels</label></div>
@@ -37,7 +153,10 @@
       <form id="steer" class="row" autocomplete="off"><input id="steert" placeholder="Steer the world: “dusk, heavy rain”, “go back to 1840”" aria-label="Steer the world"><button type="submit">Go</button></form>
       <div id="steero" class="row small"></div>
     </details>
-  </div>
+      <div id="w3dtlsettings" aria-label="Tour playback settings"></div>
+    </div>
+  </dialog>
+  <script>(function(){var b=document.getElementById('w3dsettingsbtn'),d=document.getElementById('w3dsettings');b.addEventListener('click',function(){d.showModal()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
   <div id="w3dinfo" class="small" aria-live="polite"></div>
   <div id="w3dpar" hidden aria-live="polite"></div>
   <dialog id="tymawrEvidence" class="w3d-evidence" aria-labelledby="tymawrEvidenceTitle" aria-describedby="tymawrEvidenceIntro">
@@ -114,7 +233,7 @@ const sky = new Sky(); sky.scale.setScalar(30000); scene.add(sky);
 const su = sky.material.uniforms; su.turbidity.value = 2; su.rayleigh.value = 1.0; su.mieCoefficient.value = 0.002; su.mieDirectionalG.value = 0.8;
 
 // ---------- state ----------
-const state = { era: 'today', hour: null, weather: 'clear', contours: true, trees: true, labels: true, vex: 1, sound: true, h3: false, h3res: 14, bld: true, parcels: true, hidden: new Set(), sel: null };
+const state = { era: 'today', hour: null, weather: 'clear', contours: true, roads: true, trees: true, labels: true, vex: 1, sound: true, h3: false, h3res: 14, bld: true, parcels: true, hidden: new Set(), sel: null };
 
 // ---------- sun from real date/time (NOAA approximation) ----------
 function sunPos(date) {
@@ -173,6 +292,7 @@ uniform sampler2D hTex; uniform sampler2D cTex; uniform sampler2D eTex;
 uniform vec3 sunDir; uniform vec3 sunCol; uniform vec3 skyCol; uniform vec3 gndCol;
 uniform float vex; uniform float ctr; uniform float era; uniform float wet; uniform float time; uniform vec4 eBox;
 uniform sampler2D oTex; uniform float oOn; uniform vec4 oBox;
+uniform sampler2D roadsTex; uniform sampler2D driveTex; uniform float roadsOn; uniform vec4 driveBox;
 varying vec3 vW; varying vec2 vUv;
 #define OVL 1.6
 #include <fog_pars_fragment>
@@ -198,7 +318,8 @@ void main(){
   vec3 wood = vec3(0.030,0.045,0.016) * (0.7+0.6*f2);
   col = mix(col, wood, cov.r);
   vec3 tarmac = vec3(0.05,0.05,0.055) * (0.9+0.2*f2);
-  float paved = cov.g * (1.0 - 0.75*era);
+  vec2 roadCover = texture2D(roadsTex, vUv).rg;
+  float paved = roadCover.r * (1.0 - 0.75*era);
   col = mix(col, tarmac, paved);
   col *= 1.0 - 0.35*wet;
   // 1841 tithe parcels
@@ -230,6 +351,16 @@ void main(){
   // v0.2.0 overlay: H3 cells + the Cedwyn plan parcels, draped on the ground
   if (oOn > 0.0) { vec2 ou = (vW.xz - oBox.xy) / oBox.zw;
     if (ou.x > 0.0 && ou.x < 1.0 && ou.y > 0.0 && ou.y < 1.0) { vec4 oc = texture2D(oTex, ou); lit = mix(lit, oc.rgb * OVL * (0.6 + 0.5*ndl), oc.a); } }
+  // Keep the road markings above parcel tint, but below the map's 3D buildings.
+  if (roadsOn > 0.0) {
+    float roadLight = 0.62 + 0.38*ndl;
+    lit = mix(lit, vec3(0.30,0.27,0.21) * roadLight, roadCover.g * 0.86);
+    vec2 du = (vW.xz - driveBox.xy) / driveBox.zw;
+    if (du.x > 0.0 && du.x < 1.0 && du.y > 0.0 && du.y < 1.0) {
+      vec4 d = texture2D(driveTex, du);
+      lit = mix(lit, d.rgb * roadLight, d.a);
+    }
+  }
   gl_FragColor = vec4(lit, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -255,6 +386,40 @@ const getJ = u => fetch(D + u + '?v=0.2.1').then(r => { if (!r.ok) throw new Err
 
 const world = { buildings: null, labels: [], trees: null, shrubs: null, ghost: null, rain: null, anchors: {}, houseModel: null, houseTimelineGate: null, housePlacement: null, houseModelStatus: 'pending', houseLabel: null };
 
+// The existing OSM-derived land-cover grid marks mapped roads with G=255.
+// Separate those pixels from the lower-intensity land-use, trail and rail masks.
+function mapRoadTexture(image) {
+  const { width, height } = image;
+  const c = document.createElement('canvas'); c.width = width; c.height = height;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(image, 0, 0);
+  const raw = g.getImageData(0, 0, width, height).data;
+  const pixels = new Uint8Array(width * height * 2);
+  for (let i = 0; i < width * height; i++) {
+    const mask = raw[i * 4 + 1];
+    pixels[i * 2] = mask === 255 ? 0 : mask;
+    pixels[i * 2 + 1] = mask === 255 ? 255 : 0;
+  }
+  const t = new THREE.DataTexture(pixels, width, height, THREE.RGFormat);
+  t.flipY = false; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter;
+  t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true;
+  return t;
+}
+// Interpretation of the supplied illustration: a curved through-drive, not a surveyed alignment.
+// Local metres: farm (-212.61,710.69) and St Dochdwy's (-188,726) sit on opposite sides.
+function houseDriveTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d'), x = v => (v+260)*2, z = v => (v-640)*2;
+  g.lineJoin = g.lineCap = 'round';
+  g.beginPath(); g.moveTo(x(-252),z(734));
+  g.bezierCurveTo(x(-237),z(729),x(-221),z(721),x(-211),z(717));
+  g.bezierCurveTo(x(-202),z(714.8),x(-195),z(716),x(-188),z(715.5));
+  g.bezierCurveTo(x(-171),z(716),x(-157),z(715),x(-146),z(714));
+  g.lineWidth = 8.5; g.strokeStyle = '#83633d'; g.stroke();
+  g.lineWidth = 5.5; g.strokeStyle = '#e8b766'; g.stroke();
+  const t = new THREE.CanvasTexture(c); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 function buildTerrain(hTex, cTex) {
   const eTex = new THREE.Texture(); // filled by the 1841 layer
   terrainMat = new THREE.ShaderMaterial({
@@ -262,9 +427,11 @@ function buildTerrain(hTex, cTex) {
       hTex: { value: null }, cTex: { value: null }, eTex: { value: null }, sunDir: { value: new THREE.Vector3(0, 1, 0) },
       sunCol: { value: new THREE.Color(1, 1, 1) }, skyCol: { value: new THREE.Color(0.3, 0.35, 0.45) }, gndCol: { value: new THREE.Color(0.1, 0.09, 0.05) },
       vex: { value: 1 }, ctr: { value: 1 }, era: { value: 0 }, wet: { value: 0 }, time: { value: 0 }, eBox: { value: new THREE.Vector4(0, 0, 1, 1) },
-      oTex: { value: null }, oOn: { value: 0 }, oBox: { value: new THREE.Vector4(0, 0, 1, 1) } }]),
+      oTex: { value: null }, oOn: { value: 0 }, oBox: { value: new THREE.Vector4(0, 0, 1, 1) },
+      roadsTex: { value: null }, driveTex: { value: null }, roadsOn: { value: 1 }, driveBox: { value: new THREE.Vector4(-260, 640, 128, 128) } }]),
     vertexShader: TV, fragmentShader: TF, fog: false });
   terrainMat.uniforms.hTex.value = hTex; terrainMat.uniforms.cTex.value = cTex; terrainMat.uniforms.eTex.value = eTex;
+  terrainMat.uniforms.roadsTex.value = mapRoadTexture(cTex.image); terrainMat.uniforms.driveTex.value = houseDriveTexture();
   terrain = new THREE.Mesh(terrainGeometry(PHONE ? 256 : 384), terrainMat); terrain.frustumCulled = false; scene.add(terrain);
 }
 
@@ -623,6 +790,7 @@ function applyEra() {
 }
 function applyLayers() {
   terrainMat.uniforms.ctr.value = state.contours ? 1 : 0; $('#ctr').checked = state.contours;
+  terrainMat.uniforms.roadsOn.value = state.roads ? 1 : 0; $('#roads').checked = state.roads;
   [world.trees, world.shrubs, world.trunks].forEach(m => m && (m.visible = state.trees)); $('#trees').checked = state.trees;
   world.labels.forEach(s => s.visible = state.labels); $('#lbl').checked = state.labels; applyBld(); drawOverlay();
 }
@@ -729,6 +897,7 @@ function wireUi() {
   $('#tymawrEvidenceOpen').onclick = () => { const dialog = $('#tymawrEvidence'); if (dialog && !dialog.open) dialog.showModal(); };
   document.querySelectorAll('input[name=era]').forEach(r => r.onchange = () => applyPatch({ era: r.value }));
   $('#ctr').onchange = e => applyPatch({ contours: e.target.checked });
+  $('#roads').onchange = e => { state.roads = e.target.checked; applyLayers(); };
   $('#trees').onchange = e => { state.trees = e.target.checked; applyLayers(); };
   $('#lbl').onchange = e => { state.labels = e.target.checked; applyLayers(); };
   $('#hour').oninput = e => { state.hour = +e.target.value; applySky(); };
@@ -824,7 +993,9 @@ let backend;
     cTex.flipY = false; cTex.colorSpace = THREE.NoColorSpace; cTex.anisotropy = 4; cTex.needsUpdate = true;
     buildTerrain(hTex, cTex);
     const meta = wj.meta;
-    const anchor = [meta.anchor.os[0] - 317000, 174000 - meta.anchor.os[1]];
+    // Retain the former plot-209 model site nearest St Dochdwy's, not the duplicate toward the river.
+    // Keep one timeline-controlled house; this also moves its camera, label and stand-in together.
+    const anchor = [-212.6141804232972, 710.6940287715246];
     // Keep the church solid in the 1841 view; the Tŷ Mawr GLB replaces the modern farmhouse footprint.
     const inside = (pt, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
     const ch = (meta.churches || []).slice().sort((p, q) => Math.hypot(p[0] - anchor[0], p[1] - anchor[1]) - Math.hypot(q[0] - anchor[0], q[1] - anchor[1]))[0];
@@ -870,7 +1041,7 @@ let backend;
     const soundButton = $('#snd');
     if (soundButton) { soundButton.textContent = state.sound ? 'Sound on' : 'Sound off'; soundButton.setAttribute('aria-pressed', String(state.sound)); }
     if (audio.ctx && audio.ctx.state === 'running' && state.sound) audio.update();
-    loadH3().then(() => { updateH3(true); loadHouseModel(pj); }).catch(e => { console.warn(e); info('The H3 cells could not load on this device; the Tŷ Mawr model could not be placed.'); world.houseModelStatus = 'h3-unavailable'; });
+    loadH3().then(() => { updateH3(true); }).catch(e => { console.warn(e); info('The H3 cells could not load on this device; the Tŷ Mawr model could not be placed.'); world.houseModelStatus = 'h3-unavailable'; });
     setLoadStatus('World ready.'); $('#w3dload').classList.add('done'); perf.loadMs = Math.round(performance.now() - t0);
     perf.buildings = wj.buildings.length; perf.trees = world.trees.count; perf.shrubs = world.shrubs.count;
     requestAnimationFrame(frame);
@@ -882,8 +1053,9 @@ let backend;
 
 
 </script>
-<script type="module" src="timelapse.js?v=0.20.0"></script>
+<script type="module" src="timelapse.js?v=0.18.0"></script>
 <script type="module" src="timelapse-extras.js?v=1.0.0"></script>
-<script type="module" src="house-model.js?v=1.0.0"></script>
-</body>
+<script type="module" src="house-model.js?v=1.0.1"></script>
+
+<script>(function(){var bar,timer;function playing(){var p=document.getElementById('tlplay');return p&&p.getAttribute('aria-pressed')==='true';}function show(){if(!bar)return;bar.classList.remove('tl-idle');clearTimeout(timer);timer=setTimeout(function(){if(playing())bar.classList.add('tl-idle');},2600);}function init(){bar=document.getElementById('tlbar');if(!bar){setTimeout(init,400);return;}['pointerdown','pointermove','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,show,{passive:true});});new MutationObserver(show).observe(document.getElementById('tlplay'),{attributes:true,attributeFilter:['aria-pressed']});show();}init();})();</script></body>
 </html>

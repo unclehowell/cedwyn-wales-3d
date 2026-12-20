@@ -1,3 +1,14 @@
+## 0.22.0 — Netflix-layout controls; horseman head turns (20 Dec 2026)
+
+- Tour controls rebuilt to the owner's Netflix reference layout, portrait and
+  landscape: title top centre, close X top-right, Stops/Audio icons and volume
+  top-left, centre large play/pause with circular -10/+10 seek, thin red
+  scrubber with round head and time remaining, bottom Stops / Audio &
+  Subtitles / Share / Next Stop row. Controls auto-hide while playing.
+- Masked horseman guide slightly bigger; animated mouth removed entirely —
+  he now turns his head slightly left, right and down from time to time.
+  Worker bfe-wales-3d v1.0.11.
+
 ## 0.21.0 — silver masked horseman guide (20 Dec 2026)
 
 - Ghost guide replaced, at the owner's request, by an original illustration of
