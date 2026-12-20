@@ -382,13 +382,14 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   root.append(voiceAudio);
 
   // ---------- floating illustrated tour guide ----------
-  // This is a fictional, uncredited Victorian-style guide illustration, not a portrait
-  // of a named Llandough resident or a person identified in the historical record.
+  // Original illustration (owner request 20 Dec 2026): silver masked man on a silver
+  // armoured horse, inspired by a reference image supplied by the owner; not a film
+  // still and not a portrait of a named Llandough resident.
   const guideLayer = new THREE.Group(); guideLayer.visible = false;
-  guideLayer.name = 'Fictional illustrated tour guide'; scene.add(guideLayer);
-  guideLayer.userData.identity = 'Fictional illustrated guide; no historical identity assigned';
+  guideLayer.name = 'Silver masked horseman guide'; scene.add(guideLayer);
+  guideLayer.userData.identity = 'Original illustrated silver masked man on armoured horse; no historical identity assigned';
   const guide = new THREE.Group(); guideLayer.add(guide);
-  const guideTexture=new THREE.TextureLoader().load('ghost-guide.webp');guideTexture.colorSpace=THREE.SRGBColorSpace;guideTexture.anisotropy=4;
+  const guideTexture=new THREE.TextureLoader().load('masked-guide.webp?v=0.21.0');guideTexture.colorSpace=THREE.SRGBColorSpace;guideTexture.anisotropy=4;
   const glowCanvas=document.createElement('canvas');glowCanvas.width=256;glowCanvas.height=256;
   const glowContext=glowCanvas.getContext('2d'),glowGradient=glowContext.createRadialGradient(128,128,12,128,128,126);
   glowGradient.addColorStop(0,'rgba(177,218,255,0.28)');glowGradient.addColorStop(0.42,'rgba(126,185,239,0.12)');glowGradient.addColorStop(1,'rgba(80,140,210,0)');
@@ -415,12 +416,10 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     lastMouthBucket=bucket;lastMouthSpeaking=speaking;guideMouthOpen=bucket/12;
     guideMouthContext.clearRect(0,0,128,192);
     if(guideMouthOpen>0.04) {
-      // Mouth placement measured on the 128 × 192 portrait: nose tip ~(60,44),
-      // lips centred ~(60.5,50.5), chin ~(60,59). The previous centre (64,56)
-      // sat low on the chin and right of the lips; height is capped so a fully
-      // open mouth stays between nose and chin.
-      const mouthX=60.5, mouthY=50.5;
-      const width=4.6+guideMouthOpen*1.2, height=0.6+guideMouthOpen*2.6;
+      // Mouth placement measured on the 128 × 192 masked-guide frame: the mask's
+      // mouth slit is centred ~(64.5,40.8); the dark slit opens with narration level.
+      const mouthX=64.5, mouthY=40.8;
+      const width=5.2+guideMouthOpen*1.4, height=0.7+guideMouthOpen*3.0;
       guideMouthContext.save();
       guideMouthContext.shadowColor='rgba(12,8,8,0.55)';guideMouthContext.shadowBlur=1;
       guideMouthContext.fillStyle='rgba(28,18,17,0.96)';
@@ -492,7 +491,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     drawGuideMouth(guideLevel,speaking);
     guide.position.y = Math.sin(now * 0.0011) * 0.055;
     guide.rotation.z = Math.sin(now * 0.00075) * 0.014;
-    guideImage.material.opacity = speaking ? 0.96 : 0.78 + Math.sin(now * 0.0014) * 0.035;
+    guideImage.material.opacity = speaking ? 0.98 : 0.92 + Math.sin(now * 0.0014) * 0.02;
     guideGlow.material.opacity = speaking ? 0.28 + guideLevel * 0.12 : 0.15 + Math.sin(now * 0.0012) * 0.025;
   }
 

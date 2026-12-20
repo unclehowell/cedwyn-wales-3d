@@ -1,3 +1,11 @@
+## 0.21.0 — silver masked horseman guide (20 Dec 2026)
+
+- Ghost guide replaced, at the owner's request, by an original illustration of
+  a silver masked man on a silver armoured horse doing the talking; the mask's
+  mouth slit opens with the narration waveform. Asset served as
+  masked-guide.webp by the bfe-wales-3d worker (v1.0.10). Netflix-style
+  minimal controls unchanged. Issue #55.
+
 ## 0.20.0 — realistic figure scale, Netflix auto-hiding player (19 Dec 2026)
 
 - Standard-bearer figures rescaled from ~19 m to ~1.8 m (flags ~1 m wide,
