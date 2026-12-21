@@ -12,7 +12,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r => addEventListener('w3d:ready', () => r(window.__w3d), { once: true }));
 
 (async function () {
-  const [W, TL, GJ, HIST] = await Promise.all([ready(), fetch(DATA + 'timeline.json?v=0.8.0').then(r => r.json()), fetch(DATA + 'family-parcels.geojson?v=0.8.0').then(r => r.json()), fetch(DATA + 'parcels59.json?v=0.8.0').then(r => r.json())]);
+  const [W, TL, CY, GJ, HIST] = await Promise.all([ready(), fetch(DATA + 'timeline.json?v=0.8.0').then(r => r.json()), fetch(DATA + 'timeline-cy.json?v=0.25.0').then(r => r.ok ? r.json() : {}).catch(() => ({})), fetch(DATA + 'family-parcels.geojson?v=0.8.0').then(r => r.json()), fetch(DATA + 'parcels59.json?v=0.8.0').then(r => r.json())]);
   const { THREE, scene, camera, controls, world, ovl } = W;
   const root = $('#w3d'); if (!root) return;
   const EV = TL.events, START = TL.start, END = TL.end;
@@ -364,6 +364,10 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   let narrationOn = true, audioUnlocked = false, currentEvent = -1, voiceSequence = 0;
   let readStartedAt = 0, readPausedAt = 0, readDuration = 0, readProgress = null;
   const VOICE_ENDPOINT = 'https://cedwyn-timelapse-voice.righteous.workers.dev/speak';
+  let tourLang = (Q.get('lang') === 'cy' || localStorage.getItem('w3d-lang') === 'cy') ? 'cy' : 'en';
+  const cyOf = e => (tourLang === 'cy' && CY && CY[e.id]) ? CY[e.id] : null;
+  const titleOf = e => { const c = cyOf(e); return c ? c.title_cy : e.title.replace(/^(?:By\s+)?\d{4}(?:[–-]\d{2,4})?\s*·\s*/, '').replace(/^Today\s*·\s*/, ''); };
+  const textOf = e => { const c = cyOf(e); return c ? c.text_cy : (e.text || ''); };
   const voiceAudio = el('audio'); voiceAudio.id = 'tlvoiceaudio'; voiceAudio.preload = 'none'; voiceAudio.crossOrigin = 'anonymous';
   voiceAudio.playsInline = true; voiceAudio.setAttribute('playsinline', ''); voiceAudio.setAttribute('webkit-playsinline', '');
   voiceAudio.addEventListener('error', () => {
@@ -522,10 +526,24 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   });
   const toggleStops = () => { stopsPanel.hidden = !stopsPanel.hidden; };
   stopsBtn.addEventListener('click', toggleStops);
-  const openAudioSettings = () => {
-    const d = document.getElementById('w3dsettings');
-    if (d && typeof d.showModal === 'function' && !d.open) d.showModal();
-  };
+  const audioPanel = el('div', 'tlnf-stops'); audioPanel.hidden = true;
+  audioPanel.setAttribute('role', 'dialog'); audioPanel.setAttribute('aria-label', 'Audio and subtitles');
+  audioPanel.append(el('h2', null, 'Audio & Subtitles'));
+  const langBtns = {};
+  [['en', 'English'], ['cy', 'Cymraeg']].forEach(([code, label]) => {
+    const b = el('button', 'tlnf-stop', label); b.type = 'button'; b.dataset.lang = code;
+    b.addEventListener('click', () => {
+      tourLang = code; localStorage.setItem('w3d-lang', code);
+      Object.values(langBtns).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.lang === code)));
+      audioPanel.hidden = true;
+      if (currentEvent >= 0) updateBanner(currentEvent);
+      audioUnlocked = true; narrationOn = true;
+      speakHeadline(currentHeadlineId(), true);
+    });
+    langBtns[code] = b; audioPanel.append(b);
+  });
+  Object.values(langBtns).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.lang === tourLang)));
+  const openAudioSettings = () => { audioPanel.hidden = !audioPanel.hidden; stopsPanel.hidden = true; };
   audioBtn.addEventListener('click', openAudioSettings);
   shareBtn.addEventListener('click', async () => {
     const shareData = { title: document.title, text: nfTitle.textContent, url: location.href };
@@ -535,7 +553,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     } catch (err) { /* visitor cancelled the share sheet */ }
   });
   nextStopBtn.addEventListener('click', () => seekEvent(Math.min(EV.length - 1, currentEvent + 1)));
-  bar.append(nfTop, nfCentre, nfBottom, stopsPanel, chronology); root.append(bar);
+  bar.append(nfTop, nfCentre, nfBottom, stopsPanel, audioPanel, chronology); root.append(bar);
   const tlSettingsHost = document.getElementById('w3dtlsettings');
   if (tlSettingsHost) { more.open = true; tlSettingsHost.append(hearNowBtn, more); } else { bar.append(hearNowBtn, more); }
   const legend = el('details'); legend.id = 'tllegend'; const legendTitle = el('summary', null, 'Land & standards');
@@ -589,7 +607,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     const e = Number.isInteger(i) && i >= 0 ? EV[i] : null;
     if (!e) { banner.hidden = true; return; }
     const yearLabel = e.id === 'now' ? 'Today' : String(Math.floor(e.t));
-    const titleText = e.title.replace(/^(?:By\s+)?\d{4}(?:[–-]\d{2,4})?\s*·\s*/, '').replace(/^Today\s*·\s*/, '');
+    const titleText = titleOf(e);
     banner.classList.toggle('dashed', e.status === 'dashed');
     const titleNode = el('span', 'tlbanner-title', titleText);
     readProgress = el('progress', 'tlread-progress');
@@ -612,7 +630,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     // no controls, no metadata. Tap anywhere on it to close.
     const e = EV[i]; modalIdx = i; modal.hidden = !open; modal.className = e.status === 'dashed' ? 'dashed' : ''; modal.replaceChildren();
     const yearLabel = e.id === 'now' ? 'Today' : String(Math.floor(e.t));
-    modal.append(el('h3', 'tlmodal-year', yearLabel), el('p', 'tlmodal-desc', e.text || ''));
+    modal.append(el('h3', 'tlmodal-year', yearLabel), el('p', 'tlmodal-desc', textOf(e)));
     modal.onclick = closeModal;
     bar2 = null;
   }
@@ -632,7 +650,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-GB'; u.rate = 0.96;
+      u.lang = tourLang === 'cy' ? 'cy-GB' : 'en-GB'; u.rate = 0.96;
       const v = speechSynthesis.getVoices().find(v => /en[-_]GB/i.test(v.lang) && /male|daniel|george|arthur/i.test(v.name))
         || speechSynthesis.getVoices().find(v => /en[-_]GB/i.test(v.lang));
       if (v) u.voice = v;
@@ -658,6 +676,22 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     narrationStatus.textContent = 'Loading narration…'; hearNowBtn.textContent = 'Loading';
     voicePending = true;
     voiceAudio.pause();
+    if (tourLang === 'cy') {
+      // Welsh narration ships as base64 text in the repo (audio/cy-b64/); decode to a blob for playback.
+      fetch(new URL('audio/cy-b64/' + eventId + '.b64?v=0.25.0', import.meta.url).href)
+        .then(r => { if (!r.ok) throw new Error('cy audio ' + r.status); return r.text(); })
+        .then(b64 => {
+          if (requestSequence !== voiceSequence) return;
+          const bin = atob(b64.replace(/\s+/g, ''));
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          voiceAudio.src = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+          return voiceAudio.play();
+        })
+        .then(() => { if (requestSequence === voiceSequence) { narrationStatus.textContent = 'Yn chwarae · Cymraeg'; hearNowBtn.textContent = 'Playing'; } })
+        .catch(err => { if (requestSequence === voiceSequence) { voicePending = false; narrationStatus.textContent = 'Audio failed to load · tap Hear headline to retry'; hearNowBtn.textContent = 'Retry'; console.warn('Welsh narration:', err); } });
+      return;
+    }
     voiceAudio.removeAttribute('src');
     voiceAudio.src = url;
     voiceAudio.load();

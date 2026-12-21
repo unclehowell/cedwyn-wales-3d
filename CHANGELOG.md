@@ -1,3 +1,6 @@
+## 0.25.0 — 2026-12-21
+- Welsh narration for all 60 tour stops (Techiaith Bangor Piper voice, CC0 model, no spend): Audio & Subtitles → Cymraeg. Welsh titles/descriptions as subtitles, per-stop WebVTT in subs/, audio in audio/cy/. English unchanged.
+
 ## 0.23.1 — white/grey centre controls (20 Dec 2026)
 
 - Back/skip and play/pause are inline white SVG icons on translucent grey,
