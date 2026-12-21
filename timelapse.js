@@ -12,7 +12,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r => addEventListener('w3d:ready', () => r(window.__w3d), { once: true }));
 
 (async function () {
-  const [W, TL, CY, GJ, HIST] = await Promise.all([ready(), fetch(DATA + 'timeline.json?v=0.8.0').then(r => r.json()), fetch(DATA + 'timeline-cy.json?v=0.25.0').then(r => r.ok ? r.json() : {}).catch(() => ({})), fetch(DATA + 'family-parcels.geojson?v=0.8.0').then(r => r.json()), fetch(DATA + 'parcels59.json?v=0.8.0').then(r => r.json())]);
+  const [W, TL, CY, ES, GJ, HIST] = await Promise.all([ready(), fetch(DATA + 'timeline.json?v=0.8.0').then(r => r.json()), fetch(DATA + 'timeline-cy.json?v=0.25.0').then(r => r.ok ? r.json() : {}).catch(() => ({})), fetch(DATA + 'timeline-es.json?v=0.26.0').then(r => r.ok ? r.json() : {}).catch(() => ({})), fetch(DATA + 'family-parcels.geojson?v=0.8.0').then(r => r.json()), fetch(DATA + 'parcels59.json?v=0.8.0').then(r => r.json())]);
   const { THREE, scene, camera, controls, world, ovl } = W;
   const root = $('#w3d'); if (!root) return;
   const EV = TL.events, START = TL.start, END = TL.end;
@@ -364,10 +364,11 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   let narrationOn = true, audioUnlocked = false, currentEvent = -1, voiceSequence = 0;
   let readStartedAt = 0, readPausedAt = 0, readDuration = 0, readProgress = null;
   const VOICE_ENDPOINT = 'https://cedwyn-timelapse-voice.righteous.workers.dev/speak';
-  let tourLang = (Q.get('lang') === 'cy' || localStorage.getItem('w3d-lang') === 'cy') ? 'cy' : 'en';
+  let tourLang = ['cy','es'].includes(Q.get('lang')) ? Q.get('lang') : (['cy','es'].includes(localStorage.getItem('w3d-lang')) ? localStorage.getItem('w3d-lang') : 'en');
   const cyOf = e => (tourLang === 'cy' && CY && CY[e.id]) ? CY[e.id] : null;
-  const titleOf = e => { const c = cyOf(e); return c ? c.title_cy : e.title.replace(/^(?:By\s+)?\d{4}(?:[–-]\d{2,4})?\s*·\s*/, '').replace(/^Today\s*·\s*/, ''); };
-  const textOf = e => { const c = cyOf(e); return c ? c.text_cy : (e.text || ''); };
+  const esOf = e => (tourLang === 'es' && ES && ES[e.id]) ? ES[e.id] : null;
+  const titleOf = e => { const c = cyOf(e); if(c) return c.title_cy; const x = esOf(e); if(x) return x.title_es; return e.title.replace(/^(?:By\s+)?\d{4}(?:[–-]\d{2,4})?\s*·\s*/, '').replace(/^Today\s*·\s*/, ''); };
+  const textOf = e => { const c = cyOf(e); if(c) return c.text_cy; const x = esOf(e); return x ? x.text_es : (e.text || ''); };
   const voiceAudio = el('audio'); voiceAudio.id = 'tlvoiceaudio'; voiceAudio.preload = 'none'; voiceAudio.crossOrigin = 'anonymous';
   voiceAudio.playsInline = true; voiceAudio.setAttribute('playsinline', ''); voiceAudio.setAttribute('webkit-playsinline', '');
   voiceAudio.addEventListener('error', () => {
@@ -514,6 +515,13 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const shareBtn = mkAction(svgIcon('<path d="M12 16V4m0 0L7 9m5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 13v7h14v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'), 'Share');
   nextStopBtn = mkAction(svgIcon('<path d="M6 5v14l9-7z" fill="currentColor"/><rect x="16" y="5" width="3" height="14" fill="currentColor"/>'), 'Next Stop');
   nfActions.append(stopsBtn, audioBtn, shareBtn, nextStopBtn);
+  const fsBtn = el('button','tlnf-icon','⛶'); fsBtn.type='button'; fsBtn.title='Fullscreen'; fsBtn.setAttribute('aria-label','Fullscreen');
+  fsBtn.addEventListener('click',()=>{ const r=document.getElementById('w3d'); if(document.fullscreenElement) document.exitFullscreen(); else if(r.requestFullscreen) r.requestFullscreen(); });
+  nfLeft.prepend(fsBtn);
+  const gear=document.getElementById('w3dsettingsbtn'); if(gear){ gear.classList.add('tlnf-gear'); nfActions.append(gear); }
+  const modeWrap=el('label','w3d-mode-toggle'); modeWrap.innerHTML='<span>Playback</span><input type="checkbox" id="w3dmode" aria-label="Interactive mode"><span class="w3d-mode-track"><span class="w3d-mode-thumb"></span></span><span>Interactive</span>';
+  document.getElementById('w3d').append(modeWrap);
+  modeWrap.querySelector('input').addEventListener('change',e=>{ document.body.classList.toggle('w3d-interactive',e.target.checked); bar.classList.toggle('tl-interactive',e.target.checked); });
   nfBottom.append(nfScrub, nfActions);
   stopsPanel = el('div', 'tlnf-stops'); stopsPanel.hidden = true;
   stopsPanel.setAttribute('role', 'dialog'); stopsPanel.setAttribute('aria-label', 'Tour stops');
@@ -530,7 +538,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   audioPanel.setAttribute('role', 'dialog'); audioPanel.setAttribute('aria-label', 'Audio and subtitles');
   audioPanel.append(el('h2', null, 'Audio & Subtitles'));
   const langBtns = {};
-  [['en', 'English'], ['cy', 'Cymraeg']].forEach(([code, label]) => {
+  [['en', 'English'], ['cy', 'Cymraeg'], ['es', 'Español']].forEach(([code, label]) => {
     const b = el('button', 'tlnf-stop', label); b.type = 'button'; b.dataset.lang = code;
     b.addEventListener('click', () => {
       tourLang = code; localStorage.setItem('w3d-lang', code);
@@ -650,9 +658,8 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = tourLang === 'cy' ? 'cy-GB' : 'en-GB'; u.rate = 0.96;
-      const v = speechSynthesis.getVoices().find(v => /en[-_]GB/i.test(v.lang) && /male|daniel|george|arthur/i.test(v.name))
-        || speechSynthesis.getVoices().find(v => /en[-_]GB/i.test(v.lang));
+      voiceAudio.pause(); u.lang = tourLang === 'cy' ? 'cy-GB' : tourLang === 'es' ? 'es-ES' : 'en-GB'; u.rate = 0.96;
+      const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(u.lang.slice(0,2)));
       if (v) u.voice = v;
       u.onend = () => { voicePending = false; hearNowBtn.textContent = 'Hear'; };
       voicePending = true;
@@ -668,17 +675,18 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     enableVoiceMeter();
     const event = EV.find(item => item.id === eventId);
     const year = event ? (event.id === 'now' ? 'Today' : String(Math.floor(event.t))) : '';
-    const title = event ? event.title.replace(/^(?:By\s+)?\d{4}(?:[–-]\d{2,4})?\s*·\s*/, '').replace(/^Today\s*·\s*/, '') : '';
-    const summary = event ? fullNarration(event.text || '') : '';
+    const title = event ? titleOf(event).replace(/^(?:By\s+)?\d{4}(?:[–-]\d{2,4})?\s*·\s*/, '').replace(/^Today\s*·\s*/, '') : '';
+    const summary = event ? fullNarration(textOf(event)) : '';
     lastNarrationText = [year, title, summary].filter(Boolean).join('. ');
     const params = new URLSearchParams({ id: eventId, year, title, summary, v: '4' });
     const url = VOICE_ENDPOINT + '?' + params.toString();
     narrationStatus.textContent = 'Loading narration…'; hearNowBtn.textContent = 'Loading';
     voicePending = true;
-    voiceAudio.pause();
-    if (tourLang === 'cy') {
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    voiceAudio.pause(); if (window.__w3dDuckMusic) window.__w3dDuckMusic(true);
+    if (tourLang === 'cy' || tourLang === 'es') {
       // Welsh narration ships as base64 text in the repo (audio/cy-b64/); decode to a blob for playback.
-      fetch(new URL('audio/cy-b64/' + eventId + '.b64?v=0.25.0', import.meta.url).href)
+      fetch(new URL('audio/' + tourLang + '-b64/' + eventId + '.b64?v=0.26.0', import.meta.url).href)
         .then(r => { if (!r.ok) throw new Error('cy audio ' + r.status); return r.text(); })
         .then(b64 => {
           if (requestSequence !== voiceSequence) return;
@@ -688,7 +696,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
           voiceAudio.src = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
           return voiceAudio.play();
         })
-        .then(() => { if (requestSequence === voiceSequence) { narrationStatus.textContent = 'Yn chwarae · Cymraeg'; hearNowBtn.textContent = 'Playing'; } })
+        .then(() => { if (requestSequence === voiceSequence) { narrationStatus.textContent = tourLang === 'es' ? 'Reproduciendo · Español' : 'Yn chwarae · Cymraeg'; hearNowBtn.textContent = 'Playing'; } })
         .catch(err => { if (requestSequence === voiceSequence) { voicePending = false; narrationStatus.textContent = 'Audio failed to load · tap Hear headline to retry'; hearNowBtn.textContent = 'Retry'; console.warn('Welsh narration:', err); } });
       return;
     }
@@ -781,21 +789,17 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   }
   function seekEvent(i) { if (i < 0 || i >= EV.length) return; if (!on) setMode(true); if (playing) setPlaying(false); dwell = 0; closeModal(); applyInstant(i - 1); if (i < splitIdx) { split = false; } t = EV[i].t; idx = i + 1; trigger(i); }
   function seekSeconds(delta) {
-    // ±10 seconds within the current stop's narration/dwell. Forward past the
-    // end advances to the next stop; back past the start returns to the
-    // previous stop, so the buttons always visibly move the tour.
     if (currentEvent < 0) { if (delta > 0 && EV.length) seekEvent(0); return; }
-    const total = dwellTotal > 0 ? dwellTotal : dwellFor(EV[currentEvent]);
-    const elapsed = Math.max(0, total - dwell);
-    const target = elapsed + delta;
-    if (target >= total) { seekEvent(Math.min(EV.length - 1, currentEvent + 1)); return; }
-    if (target < 0) { seekEvent(Math.max(0, currentEvent - 1)); return; }
-    dwell = Math.max(0.05, total - target);
-    if (readStartedAt) readStartedAt = performance.now() - target * 1000 - (readPausedAt ? (performance.now() - readPausedAt) : 0);
-    if (readProgress && readDuration > 0) readProgress.value = Math.min(100, target / readDuration * 100);
-    if (voiceAudio.src && Number.isFinite(voiceAudio.duration) && voiceAudio.duration > 0) {
-      voiceAudio.currentTime = Math.max(0, Math.min(voiceAudio.duration, voiceAudio.currentTime + delta));
-    }
+    const hasAudio = voiceAudio.src && Number.isFinite(voiceAudio.duration) && voiceAudio.duration > 0;
+    if (hasAudio) {
+      const target = voiceAudio.currentTime + delta;
+      if (target >= voiceAudio.duration) { seekEvent(Math.min(EV.length - 1, currentEvent + 1)); if (!playing) setPlaying(true); return; }
+      if (target < 0) { seekEvent(Math.max(0, currentEvent - 1)); if (!playing) setPlaying(true); return; }
+      voiceAudio.currentTime = target;
+      dwell = Math.max(0.05, dwell - delta);
+      if (voiceAudio.paused && playing) voiceAudio.play().catch(()=>{});
+    } else if (delta > 0) { seekEvent(Math.min(EV.length - 1, currentEvent + 1)); }
+    else { seekEvent(Math.max(0, currentEvent - 1)); }
     if (nfTime) { nfTime.style.transform = 'scale(1.25)'; setTimeout(() => { nfTime.style.transform = ''; }, 180); }
   }
   [skipBack, skipForward, play].forEach(b => b.addEventListener('pointerdown', ev => ev.stopPropagation()));
