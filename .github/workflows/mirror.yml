@@ -27,9 +27,26 @@ jobs:
       - name: Mode check
         id: mode
         run: |
-          MODE=$(curl -fsSL "https://raw.githubusercontent.com/unclehowell/bucklerfamily-estate/main/split-repos.json?cb=$(date +%s)" 2>/dev/null \
-            | python3 -c "import json,sys,os; d=json.load(sys.stdin); print(next((a.get('mode','mirror') for a in d.get('apps',[]) if a.get('repo','').endswith('/'+os.environ['NAME'])),'mirror'))" 2>/dev/null || echo mirror)
-          echo "mode=$MODE" >> "$GITHUB_OUTPUT"; echo "mode: $MODE"
+          # A missing, unreadable, or invalid registry cannot authorize copying the old branch.
+          set -euo pipefail
+          registry=$(mktemp)
+          trap 'rm -f "$registry"' EXIT
+          curl --fail --silent --show-error --location --max-time 20 \
+            "https://raw.githubusercontent.com/unclehowell/bucklerfamily-estate/main/split-repos.json?cb=$(date +%s)" \
+            --output "$registry"
+          MODE=$(python3 - "$registry" <<'PYTHON'
+          import json, os, sys
+          with open(sys.argv[1], encoding="utf-8") as f:
+              registry = json.load(f)
+          repo = "unclehowell/" + os.environ["NAME"]
+          rows = [row for row in registry["apps"] if row.get("repo") == repo]
+          if len(rows) != 1 or rows[0].get("mode") not in ("split-repo", "mirror"):
+              sys.exit("Unverified Wales mirror mode; no legacy copy authorized.")
+          print(rows[0]["mode"])
+          PYTHON
+          )
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "mode: $MODE"
       - uses: actions/checkout@v4
         if: steps.mode.outputs.mode == 'mirror'
         with: { ref: main, fetch-depth: 1 }

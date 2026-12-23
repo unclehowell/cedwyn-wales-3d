@@ -1,3 +1,54 @@
+## 0.29.0 (architecture pilot)
+- Load weekly chronology packages with last verified client cache. Retain the bundled 0.28.4 chronology as fallback and leave the player layout and scene assets unchanged.
+
+## 0.28.4 (2026-12-22)
+- Qualify the March 1965 tenancy offer and source the distinct House of Lords refusal and stay to the later Commission decision.
+
+## 0.28.3 (2026-12-22)
+- Correct the citations for four manorial entries and the distinct 1547 Cydwin lease; distinguish the later catalogue description from the original lease.
+
+## 0.28.2 (2026-12-22)
+- Tighten existing tenancy, possession, registration and death entries against the Court of Appeal judgment. Separate title document dates from completed registration or amalgamation, and suppress outdated recordings.
+
+## 0.28.1 (2026-12-22)
+- Use the official Cadw disclosure to clarify the July inspection photographs; show the separate 2026 publication date and preserve the limits of the 1987 appeal evidence.
+
+## 0.28.0 (2026-12-22)
+- Add the period estimate for the farmhouse fabric, two distinct directory entries, and the separate 1941 and 1944 wartime farm records.
+
+## 0.27.9 (2026-12-22)
+- Separate press reports of Mountjoy’s 1922 formation from the 1926 estate reorganisation, without depicting a parcel transfer at either stop.
+
+## 0.27.8 (2026-12-22)
+- Add the 2005 cemetery excavation report and the 2016 online dietary study as separate publication events.
+
+## 0.27.7 (2026-12-22)
+- Keep approved event dates in both tour views; add the catalogue-backed July 1908 death of John Williams ahead of the existing court-leet remembrance.
+
+## 0.27.6 (2026-12-22)
+- Distinguish the catalogue’s 1739/40 assignment from the earlier 1547 Cydwin lease, and qualify the 1793 Cogan purchase as manorial context.
+
+## 0.27.5 (2026-12-22)
+- Separate November possession, the December legal and listing decisions, and the farmhouse demolition. Add the 1993 archaeology warning and correct the 1994 excavation end in the notes.
+
+## 0.27.4 (2026-12-22)
+- Correct the 1824 survey acreage note; retain the surveyed holding name in the event and keep the survey and catalogue figures separate in Sources. Skip older recordings of this event that describe the subtotal as the survey total.
+
+## 0.27.3 (2026-12-22)
+- Add the catalogue-backed Cwm Cydfin auction offering and the reported 1908 Bute court leet remembrance.
+
+## 0.27.2 (2026-12-22)
+- Add eighteen source-backed stops from the early medieval landscape to the 1992 planning decision. The first two show the landscape without depicting the later farmhouse or church. Keep the 1989 Strasbourg decision attributed to the European Commission; leave that clip silent rather than playing the earlier wrong attribution.
+
+## 0.27.1 (2026-12-22)
+- Give all 60 existing events a brief, one-sentence description in the tour and reader; keep detailed evidence and recording transcripts separate.
+
+## 0.27.0 (2026-12-22)
+- Keep the 60 historical events and add separate story tracks, source notes and a readable tour without WebGL.
+- Follow recorded narration to five sourced map locators, with overview views where the parcel is not established.
+- Separate the event card and map mode on phones; improve keyboard and reduced-motion support.
+- English remains readable. The existing Welsh and Spanish recordings are available without a live voice service.
+
 ## 0.25.0 — 2026-12-21
 - Welsh narration for all 60 tour stops (Techiaith Bangor Piper voice, CC0 model, no spend): Audio & Subtitles → Cymraeg. Welsh titles/descriptions as subtitles, per-stop WebVTT in subs/, audio in audio/cy/. English unchanged.
 

@@ -22,7 +22,7 @@ const chapterOf = t => { let c = CHAPTERS[0]; CHAPTERS.forEach(x => { if (t >= x
 function boot() {
   const TLH = window.__tl, W = window.__w3d, root = $('#w3d'), track = $('#tltrack'), modal = $('#tlmodal');
   if (!TLH || !W || !root || !track || !modal) return false;
-  const EV = TLH.events, N = EV.length, START = 1535, END = EV[N - 1].t;
+  const EV = TLH.events, N = EV.length, START = TLH.start, END = TLH.end;
   const pct = t => Math.max(0, Math.min(100, (t - START) / (END - START) * 100));
   const playBtn = $('#tlplay'), isPlaying = () => playBtn && playBtn.getAttribute('aria-pressed') === 'true';
   const currentIdx = () => { const ts = [...track.querySelectorAll('.tltick')]; return ts.findIndex(b => b.classList.contains('on')); };
@@ -52,7 +52,7 @@ function boot() {
     return new Promise((ok, no) => { const a = el('textarea'); a.value = text; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); try { document.execCommand('copy') ? ok() : no(); } catch (e) { no(e); } a.remove(); }); }
   const linkFor = id => location.origin + location.pathname + location.search + '#' + id;
   function addNav() {
-    if (modal.hidden || modal.querySelector('.tlxnav')) return;
+    if (modal.hidden || root.querySelector('#tlbar.tlnf') || modal.querySelector('.tlxnav')) return;
     const i = currentIdx(); if (i < 0) return; const e = EV[i], ch = chapterOf(e.t);
     const nav = el('div', 'tlxnav');
     const prev = el('button', null, '◀ Previous'); prev.type = 'button'; prev.disabled = i === 0; prev.addEventListener('click', () => go(i - 1));
@@ -71,10 +71,10 @@ function boot() {
 
   // ---- deep links: #id in, hash follows the story ----
   let lastHash = '';
-  const wanted = (location.hash || '').slice(1) || Q.get('event');
+  const wanted = Q.get('event') && !location.hash ? Q.get('event') : '';
   const wi = wanted ? EV.findIndex(e => e.id === wanted) : -1;
   if (wi >= 0) { go(wi); lastHash = '#' + EV[wi].id; }
-  setInterval(() => { if (!TLH.on) return; const i = currentIdx(); if (i < 0) return; const h = '#' + EV[i].id;
+  setInterval(() => { if (!TLH.on || location.hash === '#wales-reading') return; const i = currentIdx(); if (i < 0) return; const h = '#' + EV[i].id;
     if (h !== lastHash) { lastHash = h; try { history.replaceState(null, '', location.pathname + location.search + h); } catch (e) {} } }, 400);
 
   // ---- options: cinematic orbit and CSV export ----
@@ -87,16 +87,16 @@ function boot() {
   csvBtn.addEventListener('click', () => {
     const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
     const rows = [['id', 'year', 'date', 'chapter', 'category', 'record_status', 'status_reason', 'title', 'text', 'archive_records']];
-    EV.forEach(e => rows.push([e.id, Math.floor(e.t), e.date, chapterOf(e.t).name, e.category || '', e.status === 'dashed' ? 'reconstructed / not established' : 'source record seen', e.reason || '', e.title, e.text,
+    EV.forEach(e => rows.push([e.id, Math.floor(e.t), e.date, chapterOf(e.t).name, e.category || '', e.status === 'dashed' ? 'reconstructed / not established' : e.status === 'catalogue-backed' ? 'catalogue backed' : 'source record seen', e.reason || '', e.title, e.text,
       (e.sources || []).map(s => s.t + ' <' + s.u + '>').join(' | ')]));
     const blob = new Blob(['﻿' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
-    const a = el('a'); a.href = URL.createObjectURL(blob); a.download = 'tymawr-chronology-1535-today.csv'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    const a = el('a'); a.href = URL.createObjectURL(blob); a.download = `tymawr-chronology-${Math.floor(START)}-today.csv`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   });
   body.append(orbitL, csvBtn);
 
   const controls = W.controls, canvas = $('#w3dc');
   const touch = () => { touched = performance.now(); }; if (canvas) ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(k => canvas.addEventListener(k, touch, { passive: true }));
-  setInterval(() => { const go = orbit && TLH.on && isPlaying() && performance.now() - touched > 9000;
+  setInterval(() => { const go = orbit && !TLH.cameraFollowsNarration && TLH.on && isPlaying() && performance.now() - touched > 9000;
     if (controls.autoRotate !== go) { controls.autoRotate = go; controls.autoRotateSpeed = 0.35; } if (!TLH.on && controls.autoRotate) controls.autoRotate = false; }, 500);
   return true;
 }

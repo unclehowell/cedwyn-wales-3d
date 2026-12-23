@@ -1,7 +1,8 @@
+import { chooseSubtitle } from './tour-subtitles.mjs?v=1';
+import { getTourData, getTourRecording } from './weekly-tour-data.js?v=1';
 // Wales 3D tour v0.23.0 — white/grey Netflix-layout controls, no duplicate controls;
 // full-horse masked guide (owner green-screen image), head turns instead of a mouth.
-// The 3D world stays orbitable. The bottom banner shows only the selected event year and title; tapping it opens
-// the linked event record. Playback jumps directly between catalogued events rather than spending time in empty years.
+// The 3D world stays orbitable. Optional subtitles describe each stop without interrupting playback.
 // Data: timeline.json, family-parcels.geojson and parcels59.json (59 historical plan references; 44 drawn outlines).
 // Status shown on every event: solid = a record has been seen; dashed = the family's case or a record not yet seen.
 // URL: ?tl=0 starts the normal world with the timelapse off; ?tl=pause opens it paused.
@@ -12,10 +13,16 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r => addEventListener('w3d:ready', () => r(window.__w3d), { once: true }));
 
 (async function () {
-  const [W, TL, CY, ES, GJ, HIST] = await Promise.all([ready(), fetch(DATA + 'timeline.json?v=0.8.0').then(r => r.json()), fetch(DATA + 'timeline-cy.json?v=0.25.0').then(r => r.ok ? r.json() : {}).catch(() => ({})), fetch(DATA + 'timeline-es.json?v=0.26.0').then(r => r.ok ? r.json() : {}).catch(() => ({})), fetch(DATA + 'family-parcels.geojson?v=0.8.0').then(r => r.json()), fetch(DATA + 'parcels59.json?v=0.8.0').then(r => r.json())]);
+  const [W, {timeline:TL, revival:SCRIPT, cy:CY, es:ES, recordings:RECORDINGS}, GJ, HIST] = await Promise.all([ready(), getTourData(), fetch(DATA + 'family-parcels.geojson?v=0.8.0').then(r => r.json()), fetch(DATA + 'parcels59.json?v=0.8.0').then(r => r.json())]);
   const { THREE, scene, camera, controls, world, ovl } = W;
   const root = $('#w3d'); if (!root) return;
   const EV = TL.events, START = TL.start, END = TL.end;
+  const script = SCRIPT?.schema === 'wales-revival-tour/1' ? SCRIPT.events : {};
+  const episode = e => e && Object.hasOwn(script,e.id) ? script[e.id] : {};
+  const displayTitle = e => cyOf(e)?.title_cy || esOf(e)?.title_es || episode(e).title || e.title.replace(/^(?:By\s+)?\d{4}(?:[–-]\d{2,4})?\s*·\s*/, '').replace(/^Today\s*·\s*/, '');
+  const summaryOf = e => episode(e).summary || episode(e).speech || e.text || '';
+  const narrationText = e => (cyOf(e)?.text_cy || esOf(e)?.text_es || episode(e).speech || e.text || '');
+  const displayDate = e => episode(e).spokenDate || e.date;
   const histPlanIdx = EV.findIndex(e => e.id === 'e1824'), histIdx = EV.findIndex(e => e.id === 'e1841');
   const demIdx = EV.findIndex(e => e.demolish), modIdx = EV.findIndex(e => e.modern), splitIdx = EV.findIndex(e => e.id === 'e1877');
 
@@ -23,7 +30,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const polys = GJ.features.map(f => {
     const rings = f.geometry.coordinates.map(r => r.map(([lng, lat]) => W.llToXZ(lat, lng)));
     let sx = 0, sz = 0; rings[0].forEach(p => { sx += p[0]; sz += p[1]; });
-    return { id: f.properties.id, rings, c: [sx / rings[0].length, sz / rings[0].length] };
+    return { id: f.properties.id, traced: f.properties.confidence === 'traced' && f.properties.recon === false, rings, c: [sx / rings[0].length, sz / rings[0].length] };
   });
 
   // Historic plan outlines share the terrain's local X/Z coordinate frame (E-317000, 174000-N).
@@ -51,6 +58,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   polys.forEach(p => p.rings[0].forEach(([x, z]) => { bb.x0 = Math.min(bb.x0, x); bb.x1 = Math.max(bb.x1, x); bb.z0 = Math.min(bb.z0, z); bb.z1 = Math.max(bb.z1, z); }));
   const cx = (bb.x0 + bb.x1) / 2, cz = (bb.z0 + bb.z1) / 2, span = Math.max(bb.x1 - bb.x0, bb.z1 - bb.z0);
   const ah = world.anchors.tymawr || [cx, cz];
+  W.views.tl_overview = [cx, cz, Math.max(370, span * 2.22), 72, 0];
   W.views.tl_aerial = [cx, cz, Math.max(220, span * 1.35), 63, 0];   // tighter north-up framing so standard-bearers read on phones
   W.views.tl_house = [ah[0], ah[1], 105, 24, 140];
   W.views.tl_history = [histCx, histCz, Math.max(2100, histSpan * 1.5), 63, 0];
@@ -64,10 +72,34 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   // ---------- overlay drawing (the terrain's overlay texture) ----------
   const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
   const dark = hex => { const n = parseInt(hex.slice(1), 16); return `rgb(${(n >> 16) * 0.45 | 0},${(n >> 8 & 255) * 0.45 | 0},${(n & 255) * 0.45 | 0})`; };
-  let flash = null, flashOn = false;
+  let litParcels = [];
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let followCamera = !reducedMotion;
+  function showCue(cue) {
+    const next = cue?.parcels || [];
+    if (litParcels === next || (!litParcels.length && !next.length)) return;
+    litParcels = next; redraw();
+  }
+  function frameCue(cue) {
+    if (!cue || !followCamera || cue.framed) return;
+    cue.framed = true;
+    if (!cue.parcels.length) { W.flyTo('tl_overview'); return; }
+    const points = polys.filter(p => cue.parcels.includes(p.id)).flatMap(p => p.rings[0]);
+    const x = points.map(p => p[0]), z = points.map(p => p[1]);
+    const x0 = Math.min(...x), x1 = Math.max(...x), z0 = Math.min(...z), z1 = Math.max(...z);
+    const aspectCompensation = Math.max(1, .78 / Math.max(.35,camera.aspect));
+    const range = Math.max(135, Math.max(x1-x0,z1-z0) * 1.60 * aspectCompensation);
+    W.views.tl_parcelCue = [(x0+x1)/2, (z0+z1)/2, range, 69, 0];
+    W.flyTo('tl_parcelCue');
+  }
+  function parcelIdsFor(e) {
+    const row = episode(e), ids = row.parcelIds || [];
+    return row.camera === 'parcel' && row.cameraBasis && ids.every(id => polys.some(p => p.id === id && p.traced)) ? ids : [];
+  }
 
   function custom(g, X, Y, S) {
     const path = p => { g.beginPath(); p.rings.forEach(r => { r.forEach(([x, z], i) => i ? g.lineTo(X(x), Y(z)) : g.moveTo(X(x), Y(z))); g.closePath(); }); };
+    if (EV[currentEvent]?.landscapeContext) return;
     if (planMode) {
       histDrawn.forEach(p => {
         path(p);
@@ -91,16 +123,17 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
         g.strokeText(label, X(histCx), Y(histBB.z0 - 45)); g.fillStyle = '#fff'; g.fillText(label, X(histCx), Y(histBB.z0 - 45));
       }
     } else if (!split) {
-      g.beginPath(); polys.forEach(p => p.rings.forEach(r => { r.forEach(([x, z], i) => i ? g.lineTo(X(x), Y(z)) : g.moveTo(X(x), Y(z))); g.closePath(); }));
-      g.fillStyle = rgba(TL.holders.unknown.col, 0.28); g.fill('evenodd');
+      polys.forEach(p => { path(p); const hot = litParcels.includes(p.id);
+        g.fillStyle = hot ? 'rgba(109,236,255,0.72)' : rgba(TL.holders.unknown.col, 0.28); g.fill('evenodd');
+        if (hot) { g.lineJoin='round'; g.lineWidth=9; g.strokeStyle='#d4fbff'; g.stroke(); } });
     } else polys.forEach(p => {
-      const c = cur[p.id], H = TL.holders[c.h]; path(p); g.fillStyle = rgba(H.col, 0.52); g.fill('evenodd');
-      const hot = flashOn && flash && flash.ids.includes(p.id);
-      g.lineJoin = 'round'; g.lineWidth = hot ? 9 : 5; g.strokeStyle = hot ? '#fff6a8' : dark(H.col); g.setLineDash(c.s === 'dashed' ? [24, 15] : []); g.stroke(); g.setLineDash([]);
+      const c = cur[p.id], H = TL.holders[c.h]; path(p); const hot0 = litParcels.includes(p.id); g.fillStyle = hot0 ? 'rgba(109,236,255,0.78)' : rgba(H.col, 0.52); g.fill('evenodd');
+      const hot = hot0;
+      g.lineJoin = 'round'; g.lineWidth = hot ? 9 : 5; g.strokeStyle = hot ? '#d4fbff' : dark(H.col); g.setLineDash(c.s === 'dashed' ? [24, 15] : []); g.stroke(); g.setLineDash([]);
     });
     if (!planMode) {
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 15px system-ui,sans-serif';
-      polys.forEach(p => { if (!split && p.id !== 'AM') return; const t = split ? TL.parcels[p.id] : 'Tŷ Mawr · historic extent not mapped';
+      polys.forEach(p => { if (!split && (p.id !== 'AM' || root.clientWidth <= 360)) return; const t = split ? TL.parcels[p.id] : 'Tŷ Mawr · historic extent not mapped';
         g.lineWidth = 4; g.strokeStyle = 'rgba(0,0,0,.8)'; g.strokeText(t, X(p.c[0]), Y(p.c[1])); g.fillStyle = '#fff'; g.fillText(t, X(p.c[0]), Y(p.c[1])); });
     }
   }
@@ -324,7 +357,8 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
 
   // ---------- UI ----------
   root.classList.add('tl');
-  const bar = el('div'); bar.id = 'tlbar'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Timelapse 1535 to today');
+  const firstYear = String(Math.floor(START));
+  const bar = el('div'); bar.id = 'tlbar'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Timelapse ' + firstYear + ' to today');
   const svgIcon = paths => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + paths + '</svg>';
   const playIcon = playing => svgIcon(playing
     ? '<rect x="6" y="4" width="4.5" height="16" rx="1" fill="currentColor"/><rect x="13.5" y="4" width="4.5" height="16" rx="1" fill="currentColor"/>'
@@ -333,7 +367,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const play = el('button'); play.id = 'tlplay'; play.type = 'button'; play.innerHTML = playIcon(false); play.setAttribute('aria-pressed', 'false'); play.title = 'Play or pause the tour (space)'; play.setAttribute('aria-label', 'Play or pause the tour');
   const chronology = el('div'); chronology.id = 'tlchronology'; chronology.setAttribute('aria-label', 'Previous, current and next event years');
   const previousYear = el('span', 'tlyear-neighbour', '—'); previousYear.id = 'tlprevyear';
-  const year = el('span', null, '1535'); year.id = 'tlyear'; year.setAttribute('aria-live', 'off');
+  const year = el('span', null, firstYear); year.id = 'tlyear'; year.setAttribute('aria-live', 'off');
   const nextYear = el('span', 'tlyear-neighbour', '—'); nextYear.id = 'tlnextyear';
   chronology.append(previousYear, year, nextYear);
   const skipBack = el('button', 'tlskip'); skipBack.id = 'tlback'; skipBack.type = 'button'; skipBack.innerHTML = seekIcon(false) + '<span class="tlnf-seek-num">10</span>'; skipBack.title = 'Back 10 seconds'; skipBack.setAttribute('aria-label', 'Back 10 seconds');
@@ -351,42 +385,53 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     nextYear.textContent = k >= 0 && k < EV.length - 1 ? yearOf(EV[k + 1]) : (k < 0 && EV.length > 1 ? yearOf(EV[1]) : '—');
     skipBack.disabled = false; skipForward.disabled = false;
     if (nextStopBtn) nextStopBtn.disabled = k >= EV.length - 1;
-    if (stopsPanel) stopsPanel.querySelectorAll('.tlnf-stop').forEach((b, i) => b.classList.toggle('current', i === k));
+    if (stopsPanel) stopsPanel.querySelectorAll('[data-event-index]').forEach(b => b.classList.toggle('current', Number(b.dataset.eventIndex) === k));
   }
   const ticks = EV.map((e, i) => { const b = el('button', 'tltick' + (e.status === 'dashed' ? ' dashed' : '')); b.type = 'button'; b.style.left = pct(e.t) + '%'; b.title = e.title; b.setAttribute('aria-label', e.title);
     b.addEventListener('click', ev => { ev.stopPropagation(); seekEvent(i); }); b.addEventListener('pointerdown', ev => ev.stopPropagation()); track.append(b); return b; });
   track.append(head);
-  const ends = el('div'); ends.id = 'tlends'; ends.append(el('span', null, '1535'), el('span', null, 'today')); ends.style.top = '-2px'; track.append(ends);
+  const ends = el('div'); ends.id = 'tlends'; ends.append(el('span', null, firstYear), el('span', null, 'today')); ends.style.top = '-2px'; track.append(ends);
   const speed = el('select'); speed.id = 'tlspd'; speed.setAttribute('aria-label', 'Speed'); [['1', '1×'], ['2', '2×'], ['4', '4×'], ['5', '5×']].forEach(([v, t]) => { const o = el('option', null, t); o.value = v; if (v === '1') o.selected = true; speed.append(o); }); speed.value = '1';
   const speedL = el('label', 'tloption'); speedL.append(el('span', null, 'Speed'), speed);
-  const loopL = el('label', 'tloption'); const loop = el('input'); loop.type = 'checkbox'; loop.checked = true; loopL.append(loop, 'Loop');
+  const loopL = el('label', 'tloption'); const loop = el('input'); loop.type = 'checkbox'; loop.checked = false; loopL.append(loop, 'Loop');
   const parL = el('label', 'tloption'); const parOn = el('input'); parOn.type = 'checkbox'; parOn.checked = true; parL.append(parOn, 'Parcels');
-  let narrationOn = true, audioUnlocked = false, currentEvent = -1, voiceSequence = 0;
-  let readStartedAt = 0, readPausedAt = 0, readDuration = 0, readProgress = null;
-  const VOICE_ENDPOINT = 'https://cedwyn-timelapse-voice.righteous.workers.dev/speak';
+  let narrationOn = true, audioUnlocked = false, currentEvent = -1, voiceSequence = 0, voiceCue = null;
+  const currentCue = cue => !!(on && cue && cue === voiceCue && cue.seq === voiceSequence && EV[currentEvent]?.id === cue.id);
+  function resetVoice() {
+    const oldUrl = voiceCue?.url;
+    voiceCue?.controller?.abort();
+    voiceSequence++; voiceCue = null; voicePending = false; showCue(null);
+    voiceAudio.pause(); voiceAudio.removeAttribute('src'); voiceAudio.load();
+    if (oldUrl) URL.revokeObjectURL(oldUrl);
+  }
+  function syncCue() {
+    const cue = voiceCue;
+    if (!currentCue(cue) || cue.failed || voiceAudio.currentSrc !== cue.url || voiceAudio.paused || voiceAudio.ended || voiceAudio.seeking || voiceAudio.readyState < 2) return;
+    voicePending = false; frameCue(cue); showCue(cue);
+  }
+  let readStartedAt = 0, readPausedAt = 0;
   let tourLang = ['cy','es'].includes(Q.get('lang')) ? Q.get('lang') : (['cy','es'].includes(localStorage.getItem('w3d-lang')) ? localStorage.getItem('w3d-lang') : 'en');
   const cyOf = e => (tourLang === 'cy' && CY && CY[e.id]) ? CY[e.id] : null;
   const esOf = e => (tourLang === 'es' && ES && ES[e.id]) ? ES[e.id] : null;
-  const titleOf = e => { const c = cyOf(e); if(c) return c.title_cy; const x = esOf(e); if(x) return x.title_es; return e.title.replace(/^(?:By\s+)?\d{4}(?:[–-]\d{2,4})?\s*·\s*/, '').replace(/^Today\s*·\s*/, ''); };
-  const textOf = e => { const c = cyOf(e); if(c) return c.text_cy; const x = esOf(e); return x ? x.text_es : (e.text || ''); };
   const voiceAudio = el('audio'); voiceAudio.id = 'tlvoiceaudio'; voiceAudio.preload = 'none'; voiceAudio.crossOrigin = 'anonymous';
   voiceAudio.playsInline = true; voiceAudio.setAttribute('playsinline', ''); voiceAudio.setAttribute('webkit-playsinline', '');
   voiceAudio.addEventListener('error', () => {
-    voicePending = false;
+    if (!currentCue(voiceCue) || voiceAudio.src !== voiceCue.url) return;
+    voiceCue.failed = true; voicePending = false; showCue(null);
     if (playing && currentEvent >= 0) {
-      dwellTotal = dwell = Math.max(dwell, readTime(EV[currentEvent]));
+      dwell = Math.max(dwell, readTime(EV[currentEvent]));
       readStartedAt = performance.now(); readPausedAt = 0;
-      if (readProgress) readProgress.value = 0;
     }
-    if (!fallbackSpeak(lastNarrationText)) { narrationStatus.textContent = 'Audio failed to load · tap Hear headline to retry'; hearNowBtn.textContent = 'Retry'; }
+    narrationStatus.textContent = 'Audio unavailable · you can still read this event'; hearNowBtn.textContent = 'Retry';
   });
-  voiceAudio.addEventListener('playing', () => { voicePending = false; });
+  for (const type of ['playing','seeked']) voiceAudio.addEventListener(type, syncCue);
+  for (const type of ['waiting','pause','seeking','emptied','abort']) voiceAudio.addEventListener(type, () => showCue(null));
   voiceAudio.addEventListener('ended', () => {
-    voicePending = false;
-    if (readProgress) readProgress.value = 100;
+    if (!voiceAudio.ended || !currentCue(voiceCue)) return;
+    voicePending = false; showCue(null);
     if (playing && currentEvent >= 0) {
       const elapsed = readStartedAt ? (performance.now() - readStartedAt) / 1000 : readTime(EV[currentEvent]);
-      dwellTotal = dwell = Math.max(0, readTime(EV[currentEvent]) - elapsed) + POST_GAP;
+      dwell = Math.max(0, readTime(EV[currentEvent]) - elapsed) + POST_GAP;
     }
   });
   root.append(voiceAudio);
@@ -467,6 +512,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     // Occasional slight head turns: a slow left/right sway with a rarer downward dip.
     const sway = Math.sin(now * 0.00042) * 0.6 + Math.sin(now * 0.00017 + 1.3) * 0.4;
     const dip = Math.pow(Math.max(0, Math.sin(now * 0.00029 + 2.1)), 8);
+    if (reducedMotion) { guideLevel = 0; return; }
     guideHeadTurn = sway;
     guide.position.x = sway * 0.075;
     guide.position.y = Math.sin(now * 0.0011) * 0.045 - dip * 0.07;
@@ -480,28 +526,28 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const narrationStatus = el('small', 'tlnarrationstatus', 'Masked horseman guide · head turns as he speaks');
   const hearNowBtn = el('button', 'tlvoicebtn', 'Hear');
   hearNowBtn.id = 'tlvoice'; hearNowBtn.type = 'button'; hearNowBtn.title = 'Enable narration and play the current event';
-  voiceAudio.addEventListener('ended', () => { hearNowBtn.textContent = 'Hear'; narrationStatus.textContent = 'Ready · masked horseman guide follows the next narration'; });
+  voiceAudio.addEventListener('ended', () => { if (currentCue(voiceCue)) { hearNowBtn.textContent = 'Hear'; narrationStatus.textContent = 'Ready · masked horseman guide follows the next narration'; } });
+  voiceAudio.addEventListener('playing', () => { if (currentCue(voiceCue) && !voiceAudio.paused) { hearNowBtn.textContent = 'Playing'; narrationStatus.textContent = 'Playing · masked horseman guide'; } });
   const narrationBtn = el('button', 'tloptionbtn', 'Auto narration: On'); narrationBtn.type = 'button';
   narrationBtn.title = 'Turn automatic narration on or off';
   const exit = el('button', 'tloptionbtn', 'Exit'); exit.type = 'button'; exit.title = 'Leave the timelapse and return to the normal world';
   const more = el('details'); more.id = 'tlmore'; more.append(el('summary', null, 'Options'));
-  const moreBody = el('div'); moreBody.className = 'tlmorebody'; moreBody.append(speedL, loopL, parL, narrationBtn); // no Exit here: the top-right × is the single close control more.append(moreBody);
+  const moreBody = el('div'); moreBody.className = 'tlmorebody';
+  const followLabel = el('label','tloption'); const follow = el('input'); follow.type = 'checkbox'; follow.checked = followCamera;
+  followLabel.append(follow, 'Camera follows narration'); follow.onchange = () => { followCamera = follow.checked; W.cancelFlight?.(); if (followCamera) { if (currentCue(voiceCue) && !voiceAudio.paused && !voiceAudio.ended) {voiceCue.framed=false; syncCue();} else W.flyTo('tl_overview'); } };
+  moreBody.append(speedL, loopL, parL, narrationBtn, followLabel); more.append(moreBody);
   // ---------- Netflix-layout overlay (owner reference 20 Dec 2026) ----------
   bar.classList.add('tlnf');
-  const nfTop = el('div', 'tlnf-top');
-  const nfLeft = el('div', 'tlnf-left');
   const volumeWrap = el('label', 'tlnf-volume');
   const volumeIcon = el('span'); const speakerIcon = muted => svgIcon('<path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>' + (muted ? '<path d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : '<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>')); volumeIcon.innerHTML = speakerIcon(false); volumeIcon.setAttribute('aria-hidden', 'true');
   const volume = el('input'); volume.type = 'range'; volume.min = '0'; volume.max = '1'; volume.step = '0.01'; volume.value = '1';
   volume.setAttribute('aria-label', 'Volume');
   volume.addEventListener('input', () => { voiceAudio.volume = Number(volume.value); voiceAudio.muted = Number(volume.value) === 0; volumeIcon.innerHTML = speakerIcon(voiceAudio.muted); });
   volumeWrap.append(volumeIcon, volume);
-  nfLeft.append(volumeWrap);
   nfTitle = el('div', 'tlnf-title', 'Wales in 3D'); nfTitle.id = 'tlnftitle';
   const closeBtn = el('button', 'tlnf-close', '×'); closeBtn.type = 'button';
   closeBtn.title = 'Close tour'; closeBtn.setAttribute('aria-label', 'Close tour');
   closeBtn.addEventListener('click', () => setMode(false));
-  nfTop.append(nfLeft, nfTitle, closeBtn);
   const nfCentre = el('div', 'tlnf-centre');
   nfCentre.append(skipBack, play, skipForward);
   const nfBottom = el('div', 'tlnf-bottom');
@@ -510,29 +556,57 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   nfScrub.append(track, nfTime);
   const nfActions = el('div', 'tlnf-actions');
   const mkAction = (icon, label) => { const b = el('button', 'tlnf-action'); b.type = 'button'; const i = el('span', 'tlnf-action-icon'); i.innerHTML = icon; b.append(i, el('span', null, label)); return b; };
-  const stopsBtn = mkAction(svgIcon('<rect x="4" y="4" width="7" height="7" fill="currentColor"/><rect x="13" y="4" width="7" height="7" fill="currentColor"/><rect x="4" y="13" width="7" height="7" fill="currentColor"/><rect x="13" y="13" width="7" height="7" fill="currentColor"/>'), 'Stops');
+  const stopsBtn = mkAction(svgIcon('<rect x="4" y="4" width="7" height="7" fill="currentColor"/><rect x="13" y="4" width="7" height="7" fill="currentColor"/><rect x="4" y="13" width="7" height="7" fill="currentColor"/><rect x="13" y="13" width="7" height="7" fill="currentColor"/>'), 'Events');
   const audioBtn = mkAction(svgIcon('<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12h4M13 12h4M7 15.5h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'), 'Audio & Subtitles');
   const shareBtn = mkAction(svgIcon('<path d="M12 16V4m0 0L7 9m5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 13v7h14v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'), 'Share');
-  nextStopBtn = mkAction(svgIcon('<path d="M6 5v14l9-7z" fill="currentColor"/><rect x="16" y="5" width="3" height="14" fill="currentColor"/>'), 'Next Stop');
+  nextStopBtn = mkAction(svgIcon('<path d="M6 5v14l9-7z" fill="currentColor"/><rect x="16" y="5" width="3" height="14" fill="currentColor"/>'), 'Next Event');
   nfActions.append(stopsBtn, audioBtn, shareBtn, nextStopBtn);
   const fsBtn = el('button','tlnf-icon','⛶'); fsBtn.type='button'; fsBtn.title='Fullscreen'; fsBtn.setAttribute('aria-label','Fullscreen');
   fsBtn.addEventListener('click',()=>{ const r=document.getElementById('w3d'); if(document.fullscreenElement) document.exitFullscreen(); else if(r.requestFullscreen) r.requestFullscreen(); });
-  nfLeft.prepend(fsBtn);
+  audioBtn.setAttribute('aria-label', 'Audio & Subtitles'); audioBtn.lastChild.textContent = 'Audio';
+  nextStopBtn.setAttribute('aria-label', 'Next Event'); nextStopBtn.lastChild.textContent = 'Next';
   const gear=document.getElementById('w3dsettingsbtn'); if(gear){ gear.classList.add('tlnf-gear'); nfActions.append(gear); }
   const modeWrap=el('label','w3d-mode-toggle'); modeWrap.innerHTML='<span>Playback</span><input type="checkbox" id="w3dmode" aria-label="Interactive mode"><span class="w3d-mode-track"><span class="w3d-mode-thumb"></span></span><span>Interactive</span>';
-  document.getElementById('w3d').append(modeWrap);
   modeWrap.querySelector('input').addEventListener('change',e=>{ document.body.classList.toggle('w3d-interactive',e.target.checked); bar.classList.toggle('tl-interactive',e.target.checked); });
-  nfBottom.append(nfScrub, nfActions);
-  stopsPanel = el('div', 'tlnf-stops'); stopsPanel.hidden = true;
-  stopsPanel.setAttribute('role', 'dialog'); stopsPanel.setAttribute('aria-label', 'Tour stops');
-  stopsPanel.append(el('h2', null, 'Stops'));
-  EV.forEach((e, i) => {
-    const b = el('button', 'tlnf-stop', (e.id === 'now' ? 'Today' : String(Math.floor(e.t))) + ' · ' + e.title.replace(/^(?:By\s+)?\d{4}(?:[–-]\d{2,4})?\s*·\s*/, ''));
-    b.type = 'button';
-    b.addEventListener('click', () => { stopsPanel.hidden = true; seekEvent(i); });
-    stopsPanel.append(b);
+  const cc = el('button','tl-cc'); cc.type = 'button'; cc.id = 'tlcc';
+  cc.setAttribute('aria-label', 'Subtitles'); cc.setAttribute('aria-controls', 'tlsubtitle');
+  const ccMark = el('span', null, 'CC'); ccMark.setAttribute('aria-hidden', 'true'); cc.append(ccMark);
+  let subtitlesEnabled = true;
+  try { subtitlesEnabled = localStorage.getItem('w3d-subtitles') !== 'off'; } catch { /* optional storage */ }
+  function syncSubtitle() {
+    cc.setAttribute('aria-pressed', String(subtitlesEnabled));
+    cc.title = subtitlesEnabled ? 'Turn subtitles off' : 'Turn subtitles on';
+    banner.hidden = !subtitlesEnabled || !on || currentEvent < 0;
+  }
+  cc.addEventListener('click', () => {
+    subtitlesEnabled = !subtitlesEnabled;
+    try { localStorage.setItem('w3d-subtitles', subtitlesEnabled ? 'on' : 'off'); } catch { /* in-memory setting still works */ }
+    syncSubtitle();
   });
-  const toggleStops = () => { stopsPanel.hidden = !stopsPanel.hidden; };
+  modeWrap.classList.add('w3d-floating-mode'); modeWrap.hidden = true; root.append(modeWrap);
+  const dock = el('div','tl-floating-dock'); dock.setAttribute('role','group'); dock.setAttribute('aria-label','Tour player controls');
+  const transportRow = el('div','tl-floating-transport');
+  const transportAux = el('div','tl-floating-aux'); transportAux.append(cc, closeBtn);
+  transportRow.append(fsBtn, nfCentre, transportAux);
+  dock.append(nfTitle, nfScrub, transportRow, nfActions); nfBottom.classList.add('tl-floating-bottom'); nfBottom.append(dock);
+  new ResizeObserver(() => bar.style.setProperty('--tour-dock-height', `${nfBottom.offsetHeight}px`)).observe(nfBottom);
+  stopsPanel = el('div', 'tlnf-stops'); stopsPanel.hidden = true;
+  stopsPanel.setAttribute('role', 'dialog'); stopsPanel.setAttribute('aria-label', 'Tour events');
+  stopsPanel.append(el('h2', null, 'Events'));
+  const sourceButton = el('button','tlnf-stop','Sources for this event'); sourceButton.type='button';
+  sourceButton.onclick = () => { if (currentEvent >= 0) { stopsPanel.hidden=true; setPlaying(false); showSources(EV[currentEvent]); } };
+  stopsPanel.append(sourceButton);
+  const indexButton = i => { const e=EV[i], b=el('button','tlnf-stop',displayDate(e)+' · '+displayTitle(e)); b.type='button'; b.dataset.eventIndex=String(i); b.onclick=()=>{ stopsPanel.hidden=true; seekEvent(i); stopsBtn.focus(); }; return b; };
+  const tracks = el('details','tlstorytracks'); tracks.append(el('summary',null,'Story tracks'));
+  const lanes = {manorial:'Manorial title',cydwinLeasehold:'Cydwin leasehold',occupationAndTenancy:'Family occupation and tenancy',documentedFreeholdAndRegistry:'Freehold and title records',separateProceedings:'Possession and court proceedings',separateCommonAndGreen:'Common and village green',corporateChanges:'Corporate changes'};
+  for (const [key,name] of Object.entries(lanes)) {
+    const list=el('details'); list.append(el('summary',null,name));
+    for (const id of (SCRIPT?.chains?.[key] || [])) { const i=EV.findIndex(e=>e.id===id); if(i>=0) list.append(indexButton(i)); }
+    tracks.append(list);
+  }
+  if (SCRIPT?.chains) stopsPanel.append(tracks);
+  EV.forEach((_,i)=>stopsPanel.append(indexButton(i)));
+  const toggleStops = () => { audioPanel.hidden = true; stopsPanel.hidden = !stopsPanel.hidden; if(stopsPanel.hidden) stopsBtn.focus(); else sourceButton.focus(); };
   stopsBtn.addEventListener('click', toggleStops);
   const audioPanel = el('div', 'tlnf-stops'); audioPanel.hidden = true;
   audioPanel.setAttribute('role', 'dialog'); audioPanel.setAttribute('aria-label', 'Audio and subtitles');
@@ -544,14 +618,17 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       tourLang = code; localStorage.setItem('w3d-lang', code);
       Object.values(langBtns).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.lang === code)));
       audioPanel.hidden = true;
+      audioBtn.focus();
       if (currentEvent >= 0) updateBanner(currentEvent);
       audioUnlocked = true; narrationOn = true;
-      speakHeadline(currentHeadlineId(), true);
+      if (playing) speakHeadline(currentHeadlineId(), true);
+      else { resetVoice(); hearNowBtn.textContent = 'Hear'; narrationStatus.textContent = code === 'en' ? 'English captions' : 'Tap Hear or press Play'; }
     });
     langBtns[code] = b; audioPanel.append(b);
   });
   Object.values(langBtns).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.lang === tourLang)));
-  const openAudioSettings = () => { audioPanel.hidden = !audioPanel.hidden; stopsPanel.hidden = true; };
+  const openAudioSettings = () => { audioPanel.hidden = !audioPanel.hidden; stopsPanel.hidden = true; if (!audioPanel.hidden) langBtns[tourLang].focus(); };
+  audioPanel.append(el('p', null, 'Use CC to show or hide event subtitles. Choose Cymraeg or Español for available recorded audio.'), volumeWrap, hearNowBtn, narrationStatus, followLabel, speedL, loopL, narrationBtn);
   audioBtn.addEventListener('click', openAudioSettings);
   shareBtn.addEventListener('click', async () => {
     const shareData = { title: document.title, text: nfTitle.textContent, url: location.href };
@@ -561,19 +638,18 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     } catch (err) { /* visitor cancelled the share sheet */ }
   });
   nextStopBtn.addEventListener('click', () => seekEvent(Math.min(EV.length - 1, currentEvent + 1)));
-  bar.append(nfTop, nfCentre, nfBottom, stopsPanel, audioPanel, chronology); root.append(bar);
+  bar.append(nfBottom, stopsPanel, audioPanel, chronology); root.append(bar);
   const tlSettingsHost = document.getElementById('w3dtlsettings');
-  if (tlSettingsHost) { more.open = true; tlSettingsHost.append(hearNowBtn, more); } else { bar.append(hearNowBtn, more); }
+  if (tlSettingsHost) { more.open = true; tlSettingsHost.append(more); } else { bar.append(more); }
   const legend = el('details'); legend.id = 'tllegend'; const legendTitle = el('summary', null, 'Land & standards');
   const legendBody = el('div'); legendBody.className = 'tllegendbody'; legend.append(legendTitle, legendBody); moreBody.append(legend);
-  legend.open = false; more.open = false;
+  legend.open = false; more.open = !!tlSettingsHost;
   const creditDetails = $('#w3dcred'); if (creditDetails) creditDetails.open = false;
-  const modal = el('div'); modal.id = 'tlmodal'; modal.hidden = true; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-live', 'polite'); root.append(modal);
-  const banner = el('button', 'tlbanner'); banner.id = 'tlbanner'; banner.type = 'button'; banner.hidden = true;
-  banner.setAttribute('aria-haspopup', 'dialog'); banner.setAttribute('aria-controls', 'tlmodal'); banner.setAttribute('aria-live', 'polite');
-  banner.title = 'Open the current historical event record'; root.append(banner);
-  banner.addEventListener('click', () => { if (currentEvent >= 0) { if (playing) setPlaying(false); showModal(currentEvent, true); } });
-
+  const banner = el('div', 'tl-subtitle'); banner.id = 'tlsubtitle'; banner.hidden = true;
+  banner.setAttribute('aria-live', 'polite'); banner.setAttribute('aria-atomic', 'true');
+  const subtitleDate = el('span','tl-subtitle-date');
+  const subtitleSummary = el('span','tl-subtitle-summary');
+  banner.append(subtitleDate, document.createTextNode(' · '), subtitleSummary); nfBottom.prepend(banner);
 
   function updateLegend() {
     legendBody.replaceChildren();
@@ -602,126 +678,94 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     }
     legendBody.append(el('small', null, 'Colours show parties or interests identified in dated sources; they are not blanket findings of freehold title. Green figures represent Williams occupation, separately from title. Red/blue/white figures show other recorded parties or interests. Court orders, tenancy offers and village-green registration do not themselves convey freehold. All figures and flags are symbolic.'));
   }
-  // ---------- modal ----------
-  let modalIdx = -1, dwell = 0, dwellTotal = 1, bar2 = null;
+  // Explicit source notes are available under Events, separate from playback.
+  let dwell = 0;
+  const sourceDialog=el('dialog','tlrevival-sources'); sourceDialog.setAttribute('aria-label','Source notes and archive records'); root.append(sourceDialog);
+  function showSources(e) {
+    sourceDialog.replaceChildren();
+    const close=el('button',null,'Close'); close.type='button'; close.onclick=()=>sourceDialog.close();
+    sourceDialog.append(close,el('h2',null,'Source notes and archive records'),el('h3',null,displayDate(e)+' · '+displayTitle(e)));
+    if (episode(e).lane) sourceDialog.append(el('p',null,episode(e).lane));
+    sourceDialog.append(el('p',null,e.text || e.narration || ''));
+    if ((cyOf(e) || esOf(e)) && episode(e).speech && episode(e).audio !== 'not-recorded') {
+      const transcript = el('details'); transcript.lang = tourLang;
+      transcript.append(el('summary', null, tourLang === 'cy' ? 'Trawsgrifiad sain' : 'Transcripción del audio'), el('p', null, narrationText(e)));
+      sourceDialog.append(transcript);
+    }
+    if (episode(e).cameraBasis) sourceDialog.append(el('p',null,'Map locator: '+episode(e).cameraBasis+' It is not a legal boundary.'));
+    const changed=Object.entries(e.set || {});
+    if(changed.length) sourceDialog.append(el('p',null,'Mapped parties and interests: '+changed.map(([id,[holder,status]])=>TL.parcels[id]+': '+TL.holders[holder].short+(status==='dashed'?' (reconstructed)':'')).join('; ')));
+    if(e.id==='e1841') {
+      const r=el('details'); r.append(el('summary',null,'Historic parcel register · '+histDrawn.length+' mapped outlines / '+histParcels.length+' references'));
+      r.append(el('p',null,'Landowner and occupier are separate apportionment fields; composite references are not divided into guessed outlines.'));
+      for (const parcel of histParcels) r.append(el('p',null,'Plan '+(parcel.label||parcel.id||'unread')+' · tithe plot '+(parcel.plot||'not joined')+' · Landowner: '+(parcel.owner||'not joined')+' · Occupier: '+(parcel.occ||'not joined')+' · '+(parcel.rings.length?'outline mapped':(parcel.status||'not placed'))));
+      sourceDialog.append(r);
+    }
+    const list=el('ul'); for (const source of [...(episode(e).checkedSources||[]),...(e.sources||[])]) {
+      const li=el('li'); if(source.u) { const a=el('a',null,source.t); a.href=source.u; a.target='_blank'; a.rel='noopener'; li.append(a); } else li.textContent=source.t; list.append(li);
+    }
+    if(list.children.length) sourceDialog.append(list);
+    sourceDialog.showModal();
+  }
   const READ_WPS = 3, READ_SETTLE = 3, POST_GAP = 3;
   function readTime(e) {
-    const words = ((e.title || '') + ' ' + (e.text || '')).trim().split(/\s+/).filter(Boolean).length;
+    const words = (displayTitle(e) + ' ' + summaryOf(e)).trim().split(/\s+/).filter(Boolean).length;
     return READ_SETTLE + words / READ_WPS;
   }
   function dwellFor(e) { return Math.max(readTime(e), (e.dwell || (6.5 + String(e.text || '').length / 110)) / Number(speed.value)); }
   let voicePending = false;
   function updateBanner(i) {
     const e = Number.isInteger(i) && i >= 0 ? EV[i] : null;
-    if (!e) { banner.hidden = true; return; }
-    const yearLabel = e.id === 'now' ? 'Today' : String(Math.floor(e.t));
-    const titleText = titleOf(e);
-    banner.classList.toggle('dashed', e.status === 'dashed');
-    const titleNode = el('span', 'tlbanner-title', titleText);
-    readProgress = el('progress', 'tlread-progress');
-    readProgress.max = 100; readProgress.value = 0;
-    titleNode.style.cssText = 'display:block;min-width:0;white-space:normal;overflow:hidden;text-overflow:ellipsis;line-height:1.25;max-height:3.8em';
-    readProgress.setAttribute('aria-label', 'Narration reading progress');
-    readProgress.style.cssText = 'display:block;width:100%;height:3px;margin-top:4px;accent-color:currentColor';
-    titleNode.append(readProgress);
-    banner.replaceChildren(
-      el('span', 'tlbanner-year', yearLabel),
-      titleNode,
-      el('span', 'tlbanner-open', 'View record ›')
-    );
-    banner.setAttribute('aria-label', 'Open ' + e.date + ': ' + e.title);
-    if (nfTitle) nfTitle.textContent = yearLabel + ' · ' + titleText;
-    banner.hidden = false;
-  }
-  function showModal(i, open = true) {
-    // Owner 20 Dec 2026: expanded scene shows year and description only —
-    // no controls, no metadata. Tap anywhere on it to close.
-    const e = EV[i]; modalIdx = i; modal.hidden = !open; modal.className = e.status === 'dashed' ? 'dashed' : ''; modal.replaceChildren();
-    const yearLabel = e.id === 'now' ? 'Today' : String(Math.floor(e.t));
-    modal.append(el('h3', 'tlmodal-year', yearLabel), el('p', 'tlmodal-desc', textOf(e)));
-    modal.onclick = closeModal;
-    bar2 = null;
-  }
-  function closeModal() { modal.hidden = true; modalIdx = -1; }
-
-  function fullNarration(value) {
-    // Speak the complete catalogued event description, not a short extract.
-    return String(value || '').replace(/\s+/g, ' ').trim().slice(0, 1400);
+    if (e) {
+      const date = displayDate(e);
+      const localizedTitle = cyOf(e)?.title_cy || esOf(e)?.title_es;
+      const subtitle = chooseSubtitle(e, episode(e), tourLang, localizedTitle);
+      subtitleDate.textContent = date;
+      subtitleSummary.textContent = subtitle.text;
+      subtitleSummary.lang = subtitle.lang;
+      if (nfTitle) nfTitle.textContent = date + ' · ' + displayTitle(e);
+    }
+    syncSubtitle();
   }
 
-  // Play the CORS-enabled voice Worker audio directly from the user's tap.
-  // Calling HTMLMediaElement.play() before awaiting anything preserves mobile user activation.
-
-  let lastNarrationText = '';
-  function fallbackSpeak(text) {
-    if (!text || !('speechSynthesis' in window)) return false;
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      voiceAudio.pause(); u.lang = tourLang === 'cy' ? 'cy-GB' : tourLang === 'es' ? 'es-ES' : 'en-GB'; u.rate = 0.96;
-      const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(u.lang.slice(0,2)));
-      if (v) u.voice = v;
-      u.onend = () => { voicePending = false; hearNowBtn.textContent = 'Hear'; };
-      voicePending = true;
-      narrationStatus.textContent = 'Playing · masked horseman guide';
-      hearNowBtn.textContent = 'Playing';
-      speechSynthesis.speak(u);
-      return true;
-    } catch (err) { console.warn('Narration fallback unavailable:', err); return false; }
-  }
   function speakHeadline(eventId, force = false) {
     if ((!narrationOn && !force) || !eventId) return;
-    const requestSequence = ++voiceSequence;
+    const event = EV.find(item => item.id === eventId), row = episode(event);
+    resetVoice();
+    const lang = tourLang, clip=RECORDINGS?.[eventId]?.[lang];
+    if (!clip && row.audio === 'not-recorded') { narrationStatus.textContent = 'Written record · no recording for this event'; hearNowBtn.textContent = 'Hear'; return; }
+    if (!event || (!clip && SCRIPT && !row.speech)) { if (followCamera && event) W.flyTo('tl_overview'); narrationStatus.textContent = SCRIPT ? 'Source notes for this event' : 'Narration data unavailable'; hearNowBtn.textContent='Hear'; return; }
+    const requestSequence = voiceSequence;
     enableVoiceMeter();
-    const event = EV.find(item => item.id === eventId);
-    const year = event ? (event.id === 'now' ? 'Today' : String(Math.floor(event.t))) : '';
-    const title = event ? titleOf(event).replace(/^(?:By\s+)?\d{4}(?:[–-]\d{2,4})?\s*·\s*/, '').replace(/^Today\s*·\s*/, '') : '';
-    const summary = event ? fullNarration(textOf(event)) : '';
-    lastNarrationText = [year, title, summary].filter(Boolean).join('. ');
-    const params = new URLSearchParams({ id: eventId, year, title, summary, v: '4' });
-    const url = VOICE_ENDPOINT + '?' + params.toString();
-    narrationStatus.textContent = 'Loading narration…'; hearNowBtn.textContent = 'Loading';
-    voicePending = true;
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
-    voiceAudio.pause(); if (window.__w3dDuckMusic) window.__w3dDuckMusic(true);
-    if (tourLang === 'cy' || tourLang === 'es') {
-      // Welsh narration ships as base64 text in the repo (audio/cy-b64/); decode to a blob for playback.
-      fetch(new URL('audio/' + tourLang + '-b64/' + eventId + '.b64?v=0.26.0', import.meta.url).href)
-        .then(r => { if (!r.ok) throw new Error('cy audio ' + r.status); return r.text(); })
-        .then(b64 => {
-          if (requestSequence !== voiceSequence) return;
-          const bin = atob(b64.replace(/\s+/g, ''));
-          const bytes = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-          voiceAudio.src = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
-          return voiceAudio.play();
-        })
-        .then(() => { if (requestSequence === voiceSequence) { narrationStatus.textContent = tourLang === 'es' ? 'Reproduciendo · Español' : 'Yn chwarae · Cymraeg'; hearNowBtn.textContent = 'Playing'; } })
-        .catch(err => { if (requestSequence === voiceSequence) { voicePending = false; narrationStatus.textContent = 'Audio failed to load · tap Hear headline to retry'; hearNowBtn.textContent = 'Retry'; console.warn('Welsh narration:', err); } });
+    if (lang === 'en' && !clip) {
+      narrationStatus.textContent = 'English captions · recorded audio in Cymraeg and Español';
+      hearNowBtn.textContent = 'Hear';
       return;
     }
-    voiceAudio.removeAttribute('src');
-    voiceAudio.src = url;
-    voiceAudio.load();
-    const attempt = voiceAudio.play();
-    if (attempt && typeof attempt.then === 'function') {
-      attempt.then(() => {
-        if (requestSequence !== voiceSequence) return;
-        narrationStatus.textContent = 'Playing · masked horseman guide'; hearNowBtn.textContent = 'Playing';
-      }).catch(err => {
-        if (requestSequence !== voiceSequence) return;
-        voicePending = false;
-        if (err && err.name !== 'NotAllowedError' && fallbackSpeak(lastNarrationText)) return;
-        narrationStatus.textContent = 'Autoplay was blocked by the browser · press Play once to start narration'; hearNowBtn.textContent = 'Retry';
-        console.warn('Timelapse AI audio playback:', err);
-      });
-    }
+    const cue = voiceCue = {id:eventId, seq:requestSequence, url:null, parcels:parcelIdsFor(event), framed:false, controller:new AbortController()};
+    narrationStatus.textContent = 'Loading narration…'; hearNowBtn.textContent = 'Loading';
+    voicePending = true;
+    const timer = setTimeout(() => cue.controller.abort(), 8000);
+    getTourRecording(clip?.url || new URL('audio/' + lang + '-b64/' + eventId + '.b64?v=0.26.0', import.meta.url).href,{signal:cue.controller.signal,sha256:clip?.hash})
+      .then(b64 => {
+        if (!currentCue(cue)) return;
+        const bin = atob(b64.replace(/\s+/g, ''));
+        const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+        cue.url = URL.createObjectURL(new Blob([bytes], {type:'audio/mpeg'}));
+        voiceAudio.src = cue.url;
+        return voiceAudio.play();
+      })
+      .catch(err => {
+        if (!currentCue(cue) || cue.failed) return;
+        cue.failed = true; voicePending = false; showCue(null);
+        narrationStatus.textContent = err?.name === 'NotAllowedError' ? 'Playback blocked · tap Hear to retry' : 'Audio unavailable · you can still read this event';
+        hearNowBtn.textContent = 'Retry';
+      }).finally(() => clearTimeout(timer));
+
   }
   function narrateHeadline(eventId) {
-    // Do not call the voice Worker just because the page was opened: a cache miss can invoke
-    // Workers AI. The visitor's first explicit Hear/Play gesture unlocks narration for the tour.
-    if (!audioUnlocked) {
-      narrationStatus.textContent = 'Reading title and full description · tap Hear to enable narration';
+    if (!playing || !audioUnlocked) {
+      narrationStatus.textContent = tourLang === 'en' ? 'English captions' : 'Tap Hear or press Play';
       hearNowBtn.textContent = 'Hear';
       return;
     }
@@ -734,60 +778,81 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   }
   hearNowBtn.addEventListener('click', () => {
     audioUnlocked = true; narrationOn = true;
+    if (currentCue(voiceCue) && !voiceCue.failed && !voiceAudio.ended && voiceAudio.currentTime > 0 && voiceAudio.paused && hearNowBtn.textContent === 'Resume narration') { resumeNarration(); return; }
     speakHeadline(currentHeadlineId(), true);
   });
   narrationBtn.addEventListener('click', () => {
     narrationOn = !narrationOn;
     narrationBtn.textContent = narrationOn ? 'Auto narration: On' : 'Auto narration: Off';
-    if (!narrationOn) { voiceSequence++; voicePending = false; voiceAudio.pause(); voiceAudio.removeAttribute('src'); voiceAudio.load(); narrationStatus.textContent = 'Auto narration off · use Hear to play a headline'; }
+    if (!narrationOn) { resetVoice(); hearNowBtn.textContent = 'Hear'; if (followCamera) W.flyTo('tl_overview'); narrationStatus.textContent = 'Auto narration off · use Hear to play a headline'; }
     else { narrationStatus.textContent = 'Auto narration on · tap Hear headline to test'; }
   });
 
   // ---------- control ----------
-  let on = false, playing = false, t = START, idx = 0, last = performance.now(), flashT = 0;
-  function setPlaying(p) {
- playing=p;
- if(!p){if(readStartedAt&&!readPausedAt)readPausedAt=performance.now();voiceAudio.pause();if(voiceAudio.currentTime>0&&!voiceAudio.ended)narrationStatus.textContent='Paused · resume to continue this narration';}
- else {
-  if(readPausedAt){readStartedAt+=performance.now()-readPausedAt;readPausedAt=0;}
-  if(voiceAudio.src&&!voiceAudio.ended&&voiceAudio.paused){
-   voicePending=true;
-   const resume=voiceAudio.play();if(resume&&typeof resume.catch==='function')resume.catch(err=>{voicePending=false;narrationStatus.textContent='Audio could not resume · use Hear to retry';console.warn('Timelapse audio resume:',err);});
+  let on = false, playing = false, finished = false, t = START, idx = 0, last = performance.now();
+  syncSubtitle();
+  function resumeNarration() {
+    const cue = voiceCue;
+    voicePending = true;
+    const resume = voiceAudio.play();
+    if (resume && typeof resume.catch === 'function') resume.catch(err => {
+      if (!currentCue(cue) || cue.failed || (err.name === 'AbortError' && voiceAudio.paused)) return;
+      voicePending = false; cue.failed = true; hearNowBtn.textContent = 'Retry';
+      narrationStatus.textContent = 'Audio could not resume · use Hear to retry';
+      console.warn('Timelapse audio resume:', err);
+    });
   }
- }
- play.innerHTML=playIcon(p);play.setAttribute('aria-pressed',String(p));
-}
+  function setPlaying(p) {
+    playing = p;
+    if (p && nfTime) { nfTime.setAttribute('aria-label', 'Time remaining'); nfTime.removeAttribute('aria-live'); }
+    if (!p) {
+      if (readStartedAt && !readPausedAt) readPausedAt = performance.now();
+      if (voicePending && !voiceCue?.url) resetVoice();
+      voiceAudio.pause(); voicePending = false;
+      if (currentCue(voiceCue) && !voiceCue.failed && !voiceAudio.ended) {
+        hearNowBtn.textContent = voiceAudio.currentTime > 0 ? 'Resume narration' : 'Hear';
+        narrationStatus.textContent = 'Paused · resume to continue this narration';
+      }
+    } else {
+      if (readPausedAt) { readStartedAt += performance.now() - readPausedAt; readPausedAt = 0; }
+      if (currentCue(voiceCue) && !voiceCue.failed && voiceAudio.src && !voiceAudio.ended && voiceAudio.paused) resumeNarration();
+    }
+    play.innerHTML = playIcon(p); play.setAttribute('aria-pressed', String(p));
+  }
   function applyInstant(k) { // state of the world after events 0..k, no animation
-    const wasPlan = planMode; cur = foldTo(k); curNote = noteFor(k); split = k >= splitIdx;
+    cur = foldTo(k); curNote = noteFor(k); split = k >= splitIdx;
     planMode = k >= histPlanIdx && k < splitIdx; historyInfo = k >= histIdx && k < splitIdx;
-    if (planMode && !wasPlan) W.flyTo('tl_history'); else if (!planMode && wasPlan) W.flyTo('tl_aerial');
     const dem = demIdx >= 0 && k >= demIdx, mod = modIdx >= 0 && k >= modIdx;
-    if (W.setHouseVisible) W.setHouseVisible(demIdx < 0 || k < demIdx);
-    houseState(dem, mod); setModern(mod, false); syncSoldiers(k, false); flash = null; flashOn = false; redraw(); updateLegend();
+    const landscapeOnly = EV[k]?.landscapeContext === true;
+    root.classList.toggle('tl-landscape-only', landscapeOnly);
+    if (W.setHouseVisible) W.setHouseVisible(!landscapeOnly && (demIdx < 0 || k < demIdx));
+    houseState(dem, mod); if (landscapeOnly) { house.visible = false; church.visible = false; } setModern(mod, false); syncSoldiers(k, false); showCue(null); redraw(); updateLegend();
   }
   function trigger(i) {
     const e = EV[i]; currentEvent = i;
-    if (W.setHouseVisible) W.setHouseVisible(demIdx < 0 || i < demIdx); cur = foldTo(i); curNote = noteFor(i); split = i >= splitIdx;
+    const wasLandscape = EV[i - 1]?.landscapeContext === true;
+    const landscapeOnly = e.landscapeContext === true;
+    root.classList.toggle('tl-landscape-only', landscapeOnly);
+    if (W.setHouseVisible) W.setHouseVisible(!landscapeOnly && (demIdx < 0 || i < demIdx));
+    if (landscapeOnly) { house.visible = false; church.visible = false; }
+    else if (wasLandscape) houseState(false, false);
+    cur = foldTo(i); curNote = noteFor(i); split = i >= splitIdx;
     planMode = i >= histPlanIdx && i < splitIdx; historyInfo = i >= histIdx && i < splitIdx; if (i === 0) { split = false; applyInstant(0); split = false; redraw(); updateLegend(); }
-    if (i === 0 || i === splitIdx) W.flyTo('tl_aerial');
-    if (i === histPlanIdx || i === histIdx) W.flyTo('tl_history');
-    if (e.demolish) { houseState(false, false); demoAt = performance.now(); startDust(); W.flyTo('tl_house'); }
-    else if (i === demIdx + 1 && demIdx >= 0) W.flyTo('tl_aerial');
+    resetVoice();
+    if (followCamera) W.flyTo('tl_overview');
+    if (e.demolish) { houseState(false, false); demoAt = performance.now(); startDust(); }
     if (e.modern) { house.visible = false; church.visible = false; rubble.visible = false; setModern(true, true); }
-    const ids = Object.keys(e.set || {}); flash = ids.length ? { ids, until: performance.now() + 2600 } : null; flashOn = !!flash; flashT = performance.now();
     syncSoldiers(i, true); redraw(); updateLegend();
-    if (!modal.hidden) closeModal();
     updateBanner(i);
-    readDuration = readTime(e); readStartedAt = performance.now(); readPausedAt = 0;
-    if (readProgress) readProgress.value = 0;
-    narrateHeadline(e.id); dwellTotal = dwell = dwellFor(e); updateYearTriplet();
+    readStartedAt = performance.now(); readPausedAt = 0;
+    narrateHeadline(e.id); dwell = dwellFor(e); updateYearTriplet();
   }
-  function seek(nt) { // scrub to a year, no modal; manual seeking pauses and clears the old event dwell
-    if (playing) setPlaying(false); voiceSequence++; voicePending = false; voiceAudio.pause(); voiceAudio.removeAttribute('src'); voiceAudio.load(); readStartedAt = readPausedAt = readDuration = 0; dwell = 0; dwellTotal = 1;
-    t = Math.max(START, Math.min(END, nt)); let k = -1; EV.forEach((e, i) => { if (e.t <= t) k = i; }); idx = k + 1; currentEvent = k; closeModal(); updateBanner(k); applyInstant(k); updateYearTriplet();
+  function seek(nt) { finished = false; // manual seeking pauses and clears the old event dwell
+    if (playing) setPlaying(false); resetVoice(); readStartedAt = readPausedAt = 0; dwell = 0;
+    t = Math.max(START, Math.min(END, nt)); let k = -1; EV.forEach((e, i) => { if (e.t <= t) k = i; }); idx = k + 1; currentEvent = k; updateBanner(k); applyInstant(k); if(followCamera) W.flyTo('tl_overview'); updateYearTriplet();
     if (k < splitIdx) { split = false; redraw(); updateLegend(); }
   }
-  function seekEvent(i) { if (i < 0 || i >= EV.length) return; if (!on) setMode(true); if (playing) setPlaying(false); dwell = 0; closeModal(); applyInstant(i - 1); if (i < splitIdx) { split = false; } t = EV[i].t; idx = i + 1; trigger(i); }
+  function seekEvent(i) { finished = false; if (i < 0 || i >= EV.length) return; if (!on) setMode(true); if (playing) setPlaying(false); dwell = 0; applyInstant(i - 1); if (i < splitIdx) { split = false; } t = EV[i].t; idx = i + 1; trigger(i); }
   function seekSeconds(delta) {
     if (currentEvent < 0) { if (delta > 0 && EV.length) seekEvent(0); return; }
     const hasAudio = voiceAudio.src && Number.isFinite(voiceAudio.duration) && voiceAudio.duration > 0;
@@ -806,20 +871,25 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   skipBack.addEventListener('click', ev => { ev.stopPropagation(); seekSeconds(-10); });
   skipForward.addEventListener('click', ev => { ev.stopPropagation(); seekSeconds(10); });
   function endOfRun() {
-    if (loop.checked) { t = START; idx = 0; closeModal(); applyInstant(-1); split = false; redraw(); updateLegend(); trigger(0); idx = 1; }
-    else { setPlaying(false); }
+    if (loop.checked) { t = START; idx = 0; applyInstant(-1); split = false; redraw(); updateLegend(); trigger(0); idx = 1; }
+    else { finished = true; setPlaying(false); narrationStatus.textContent = 'End of tour · press Play to start again'; if (nfTime) { nfTime.setAttribute('aria-label', 'End of tour'); nfTime.setAttribute('aria-live', 'polite'); } }
   }
   function setMode(m) {
-    on = m; root.classList.toggle('tl', m); bar.hidden = !m; stage.visible = m; soldierLayer.visible = !!m; guideLayer.visible = !!m; legend.hidden = !m; banner.hidden = !m || currentEvent < 0;
+    on = m; root.classList.toggle('tl', m); bar.hidden = !m; modeWrap.hidden = !m; stage.visible = m; soldierLayer.visible = !!m; guideLayer.visible = !!m; legend.hidden = !m; syncSubtitle();
     if (world.labels) world.labels.forEach(l => { l.visible = !m && W.state.labels; }); bar.querySelectorAll('#tltrack,#tlchronology,#tlback,#tlfwd,#tlmore').forEach(n => n.hidden = !m);
-    exit.textContent = m ? 'Exit' : '⏱ Timelapse'; exit.title = m ? 'Leave the timelapse and return to the normal world' : 'Open the 1535 → today land, lordship and occupation timelapse';
-    if (m) { ovl.custom = parOn.checked ? custom : () => {}; seek(t); } else { setPlaying(false); if (W.setHouseVisible) W.setHouseVisible(null); closeModal(); ovl.custom = null; world.gate = undefined; bmat().forEach(mm => { mm.opacity = 1; }); W.applyBld(); redraw(); }
+    exit.textContent = m ? 'Exit' : '⏱ Timelapse'; exit.title = m ? 'Leave the timelapse and return to the normal world' : 'Open the ' + firstYear + ' to today land, lordship and occupation timelapse';
+    if (m) { ovl.custom = parOn.checked ? custom : () => {}; seek(t); } else { setPlaying(false); resetVoice(); W.cancelFlight?.(); if (W.setHouseVisible) W.setHouseVisible(null); ovl.custom = null; world.gate = undefined; bmat().forEach(mm => { mm.opacity = 1; }); W.applyBld(); redraw(); }
   }
   play.addEventListener('click', () => {
  audioUnlocked=true;if(!on)setMode(true);if(playing){setPlaying(false);return;}
- const resumeCurrent=currentEvent>=0&&!!voiceAudio.src&&!voiceAudio.ended;
- if(t>=END-0.01&&idx>=EV.length){t=START;idx=0;dwell=0;closeModal();applyInstant(-1);split=false;redraw();updateLegend();}
+ if (finished) { seek(START); seekEvent(0); }
+ const resumeCurrent=currentEvent>=0&&!!voiceAudio.getAttribute('src')&&!voiceAudio.ended&&!voiceCue?.failed;
  if(resumeCurrent){dwell=Math.max(dwell,dwellFor(EV[currentEvent]));idx=Math.max(idx,currentEvent+1);}
+    else if(currentEvent>=0 && !resumeCurrent){
+      const e=EV[currentEvent]; dwell=dwellFor(e); idx=currentEvent+1;
+      readStartedAt=performance.now(); readPausedAt=0;
+      speakHeadline(e.id);
+    }
     else if(dwell<=0&&idx<EV.length){const nextIndex=idx;t=EV[nextIndex].t;trigger(nextIndex);idx=nextIndex+1;}
  else if(dwell>0&&currentEvent<0&&idx<EV.length){const nextIndex=idx;t=EV[nextIndex].t;trigger(nextIndex);idx=nextIndex+1;}
  setPlaying(true);last=performance.now();
@@ -830,26 +900,20 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   let dragging = false; track.addEventListener('pointerdown', ev => { dragging = true; track.setPointerCapture(ev.pointerId); seek(trackT(ev)); });
   track.addEventListener('pointermove', ev => { if (dragging) seek(trackT(ev)); }); track.addEventListener('pointerup', () => { dragging = false; });
   track.addEventListener('keydown', ev => { if (ev.key === 'ArrowRight') { seek(t + 1); ev.preventDefault(); } else if (ev.key === 'ArrowLeft') { seek(t - 1); ev.preventDefault(); } });
-  addEventListener('keydown', ev => { if (ev.code === 'Space' && !['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A'].includes(ev.target.tagName || '')) { ev.preventDefault(); play.click(); } else if (ev.key === 'Escape' && !modal.hidden) closeModal(); });
+  addEventListener('keydown', ev => { if (ev.code === 'Space' && on && !document.querySelector('dialog[open]') && !ev.target.closest?.('input, textarea, select, button, a, summary, [contenteditable], .tlnf-stops, #wales-reading')) { ev.preventDefault(); play.click(); } else if (ev.key === 'Escape' && !document.querySelector('dialog[open]')) { if (!stopsPanel.hidden) { stopsPanel.hidden = true; stopsBtn.focus(); } else if (!audioPanel.hidden) { audioPanel.hidden = true; audioBtn.focus(); } } });
 
   // ---------- the loop ----------
   function frameTl(now) {
     requestAnimationFrame(frameTl); const dt = Math.min(0.1, (now - last) / 1000); last = now; if (!on) return;
-    updateGuide(now);
     if (world.labels) world.labels.forEach(l => { l.visible = false; });
     if (playing) {
-      if (readStartedAt && readDuration > 0 && readProgress) {
-        readProgress.value = Math.min(95, Math.max(0, ((now - readStartedAt) / 1000 / readDuration) * 95));
-      }
       const narrationBusy = narrationOn && audioUnlocked && (voicePending || (!voiceAudio.paused && !voiceAudio.ended));
       if (narrationBusy) {
         // 5× controls the normal dwell, but cannot cut off an event's spoken description.
         dwell = Math.max(dwell, 0.05);
       } else if (dwell > 0) {
         dwell -= dt;
-        if (bar2 && !modal.hidden) bar2.style.transform = `scaleX(${Math.max(0, dwell / dwellTotal)})`;
         if (dwell <= 0) {
-          if (readProgress) readProgress.value = 100;
           dwell = 0;
           if (idx < EV.length) { t = EV[idx].t; trigger(idx++); }
           else endOfRun();
@@ -865,11 +929,10 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       let remain = Math.max(0, dwell);
       for (let i = Math.max(idx, currentEvent + 1); i < EV.length; i++) remain += dwellFor(EV[i]);
       const rs = Math.round(remain), rh = Math.floor(rs / 3600), rm = Math.floor((rs % 3600) / 60), rsec = rs % 60;
-      nfTime.textContent = rh > 0 ? rh + ':' + String(rm).padStart(2, '0') + ':' + String(rsec).padStart(2, '0') : rm + ':' + String(rsec).padStart(2, '0');
+      nfTime.textContent = finished ? 'Tour complete' : rh > 0 ? rh + ':' + String(rm).padStart(2, '0') + ':' + String(rsec).padStart(2, '0') : rm + ':' + String(rsec).padStart(2, '0');
     }
     fill.style.width = pct(t) + '%'; head.style.left = pct(t) + '%'; track.setAttribute('aria-valuenow', Math.floor(t));
     ticks.forEach((b, i) => b.classList.toggle('on', i === currentEvent));
-    if (flash) { if (now > flash.until) { flash = null; flashOn = false; redraw(); } else if (now - flashT > 380) { flashT = now; flashOn = !flashOn; redraw(); } }
     if (demoAt) { const p = Math.min(1, (now - demoAt) / 4200); setDemo(p); if (p >= 1) demoAt = 0; }
     if (dust.visible) { const q = (now - dustAt) / 6000; if (q >= 1) dust.visible = false; else { for (let i = 0; i < NP; i++) { dpos[i * 3] += dvel[i * 3] * dt; dpos[i * 3 + 1] += dvel[i * 3 + 1] * dt; dpos[i * 3 + 2] += dvel[i * 3 + 2] * dt; }
       dust.geometry.attributes.position.needsUpdate = true; dust.material.opacity = Math.min(0.55, q * 6) * (1 - q); dust.material.size = 7 + q * 14; } }
@@ -878,13 +941,12 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   }
   requestAnimationFrame(frameTl);
 
-  window.__tl = { seek, seekEvent, play: () => { if (!playing) play.click(); }, stop: () => { if (playing) play.click(); }, events: EV, get t() { return t; }, get on() { return on; }, get guideTalking() { return !voiceAudio.paused && !voiceAudio.ended; }, get guideLevel() { return guideLevel; }, get guideMouthOpen() { return 0; }, get guideHeadTurn() { return guideHeadTurn; }, get guideScale() { return guide.scale.x; }, get guideIdentity() { return guideLayer.userData.identity; }, get guideVisible() { return guideLayer.visible; }, get guideTextureReady() { return !!(guideTexture.image && guideTexture.image.complete); }, get guideTextureSize() { return guideTexture.image ? [guideTexture.image.naturalWidth, guideTexture.image.naturalHeight] : null; }, get guidePosition() { return guideLayer.position.toArray(); } };
+  window.__tl = { updateGuideForRender: now => { if (on) updateGuide(now); }, get start(){return START;}, get end(){return END;}, get currentEventId(){return EV[currentEvent]?.id || null;}, get narratedParcelIds(){return litParcels.slice();}, get cameraFollowsNarration(){return followCamera;}, seek, seekEvent, play: () => { if (!playing) play.click(); }, stop: () => { if (playing) play.click(); }, events: EV, get t() { return t; }, get on() { return on; }, get guideTalking() { return !voiceAudio.paused && !voiceAudio.ended; }, get guideLevel() { return guideLevel; }, get guideMouthOpen() { return 0; }, get guideHeadTurn() { return guideHeadTurn; }, get guideScale() { return guide.scale.x; }, get guideIdentity() { return guideLayer.userData.identity; }, get guideVisible() { return guideLayer.visible; }, get guideTextureReady() { return !!(guideTexture.image && guideTexture.image.complete); }, get guideTextureSize() { return guideTexture.image ? [guideTexture.image.naturalWidth, guideTexture.image.naturalHeight] : null; }, get guidePosition() { return guideLayer.position.toArray(); } };
   setMode(Q.get('tl') !== '0'); if (Q.get('tl') === '0') { year.hidden = true; }
   if (on) {
-    applyInstant(-1); split = false; redraw(); updateLegend(); idx = 0; currentEvent = 0; updateBanner(0); updateYearTriplet(); setPlaying(false);
-    // Request the opening narration on page load. Browsers that block audible autoplay
-    // will resume it from the first Play tap; no separate audio-enable step is required.
-    audioUnlocked = true; speakHeadline(EV[0].id);
+    const entry = EV.findIndex(e=>e.id===location.hash.slice(1));
+    seekEvent(entry < 0 ? 0 : entry); setPlaying(false);
+    addEventListener('hashchange', () => { const i=EV.findIndex(e=>e.id===location.hash.slice(1)); if (i>=0) seekEvent(i); });
   }
 })().catch(e => {
   console.warn('timelapse:', e);

@@ -1,0 +1,909 @@
+{
+  "schema": "wales-revival-tour/1",
+  "events": {
+    "e0650burials": {
+      "lane": "Early landscape and archaeology",
+      "title": "Burials begin by the church site",
+      "summary": "Radiocarbon dating places burials here by the mid-7th century.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "By the mid-7th century"
+    },
+    "e1100tewkesbury": {
+      "lane": "Manorial title",
+      "title": "Llandough is granted to Tewkesbury Abbey",
+      "summary": "Robert Fitzhamon grants Llandough village to Tewkesbury Abbey around 1100.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "c.1100"
+    },
+    "e1535": {
+      "lane": "Manorial title",
+      "title": "Llandough East under Tewkesbury Abbey",
+      "summary": "A church wealth survey names Tewkesbury Abbey as lord of Llandough East.",
+      "speech": "Cardiff Records cites the 1535 survey of church wealth. It places the manor of Llandough East under the Abbot of Tewkesbury, with free and villein tenants paying rent.",
+      "camera": "wide"
+    },
+    "e1543": {
+      "lane": "Manorial title",
+      "title": "The Crown grants Llandough manor",
+      "summary": "Henry VIII grants Llandough manor to Lord Clynton and Say and Robert Turwitt.",
+      "speech": "Cardiff Records describes Henry the Eighth granting the manor of Llandough to Lord Clynton and Say and Robert Turwitt.",
+      "camera": "wide"
+    },
+    "e1545": {
+      "lane": "Manorial title",
+      "title": "Sir George Herbert holds the manor",
+      "summary": "A rent roll places Llandough manor in Sir George Herbert's hands by 1545.",
+      "speech": "Cardiff Records cites a rent roll that puts the manor in Sir George Herbert's hands by 1545. Its account then follows the manor into the next generations of the Herbert family.",
+      "camera": "wide"
+    },
+    "e1547": {
+      "lane": "Leasehold",
+      "title": "Herbert leases Cydwin to Edmund Vaughan",
+      "summary": "An assignment recites George Herbert's thousand-year lease of Cydwin to Edmund Vaughan.",
+      "speech": "The National Library of Wales catalogues an assignment that recites a thousand-year lease dated 20 June 1547. George Herbert leased Edmund Vaughan a place called Cydwin in the manor of Llandough.",
+      "camera": "wide",
+      "audio": "not-recorded"
+    },
+    "e1600housefabric": {
+      "lane": "The house",
+      "title": "The farmhouse dates mainly to the 17th century",
+      "summary": "Most of the Great House Farm farmhouse dates to the 17th century.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "17th century (estimated)"
+    },
+    "e1667": {
+      "lane": "Family occupation",
+      "title": "The Williams family's account begins",
+      "summary": "Mary Williams traced her family's occupation of Tŷ Mawr back to 1667.",
+      "speech": "Mary Williams traced her family's home at Tŷ Mawr back to 1667. In her account, generation after generation of the family lived there.",
+      "camera": "wide"
+    },
+    "e1740cydwinassignment": {
+      "lane": "Leasehold",
+      "title": "Edmond Vaughan assigns the Cydwin lease",
+      "summary": "The National Library catalogue records Edmond Vaughan assigning the Cydwin lease to Thomas Mathews.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "13 Feb 1739/40"
+    },
+    "e1767": {
+      "lane": "Manorial title",
+      "title": "Llandough East passes into the Hurst and Jones families",
+      "summary": "By 1767, marriages into the Herbert family bring the manors to Hurst and Jones.",
+      "speech": "Cardiff Records places the manors of Llandough East and Cogan in the hands of William Hurst and Calvert Richard Jones by 1767, through marriages into the Herbert family.",
+      "camera": "wide"
+    },
+    "e1793": {
+      "lane": "Manorial title",
+      "title": "Bute buys Cogan",
+      "summary": "The Earl of Bute buys Cogan in 1793; Cardiff Records links Llandough’s manorial history to it.",
+      "speech": null,
+      "camera": "wide",
+      "checkedSources": [],
+      "audio": "not-recorded"
+    },
+    "e1824": {
+      "lane": "Estate survey",
+      "title": "David Stewart's plan names Cedfin or Ty Mawr Farm",
+      "summary": "David Stewart’s plan 19 names Cedfin or Tŷ Mawr Farm.",
+      "speech": "Plan 19 in David Stewart's estate survey labels the holding Cedfin or Ty Mawr Farm. We can follow the plan references across the wider landscape.",
+      "audio": "not-recorded",
+      "camera": "wide",
+      "checkedSources": [
+        {
+          "t": "EV-0211: Stewart plan 19 transcription and D 219 acreage distinction",
+          "u": "https://raw.githubusercontent.com/unclehowell/cedwyn-docs/18ef00274fa4722704749527adddb37d16202eaa/ghf_evidence/ev_0211/latest/source/1-record.rst"
+        }
+      ]
+    },
+    "e1841": {
+      "lane": "Family occupation",
+      "title": "The tithe record lists John Williams across 36 parcels",
+      "summary": "The tithe record names John Williams as occupier of 36 parcels, about 119 acres.",
+      "speech": "The tithe apportionment records John Williams as occupier of 36 parcels across Llandough and Leckwith. Its entries make up about 119 acres, two roods and 30 perches.",
+      "camera": "wide"
+    },
+    "e1864amy": {
+      "lane": "Family occupation",
+      "title": "Amy Williams dies at Llandough",
+      "summary": "Amy Williams, widow of John Williams of Great House Farm, dies at Llandough.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "23 Dec 1864"
+    },
+    "e1868slaters": {
+      "lane": "Family occupation",
+      "title": "Slater’s directory lists John Williams at Great House",
+      "summary": "Slater’s directory lists John Williams at Great House, Llandough.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "1868"
+    },
+    "e1877": {
+      "lane": "Freehold and parcel division",
+      "title": "A catalogue lists an 1877 estate agreement",
+      "summary": "A catalogue lists a Bute agreement with Daniel Thomas and Son; the instrument and terms remain unverified.",
+      "speech": "The catalogue lists an 1877 agreement between the Bute Estate and Daniel Thomas and Son. We have not located the instrument itself. The catalogue entries do not establish a sale, a quarry lease or the terms of either.",
+      "camera": "wide"
+    },
+    "e1889orchard": {
+      "lane": "Family occupation",
+      "title": "Apples are taken from the farm orchard",
+      "summary": "A court report records apples taken from John Williams’s orchard at Great House Farm.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "11 Aug 1889"
+    },
+    "e1891owen": {
+      "lane": "Family occupation",
+      "title": "Owen’s directory lists a Great House Farm overseer",
+      "summary": "Owen’s directory lists John Williams as an overseer at Great House Farm.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "1891"
+    },
+    "e1891geese": {
+      "lane": "Family occupation",
+      "title": "Three geese are reported stolen",
+      "summary": "A court report records the alleged theft of three geese from Great House Farm.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "11 Nov 1891"
+    },
+    "e1902coppice": {
+      "lane": "Estate and woodland",
+      "title": "Bute offers Cwm Cydfin coppice at auction",
+      "summary": "The Marquess of Bute offers Cwm Cydfin coppice woods at auction.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "29 Nov 1902"
+    },
+    "e1907": {
+      "lane": "Daily life",
+      "title": "The farm in the local newspapers",
+      "summary": "Newspapers record an air-rifle competition at the farm and a later poaching case.",
+      "speech": "The Evening Express advertised an air-rifle competition at Great House Farm in 1907. A report the following January tells of a poaching case on the farm.",
+      "camera": "wide"
+    },
+    "e1908johnwilliams": {
+      "lane": "Family occupation",
+      "title": "John Williams of Great House Farm dies",
+      "summary": "Great House Farm farmer John Williams dies on 17 July 1908.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "17 Jul 1908"
+    },
+    "e1908courtleet": {
+      "lane": "Manorial history and family",
+      "title": "The court leet remembers John Williams",
+      "summary": "Bute’s court leet records sympathy after the death of John Williams of Great House Farm.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "Reported 23 Oct 1908"
+    },
+    "e1916": {
+      "lane": "Tenancy",
+      "title": "The Bute estate grants a yearly farm tenancy",
+      "summary": "The 1987 judgment traces the family's yearly Bute estate tenancy back to 1916.",
+      "speech": "The 1987 Court of Appeal judgment traces the family's yearly agricultural tenancy back to the Bute estate in 1916. The catalogue identifies John Williams in the tenancy entry.",
+      "camera": "wide"
+    },
+    "e1922mountjoy": {
+      "lane": "Corporate history",
+      "title": "Newspapers report Mountjoy’s formation",
+      "summary": "Newspapers report the formation of Mountjoy Limited to manage Bute estate interests.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "May 1922"
+    },
+    "e1923": {
+      "lane": "Community",
+      "title": "Llandough signs the Welsh Women's Peace Petition",
+      "summary": "Llandough women sign the Welsh Women's Peace Petition during the 1923–24 campaign.",
+      "speech": "The Welsh Women's Peace Petition carries a sheet for Llandough. The national campaign put the signatures of women from the village on record in 1923 and 1924.",
+      "camera": "wide"
+    },
+    "e1926": {
+      "lane": "Corporate history",
+      "title": "The Bute estate is reorganised under Mountjoy",
+      "summary": "Glamorgan Archives describes the remaining Bute estate as reorganised under Mountjoy Limited in 1926.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "1926"
+    },
+    "e1928": {
+      "lane": "Family account and freehold",
+      "title": "The family recalls the last rent payment",
+      "summary": "The family recalls making its last rent payment in 1928.",
+      "speech": "The family's account dates the last rent payment to 1928. Mary Williams described an earlier arrangement as leaving the farmhouse and north woodland with the family.",
+      "camera": "wide"
+    },
+    "e1933": {
+      "lane": "Landscape",
+      "title": "Aerofilms surveys hospital construction",
+      "summary": "Aerofilms photographs Llandough Hospital under construction near the farm.",
+      "speech": "Aerofilms photographers recorded Llandough Hospital under construction from the air. The wider landscape lets us see the scale of that development beside the village.",
+      "camera": "wide"
+    },
+    "e1938": {
+      "lane": "Freehold and parcel division",
+      "title": "Records trace an eastern-fields conveyance to Western Ground Rents",
+      "summary": "A later contract recites a conveyance of the eastern-fields interest to Western Ground Rents.",
+      "speech": "A later contract recites a conveyance dated Christmas Day 1938. The catalogue describes it as passing the Bute and Mountjoy interest in the eastern fields to Western Ground Rents Limited.",
+      "camera": "wide"
+    },
+    "e1939": {
+      "lane": "Tenancy",
+      "title": "Western Ground Rents lets the eastern fields to John Williams",
+      "summary": "A tenancy plan records Western Ground Rents letting the eastern fields to John Williams.",
+      "speech": "The 1939 tenancy plan records Western Ground Rents letting the eastern fields to John Williams. Follow those fields east of the house.",
+      "camera": "parcel",
+      "parcelIds": [
+        "B"
+      ],
+      "cameraBasis": "EV-0023, the 1939 tenancy plan of the eastern fields."
+    },
+    "e1941farmreturn": {
+      "lane": "Family occupation",
+      "title": "The wartime farm return names the occupier",
+      "summary": "The wartime farm return names John Williams as occupier of Great House Farm.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "1941"
+    },
+    "e1942": {
+      "lane": "Wider land transfer",
+      "title": "A gift of woodland to Cardiff Corporation",
+      "summary": "The catalogue records a gift of Leckwith woodland to Cardiff Corporation in 1940–42.",
+      "speech": "The catalogue records a gift of about 110 acres of Leckwith woodland to Cardiff Corporation between 1940 and 1942.",
+      "camera": "wide"
+    },
+    "e1944farmsurvey": {
+      "lane": "Family occupation",
+      "title": "The wartime farm survey records a tenant",
+      "summary": "The completed wartime farm survey records J. Williams as a tenant.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "9 Mar 1944"
+    },
+    "e1949": {
+      "lane": "Tenancy",
+      "title": "Frederick Buckler takes on an unwritten yearly tenancy",
+      "summary": "The court records Frederick Buckler’s unwritten yearly tenancy from 2 February 1949.",
+      "speech": null,
+      "camera": "wide",
+      "audio": "not-recorded",
+      "spokenDate": "2 Feb 1949"
+    },
+    "e1953rent": {
+      "lane": "Tenancy",
+      "title": "Frederick Buckler makes his last rent payment",
+      "summary": "The Court of Appeal records Frederick Buckler’s last rent payment in 1953 under an arrears judgment.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "1953"
+    },
+    "e1955notice": {
+      "lane": "Tenancy",
+      "title": "Frederick Buckler’s tenancy ends",
+      "summary": "Frederick Buckler’s tenancy ends when the notice to quit expires.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "2 Feb 1955"
+    },
+    "e1955": {
+      "lane": "Possession",
+      "title": "The farm is taken back, while the farmhouse remains occupied",
+      "summary": "Possession is taken of the farm, except for the farmhouse and garden.",
+      "speech": "The court record dates execution of the possession order to 4 July 1955. The later appeal judgment describes possession being taken of the farm except for the farmhouse and garden.",
+      "camera": "wide"
+    },
+    "e1959": {
+      "lane": "Tenancy offer",
+      "title": "Mary Williams refuses Western Ground Rents' offer",
+      "summary": "Mary Williams refuses a tenancy offer for the farmhouse and garden.",
+      "speech": "The Court of Appeal recounts Western Ground Rents offering Mary Williams a tenancy of the farmhouse and garden. Mary refused the offer.",
+      "camera": "wide",
+      "spokenDate": "1958 to 1959"
+    },
+    "e1961": {
+      "lane": "Woodland records",
+      "title": "A three-party deed appears in the woodland title history",
+      "summary": "The woodland register cites a deed involving Western Ground Rents, South Western Brick and Tile, and Cardiff Corporation.",
+      "speech": "The woodland register recites a deed dated 29 March 1961. It names Western Ground Rents, South Western Brick and Tile, and Cardiff Corporation.",
+      "camera": "wide"
+    },
+    "e1962": {
+      "lane": "Possession",
+      "title": "Cardiff County Court orders possession of the farmhouse and garden",
+      "summary": "Cardiff County Court orders possession of the farmhouse and garden.",
+      "speech": null,
+      "camera": "wide",
+      "audio": "not-recorded",
+      "spokenDate": "11 Dec 1962"
+    },
+    "e1965": {
+      "lane": "Tenancy offer",
+      "title": "Western Ground Rents’ agents offer Mrs Buckler a tenancy",
+      "summary": "Western Ground Rents’ agents offer Mrs Buckler a tenancy in March 1965.",
+      "speech": null,
+      "camera": "wide",
+      "spokenDate": "Mar 1965",
+      "audio": "not-recorded"
+    },
+    "e1965school": {
+      "lane": "Freehold and parcel division",
+      "title": "Land is conveyed for the Llandough school site",
+      "summary": "Land for the Llandough school site is conveyed to Glamorgan County Council.",
+      "speech": "The conveyance dated 11 June 1965 names Glamorgan County Council as the receiving authority for the school site. A separate contract condition records the earlier conveyance dated 25 December 1938.",
+      "camera": "wide"
+    },
+    "e1965frederick": {
+      "lane": "Family occupation",
+      "title": "Frederick Buckler dies; Mary remains at the farm",
+      "summary": "Frederick Buckler dies between 1965 and 1967, and Mary stays in the farmhouse.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "1965–67"
+    },
+    "e1969": {
+      "lane": "Freehold and parcel division",
+      "title": "Western Ground Rents conveys the eastern fields to BP Pension Trust",
+      "summary": "Western Ground Rents conveys the eastern fields to BP Pension Trust.",
+      "speech": "The records place the eastern fields in the chain from Western Ground Rents to BP Pension Trust in 1969. In the same transaction, the Court of Appeal traces the benefit of the earlier possession order for the farmhouse.",
+      "camera": "wide"
+    },
+    "e1970": {
+      "lane": "Common and village green",
+      "title": "The green south of the house is registered as VG41",
+      "summary": "The green south of the farmhouse is registered as VG41.",
+      "speech": "The catalogue dates the village-green registration to 16 June 1970. It records the green south of the house under the number VG41.",
+      "camera": "wide"
+    },
+    "e1972cwm": {
+      "lane": "Landscape and conservation",
+      "title": "Cwm Cydfin is notified as an SSSI",
+      "summary": "Cwm Cydfin woodland is notified as a Site of Special Scientific Interest.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "1972"
+    },
+    "e1974openday": {
+      "lane": "Preservation campaign",
+      "title": "Mary Williams opens Tŷ Mawr to the public",
+      "summary": "Mary Williams opens Tŷ Mawr to the public to campaign against demolition.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "15 Apr 1974"
+    },
+    "e1974survey": {
+      "lane": "House and fabric",
+      "title": "H. J. Thomas draws the farmhouse from inside",
+      "summary": "H. J. Thomas records the farmhouse's cross passage, beams, hearth and vaulted cellar.",
+      "speech": "Thomas's survey notes show a cross passage, adze-cut beams and a hearth in the west gable. Beneath the north wing, he records a barrel-vaulted cellar.",
+      "camera": "parcel",
+      "parcelIds": [
+        "AM"
+      ],
+      "cameraBasis": "EV-0630 and EV-0631 describe or show the farmhouse, mapped here as a locator."
+    },
+    "e1974film": {
+      "lane": "Community campaign",
+      "title": "A petition and filming bring the campaign into public view",
+      "summary": "A local history records 1,700 petition signatures; the National Library lists two HTV items.",
+      "speech": "A local history records 1,700 signatures on the 1974 petition against demolition. The National Library of Wales lists two HTV Report Wales items filmed that year, in April and November.",
+      "camera": "wide"
+    },
+    "e1974plea": {
+      "lane": "Possession",
+      "title": "Mary Williams’s possession case is adjourned",
+      "summary": "A possession hearing is adjourned; Mary Williams later files an adverse-possession defence.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "3 Jul 1974"
+    },
+    "e1974leave": {
+      "lane": "Possession",
+      "title": "The county court allows enforcement of the 1962 order",
+      "summary": "The county court gives BP Pension Trust leave to enforce the 1962 possession order.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "19 Sep 1974"
+    },
+    "e1974": {
+      "lane": "Licence and occupation",
+      "title": "BP offers Mary Williams rent-free occupation",
+      "summary": "BP offers Mary Williams rent-free occupation; the Court of Appeal later treats the offer as a licence.",
+      "speech": "The Court of Appeal describes BP's letters of 31 October 1974 offering Mary Williams permission to stay rent-free. Mary did not accept the offer. In its later ruling, the court treated the letters as creating a licence.",
+      "camera": "wide"
+    },
+    "e1974stay": {
+      "lane": "Possession",
+      "title": "The county court stays the possession warrant",
+      "summary": "Cardiff County Court stays the possession warrant after BP offers Mary Williams permission to remain.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "4 Nov 1974"
+    },
+    "e1974withdrawal": {
+      "lane": "Possession",
+      "title": "BP withdraws the possession warrant",
+      "summary": "BP withdraws the possession warrant before Mary Williams responds to the letters.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "Before 25 Nov 1974"
+    },
+    "e1975": {
+      "lane": "Freehold and parcel division",
+      "title": "The BP chain moves from Pension Trust to BP Properties",
+      "summary": "A May conveyance passes the interest from BP Pension Trust to BP Properties.",
+      "speech": "The Court of Appeal refers to a May 1975 conveyance from BP Pension Trust to BP Properties. The title history traces BP Properties' later registration on that conveyance.",
+      "camera": "wide"
+    },
+    "e1979": {
+      "lane": "Family occupation",
+      "title": "Mary Williams and the farmhouse between dated records",
+      "summary": "No dated record is held for 1979–81; records on either side place Mary Williams in the farmhouse.",
+      "speech": null,
+      "camera": "wide"
+    },
+    "e1982": {
+      "lane": "Title registration",
+      "title": "The court dates BP Properties’ registration to November 1982",
+      "summary": "The Court of Appeal says BP Properties was first registered for the whole farm in November 1982.",
+      "speech": null,
+      "camera": "wide",
+      "audio": "not-recorded",
+      "spokenDate": "Nov 1982"
+    },
+    "e1983": {
+      "lane": "Title registration",
+      "title": "Farmhouse title papers are dated February 1983",
+      "summary": "The catalogue dates separate paperwork for title WA240304 to February 1983.",
+      "speech": null,
+      "camera": "wide",
+      "audio": "not-recorded",
+      "spokenDate": "Feb 1983"
+    },
+    "e1983fire": {
+      "lane": "Wider record history",
+      "title": "The South Wales Echo reports a Trust warehouse fire",
+      "summary": "The South Wales Echo reports a fire and loss of finds at the archaeological trust's warehouse.",
+      "speech": "The South Wales Echo of 18 March 1983 reported a fire at the Glamorgan-Gwent Archaeological Trust's warehouse and the loss of finds held there.",
+      "camera": "wide"
+    },
+    "e1983mary": {
+      "lane": "Family occupation",
+      "title": "Mary Williams dies in March 1983",
+      "summary": "The Court of Appeal records Mary Williams’s death in March 1983.",
+      "speech": null,
+      "camera": "wide",
+      "spokenDate": "Mar 1983",
+      "audio": "not-recorded"
+    },
+    "e1984": {
+      "lane": "Possession",
+      "title": "BP Properties brings possession proceedings",
+      "summary": "BP Properties seeks possession of Great House Farm.",
+      "speech": null,
+      "camera": "wide",
+      "audio": "not-recorded",
+      "spokenDate": "1984–86"
+    },
+    "e1985cwm": {
+      "lane": "Landscape and conservation",
+      "title": "Cwm Cydfin is notified again as an SSSI",
+      "summary": "Cwm Cydfin woodland is notified again as a Site of Special Scientific Interest.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "1985"
+    },
+    "e1986highcourt": {
+      "lane": "Possession",
+      "title": "The High Court rules for BP Properties",
+      "summary": "The High Court rules for BP Properties in its claim for possession.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "24 Jul 1986"
+    },
+    "e1987m": {
+      "lane": "Title registration and parcel division",
+      "title": "A title file lists an amalgamation application",
+      "summary": "The catalogue lists an amalgamation application for the land titles in February 1987.",
+      "speech": null,
+      "camera": "wide",
+      "audio": "not-recorded",
+      "spokenDate": "Feb 1987"
+    },
+    "e1987aerial": {
+      "lane": "Landscape",
+      "title": "Cambridge catalogues aerial photographs of the farm",
+      "summary": "Cambridge catalogues May 1987 aerial photographs of the farm.",
+      "speech": "The Cambridge University Collection of Aerial Photography lists vertical photographs of the farm dated 27 May 1987.",
+      "camera": "wide"
+    },
+    "e1987": {
+      "lane": "Possession",
+      "title": "The Court of Appeal rules on possession",
+      "summary": "The Court of Appeal rules on the family's right to remain in the farmhouse and garden.",
+      "speech": "On 31 July 1987, the Court of Appeal ruled on the family's right to remain in the farmhouse and garden. Its judgment recounts the tenancies, the possession orders and BP's rent-free offer to Mary Williams.",
+      "camera": "wide"
+    },
+    "e1988leave": {
+      "lane": "Possession",
+      "title": "The House of Lords refuses leave to appeal",
+      "summary": "The House of Lords refuses leave to appeal; execution is stayed for 28 days.",
+      "speech": null,
+      "camera": "wide",
+      "spokenDate": "3 Mar 1988",
+      "audio": "not-recorded"
+    },
+    "e1988attempt": {
+      "lane": "Possession",
+      "title": "The April eviction attempt ends with the bailiffs withdrawing",
+      "summary": "Bailiffs withdraw after the April eviction attempt.",
+      "speech": "A contemporary report describes the confrontation at the farmhouse. The European Commission's later decision dates the attempt to 29 April and records that the bailiffs withdrew.",
+      "camera": "wide",
+      "checkedSources": [
+        {
+          "t": "European Commission of Human Rights: application 14464/88, decision copy",
+          "u": "https://cedwyn.bucklerfamily.estate/wiki/wp-content/uploads/2026/09/wp-1790112811838.pdf"
+        }
+      ]
+    },
+    "e1988cadw": {
+      "lane": "House and fabric",
+      "title": "Two inspection photographs document Cadw’s assessment",
+      "summary": "Two photographs document Cadw’s assessment of the farmhouse for listing.",
+      "speech": null,
+      "camera": "parcel",
+      "parcelIds": [
+        "AM"
+      ],
+      "cameraBasis": "EV-0094 records the barn, shown here via the traced farmstead locator.",
+      "audio": "not-recorded"
+    },
+    "e1988s": {
+      "lane": "Wider corporate land transfer",
+      "title": "BP Pension Trust sells a wider Welsh land portfolio",
+      "summary": "BP Pension Trust reportedly sells a wider Welsh land portfolio to Intercontinental Land and Development.",
+      "speech": "Contemporary reporting describes BP Pension Trust selling a wider Welsh land portfolio to Intercontinental Land and Development.",
+      "camera": "wide"
+    },
+    "e1988l": {
+      "lane": "Wider public land transfer",
+      "title": "The Land Authority for Wales buys land in Llandough",
+      "summary": "Press reports describe Land Authority purchases in Llandough, not matched to the Great House titles.",
+      "speech": "Press reports describe the Land Authority for Wales acquiring plots in Llandough. Its board papers are catalogued at The National Archives. The plots in the reporting have not been matched to the Great House titles.",
+      "camera": "wide"
+    },
+    "e1988possession": {
+      "lane": "Possession",
+      "title": "The family loses possession of the farmhouse",
+      "summary": "Press reports place the family’s loss of possession of the farmhouse in late November.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "Late Nov 1988"
+    },
+    "e1988interim": {
+      "lane": "Preservation and possession",
+      "title": "An interim injunction protects the farmhouse",
+      "summary": "A judge temporarily protects the farmhouse from demolition while Cadw considers emergency listing.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "By 3 Dec 1988"
+    },
+    "e1988refused": {
+      "lane": "Preservation and possession",
+      "title": "The injunction bid and listing bid fail",
+      "summary": "A judge refuses further protection for the farmhouse, and Cadw decides against listing.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "5 Dec 1988"
+    },
+    "e1988": {
+      "lane": "Demolition",
+      "title": "Great House Farm is demolished",
+      "summary": "The farmhouse is demolished in the early hours of 6 December.",
+      "speech": null,
+      "camera": "wide",
+      "spokenDate": "6 Dec 1988",
+      "audio": "not-recorded"
+    },
+    "e1989resurvey": {
+      "lane": "House and fabric",
+      "title": "Cadw's resurvey follows the loss of the farmhouse",
+      "summary": "Cadw issues its listing resurvey after the farmhouse has been demolished.",
+      "speech": "Cadw's April 1989 listing resurvey is dated after the demolition of Great House Farm.",
+      "camera": "parcel",
+      "parcelIds": [
+        "AM"
+      ],
+      "cameraBasis": "EV-0272 concerns the former house site, shown here as a locator."
+    },
+    "e1989strasbourg": {
+      "lane": "Possession",
+      "title": "The European Commission of Human Rights declares the application inadmissible",
+      "summary": "The European Commission of Human Rights declares William Buckler's application inadmissible.",
+      "speech": "The European Commission of Human Rights issued its decision on 14 April 1989. It declared William Buckler's application inadmissible.",
+      "audio": "not-recorded",
+      "camera": "wide",
+      "checkedSources": [
+        {
+          "t": "European Commission of Human Rights: application 14464/88, decision copy",
+          "u": "https://cedwyn.bucklerfamily.estate/wiki/wp-content/uploads/2026/09/wp-1790112811838.pdf"
+        }
+      ]
+    },
+    "e1990": {
+      "lane": "Planning and parcel division",
+      "title": "The Borough Council grants outline permission for housing",
+      "summary": "The council grants outline housing permission with three archaeology conditions.",
+      "speech": "On 13 March 1990, the Vale of Glamorgan Borough Council granted outline permission for housing and a new access road on the Great House Farm site. The decision included three archaeology conditions.",
+      "camera": "wide",
+      "checkedSources": [
+        {
+          "t": "Outline planning file 89/01396/OUT: scan index",
+          "u": "https://cedwyn.bucklerfamily.estate/wayback/text/evidence/1990-03-13_vale-planning-file_89-01396-out-index.txt"
+        }
+      ]
+    },
+    "e1990trenches": {
+      "lane": "Archaeology",
+      "title": "Trial trenches find disturbed remains",
+      "summary": "A GGAT report records disturbed human remains in trial trenches near the churchyard wall.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "Aug 1990"
+    },
+    "e1992res": {
+      "lane": "Planning and redevelopment",
+      "title": "The council approves housing details",
+      "summary": "The council approves detailed plans for 20 homes at the former farm, under the 1990 outline permission.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "3 Sep 1992"
+    },
+    "e1993": {
+      "lane": "Development and parcel division",
+      "title": "Ideal Homes takes on the housing development",
+      "summary": "Ideal Homes Wales takes on the redevelopment by the time of the 1994 excavation.",
+      "speech": "The development records trace the move from BP Properties to Ideal Homes Wales. By the 1994 excavation, Ideal Homes Wales was the company behind the redevelopment of the site.",
+      "camera": "wide",
+      "checkedSources": [
+        {
+          "t": "Heneb: Great House Farm excavation E003875",
+          "u": "https://archwilio.org.uk/her/chi3/report/page.php?watprn=GGATE003875"
+        }
+      ],
+      "spokenDate": "1993 to 1994"
+    },
+    "e1993ggatwarns": {
+      "lane": "Archaeology and planning",
+      "title": "Archaeologists warn the council about site work",
+      "summary": "GGAT warns the council that work has begun while archaeological safeguards remain unresolved.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "13–15 Dec 1993"
+    },
+    "e1994exc": {
+      "lane": "Archaeology",
+      "title": "An excavation opens the early medieval cemetery",
+      "summary": "Archaeologists excavate an early medieval cemetery north of St Dochdwy's church.",
+      "speech": "Ahead of housing construction, Cotswold Archaeological Trust excavated part of the site north of St Dochdwy's church. The historic environment record describes the early medieval cemetery there.",
+      "camera": "wide",
+      "checkedSources": [
+        {
+          "t": "Heneb: Great House Farm excavation E003875",
+          "u": "https://archwilio.org.uk/her/chi3/report/page.php?watprn=GGATE003875"
+        }
+      ],
+      "spokenDate": "1994",
+      "audio": "not-recorded"
+    },
+    "e1994b": {
+      "lane": "Development and parcel division",
+      "title": "Church View Close is built on the former farm site",
+      "summary": "Church View Close is built on the former farm site.",
+      "speech": "The redevelopment records and press accounts trace new homes at Church View Close across the site of the former house and fields.",
+      "camera": "wide"
+    },
+    "e1994": {
+      "lane": "Freehold and woodland",
+      "title": "The north woodland title passes to Forest of Cardiff",
+      "summary": "Forest of Cardiff is registered as proprietor of the north woodland title.",
+      "speech": "The register records Forest of Cardiff as proprietor of the north woodland title from 25 November 1994, after a transfer dated 10 November.",
+      "camera": "wide"
+    },
+    "e1995": {
+      "lane": "Freehold and parcel division",
+      "title": "Individual homes at Church View Close are sold",
+      "summary": "Press reports trace sales of individual Church View Close homes through 1996.",
+      "speech": "The press records the first buyers at Church View Close by January 1995 and follows individual home sales through 1996.",
+      "camera": "wide"
+    },
+    "e1996p": {
+      "lane": "Corporate succession",
+      "title": "Persimmon acquires Ideal Homes",
+      "summary": "Persimmon acquires Ideal Homes.",
+      "speech": "Persimmon's corporate history dates its acquisition of Ideal Homes to 1996.",
+      "camera": "wide",
+      "checkedSources": [
+        {
+          "t": "Persimmon: company history",
+          "u": "https://www.persimmonhomes.com/corporate/about-us/our-history/"
+        }
+      ]
+    },
+    "e1996h": {
+      "lane": "Freehold and parcel division",
+      "title": "The press reports the last Church View Close house sold",
+      "summary": "The press reports the sale of the last Church View Close house.",
+      "speech": "The September 1996 coverage records a sale of the last house in the development.",
+      "camera": "wide",
+      "spokenDate": "By September 1996"
+    },
+    "e2005": {
+      "lane": "Freehold and woodland",
+      "title": "Part of the north woodland passes to Goldsworthy Homes",
+      "summary": "The catalogue records a transfer of part of the north woodland to Goldsworthy Homes.",
+      "speech": "Forest of Cardiff's accounts record a sale of land at Leckwith Road for twenty thousand pounds. The catalogue dates the woodland transfer to Goldsworthy Homes to 2005.",
+      "camera": "wide"
+    },
+    "e2005cemeteryreport": {
+      "lane": "Archaeology",
+      "title": "The cemetery excavation report appears",
+      "summary": "Medieval Archaeology publishes the report on the 1994 Llandough cemetery excavation.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "2005"
+    },
+    "e2016cemeterydiet": {
+      "lane": "Archaeology",
+      "title": "A study compares early medieval diets",
+      "summary": "A study uses Llandough cemetery evidence to compare early medieval diets.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "17 Nov 2016"
+    },
+    "e2025": {
+      "lane": "Archive and film",
+      "title": "A viewing copy of the eviction footage circulates",
+      "summary": "The catalogue records an online viewing copy of the eviction footage.",
+      "speech": "The catalogue records an online viewing copy of the eviction footage in July 2025. The National Library of Wales also lists eviction news material under a separate archive reference.",
+      "camera": "wide"
+    },
+    "e2026cadwdisclosure": {
+      "lane": "Archives and records",
+      "title": "Welsh Government publishes the Cadw response",
+      "summary": "The Welsh Government publishes its response about Cadw’s assessment of Great House Farm.",
+      "speech": null,
+      "audio": "not-recorded",
+      "camera": "wide",
+      "spokenDate": "16 Jun 2026"
+    },
+    "now": {
+      "lane": "Family account and evidence",
+      "title": "The family rebuilds the record of Cedwyn",
+      "summary": "Family accounts, maps and public records bring the story of Cedwyn together.",
+      "speech": "The Williams and Buckler family accounts, the plans and the public records are brought together here. Their story follows the people who lived at Tŷ Mawr and the changes that divided the land around it.",
+      "camera": "wide"
+    }
+  },
+  "chains": {
+    "manorial": [
+      "e1100tewkesbury",
+      "e1535",
+      "e1543",
+      "e1545",
+      "e1767",
+      "e1793",
+      "e1908courtleet"
+    ],
+    "cydwinLeasehold": [
+      "e1547",
+      "e1740cydwinassignment"
+    ],
+    "occupationAndTenancy": [
+      "e1667",
+      "e1841",
+      "e1864amy",
+      "e1868slaters",
+      "e1889orchard",
+      "e1891owen",
+      "e1891geese",
+      "e1908johnwilliams",
+      "e1916",
+      "e1939",
+      "e1941farmreturn",
+      "e1944farmsurvey",
+      "e1949",
+      "e1953rent",
+      "e1955notice",
+      "e1959",
+      "e1965",
+      "e1965frederick",
+      "e1974",
+      "e1983mary"
+    ],
+    "documentedFreeholdAndRegistry": [
+      "e1938",
+      "e1965school",
+      "e1969",
+      "e1975",
+      "e1982",
+      "e1983",
+      "e1987m",
+      "e1993",
+      "e1994",
+      "e1995",
+      "e1996h",
+      "e2005"
+    ],
+    "separateProceedings": [
+      "e1955",
+      "e1962",
+      "e1974plea",
+      "e1974leave",
+      "e1974stay",
+      "e1974withdrawal",
+      "e1984",
+      "e1986highcourt",
+      "e1987",
+      "e1988leave",
+      "e1988attempt",
+      "e1988possession",
+      "e1988interim",
+      "e1988refused",
+      "e1988",
+      "e1989strasbourg"
+    ],
+    "separateCommonAndGreen": [
+      "e1970"
+    ],
+    "corporateChanges": [
+      "e1922mountjoy",
+      "e1926",
+      "e1988s",
+      "e1996p"
+    ]
+  }
+}

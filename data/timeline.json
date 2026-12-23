@@ -1,6 +1,6 @@
 {
  "version": "0.6.0",
- "start": 1535,
+ "start": 650,
  "end": 2026.87,
  "note": "Each stop presents a dated record: what the record states or shows, and what is not held. Labels are used only from the date they were created. Illuminated areas are the land discussed in that stop.",
  "parcels": {
@@ -78,6 +78,40 @@
  },
  "events": [
   {
+    "id": "e0650burials",
+    "t": 650,
+    "date": "By the mid-7th century",
+    "title": "Burials begin by the church site",
+    "category": "Early landscape and archaeology",
+    "status": "solid",
+    "reason": null,
+    "text": "Holbrook and Thomas dated burial activity at the site beside the present church. Neither the present church building nor Tŷ Mawr is established at this date.",
+    "sources": [
+      {
+        "t": "Holbrook and Thomas, An Early-medieval Monastic Cemetery at Llandough, p. 1",
+        "u": "https://archaeologydataservice.ac.uk/archiveDS/archiveDownload?t=arch-769-1%2Fdissemination%2Fpdf%2Fvol49%2F49_001_092.pdf"
+      }
+    ],
+    "landscapeContext": true
+  },
+  {
+    "id": "e1100tewkesbury",
+    "t": 1100,
+    "date": "c.1100",
+    "title": "Llandough is granted to Tewkesbury Abbey",
+    "category": "Manorial title",
+    "status": "solid",
+    "reason": null,
+    "text": "Jeremy Knight describes a grant of the village by Robert fitz Hamon, Lord of Glamorgan 1093–1107. The date is approximate. This is not a grant of a separately identified farmhouse title or a mapped boundary.",
+    "sources": [
+      {
+        "t": "Knight, From Villa to Monastery: Llandough in Context, p. 103",
+        "u": "https://archaeologydataservice.ac.uk/archiveDS/archiveDownload?t=arch-769-1%2Fdissemination%2Fpdf%2Fvol49%2F49_093_107.pdf"
+      }
+    ],
+    "landscapeContext": true
+  },
+  {
    "id": "e1535",
    "t": 1535.01,
    "date": "1535",
@@ -85,17 +119,14 @@
    "category": "Manorial lordship",
    "status": "dashed",
    "reason": "historical lordship chain; original instruments not in the current file set",
-   "text": "Record shown: Cardiff Records, historical account of the Llandough manors. Original instrument not held. The account places the manor of Llandough East under Tewkesbury Abbey. The account is about manorial lordship. It does not state that the Abbey owned the farmhouse or fields shown on this map.",
+   "text": "Cardiff Records cites the 1535 Valor Ecclesiasticus for the manor of Llandough East under the Abbot of Tewkesbury. It records rents from free and villein tenants, not ownership of the later farmhouse or fields.",
    "sources": [
     {
-     "t": "Cardiff Records · historical account of the Llandough manors",
-     "u": "https://www.british-history.ac.uk/cardiff-records/vol2/pp444-508"
+     "t": "Cardiff Records, Llandough: Valor Ecclesiasticus (1535)",
+     "u": "https://www.british-history.ac.uk/cardiff-records/vol2/pp8-41#p258"
     }
    ],
-   "narration": "Record shown: Cardiff Records, historical account of the Llandough manors. Original instrument not held. The account places the manor of Llandough East under Tewkesbury Abbey. The account is about manorial lordship. It does not state that the Abbey owned the farmhouse or fields shown on this map.",
-   "highlight": [
-    "AM"
-   ]
+   "narration": "Cardiff Records cites the 1535 Valor Ecclesiasticus for the manor of Llandough East under the Abbot of Tewkesbury. It records rents from free and villein tenants, not ownership of the later farmhouse or fields."
   },
   {
    "id": "e1543",
@@ -105,17 +136,14 @@
    "category": "Manorial lordship",
    "status": "dashed",
    "reason": "secondary historical chronology; grant not inspected",
-   "text": "Record shown: Cardiff Records, historical account of the Llandough manors. The grant itself is not held. The account states that after the Dissolution the manor was granted by the Crown to Lord Clynton and Say and Robert Turwitt. The account does not state a transfer of the farmhouse shown on this map.",
+   "text": "Cardiff Records says Henry VIII granted Llandough manor to Lord Clynton and Say and Robert Turwitt in 1543. This is an account of the manor. The original grant was not inspected, and the text does not identify the later farmhouse.",
    "sources": [
     {
-     "t": "Cardiff Records · historical account of the Llandough manors",
-     "u": "https://www.british-history.ac.uk/cardiff-records/vol2/pp444-508"
+     "t": "Cardiff Records, Llandough: Crown grant (1543)",
+     "u": "https://www.british-history.ac.uk/cardiff-records/vol2/pp8-41#p259"
     }
    ],
-   "narration": "Record shown: Cardiff Records, historical account of the Llandough manors. The grant itself is not held. The account states that after the Dissolution the manor was granted by the Crown to Lord Clynton and Say and Robert Turwitt. The account does not state a transfer of the farmhouse shown on this map.",
-   "highlight": [
-    "AM"
-   ]
+   "narration": "Cardiff Records says Henry VIII granted Llandough manor to Lord Clynton and Say and Robert Turwitt in 1543. This is an account of the manor. The original grant was not inspected, and the text does not identify the later farmhouse."
   },
   {
    "id": "e1545",
@@ -125,17 +153,14 @@
    "category": "Manorial lordship",
    "status": "dashed",
    "reason": "historical chronology; original conveyance not inspected",
-   "text": "Record shown: Cardiff Records, historical account of the Llandough manors. Original conveyance not held. The account places Sir George Herbert in the lordship of Llandough East, and states the manor then passed through the Herbert family for several generations.",
+   "text": "Cardiff Records cites a 1545 rent roll for Sir George Herbert having acquired Llandough manor by that year. The date of the rent roll is not an exact acquisition date. Cardiff Records describes the later conveyance to his grandson as apparent, not certain.",
    "sources": [
     {
-     "t": "Cardiff Records · historical account of the Llandough manors",
-     "u": "https://www.british-history.ac.uk/cardiff-records/vol2/pp444-508"
+     "t": "Cardiff Records, Llandough: rent roll (1545)",
+     "u": "https://www.british-history.ac.uk/cardiff-records/vol2/pp8-41#p259"
     }
    ],
-   "narration": "Record shown: Cardiff Records, historical account of the Llandough manors. Original conveyance not held. The account places Sir George Herbert in the lordship of Llandough East, and states the manor then passed through the Herbert family for several generations.",
-   "highlight": [
-    "AM"
-   ]
+   "narration": "Cardiff Records cites a 1545 rent roll for Sir George Herbert having acquired Llandough manor by that year. The date of the rent roll is not an exact acquisition date. Cardiff Records describes the later conveyance to his grandson as apparent, not certain."
   },
   {
    "id": "e1547",
@@ -143,19 +168,32 @@
    "date": "1547",
    "title": "1547 · a separate Herbert–Vaughan lease is recorded",
    "category": "Third-party lease · identity unresolved",
-   "status": "dashed",
-   "reason": "place-name connection not established",
-   "text": "Record shown: Cardiff Records, historical account of the Llandough manors. The account describes a 1,000-year lease from Sir George Herbert to a Vaughan, relating to a place written as “Cydwin”. The account does not state that Cydwin is the farmhouse shown on this map. That connection is not established in the records held.",
+   "status": "catalogue-backed",
+   "reason": "Later assignment catalogue; link to the later farmhouse footprint unproved",
+   "text": "The National Library of Wales catalogue describes a 1739/40 assignment that recites a 1,000-year lease dated 20 June 1547 from George Herbert to Edmund Vaughan of a farm called Cydwin in the manor of Llandough. The original lease was not inspected. The catalogue does not identify Cydwin with the later farmhouse footprint or establish a succession of occupiers.",
    "sources": [
     {
-     "t": "Cardiff Records · historical account of the Llandough manors",
-     "u": "https://www.british-history.ac.uk/cardiff-records/vol2/pp444-508"
+     "t": "National Library of Wales, L 11: assignment reciting the 1547 Cydwin lease",
+     "u": "https://archives.library.wales/index.php/assignment-of-lease-for-1000-years-of-cydwin-in-manor-of-llandough"
     }
    ],
-   "narration": "Record shown: Cardiff Records, historical account of the Llandough manors. The account describes a 1,000-year lease from Sir George Herbert to a Vaughan, relating to a place written as “Cydwin”. The account does not state that Cydwin is the farmhouse shown on this map. That connection is not established in the records held.",
-   "highlight": [
-    "AM"
-   ]
+   "narration": "The National Library of Wales catalogue describes a 1739/40 assignment that recites a 1,000-year lease dated 20 June 1547 from George Herbert to Edmund Vaughan of a farm called Cydwin in the manor of Llandough. The original lease was not inspected. The catalogue does not identify Cydwin with the later farmhouse footprint or establish a succession of occupiers."
+  },
+  {
+    "id": "e1600housefabric",
+    "t": 1650,
+    "date": "17th century (estimated)",
+    "title": "The farmhouse dates mainly to the 17th century",
+    "category": "The house",
+    "status": "period-estimate",
+    "reason": "Published fabric estimate",
+    "text": "Holbrook and Thomas describe the demolished farmhouse north of St Dochdwy’s churchyard wall as largely 17th-century. This is a broad estimate of the building fabric, not a completion date or an order relative to the 1667 family testimony.",
+    "sources": [
+      {
+        "t": "Holbrook and Thomas, Medieval Archaeology 49 (2005), p. 5",
+        "u": "https://archaeologydataservice.ac.uk/archiveDS/archiveDownload?t=arch-769-1%2Fdissemination%2Fpdf%2Fvol49%2F49_001_092.pdf"
+      }
+    ]
   },
   {
    "id": "e1667",
@@ -189,6 +227,22 @@
    ]
   },
   {
+    "id": "e1740cydwinassignment",
+    "t": 1740.12,
+    "date": "13 Feb 1739/40",
+    "title": "Edmond Vaughan assigns the Cydwin lease",
+    "category": "Leasehold",
+    "status": "catalogue-backed",
+    "reason": "National Library of Wales catalogue description of L 11",
+    "text": "The National Library of Wales catalogues L 11 as an assignment by Edmond Vaughan to Thomas Mathews, dated 13 February 1739/40. It recites the earlier 1547 lease, in which the catalogue spells the tenant Edmund Vaughan. The two transactions are distinct; the named farm is not thereby tied to the footprint of the later farmhouse.",
+    "sources": [
+      {
+        "t": "National Library of Wales: assignment of the Cydwin lease, L 11",
+        "u": "https://archives.library.wales/index.php/assignment-of-lease-for-1000-years-of-cydwin-in-manor-of-llandough"
+      }
+    ]
+  },
+  {
    "id": "e1767",
    "t": 1767,
    "date": "By 1767",
@@ -196,39 +250,40 @@
    "category": "Manorial lordship",
    "status": "dashed",
    "reason": "historical chronology; conveyance by marriage not inspected",
-   "text": "Record shown: Cardiff Records, historical account of the Llandough manors. Conveyance not held. The account states the manorial interest passed from the Herbert family through marriage to William Hurst and Calvert Richard Jones.",
+   "text": "The Cogan section of Cardiff Records places Llandough East, Cogan and Dinas Powys among the manors held by William Hurst and Calvert Richard Jones in 1767. It links their holding to marriages into the Herbert family, without dating the marriages or identifying a transfer of the later farmhouse.",
    "sources": [
     {
-     "t": "Cardiff Records · historical account of the Llandough manors",
-     "u": "https://www.british-history.ac.uk/cardiff-records/vol2/pp444-508"
+     "t": "Cardiff Records, Cogan: manors held by Hurst and Jones (1767)",
+     "u": "https://www.british-history.ac.uk/cardiff-records/vol2/pp8-41#p250"
     }
    ],
-   "narration": "Record shown: Cardiff Records, historical account of the Llandough manors. Conveyance not held. The account states the manorial interest passed from the Herbert family through marriage to William Hurst and Calvert Richard Jones.",
-   "highlight": [
-    "AM"
-   ]
+   "narration": "The Cogan section of Cardiff Records places Llandough East, Cogan and Dinas Powys among the manors held by William Hurst and Calvert Richard Jones in 1767. It links their holding to marriages into the Herbert family, without dating the marriages or identifying a transfer of the later farmhouse."
   },
   {
-   "id": "e1793",
-   "t": 1793,
-   "date": "1793",
-   "title": "1793 · the Earl of Bute acquires the manorial lordship",
-   "category": "Manorial lordship",
-   "status": "dashed",
-   "reason": "archive catalogue and historical account; original instrument not inspected",
-   "text": "Record shown: Cardiff Records and archive catalogue entries for the Llandough manorial lordship. Original instrument not held. The records state the lordship of Llandough passed from Hurst and Jones to the Earl of Bute. They do not state a conveyance of the farmhouse or fields illuminated here.",
-   "sources": [
-    {
-     "t": "Cardiff Records · Llandough manorial presentments and lordship",
-     "u": "https://www.british-history.ac.uk/cardiff-records/vol2/pp444-508"
-    }
-   ],
-   "narration": "Record shown: Cardiff Records and archive catalogue entries for the Llandough manorial lordship. Original instrument not held. The records state the lordship of Llandough passed from Hurst and Jones to the Earl of Bute. They do not state a conveyance of the farmhouse or fields illuminated here.",
-   "highlight": [
-    "AN",
-    "AM",
-    "B"
-   ]
+    "id": "e1793",
+    "t": 1793,
+    "date": "1793",
+    "title": "1793 · Bute buys Cogan; Llandough follows its manorial history",
+    "category": "Manorial lordship",
+    "status": "dashed",
+    "reason": "archive catalogue and historical account; original instrument not inspected",
+    "text": "Cardiff Records says the Earl of Bute purchased Cogan in 1793 and treats Llandough’s later manorial history as following Cogan’s. The catalogue lists Llandough manor presentments from 1793. Neither source identifies a dated conveyance of the farmhouse or fields to Bute.",
+    "sources": [
+      {
+        "t": "Manorial evidence guide: Cardiff Records and Llandough",
+        "u": "https://raw.githubusercontent.com/unclehowell/cedwyn-docs/18ef00274fa4722704749527adddb37d16202eaa/ghf_wiki/rg_llandoughpenarthcydfintymawrmanorialevid/latest/source/1-record.rst"
+      },
+      {
+        "t": "EV-0278: Llandough manor presentments catalogue",
+        "u": "https://raw.githubusercontent.com/unclehowell/cedwyn-docs/18ef00274fa4722704749527adddb37d16202eaa/ghf_evidence/ev_0278/latest/source/1-record.rst"
+      }
+    ],
+    "narration": "Cardiff Records says the Earl of Bute purchased Cogan in 1793 and treats Llandough’s later manorial history as following Cogan’s. The catalogue lists Llandough manor presentments from 1793. Neither source identifies a dated conveyance of the farmhouse or fields to Bute.",
+    "highlight": [
+      "AN",
+      "AM",
+      "B"
+    ]
   },
   {
    "id": "e1824",
@@ -238,7 +293,7 @@
    "category": "Estate survey · identity and extent",
    "status": "solid",
    "reason": null,
-   "text": "Record shown: David Stewart estate survey, 1824, plan 19. The plan is labelled “Cedfin or Ty Mawr Farm”. The survey gives an area of about 107 acres. The wider plan contains 59 identified plot references. 44 have drawable outlines, shown illuminated. 15 are unread or not placed. No boundary has been drawn for those 15.",
+   "text": "Record shown: David Stewart estate survey, 1824, plan 19. The plan is labelled “Cedfin or Ty Mawr Farm”. The working transcription lists 107 acres, 1 rood and 24 perches as a subtotal and a provisional total of 139 acres, 3 roods and 8 perches including woodland. These figures are distinct from the National Library of Wales D 219 catalogue entries for Cydfin or Tŷ Mawr Farm (107 acres) and the separately listed Llandough Farm (166 acres). The wider plan contains 59 identified plot references. 44 have drawable outlines, shown illuminated. 15 are unread or not placed. No boundary has been drawn for those 15.",
    "sources": [
     {
      "t": "EV-0211 · David Stewart estate survey, plan 19, 1824",
@@ -249,7 +304,7 @@
      "u": "https://cedwyn.bucklerfamily.estate/parcels/"
     }
    ],
-   "narration": "Record shown: David Stewart estate survey, 1824, plan 19. The plan is labelled “Cedfin or Ty Mawr Farm”. The survey gives an area of about 107 acres. The wider plan contains 59 identified plot references. 44 have drawable outlines, shown illuminated. 15 are unread or not placed. No boundary has been drawn for those 15.",
+   "narration": "Record shown: David Stewart estate survey, 1824, plan 19. The plan is labelled “Cedfin or Ty Mawr Farm”. The working transcription lists 107 acres, 1 rood and 24 perches as a subtotal and a provisional total of 139 acres, 3 roods and 8 perches including woodland. These figures are distinct from the National Library of Wales D 219 catalogue entries for Cydfin or Tŷ Mawr Farm (107 acres) and the separately listed Llandough Farm (166 acres). The wider plan contains 59 identified plot references. 44 have drawable outlines, shown illuminated. 15 are unread or not placed. No boundary has been drawn for those 15.",
    "highlight": [
     "AN",
     "AM",
@@ -292,6 +347,54 @@
     "AM",
     "B"
    ]
+  },
+  {
+    "id": "e1864amy",
+    "t": 1864.97541,
+    "date": "23 Dec 1864",
+    "title": "Amy Williams dies at Llandough",
+    "category": "Family occupation",
+    "status": "solid",
+    "reason": null,
+    "text": "The death notice names Amy as the widow of the late John Williams of Great House Farm. The notice does not identify him with any other John Williams in the timeline.",
+    "sources": [
+      {
+        "t": "Death notice, Welsh Newspapers Online",
+        "u": "https://newspapers.library.wales/view/3383386/3383391/14/"
+      },
+      {
+        "t": "Second contemporary notice",
+        "u": "https://newspapers.library.wales/view/3094324/3094329/21/"
+      }
+    ]
+  },
+  {
+    "id": "e1868slaters",
+    "t": 1868.5,
+    "date": "1868",
+    "title": "Slater’s directory lists John Williams at Great House",
+    "category": "Family occupation",
+    "status": "solid",
+    "reason": "Contemporary record",
+    "text": "Slater’s 1868 directory lists John Williams at Great House under Llandough. Thomas Rees is a separate entry. These listings do not establish title, employment, or identity with other people of the same name. Later directories provide separate corroborating listings.",
+    "sources": [
+      {
+        "t": "Slater 1868, p. 902 (EV-0225)",
+        "u": "https://specialcollections.le.ac.uk/digital/api/collection/p16445coll4/id/91309/download"
+      },
+      {
+        "t": "Worrall 1875: later listing",
+        "u": "https://specialcollections.le.ac.uk/digital/api/collection/p16445coll4/id/348840/download"
+      },
+      {
+        "t": "Slater 1880: later listing",
+        "u": "https://specialcollections.le.ac.uk/digital/api/collection/p16445coll4/id/90316/download"
+      },
+      {
+        "t": "Owen 1887: later listing",
+        "u": "https://specialcollections.le.ac.uk/digital/api/collection/p16445coll4/id/92950/download"
+      }
+    ]
   },
   {
    "id": "e1877",
@@ -346,6 +449,82 @@
    ]
   },
   {
+    "id": "e1889orchard",
+    "t": 1889.608219,
+    "date": "11 Aug 1889",
+    "title": "Apples are taken from the farm orchard",
+    "category": "Family occupation",
+    "status": "solid",
+    "reason": null,
+    "text": "Barry Dock News dated 16 August reports the offence on Sunday 11 August and the hearing on Monday 12 August. It names John Williams in connection with the apples and John Williams junior as a witness; the account does not establish land tenure or title.",
+    "sources": [
+      {
+        "t": "Barry Dock News, 16 August 1889, p. 2",
+        "u": "https://newspapers.library.wales/view/4594680/4594682/18/"
+      },
+      {
+        "t": "EV-0279, catalogue and extract",
+        "u": "https://bucklerfamily.estate/research/evidence/ev-0279-barry-dock-news-16-aug-1889-p-2-apples-taken-from-the-orchard-of-great-house-farm/"
+      }
+    ]
+  },
+  {
+    "id": "e1891owen",
+    "t": 1891.5,
+    "date": "1891",
+    "title": "Owen’s directory lists a Great House Farm overseer",
+    "category": "Family occupation",
+    "status": "solid",
+    "reason": "Contemporary record",
+    "text": "Owen’s 1891 directory gives the role and address. It does not identify an employer, establish tenure or title, or prove this is the same John Williams named elsewhere. Publication year alone does not place this listing before or after the alleged geese theft.",
+    "sources": [
+      {
+        "t": "Owen 1891, p. 237 (EV-0225 / CH-0037)",
+        "u": "https://specialcollections.le.ac.uk/digital/api/collection/p16445coll4/id/93394/download"
+      },
+      {
+        "t": "Cardiff directory 1901: later listing",
+        "u": "https://specialcollections.le.ac.uk/digital/api/collection/p16445coll4/id/95085/download"
+      }
+    ]
+  },
+  {
+    "id": "e1891geese",
+    "t": 1891.860274,
+    "date": "11 Nov 1891",
+    "title": "Three geese are reported stolen",
+    "category": "Family occupation",
+    "status": "solid",
+    "reason": null,
+    "text": "The South Wales Star report was published on 10 June 1892. It records an allegation dated 11 November 1891 and does not establish land ownership.",
+    "sources": [
+      {
+        "t": "South Wales Star, 10 June 1892",
+        "u": "https://newspapers.library.wales/view/3019697/3019705/78/"
+      }
+    ]
+  },
+  {
+    "id": "e1902coppice",
+    "t": 1902.909589,
+    "date": "29 Nov 1902",
+    "title": "Bute offers Cwm Cydfin coppice at auction",
+    "category": "Estate and woodland",
+    "status": "catalogue-backed",
+    "reason": "auction catalogue, not a completed transaction",
+    "text": "Glamorgan Archives catalogues the auction particulars and conditions. The offer does not establish that a sale completed, where the offered boundaries ran, or whether they match the later SSSI.",
+    "sources": [
+      {
+        "t": "Glamorgan Archives, auction particulars DSA/3/192",
+        "u": "https://glamorgan.epexio.com/en/records/DSA/3/192"
+      },
+      {
+        "t": "Glamorgan Archives, auction file DSA/12/1003",
+        "u": "https://glamorgan.epexio.com/en/records/DSA/12/1003"
+      }
+    ]
+  },
+  {
    "id": "e1907",
    "t": 1907.5,
    "date": "1907–08",
@@ -373,6 +552,42 @@
     "AM",
     "B"
    ]
+  },
+  {
+    "id": "e1908johnwilliams",
+    "t": 1908.540984,
+    "date": "17 Jul 1908",
+    "title": "John Williams of Great House Farm dies",
+    "category": "Family occupation",
+    "status": "catalogue-backed",
+    "reason": "Person catalogue entry and estate index of contemporary death notice",
+    "text": "The person catalogue dates the death of John Williams of Great House Farm to 17 July 1908 and records that his will was proved at Llandaff to his widow Mary. The estate index points to the death notice. This does not establish title to the farmhouse.",
+    "sources": [
+      {
+        "t": "PE-0003: John Williams of Great House",
+        "u": "https://bucklerfamily.estate/catalogue/?id=PE-0003"
+      },
+      {
+        "t": "Estate newspaper index: 1908 death notice",
+        "u": "https://bucklerfamily.estate/fb/wall/1908"
+      }
+    ]
+  },
+  {
+    "id": "e1908courtleet",
+    "t": 1908.808743,
+    "date": "Reported 23 Oct 1908",
+    "title": "The court leet remembers John Williams",
+    "category": "Manorial history and family",
+    "status": "solid",
+    "reason": null,
+    "text": "Barry Dock News reports the annual court leet and court baron on 23 October. That is the date of the report, not a date of death. It does not identify this John Williams with another person of the same name or establish freehold title.",
+    "sources": [
+      {
+        "t": "Barry Dock News, 23 October 1908, p. 3",
+        "u": "https://newspapers.library.wales/view/4611107/4611110/29/"
+      }
+    ]
   },
   {
    "id": "e1916",
@@ -406,6 +621,22 @@
    ]
   },
   {
+    "id": "e1922mountjoy",
+    "t": 1922.36,
+    "date": "May 1922",
+    "title": "Newspapers report Mountjoy’s formation",
+    "category": "Corporate history",
+    "status": "catalogue-backed",
+    "reason": "Estate catalogue cites contemporary press reports",
+    "text": "EV-0624 cites May 1922 newspaper reports of the formation of Mountjoy Limited to take over Lord Bute’s life interest in his estates. These reports do not show when an interest in the eastern fields was conveyed.",
+    "sources": [
+      {
+        "t": "EV-0624: May 1922 press reports on Mountjoy Limited",
+        "u": "https://bucklerfamily.estate/research/evidence/ev-0624-mountjoy-ltd-formed-1922-bute-estate-company/"
+      }
+    ]
+  },
+  {
    "id": "e1923",
    "t": 1923.8,
    "date": "1923–24",
@@ -435,37 +666,20 @@
    ]
   },
   {
-   "id": "e1926",
-   "t": 1926.5,
-   "date": "1926",
-   "title": "1926 · the remaining Bute estate is reorganised as Mountjoy Ltd",
-   "category": "Corporate estate succession",
-   "status": "solid",
-   "reason": null,
-   "text": "Record shown: Glamorgan Archives catalogue history of the Bute estate. The catalogue states the remaining Bute estate property was incorporated as Mountjoy Limited in 1926. The illuminated area is the eastern fields.",
-   "set": {
-    "B": [
-     "mountjoy",
-     "solid"
+    "id": "e1926",
+    "t": 1926.5,
+    "date": "1926",
+    "title": "The Bute estate is reorganised under Mountjoy",
+    "category": "Corporate history",
+    "status": "solid",
+    "reason": null,
+    "text": "The Glamorgan Archives Bute estate history (GB 0214 DB) describes the remaining Bute property as reorganised under Mountjoy Limited in 1926. This is an account of estate administration, not a dated deed conveying the eastern fields.",
+    "sources": [
+      {
+        "t": "Glamorgan Archives: Bute estate administrative history, DB",
+        "u": "https://discovery.nationalarchives.gov.uk/download/GB%200214%20DB_cld"
+      }
     ]
-   },
-   "occupancy": {
-    "family": [
-     "AN",
-     "AM",
-     "B"
-    ]
-   },
-   "sources": [
-    {
-     "t": "Glamorgan Archives · DA catalogue, Bute estate history",
-     "u": "https://discovery.nationalarchives.gov.uk/download/GB%200214%20DA_cld"
-    }
-   ],
-   "narration": "Record shown: Glamorgan Archives catalogue history of the Bute estate. The catalogue states the remaining Bute estate property was incorporated as Mountjoy Limited in 1926. The illuminated area is the eastern fields.",
-   "highlight": [
-    "B"
-   ]
   },
   {
    "id": "e1928",
@@ -603,6 +817,22 @@
    ]
   },
   {
+    "id": "e1941farmreturn",
+    "t": 1941.5,
+    "date": "1941",
+    "title": "The wartime farm return names the occupier",
+    "category": "Family occupation",
+    "status": "solid",
+    "reason": "Contemporary record",
+    "text": "The C51/SSY return identifies the occupier and Great House Farm address. It does not establish title, parcel boundaries, or a fixed order against the overlapping 1940–42 woodland gift range.",
+    "sources": [
+      {
+        "t": "The National Archives, MAF 32/1220/39/18, viewer image 3 (EV-0241)",
+        "u": "https://discovery.nationalarchives.gov.uk/details/r/04ef7668-3b44-4939-8ee8-15e5eb15f2a3#imageViewerLink"
+      }
+    ]
+  },
+  {
    "id": "e1942",
    "t": 1942.3,
    "date": "1940–42",
@@ -630,14 +860,30 @@
    ]
   },
   {
+    "id": "e1944farmsurvey",
+    "t": 1944.1858,
+    "date": "9 Mar 1944",
+    "title": "The wartime farm survey records a tenant",
+    "category": "Family occupation",
+    "status": "solid",
+    "reason": "Contemporary record",
+    "text": "The B496/EI form records field information on 14 January 1944 and completion of the primary record on 9 March. It marks J. Williams as a tenant but does not identify which parcels that category covered or date a change in who ran the farm.",
+    "sources": [
+      {
+        "t": "The National Archives, MAF 32/1220/39/18, viewer image 9 (EV-0241)",
+        "u": "https://discovery.nationalarchives.gov.uk/details/r/04ef7668-3b44-4939-8ee8-15e5eb15f2a3#imageViewerLink"
+      }
+    ]
+  },
+  {
    "id": "e1949",
    "t": 1949.09,
    "date": "2 Feb 1949",
-   "title": "1949 · Frederick Buckler takes over the yearly tenancy",
+   "title": "Frederick Buckler takes on an unwritten yearly tenancy",
    "category": "Occupation and tenancy",
    "status": "solid",
    "reason": null,
-   "text": "Record shown: judgment dated 1987, describing the year 1949. The judgment states that a new yearly agricultural tenancy to Frederick Buckler began on 2 February 1949, on the surrender of John Williams's letting, and that the written agreement was not made. The illuminated areas are the house, north wood and eastern fields.",
+   "text": "The 1987 judgment describes the surrender of John Williams’s tenancy and concludes Frederick Buckler held a protected periodic tenancy, although the intended written agreement was never made.",
    "occupancy": {
     "family": [
      "AN",
@@ -655,12 +901,39 @@
      "u": "https://cedwyn.bucklerfamily.estate/research/evidence/ev-0023-1939-wgr-john-williams-tenancy-plan/"
     }
    ],
-   "narration": "Record shown: judgment dated 1987, describing the year 1949. The judgment states that a new yearly agricultural tenancy to Frederick Buckler began on 2 February 1949, on the surrender of John Williams's letting, and that the written agreement was not made. The illuminated areas are the house, north wood and eastern fields.",
-   "highlight": [
-    "AN",
-    "AM",
-    "B"
-   ]
+   "narration": "The court records Frederick Buckler’s unwritten yearly tenancy from 2 February 1949."
+  },
+  {
+    "id": "e1953rent",
+    "t": 1953.5,
+    "date": "1953",
+    "title": "Frederick Buckler makes his last rent payment",
+    "category": "Tenancy",
+    "status": "solid",
+    "reason": null,
+    "text": "The judgment gives no more precise date for this payment. It concerns Frederick Buckler and is kept separate from the family account of an earlier rent payment in 1928.",
+    "sources": [
+      {
+        "t": "BP Properties Ltd v Buckler [1987] EWCA Civ 2",
+        "u": "https://www.bailii.org/ew/cases/EWCA/Civ/1987/2.html"
+      }
+    ]
+  },
+  {
+    "id": "e1955notice",
+    "t": 1955.087671,
+    "date": "2 Feb 1955",
+    "title": "Frederick Buckler’s tenancy ends",
+    "category": "Tenancy",
+    "status": "solid",
+    "reason": null,
+    "text": "The judgment distinguishes the end of the tenancy on 2 February from execution of the possession order on 4 July, when the farmhouse and garden were excluded.",
+    "sources": [
+      {
+        "t": "BP Properties Ltd v Buckler [1987] EWCA Civ 2",
+        "u": "https://www.bailii.org/ew/cases/EWCA/Civ/1987/2.html"
+      }
+    ]
   },
   {
    "id": "e1955",
@@ -754,20 +1027,19 @@
    "id": "e1962",
    "t": 1962.94,
    "date": "11 Dec 1962",
-   "title": "1962 · a possession order covers the farmhouse, buildings and garden",
+   "title": "Cardiff County Court orders possession of the farmhouse and garden",
    "category": "Court order / possession · not title",
    "status": "solid",
    "reason": null,
-   "text": "Records shown: Cardiff County Court possession order, 1962, and a judgment dated 1987 describing it. The order covers the farmhouse, buildings and garden, illuminated here. The judgment states that nothing was done to enforce the order before 1974.",
+   "text": "The 1987 judgment says Western Ground Rents sought possession of the farmhouse and garden. Judge Temple Morris QC made the order on 11 December 1962; it was not enforced before 1974. The original order is not held, and the later account does not separately identify buildings or cadastral boundaries.",
    "occupancy": {
     "family": [
      "AM"
-    ],
-    "note": "House, buildings and garden/orchard; occupation persisted while the order remained unenforced."
+    ]
    },
    "sources": [
     {
-     "t": "EV-0041 · 1962 Cardiff County Court possession order",
+     "t": "EV-0041 · catalogue locator for the 1962 order",
      "u": "https://bucklerfamily.estate/catalogue/?id=EV-0041"
     },
     {
@@ -775,20 +1047,17 @@
      "u": "https://www.bailii.org/ew/cases/EWCA/Civ/1987/2.html"
     }
    ],
-   "narration": "Records shown: Cardiff County Court possession order, 1962, and a judgment dated 1987 describing it. The order covers the farmhouse, buildings and garden, illuminated here. The judgment states that nothing was done to enforce the order before 1974.",
-   "highlight": [
-    "AM"
-   ]
+   "narration": "Cardiff County Court orders possession of the farmhouse and garden."
   },
   {
    "id": "e1965",
    "t": 1965.17,
-   "date": "2 Mar 1965",
-   "title": "1965 · a further weekly letting is offered to Mrs Buckler",
+   "date": "Mar 1965",
+   "title": "Western Ground Rents’ agents offer Mrs Buckler a tenancy",
    "category": "Occupation and tenancy offer",
    "status": "solid",
    "reason": null,
-   "text": "Record shown: judgment dated 1987, describing March 1965. The judgment states that agents of Western Ground Rents offered Mrs Buckler a weekly tenancy of the farmhouse. The written offer is not held. The illuminated area is the farmhouse and garden.",
+   "text": "The 1987 Court of Appeal judgment refers to the offer at some point in March 1965. It does not give an exact day, a weekly term or describe the terms in writing. The offer is not a transfer of title.",
    "occupancy": {
     "family": [
      "AM"
@@ -801,10 +1070,7 @@
      "u": "https://www.bailii.org/ew/cases/EWCA/Civ/1987/2.html"
     }
    ],
-   "narration": "Record shown: judgment dated 1987, describing March 1965. The judgment states that agents of Western Ground Rents offered Mrs Buckler a weekly tenancy of the farmhouse. The written offer is not held. The illuminated area is the farmhouse and garden.",
-   "highlight": [
-    "AM"
-   ]
+   "narration": "Western Ground Rents’ agents offer Mrs Buckler a tenancy in March 1965."
   },
   {
    "id": "e1965school",
@@ -834,6 +1100,22 @@
    "highlight": [
     "AM"
    ]
+  },
+  {
+    "id": "e1965frederick",
+    "t": 1966.5,
+    "date": "1965–67",
+    "title": "Frederick Buckler dies; Mary remains at the farm",
+    "category": "Family occupation",
+    "status": "solid",
+    "reason": null,
+    "text": "The Court of Appeal gives 1965–67, not an exact death date. The position within the range is editorial; do not infer that death followed or preceded a particular event in the range.",
+    "sources": [
+      {
+        "t": "BP Properties Ltd v Buckler [1987] EWCA Civ 2",
+        "u": "https://www.bailii.org/ew/cases/EWCA/Civ/1987/2.html"
+      }
+    ]
   },
   {
    "id": "e1969",
@@ -899,6 +1181,38 @@
    ]
   },
   {
+    "id": "e1972cwm",
+    "t": 1972.5,
+    "date": "1972",
+    "title": "Cwm Cydfin is notified as an SSSI",
+    "category": "Landscape and conservation",
+    "status": "solid",
+    "reason": null,
+    "text": "The conservation citation lists 1972 and 1985 notifications. It does not establish the old farm boundaries or title to the woodland.",
+    "sources": [
+      {
+        "t": "Cwm Cydfin SSSI citation, Natural Resources Wales",
+        "u": "https://naturalresources.wales/media/645251/SSSI_0524_Citation_EN0010043.pdf"
+      }
+    ]
+  },
+  {
+    "id": "e1974openday",
+    "t": 1974.284932,
+    "date": "15 Apr 1974",
+    "title": "Mary Williams opens Tŷ Mawr to the public",
+    "category": "Preservation campaign",
+    "status": "solid",
+    "reason": null,
+    "text": "The Daily Telegraph reported the open day in its 16 April 1974 edition. This event is separate from the petition and filming; the clipping is not proof of title or a construction date.",
+    "sources": [
+      {
+        "t": "EV-0048: Daily Telegraph open-day report",
+        "u": "https://raw.githubusercontent.com/unclehowell/cedwyn-docs/18ef00274fa4722704749527adddb37d16202eaa/ghf_evidence/ev_0048/latest/source/1-record.rst"
+      }
+    ]
+  },
+  {
    "id": "e1974survey",
    "t": 1974.32,
    "date": "26 Apr 1974",
@@ -957,6 +1271,38 @@
    ]
   },
   {
+    "id": "e1974plea",
+    "t": 1974.50137,
+    "date": "3 Jul 1974",
+    "title": "Mary Williams’s possession case is adjourned",
+    "category": "Possession",
+    "status": "solid",
+    "reason": null,
+    "text": "The 1987 judgment records the July adjournment and the subsequent defence. That action was not finally heard; it is distinct from later steps to enforce the 1962 order.",
+    "sources": [
+      {
+        "t": "BP Properties Ltd v Buckler [1987] EWCA Civ 2",
+        "u": "https://www.bailii.org/ew/cases/EWCA/Civ/1987/2.html"
+      }
+    ]
+  },
+  {
+    "id": "e1974leave",
+    "t": 1974.715068,
+    "date": "19 Sep 1974",
+    "title": "The county court allows enforcement of the 1962 order",
+    "category": "Possession",
+    "status": "solid",
+    "reason": null,
+    "text": "The 1987 judgment dates the leave order to 19 September. It is a procedural step and does not show an eviction on that date.",
+    "sources": [
+      {
+        "t": "BP Properties Ltd v Buckler [1987] EWCA Civ 2",
+        "u": "https://www.bailii.org/ew/cases/EWCA/Civ/1987/2.html"
+      }
+    ]
+  },
+  {
    "id": "e1974",
    "t": 1974.84,
    "date": "31 Oct 1974",
@@ -985,6 +1331,38 @@
    "highlight": [
     "AM"
    ]
+  },
+  {
+    "id": "e1974stay",
+    "t": 1974.841096,
+    "date": "4 Nov 1974",
+    "title": "The county court stays the possession warrant",
+    "category": "Possession",
+    "status": "solid",
+    "reason": null,
+    "text": "The stay was pending her agreement to the 31 October letters. It does not show either agreement or a ruling on title.",
+    "sources": [
+      {
+        "t": "BP Properties Ltd v Buckler [1987] EWCA Civ 2",
+        "u": "https://www.bailii.org/ew/cases/EWCA/Civ/1987/2.html"
+      }
+    ]
+  },
+  {
+    "id": "e1974withdrawal",
+    "t": 1974.89589,
+    "date": "Before 25 Nov 1974",
+    "title": "BP withdraws the possession warrant",
+    "category": "Possession",
+    "status": "solid",
+    "reason": null,
+    "text": "The 1987 judgment puts the withdrawal after the 4 November hearing and before 25 November. The timeline uses the latest possible day for ordering only; the exact withdrawal date is not established.",
+    "sources": [
+      {
+        "t": "BP Properties Ltd v Buckler [1987] EWCA Civ 2",
+        "u": "https://www.bailii.org/ew/cases/EWCA/Civ/1987/2.html"
+      }
+    ]
   },
   {
    "id": "e1975",
@@ -1047,18 +1425,12 @@
   {
    "id": "e1982",
    "t": 1982.91,
-   "date": "30 Nov 1982",
-   "title": "1982 · BP Properties applies to register the eastern fields",
-   "category": "Land Registry application",
-   "status": "dashed",
-   "reason": "application file schedule seen; register creation is a separate later step",
-   "text": "Record shown: Land Registry file schedule. The schedule records an application dated 30 November 1982 in the BP Properties chain for the eastern fields, illuminated here.",
-   "set": {
-    "B": [
-     "bpp",
-     "dashed"
-    ]
-   },
+   "date": "Nov 1982",
+   "title": "The court dates BP Properties’ registration to November 1982",
+   "category": "First registration · court account",
+   "status": "solid",
+   "reason": null,
+   "text": "The 1987 judgment describes first registration of the whole farm in November 1982. That is the court’s account. The separately catalogued title papers concern individual title numbers and application or register dates; the judgment does not resolve how their dates and boundaries relate to its account.",
    "occupancy": {
     "family": [
      "AM"
@@ -1066,30 +1438,25 @@
    },
    "sources": [
     {
+     "t": "BP Properties Ltd v Buckler [1987] EWCA Civ 2",
+     "u": "https://www.bailii.org/ew/cases/EWCA/Civ/1987/2.html"
+    },
+    {
      "t": "EV-0170 · title register WA231076",
      "u": "https://bucklerfamily.estate/catalogue/?id=EV-0170"
     }
    ],
-   "narration": "Record shown: Land Registry file schedule. The schedule records an application dated 30 November 1982 in the BP Properties chain for the eastern fields, illuminated here.",
-   "highlight": [
-    "B"
-   ]
+   "narration": "The Court of Appeal says BP Properties was first registered for the whole farm in November 1982."
   },
   {
    "id": "e1983",
    "t": 1983.14,
-   "date": "23 Feb 1983",
-   "title": "1983 · BP Properties is first registered for the house parcel",
-   "category": "First registration · not a conveyance from the occupiers",
-   "status": "solid",
-   "reason": null,
-   "text": "Records shown: title register and application form for the farmhouse area. The register records first registration of the farmhouse area, illuminated here, in the name of BP Properties Limited on 23 February 1983, under title number WA240304. That title number begins with this registration. Mary Williams was living in the house and died on 26 March 1983.",
-   "set": {
-    "AM": [
-     "bpp",
-     "solid"
-    ]
-   },
+   "date": "Feb 1983",
+   "title": "Farmhouse title papers are dated February 1983",
+   "category": "Title papers · document dates",
+   "status": "dashed",
+   "reason": "A form and register edition do not settle the completion date.",
+   "text": "The linked catalogue entries identify a WA240304 application form and register edition dated 23 February 1983. Treat those as document dates, not confirmation of when registration was completed, the exact boundaries, or a transfer from the occupiers. The judgment describes November 1982 for the whole farm and does not reconcile the dates.",
    "occupancy": {
     "family": [
      "AM"
@@ -1109,10 +1476,7 @@
      "u": "https://www.bailii.org/ew/cases/EWCA/Civ/1987/2.html"
     }
    ],
-   "narration": "Records shown: title register and application form for the farmhouse area. The register records first registration of the farmhouse area, illuminated here, in the name of BP Properties Limited on 23 February 1983, under title number WA240304. That title number begins with this registration. Mary Williams was living in the house and died on 26 March 1983.",
-   "highlight": [
-    "AM"
-   ]
+   "narration": "The catalogue dates separate paperwork for title WA240304 to February 1983."
   },
   {
    "id": "e1983fire",
@@ -1142,22 +1506,19 @@
   {
    "id": "e1983mary",
    "t": 1983.23,
-   "date": "26 Mar 1983",
-   "title": "1983 · Mary Williams dies in the house",
-   "category": "House · death",
+   "date": "Mar 1983",
+   "title": "Mary Williams dies in March 1983",
+   "category": "Family occupation · death",
    "status": "solid",
    "reason": null,
-   "text": "Record shown: title register WA240304 and catalogue entry. The records state Mary Williams was living in the farmhouse, illuminated here, when it was first registered in the name of BP Properties Limited on 23 February 1983, and that she died in the house on 26 March 1983, during the registration period.",
+   "text": "The judgment, which calls her Mrs Buckler and notes she was also referred to as Mrs Williams, says she remained in possession of the farmhouse and garden until her death in March 1983. It gives no day or place of death. This stop is not placed in a proven order relative to other March events.",
    "sources": [
     {
-     "t": "EV-0066 · title register WA240304, 1983",
-     "u": "https://bucklerfamily.estate/catalogue/?id=EV-0066"
+     "t": "BP Properties Ltd v Buckler [1987] EWCA Civ 2",
+     "u": "https://www.bailii.org/ew/cases/EWCA/Civ/1987/2.html"
     }
    ],
-   "narration": "Record shown: title register WA240304 and catalogue entry. The records state Mary Williams was living in the farmhouse, illuminated here, when it was first registered in the name of BP Properties Limited on 23 February 1983, and that she died in the house on 26 March 1983, during the registration period.",
-   "highlight": [
-    "AM"
-   ],
+   "narration": "The Court of Appeal records Mary Williams’s death in March 1983.",
    "occupancy": {
     "family": [
      "AM"
@@ -1168,21 +1529,22 @@
    "id": "e1984",
    "t": 1984.5,
    "date": "1984–86",
-   "title": "1984 · possession proceedings against the family",
+   "title": "BP Properties brings possession proceedings",
    "category": "Court · possession",
    "status": "dashed",
    "reason": "proceedings catalogued; full court file not held",
-   "text": "Records shown: catalogue entries for the possession proceedings of 1984 to 1987. BP Properties sought possession of the farmhouse and garden, illuminated here. The full court file is not held. The proceedings ended in the Court of Appeal judgment of 31 July 1987, shown at that stop.",
+   "text": "The 1987 judgment reports that BP Properties claimed possession of Great House Farm. The portion concerning the farmhouse and garden was the part challenged on appeal; the possession order for the rest of the farm was not challenged. The full first-instance file is not held.",
    "sources": [
+    {
+     "t": "BP Properties Ltd v Buckler [1987] EWCA Civ 2",
+     "u": "https://www.bailii.org/ew/cases/EWCA/Civ/1987/2.html"
+    },
     {
      "t": "EV-0080 · the 1987 judgment",
      "u": "https://bucklerfamily.estate/catalogue/?id=EV-0080"
     }
    ],
-   "narration": "Records shown: catalogue entries for the possession proceedings of 1984 to 1987. BP Properties sought possession of the farmhouse and garden, illuminated here. The full court file is not held. The proceedings ended in the Court of Appeal judgment of 31 July 1987, shown at that stop.",
-   "highlight": [
-    "AM"
-   ],
+   "narration": "BP Properties seeks possession of Great House Farm.",
    "occupancy": {
     "family": [
      "AM"
@@ -1190,15 +1552,46 @@
    }
   },
   {
+    "id": "e1985cwm",
+    "t": 1985.5,
+    "date": "1985",
+    "title": "Cwm Cydfin is notified again as an SSSI",
+    "category": "Landscape and conservation",
+    "status": "solid",
+    "reason": null,
+    "text": "The Natural Resources Wales copy names the year but gives no exact notification day. The SSSI area is not evidence of the historic farm boundary or ownership.",
+    "sources": [
+      {
+        "t": "Cwm Cydfin SSSI citation, Natural Resources Wales",
+        "u": "https://naturalresources.wales/media/645251/SSSI_0524_Citation_EN0010043.pdf"
+      }
+    ]
+  },
+  {
+    "id": "e1986highcourt",
+    "t": 1986.558904,
+    "date": "24 Jul 1986",
+    "title": "The High Court rules for BP Properties",
+    "category": "Possession",
+    "status": "solid",
+    "reason": null,
+    "text": "The Court of Appeal identifies the date of Hollis J’s decision in Cardiff. The High Court decision and the later appeal are distinct steps in the possession case.",
+    "sources": [
+      {
+        "t": "BP Properties Ltd v Buckler [1987] EWCA Civ 2",
+        "u": "https://www.bailii.org/ew/cases/EWCA/Civ/1987/2.html"
+      }
+    ]
+  },
+  {
    "id": "e1987m",
    "t": 1987.09,
-   "date": "2 Feb 1987",
-   "title": "1987 · the house and fields titles are amalgamated",
-   "category": "Land Registry title administration · not a land transfer",
-   "status": "solid",
-   "reason": null,
-   "text": "Record shown: title amalgamation application and plan, 1987. The record states that title WA240304, the house title created in 1983, was amalgamated into title WA231076 on 2 February 1987. The illuminated areas are the house area and the eastern fields.",
-   "set": {},
+   "date": "Feb 1987",
+   "title": "A title file lists an amalgamation application",
+   "category": "Title application · not a land transfer",
+   "status": "dashed",
+   "reason": "Application, not evidence of completion.",
+   "text": "The linked title records locate the application and plan. The application date is not proof of when amalgamation was completed, or of a transfer of land. The July 1987 appeal judgment does not establish this title administration step.",
    "occupancy": {
     "family": [
      "AM"
@@ -1214,11 +1607,7 @@
      "u": "https://bucklerfamily.estate/catalogue/?id=EV-0170"
     }
    ],
-   "narration": "Record shown: title amalgamation application and plan, 1987. The record states that title WA240304, the house title created in 1983, was amalgamated into title WA231076 on 2 February 1987. The illuminated areas are the house area and the eastern fields.",
-   "highlight": [
-    "AM",
-    "B"
-   ]
+   "narration": "The catalogue lists an amalgamation application for the land titles in February 1987."
   },
   {
    "id": "e1987aerial",
@@ -1255,7 +1644,7 @@
    "category": "Court judgment · possession, not conveyance",
    "status": "solid",
    "reason": null,
-   "text": "Record shown: judgment in BP Properties Limited v Buckler, Court of Appeal, 1987. The judgment concerns possession of the farmhouse and garden, illuminated here. The judgment discusses instruments and offers dated 1916, 1949, 1959, 1962, 1965 and 1974.",
+   "text": "Record shown: judgment in BP Properties Limited v Buckler, Court of Appeal, 1987. The judgment concerns possession of the farmhouse and garden, illuminated here. The judgment discusses instruments and offers dated 1916, 1949, 1959, 1962, 1965 and 1974. The ruling is not evidence that a distinct later possession order was made. The court records whole-farm first registration in November 1982; it does not decide separate application dates, parcel boundaries or amalgamation. It finds joint adverse possession of the farmhouse and garden from 2 February 1955 but rejects acquisition of title.",
    "set": {},
    "occupancy": {
     "family": [
@@ -1281,15 +1670,19 @@
    "id": "e1988leave",
    "t": 1988.17,
    "date": "3 Mar 1988",
-   "title": "1988 · leave to appeal refused",
+   "title": "The House of Lords refuses leave to appeal",
    "category": "Court · decided",
    "status": "solid",
    "reason": null,
-   "text": "Record shown: court record of leave to appeal, 1988. The record states leave to appeal was refused on 3 March 1988. The illuminated area is the farmhouse and garden.",
+   "text": "The European Commission of Human Rights decision of 14 April 1989 (application 14464/88, facts section) records that the House of Lords refused leave on 3 March 1988 and that a 28-day stay allowed time to find other accommodation. This is distinct from the Court of Appeal’s earlier refusal of leave and stay pending a possible application to the House. The National Archives catalogue identifies the petition papers, not the date or the original order.",
    "sources": [
     {
-     "t": "BP Properties Ltd v Buckler [1987] EWCA Civ 2",
-     "u": "https://www.bailii.org/ew/cases/EWCA/Civ/1987/2.html"
+     "t": "European Commission of Human Rights, 14464/88: facts section (p. 2)",
+     "u": "https://cedwyn.bucklerfamily.estate/wiki/wp-content/uploads/2026/09/wp-1790112811838.pdf"
+    },
+    {
+     "t": "The National Archives, YHL/PO/JO/10/11/2536: petition papers, item 19 (catalogue)",
+     "u": "https://discovery.nationalarchives.gov.uk/details/r/74c935f9-563a-4c1b-8643-ed3eed68ad98"
     }
    ],
    "occupancy": {
@@ -1297,10 +1690,7 @@
      "AM"
     ]
    },
-   "narration": "Record shown: court record of leave to appeal, 1988. The record states leave to appeal was refused on 3 March 1988. The illuminated area is the farmhouse and garden.",
-   "highlight": [
-    "AM"
-   ]
+   "narration": "The House of Lords refuses leave to appeal; execution is stayed for 28 days."
   },
   {
    "id": "e1988attempt",
@@ -1328,29 +1718,33 @@
    ]
   },
   {
-   "id": "e1988cadw",
-   "t": 1988.57,
-   "date": "29 Jul 1988",
-   "title": "1988 · Cadw photographs the barn",
-   "category": "House · last survey",
-   "status": "solid",
-   "reason": null,
-   "text": "Record shown: Cadw barn survey photograph dated 29 July 1988. The photograph shows the barn standing. The illuminated area is the house, yard and buildings.",
-   "sources": [
-    {
-     "t": "EV-0094 · Cadw barn survey photo, 29 Jul 1988",
-     "u": "https://bucklerfamily.estate/catalogue/?id=EV-0094"
-    }
-   ],
-   "occupancy": {
-    "family": [
-     "AM"
+    "id": "e1988cadw",
+    "t": 1988.57,
+    "date": "29 Jul 1988",
+    "title": "Two inspection photographs document Cadw’s assessment",
+    "category": "House · last survey",
+    "status": "solid",
+    "reason": null,
+    "text": "Welsh Government response ATISN 27021 confirms Cadw visited and assessed the farmhouse for listing. The two inspection photographs, one of the farmhouse and one of the barn, are both dated 29 July 1988. The letter says these are the only record of that inspection the Welsh Government holds. The photographs do not independently date the listing decision.",
+    "sources": [
+      {
+        "t": "Welsh Government, response ATISN 27021, 11 June 2026",
+        "u": "https://www.gov.wales/sites/default/files/publications/2026-06/atisn27021.pdf"
+      },
+      {
+        "t": "EV-0094 · Cadw barn survey photo, 29 Jul 1988",
+        "u": "https://bucklerfamily.estate/catalogue/?id=EV-0094"
+      }
+    ],
+    "occupancy": {
+      "family": [
+        "AM"
+      ]
+    },
+    "narration": "Welsh Government response ATISN 27021 confirms Cadw visited and assessed the farmhouse for listing. The two inspection photographs, one of the farmhouse and one of the barn, are both dated 29 July 1988. The letter says these are the only record of that inspection the Welsh Government holds. The photographs do not independently date the listing decision.",
+    "highlight": [
+      "AM"
     ]
-   },
-   "narration": "Record shown: Cadw barn survey photograph dated 29 July 1988. The photograph shows the barn standing. The illuminated area is the house, yard and buildings.",
-   "highlight": [
-    "AM"
-   ]
   },
   {
    "id": "e1988s",
@@ -1395,42 +1789,94 @@
    ]
   },
   {
-   "id": "e1988",
-   "t": 1988.93,
-   "date": "29 Nov – 6 Dec 1988",
-   "title": "1988 · possession is taken and Great House Farm is demolished",
-   "category": "Possession and demolition",
-   "status": "solid",
-   "reason": null,
-   "text": "Records shown: press reporting and catalogue entries for 1988. The records state possession was taken on 29 November 1988 and the farmhouse was demolished from about 4 a.m. on 6 December 1988. The illuminated area is the house, yard and buildings.",
-   "set": {
-    "AM": [
-     "bpp",
-     "solid"
-    ]
-   },
-   "occupancy": {
-    "family": []
-   },
-   "demolish": true,
-   "dwell": 10,
-   "sources": [
-    {
-     "t": "BP Properties Ltd v Buckler [1987] EWCA Civ 2",
-     "u": "https://www.bailii.org/ew/cases/EWCA/Civ/1987/2.html"
-    },
-    {
-     "t": "1988 demolition"
-    },
-    {
-     "t": "EV-0108 · South Wales Echo, 1988",
-     "u": "https://bucklerfamily.estate/catalogue/?id=EV-0108"
+    "id": "e1988possession",
+    "t": 1988.912568,
+    "date": "Late Nov 1988",
+    "title": "The family loses possession of the farmhouse",
+    "category": "Possession",
+    "status": "solid",
+    "reason": null,
+    "text": "Accounts use 29 or 30 November. The 3 December Echo refers to the eviction as Wednesday, 30 November. An enforcement record would be needed to settle the exact date. The farmhouse was not yet demolished.",
+    "sources": [
+      {
+        "t": "South Wales Echo, 30 November 1988 extract",
+        "u": "https://bucklerfamily.estate/research/evidence-library/press-archive-transcripts/n15-04-south-wales-echo-wednesday-30-november-1988/"
+      },
+      {
+        "t": "South Wales Echo, 3 December 1988",
+        "u": "https://raw.githubusercontent.com/unclehowell/cedwyn-wayback/e2e1c3b296ad463fd7b3460135c09d7f8f1cde32/wayback/images/evidence/1988-12-03_wp2595_south-wales-echo-3-dec-1988-history-fight-to-savef.jpg"
+      }
+    ],
+    "occupancy": {
+      "family": []
     }
-   ],
-   "narration": "Records shown: press reporting and catalogue entries for 1988. The records state possession was taken on 29 November 1988 and the farmhouse was demolished from about 4 a.m. on 6 December 1988. The illuminated area is the house, yard and buildings.",
-   "highlight": [
-    "AM"
-   ]
+  },
+  {
+    "id": "e1988interim",
+    "t": 1988.920765,
+    "date": "By 3 Dec 1988",
+    "title": "An interim injunction protects the farmhouse",
+    "category": "Preservation and possession",
+    "status": "solid",
+    "reason": null,
+    "text": "The 3 December Echo reports an interim injunction against damage to the farmhouse and its contents. It does not establish the hearing day or imply that Cadw gave the building listed status.",
+    "sources": [
+      {
+        "t": "South Wales Echo, 3 December 1988",
+        "u": "https://raw.githubusercontent.com/unclehowell/cedwyn-wayback/e2e1c3b296ad463fd7b3460135c09d7f8f1cde32/wayback/images/evidence/1988-12-03_wp2595_south-wales-echo-3-dec-1988-history-fight-to-savef.jpg"
+      }
+    ]
+  },
+  {
+    "id": "e1988refused",
+    "t": 1988.92623,
+    "date": "5 Dec 1988",
+    "title": "The injunction bid and listing bid fail",
+    "category": "Preservation and possession",
+    "status": "solid",
+    "reason": null,
+    "text": "The 6 December Western Mail reports the previous day’s legal and listing setbacks. Cadw did not order demolition.",
+    "sources": [
+      {
+        "t": "Western Mail, 6 December 1988",
+        "u": "https://raw.githubusercontent.com/unclehowell/cedwyn-wayback/e2e1c3b296ad463fd7b3460135c09d7f8f1cde32/wayback/images/evidence/1988-12-06_wp1204_6-december-1988-farmer-fails-in-final-eviction-hea.jpg"
+      }
+    ]
+  },
+  {
+    "id": "e1988",
+    "t": 1988.928962,
+    "date": "6 Dec 1988",
+    "title": "1988 · Great House Farm is demolished",
+    "category": "Demolition",
+    "status": "solid",
+    "reason": null,
+    "text": "Press coverage places the demolition of the farmhouse in the early hours of 6 December 1988. Possession had already been taken in late November; the demolition followed the December injunction and listing decisions.",
+    "set": {
+      "AM": [
+        "bpp",
+        "solid"
+      ]
+    },
+    "occupancy": {
+      "family": []
+    },
+    "demolish": true,
+    "dwell": 10,
+    "sources": [
+      {
+        "t": "Western Mail, 6 December 1988",
+        "u": "https://raw.githubusercontent.com/unclehowell/cedwyn-wayback/e2e1c3b296ad463fd7b3460135c09d7f8f1cde32/wayback/images/evidence/1988-12-06_wp1204_6-december-1988-farmer-fails-in-final-eviction-hea.jpg"
+      },
+      {
+        "t": "Demolition press account, about 7 December 1988",
+        "u": "https://cedwyn.bucklerfamily.estate/wiki/evidence-library/ghf-e090-n11-tears-flow-as-farm-house-razed-1988/"
+      }
+    ],
+    "narration": "Press coverage places the demolition of the farmhouse in the early hours of 6 December 1988. Possession had already been taken in late November; the demolition followed the December injunction and listing decisions.",
+    "highlight": [
+      "AM"
+    ]
   },
   {
    "id": "e1989resurvey",
@@ -1463,7 +1909,7 @@
    "category": "Court · decided",
    "status": "solid",
    "reason": null,
-   "text": "Record shown: catalogue entry for application 14464/88 to the European Court of Human Rights. The entry states the application was declared inadmissible on 14 April 1989. The illuminated area is the former house area.",
+   "text": "The European Commission of Human Rights declared application 14464/88 inadmissible on 14 April 1989. This was a Commission decision, not a judgment of the European Court.",
    "sources": [
     {
      "t": "EV-0076 · House of Lords petition 1987–88 (pending)",
@@ -1473,7 +1919,7 @@
    "occupancy": {
     "family": []
    },
-   "narration": "Record shown: catalogue entry for application 14464/88 to the European Court of Human Rights. The entry states the application was declared inadmissible on 14 April 1989. The illuminated area is the former house area.",
+   "narration": "The European Commission of Human Rights declared application 14464/88 inadmissible on 14 April 1989. This was a Commission decision, not a judgment of the European Court.",
    "highlight": [
     "AM"
    ]
@@ -1501,6 +1947,46 @@
    "occupancy": {
     "family": []
    }
+  },
+  {
+    "id": "e1990trenches",
+    "t": 1990.6,
+    "date": "Aug 1990",
+    "title": "Trial trenches find disturbed remains",
+    "category": "Archaeology",
+    "status": "solid",
+    "reason": null,
+    "text": "The excavation report records eight evaluation trenches in 1990. The remains were apparently disturbed from their original context. The archive dates the evaluation report to August, not the excavation days. This was separate from the 1994 excavation.",
+    "sources": [
+      {
+        "t": "RCAHMW: GGAT assessment (August 1990)",
+        "u": "https://coflein.gov.uk/en/archives/6524751"
+      },
+      {
+        "t": "Heneb: 1990 field evaluation",
+        "u": "https://archwilio.org.uk/her/chi3/report/page.php?watprn=GGATE003872"
+      },
+      {
+        "t": "Holbrook and Thomas, An Early-medieval Monastic Cemetery at Llandough, p. 1",
+        "u": "https://archaeologydataservice.ac.uk/archiveDS/archiveDownload?t=arch-769-1%2Fdissemination%2Fpdf%2Fvol49%2F49_001_092.pdf"
+      }
+    ]
+  },
+  {
+    "id": "e1992res",
+    "t": 1992.672131,
+    "date": "3 Sep 1992",
+    "title": "The council approves housing details",
+    "category": "Planning and redevelopment",
+    "status": "solid",
+    "reason": null,
+    "text": "Decision 92/00671/RES grants reserved-matters approval, subject to outstanding conditions, for detailed plans received on 25 June 1992 under 89/01396/OUT. This is the decision notice date, not the excavation report’s reference to March.",
+    "sources": [
+      {
+        "t": "Vale of Glamorgan decision notice, 92/00671/RES (transcription)",
+        "u": "https://raw.githubusercontent.com/unclehowell/cedwyn-wayback/e2e1c3b296ad463fd7b3460135c09d7f8f1cde32/wayback/text/evidence/1992-09-03_vale-of-glamorgan-council_92-00671-res-decision-notice.txt"
+      }
+    ]
   },
   {
    "id": "e1993",
@@ -1538,28 +2024,48 @@
    ]
   },
   {
-   "id": "e1994exc",
-   "t": 1994.22,
-   "date": "Mar–Jul 1994",
-   "title": "1994 · the early-medieval cemetery is excavated",
-   "category": "Excavation · remains removed",
-   "status": "dashed",
-   "reason": "licence reported; application and landowner consent not held",
-   "text": "Records shown: the 1994 excavation report and catalogue entries. A large early-medieval cemetery was excavated on the former house area, illuminated here, before Church View Close was built. A Burial Act 1857 section 25 licence is reported dated 21 March 1994, expiring 21 April 1994, with no renewal recorded by 3 May. Counts differ between reports: 814 inhumations with 212 disarticulated groups, and 801 discrete skeletons. The remains were accessioned by Museum Wales as 95.56H on 28 July 1994. The licence application and any landowner or family consent are not held.",
-   "sources": [
-    {
-     "t": "EV-0132 · 1994 Cotswold Archaeology report",
-     "u": "https://bucklerfamily.estate/catalogue/?id=EV-0132"
+    "id": "e1993ggatwarns",
+    "t": 1993.947945,
+    "date": "13–15 Dec 1993",
+    "title": "Archaeologists warn the council about site work",
+    "category": "Archaeology and planning",
+    "status": "solid",
+    "reason": null,
+    "text": "Glamorgan-Gwent Archaeological Trust letters of 13 and 15 December express concern over conditions 16 and 18 and call for council action. The adviser’s position is not a formal finding of breach or evidence that a notice was issued.",
+    "sources": [
+      {
+        "t": "GGAT letters, 13–15 December 1993 (scan transcription)",
+        "u": "https://raw.githubusercontent.com/unclehowell/cedwyn-wayback/e2e1c3b296ad463fd7b3460135c09d7f8f1cde32/wayback/text/evidence/1993-12-13_wp86_ggat-letters-on-archaeological-planning-conditions_ocr.txt"
+      }
+    ]
+  },
+  {
+    "id": "e1994exc",
+    "t": 1994.22,
+    "date": "1994",
+    "title": "1994 · the early-medieval cemetery is excavated",
+    "category": "Excavation · remains removed",
+    "status": "dashed",
+    "reason": "licence reported; application and landowner consent not held",
+    "text": "Cotswold Archaeological Trust was commissioned in March 1994 to excavate part of the early medieval cemetery north of St Dochdwy’s church. The published report says fieldwork ceased in September. July is a date in separate accession material, not the end of digging. The licence application and any landowner or family consent are not held.",
+    "sources": [
+      {
+        "t": "EV-0132 · 1994 Cotswold Archaeology report",
+        "u": "https://bucklerfamily.estate/catalogue/?id=EV-0132"
+      },
+      {
+        "t": "Holbrook and Thomas, An Early-medieval Monastic Cemetery at Llandough, pp. 1–3",
+        "u": "https://archaeologydataservice.ac.uk/archiveDS/archiveDownload?t=arch-769-1%2Fdissemination%2Fpdf%2Fvol49%2F49_001_092.pdf"
+      }
+    ],
+    "narration": "Cotswold Archaeological Trust was commissioned in March 1994 to excavate part of the early medieval cemetery north of St Dochdwy’s church. The published report says fieldwork ceased in September. July is a date in separate accession material, not the end of digging. The licence application and any landowner or family consent are not held.",
+    "highlight": [
+      "AM",
+      "B"
+    ],
+    "occupancy": {
+      "family": []
     }
-   ],
-   "narration": "Records shown: the 1994 excavation report and catalogue entries. A large early-medieval cemetery was excavated on the former house area, illuminated here, before Church View Close was built. A Burial Act 1857 section 25 licence is reported dated 21 March 1994, expiring 21 April 1994, with no renewal recorded by 3 May. Counts differ between reports: 814 inhumations with 212 disarticulated groups, and 801 discrete skeletons. The remains were accessioned by Museum Wales as 95.56H on 28 July 1994. The licence application and any landowner or family consent are not held.",
-   "highlight": [
-    "AM",
-    "B"
-   ],
-   "occupancy": {
-    "family": []
-   }
   },
   {
    "id": "e1994b",
@@ -1729,6 +2235,42 @@
    ]
   },
   {
+    "id": "e2005cemeteryreport",
+    "t": 2005.5001,
+    "date": "2005",
+    "title": "The cemetery excavation report appears",
+    "category": "Archaeology",
+    "status": "solid",
+    "reason": "Published research",
+    "text": "The Archaeology Data Service records volume 49 of Medieval Archaeology as published in 2005. The article reports the 1994 excavation beside the church of St Dochdwy. Its position among the two 2005 events does not establish a within-year order.",
+    "sources": [
+      {
+        "t": "Archaeology Data Service: 1994 excavation report catalogue",
+        "u": "https://archaeologydataservice.ac.uk/library/browse/details.xhtml?recordId=3189206"
+      },
+      {
+        "t": "Medieval Archaeology 49: excavation report",
+        "u": "https://archaeologydataservice.ac.uk/archiveDS/archiveDownload?t=arch-769-1%2Fdissemination%2Fpdf%2Fvol49%2F49_001_092.pdf"
+      }
+    ]
+  },
+  {
+    "id": "e2016cemeterydiet",
+    "t": 2016.877049,
+    "date": "17 Nov 2016",
+    "title": "A study compares early medieval diets",
+    "category": "Archaeology",
+    "status": "solid",
+    "reason": "Published research",
+    "text": "Published online on 17 November 2016 and assigned to a 2017 journal issue. The researchers compared isotope evidence from Llandough and other burial sites. This date is publication, not the date of excavation or sampling.",
+    "sources": [
+      {
+        "t": "American Journal of Physical Anthropology: study and publication history",
+        "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5324698/"
+      }
+    ]
+  },
+  {
    "id": "e2025",
    "t": 2025.56,
    "date": "25 Jul 2025",
@@ -1750,6 +2292,26 @@
    "occupancy": {
     "family": []
    }
+  },
+  {
+    "id": "e2026cadwdisclosure",
+    "t": 2026.454795,
+    "date": "16 Jun 2026",
+    "title": "Welsh Government publishes the Cadw response",
+    "category": "Archives and records",
+    "status": "solid",
+    "reason": "Dated public disclosure",
+    "text": "Welsh Government response ATISN 27021 is dated 11 June 2026. The government’s release page says it was first published on 16 June 2026. The letter identifies two photographs among the disclosed records. The public page’s posting date does not by itself establish when the photos were made publicly available.",
+    "sources": [
+      {
+        "t": "GOV.WALES: FOI release 27021, first published 16 June 2026",
+        "u": "https://www.gov.wales/atisn27021"
+      },
+      {
+        "t": "ATISN 27021: original response dated 11 June 2026",
+        "u": "https://www.gov.wales/sites/default/files/publications/2026-06/atisn27021.pdf"
+      }
+    ]
   },
   {
    "id": "now",

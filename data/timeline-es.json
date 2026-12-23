@@ -13,7 +13,7 @@
  },
  "e1547": {
   "title_es": "Se registra un arrendamiento Herbert–Vaughan separado",
-  "text_es": "Registro mostrado: Cardiff Records, relato histórico de los señoríos de Llandough. El relato describe un arrendamiento de mil años de Sir George Herbert a un Vaughan, relativo a un lugar escrito como «Cydwin». El relato no afirma que Cydwin sea la casa de la granja mostrada en este mapa. Esa conexión no está establecida en los registros conservados."
+  "text_es": "El catálogo de la Biblioteca Nacional de Gales describe una cesión de 1739/40 que cita un arrendamiento de mil años del 20 de junio de 1547, de George Herbert a Edmund Vaughan, para una finca llamada Cydwin en el señorío de Llandough. El catálogo no demuestra que corresponda al solar de la casa posterior."
  },
  "e1667": {
   "title_es": "La familia Williams en Tŷ Mawr",
@@ -24,12 +24,12 @@
   "text_es": "Registro mostrado: Cardiff Records, relato histórico de los señoríos de Llandough. No se conserva la transmisión. El relato afirma que el interés señorial pasó de la familia Herbert, por matrimonio, a William Hurst y Calvert Richard Jones."
  },
  "e1793": {
-  "title_es": "El conde de Bute adquiere el señorío señorial",
-  "text_es": "Registros mostrados: Cardiff Records y entradas del catálogo de archivo para el señorío señorial de Llandough. No se conserva el instrumento original. Los registros afirman que el señorío de Llandough pasó de Hurst y Jones al conde de Bute. No afirman una transmisión de la casa de la granja ni de los campos iluminados aquí."
+  "title_es": "El conde de Bute compra Cogan",
+  "text_es": "Cardiff Records fecha la compra de Cogan por el conde de Bute en 1793 y vincula a Cogan la historia señorial de Llandough. Esto no demuestra una transmisión de la casa."
  },
  "e1824": {
   "title_es": "El plano diecinueve nombra «Cedfin or Ty Mawr Farm»",
-  "text_es": "Registro mostrado: estudio de la finca de David Stewart, mil ochocientos veinticuatro, plano diecinueve. El plano está rotulado «Cedfin or Ty Mawr Farm». El estudio da una superficie de unos ciento siete acres. El plano más amplio contiene cincuenta y nueve referencias de parcelas identificadas. Cuarenta y cuatro tienen contornos dibujables, mostrados iluminados. Quince no se han leído o no se han situado. No se ha dibujado ningún límite para esas quince."
+  "text_es": "Registro mostrado: estudio de la finca de David Stewart, mil ochocientos veinticuatro, plano diecinueve. El plano está rotulado «Cedfin or Ty Mawr Farm». El plano más amplio contiene cincuenta y nueve referencias de parcelas identificadas. Cuarenta y cuatro tienen contornos dibujables, mostrados iluminados. Quince no se han leído o no se han situado. No se ha dibujado ningún límite para esas quince."
  },
  "e1841": {
   "title_es": "John Williams ocupa treinta y seis parcelas en Llandough y Leckwith",
@@ -52,8 +52,8 @@
   "text_es": "Registro mostrado: hoja de Llandough de la Petición de Paz de las Mujeres Galesas, de mil novecientos veintitrés a mil novecientos veinticuatro. Se conserva una copia en el catálogo. Las zonas iluminadas son la casa, el bosque norte y los campos orientales."
  },
  "e1926": {
-  "title_es": "El resto de la finca Bute se reorganiza como Mountjoy Ltd",
-  "text_es": "Registro mostrado: historia del catálogo de los Archivos de Glamorgan sobre la finca Bute. El catálogo afirma que el resto de la propiedad de la finca Bute se constituyó como Mountjoy Limited en mil novecientos veintiséis. La zona iluminada son los campos orientales."
+  "title_es": "La finca Bute se reorganiza bajo Mountjoy",
+  "text_es": "Los Archivos de Glamorgan describen la reorganización del resto de la finca Bute bajo Mountjoy Limited en 1926. Esto no fecha la transmisión de los campos orientales."
  },
  "e1928": {
   "title_es": "El último recibo de alquiler y el caso de plena propiedad de la familia para la Parcela A",
@@ -76,8 +76,8 @@
   "text_es": "Registro mostrado: entrada de catálogo para una donación de unos ciento diez acres de bosque de Leckwith a la Corporación de Cardiff, fechada de mil novecientos cuarenta a mil novecientos cuarenta y dos. El registro conservado no afirma que el bosque norte iluminado aquí estuviera incluido en esa donación."
  },
  "e1949": {
-  "title_es": "Frederick Buckler asume el arrendamiento anual",
-  "text_es": "Registro mostrado: sentencia fechada en mil novecientos ochenta y siete, que describe el año mil novecientos cuarenta y nueve. La sentencia afirma que un nuevo arrendamiento agrícola anual a Frederick Buckler comenzó el dos de febrero de mil novecientos cuarenta y nueve, al entregarse el arrendamiento de John Williams, y que el acuerdo escrito no se hizo. Las zonas iluminadas son la casa, el bosque norte y los campos orientales."
+  "title_es": "Frederick Buckler pasa a ser arrendatario anual sin contrato escrito",
+  "text_es": "La sentencia sitúa el inicio del arrendamiento anual no escrito de Frederick Buckler el 2 de febrero de 1949."
  },
  "e1955": {
   "title_es": "Se toma posesión de la granja, excepto la casa y el jardín",
@@ -92,12 +92,12 @@
   "text_es": "Registro mostrado: entrada de catálogo para una escritura fechada el veintinueve de marzo de mil novecientos sesenta y uno entre Western Ground Rents Limited, South Western Brick and Tile Company Limited y Cardiff City Corporation. La escritura y su plano no se han inspeccionado. La entrada de catálogo no afirma qué derechos creó la escritura ni el terreno exacto afectado. La zona iluminada es el bosque norte."
  },
  "e1962": {
-  "title_es": "Una orden de posesión cubre la casa, los edificios y el jardín",
-  "text_es": "Registros mostrados: orden de posesión del Tribunal del Condado de Cardiff, mil novecientos sesenta y dos, y una sentencia fechada en mil novecientos ochenta y siete que la describe. La orden cubre la casa, los edificios y el jardín, iluminados aquí. La sentencia afirma que no se hizo nada para ejecutar la orden antes de mil novecientos setenta y cuatro."
+  "title_es": "El tribunal de Cardiff ordena la entrega de la casa y el jardín",
+  "text_es": "La sentencia de 1987 registra la orden de posesión de la casa y el jardín del 11 de diciembre de 1962."
  },
  "e1965": {
-  "title_es": "Se ofrece otro arrendamiento semanal a la señora Buckler",
-  "text_es": "Registro mostrado: sentencia fechada en mil novecientos ochenta y siete, que describe marzo de mil novecientos sesenta y cinco. La sentencia afirma que agentes de Western Ground Rents ofrecieron a la señora Buckler un arrendamiento semanal de la casa. No se conserva la oferta escrita. La zona iluminada es la casa y el jardín."
+  "title_es": "Los agentes de Western Ground Rents ofrecen un arrendamiento a la señora Buckler",
+  "text_es": "La sentencia de 1987 registra una oferta de arrendamiento en marzo de 1965, sin indicar el día exacto ni las condiciones."
  },
  "e1965school": {
   "title_es": "Transmisión del terreno de la escuela",
@@ -132,28 +132,28 @@
   "text_es": "No se conserva ningún registro fechado para mil novecientos setenta y nueve, mil novecientos ochenta ni mil novecientos ochenta y uno. Los registros a ambos lados sitúan a Mary Williams viviendo en la casa, iluminada aquí: la entrada de transmisión de mil novecientos setenta y cinco y el registro de inscripción de febrero de mil novecientos ochenta y tres, que afirma que vivía en la casa y murió el veintiséis de marzo de mil novecientos ochenta y tres. No se inventa nada para los años intermedios."
  },
  "e1982": {
-  "title_es": "BP Properties solicita registrar los campos orientales",
-  "text_es": "Registro mostrado: lista del expediente del Registro de la Propiedad. La lista registra una solicitud fechada el treinta de noviembre de mil novecientos ochenta y dos en la cadena de BP Properties para los campos orientales, iluminados aquí."
+  "title_es": "El tribunal sitúa la inscripción de BP Properties en noviembre de 1982",
+  "text_es": "El Tribunal de Apelación sitúa la primera inscripción de BP Properties para toda la finca en noviembre de 1982."
  },
  "e1983": {
-  "title_es": "BP Properties se registra por primera vez para la parcela de la casa",
-  "text_es": "Registros mostrados: registro de título y formulario de solicitud para la zona de la casa. El registro recoge la primera inscripción de la zona de la casa, iluminada aquí, a nombre de BP Properties Limited el veintitrés de febrero de mil novecientos ochenta y tres, con el número de título WA dos cuatro cero tres cero cuatro. Ese número de título comienza con esta inscripción. Mary Williams vivía en la casa y murió el veintiséis de marzo de mil novecientos ochenta y tres."
+  "title_es": "Los documentos del título de la casa llevan fecha de febrero de 1983",
+  "text_es": "El catálogo fecha en febrero de 1983 documentos separados del título WA240304."
  },
  "e1983fire": {
   "title_es": "Incendio en el almacén del GGAT — no un incendio en la casa",
   "text_es": "Registro mostrado: entrada de catálogo para un incendio en marzo de mil novecientos ochenta y tres. La entrada afirma que el incendio fue en un almacén del Glamorgan-Gwent Archaeological Trust. La entrada no afirma un incendio en Great House Farm. La zona iluminada es la zona de la casa."
  },
  "e1983mary": {
-  "title_es": "Mary Williams muere en la casa",
-  "text_es": "Registro mostrado: registro de título WA dos cuatro cero tres cero cuatro y entrada de catálogo. Los registros afirman que Mary Williams vivía en la casa, iluminada aquí, cuando se registró por primera vez a nombre de BP Properties Limited el veintitrés de febrero de mil novecientos ochenta y tres, y que murió en la casa el veintiséis de marzo de mil novecientos ochenta y tres, durante el periodo de inscripción."
+  "title_es": "Mary Williams muere en marzo de 1983",
+  "text_es": "El Tribunal de Apelación registra la muerte de Mary Williams en marzo de 1983, sin indicar día ni lugar."
  },
  "e1984": {
-  "title_es": "Procedimiento de posesión contra la familia",
-  "text_es": "Registros mostrados: entradas de catálogo para el procedimiento de posesión de mil novecientos ochenta y cuatro a mil novecientos ochenta y siete. BP Properties buscaba la posesión de la casa y el jardín, iluminados aquí. No se conserva el expediente judicial completo. El procedimiento terminó con la sentencia del Tribunal de Apelación del treinta y uno de julio de mil novecientos ochenta y siete, mostrada en esa parada."
+  "title_es": "BP Properties inicia un procedimiento de posesión",
+  "text_es": "BP Properties reclama la posesión de la finca; la apelación se limita a la casa y el jardín."
  },
  "e1987m": {
-  "title_es": "Los títulos de la casa y los campos se fusionan",
-  "text_es": "Registro mostrado: solicitud y plano de fusión de títulos, mil novecientos ochenta y siete. El registro afirma que el título WA dos cuatro cero tres cero cuatro, el título de la casa creado en mil novecientos ochenta y tres, se fusionó en el título WA dos tres uno cero siete seis el dos de febrero de mil novecientos ochenta y siete. Las zonas iluminadas son la zona de la casa y los campos orientales."
+  "title_es": "Un expediente de título enumera una solicitud de agrupación",
+  "text_es": "El catálogo enumera una solicitud de agrupación de títulos en febrero de 1987."
  },
  "e1987aerial": {
   "title_es": "Fotografías aéreas verticales CUCAP de la granja",
@@ -164,16 +164,16 @@
   "text_es": "Registro mostrado: sentencia en BP Properties Limited contra Buckler, Tribunal de Apelación, mil novecientos ochenta y siete. La sentencia se refiere a la posesión de la casa y el jardín, iluminados aquí. La sentencia examina instrumentos y ofertas fechados en mil novecientos dieciséis, mil novecientos cuarenta y nueve, mil novecientos cincuenta y nueve, mil novecientos sesenta y dos, mil novecientos sesenta y cinco y mil novecientos setenta y cuatro."
  },
  "e1988leave": {
-  "title_es": "Se deniega el permiso para apelar",
-  "text_es": "Registro mostrado: registro judicial del permiso para apelar, mil novecientos ochenta y ocho. El registro afirma que el permiso para apelar se denegó el tres de marzo de mil novecientos ochenta y ocho. La zona iluminada es la casa y el jardín."
+  "title_es": "La Cámara de los Lores deniega el permiso para apelar",
+  "text_es": "La decisión de la Comisión Europea de Derechos Humanos registra la negativa del 3 de marzo de 1988 y una suspensión de 28 días."
  },
  "e1988attempt": {
   "title_es": "Fracasa un intento de desalojo",
   "text_es": "Registro mostrado: entrada de catálogo fechada hacia el treinta de abril de mil novecientos ochenta y ocho. La entrada registra un incidente de corte por un granjero con motosierra y un intento de desalojo que no tuvo éxito. No se conserva ninguna imagen en movimiento de ese día. La zona iluminada es la casa."
  },
  "e1988cadw": {
-  "title_es": "Cadw fotografía el granero",
-  "text_es": "Registro mostrado: fotografía del estudio del granero de Cadw fechada el veintinueve de julio de mil novecientos ochenta y ocho. La fotografía muestra el granero en pie. La zona iluminada es la casa, el patio y los edificios."
+  "title_es": "Dos fotografías de la evaluación de Cadw",
+  "text_es": "Dos fotografías de inspección, fechadas el 29 de julio de 1988, muestran la casa y el granero. El Gobierno galés dice que son los únicos documentos de la inspección que conserva."
  },
  "e1988s": {
   "title_es": "Una venta más amplia de la cartera de BP no incluye el terreno de Great House",
@@ -184,7 +184,7 @@
   "text_es": "Registro mostrado: información de prensa, mil novecientos ochenta y ocho, y una entrada de catálogo de archivo para documentos de la junta de la Oficina Galesa. La información describe a la Autoridad del Suelo de Gales adquiriendo parcelas en Llandough. Las parcelas no se han emparejado con las zonas iluminadas."
  },
  "e1988": {
-  "title_es": "Se toma posesión y Great House Farm es demolida",
+  "title_es": "Se demuele Great House Farm",
   "text_es": "Registros mostrados: información de prensa y entradas de catálogo para mil novecientos ochenta y ocho. Los registros afirman que se tomó posesión el veintinueve de noviembre de mil novecientos ochenta y ocho y que la casa fue demolida desde aproximadamente las cuatro de la madrugada del seis de diciembre de mil novecientos ochenta y ocho. La zona iluminada es la casa, el patio y los edificios."
  },
  "e1989resurvey": {
@@ -193,7 +193,7 @@
  },
  "e1989strasbourg": {
   "title_es": "La solicitud de Estrasburgo se declara inadmisible",
-  "text_es": "Registro mostrado: entrada de catálogo para la solicitud 14464/88 al Tribunal Europeo de Derechos Humanos. La entrada afirma que la solicitud se declaró inadmisible el catorce de abril de mil novecientos ochenta y nueve. La zona iluminada es la antigua zona de la casa."
+  "text_es": "Registro mostrado: entrada de catálogo para la solicitud 14464/88 ante la Comisión Europea de Derechos Humanos. La entrada afirma que la solicitud se declaró inadmisible el catorce de abril de mil novecientos ochenta y nueve. La zona iluminada es la antigua zona de la casa."
  },
  "e1990": {
   "title_es": "Permiso urbanístico general para viviendas",
