@@ -7,7 +7,25 @@ const PLACES = {
   'swp-penarth': { name: 'South Wales Police · Penarth police station', address: 'Windsor Road, Penarth', lat: 51.4388, lon: -3.1755,
     basis: 'The force is named in the press of 29–30 April 1988 (South Wales Police said officers were there to prevent a breach of the peace). No record held names the station or division; Penarth (Windsor Road) is the nearest South Wales Police station to the farm. Llandough’s own station, 20 Penlan Road, closed around 1954.' },
   'bp': { name: 'BP Properties Ltd · Britannic House, London', address: 'Britannic House, Moor Lane, London', lat: 51.5185, lon: -0.0905,
-    basis: 'The record names no employer, office or station for the bailiffs. BP Properties Ltd was the party enforcing possession (1987 judgment; press of 29–30 April 1988), so they are placed with BP’s headquarters building and labelled as such.' }
+    basis: 'The record names no employer, office or station for the bailiffs. BP Properties Ltd was the party enforcing possession (1987 judgment; press of 29–30 April 1988), so they are placed with BP’s headquarters building and labelled as such.' },
+  cadw: { name: 'Cadw', address: 'Welsh Government offices, Cathays Park, Cardiff', lat: 51.4886, lon: -3.1780,
+    basis: 'Cadw is the Welsh Government’s historic environment service, based at Cathays Park.' },
+  welshgov: { name: 'Welsh Government', address: 'Cathays Park, Cardiff', lat: 51.4886, lon: -3.1776,
+    basis: 'Welsh Government headquarters at Cathays Park.' },
+  'cardiff-council': { name: 'Cardiff Council', address: 'County Hall, Atlantic Wharf, Cardiff Bay', lat: 51.4631, lon: -3.1647,
+    basis: 'Cardiff County Council’s headquarters since 1988.' },
+  'glamorgan-archives': { name: 'Glamorgan Archives', address: 'Clos Parc Morgannwg, Leckwith Road, Cardiff', lat: 51.4671, lon: -3.2053,
+    basis: 'Glamorgan Archives, the record office holding the Glamorgan quarter sessions, tithe and estate records, at Leckwith.' },
+  'land-registry': { name: 'HM Land Registry', address: 'Brunel House, Fitzalan Road, Cardiff', lat: 51.4818, lon: -3.1710,
+    basis: 'HM Land Registry’s Cardiff office (the Wales office) at Brunel House.' },
+  rcahmw: { name: 'RCAHMW', address: 'Crown Building, Plas Crug, Aberystwyth', lat: 52.4139, lon: -4.0818,
+    basis: 'The Royal Commission on the Ancient and Historical Monuments of Wales, Aberystwyth.' },
+  nlw: { name: 'National Library of Wales', address: 'Penglais Road, Aberystwyth', lat: 52.4098, lon: -4.0685,
+    basis: 'The National Library of Wales, Aberystwyth.' },
+  tna: { name: 'The National Archives', address: 'Bessant Drive, Kew, London', lat: 51.4806, lon: -0.2796,
+    basis: 'The National Archives, Kew.' },
+  ggat: { name: 'Heneb / GGAT', address: "St Helen's Road, Swansea", lat: 51.6138, lon: -3.9548,
+    basis: 'The Glamorgan-Gwent Archaeological Trust (now Heneb), Swansea.' }
 };
 const EVENTS = {
   e1988attempt: { date: '29 April 1988',
@@ -145,7 +163,7 @@ const waitFor = (fn, ms = 30000) => new Promise(res => { if (fn()) return res(fn
   });
 
   // ---------- labels for the real buildings ----------
-  homes.forEach(h => { if (!h.label || !h.x) return; const sp = makeLabel(h.label); sp.position.set(h.x, hAt(h.x, h.z) + 5.2, h.z); scene.add(sp); });
+  homes.forEach(h => { if (!h.label) return; const sp = makeLabel(h.label); sp.position.set(h.x, hAt(h.x, h.z) + 5.2, h.z); scene.add(sp); });
 
   // ---------- institution figures: residence, pottering, and the visit to the site ----------
   const inst = [];
