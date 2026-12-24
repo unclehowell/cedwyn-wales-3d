@@ -1,3 +1,8 @@
+## 0.30.0 (2026-12-24)
+- Narration plays on every stop in English through the device voice; the Welsh and Spanish recordings fall back to the device voice when a clip is missing.
+- Keep the floating player clear of the phone bottom browser toolbar and home indicator using the visual viewport and safe-area insets.
+- The horseman hides with the player controls after 3 seconds of inactivity and returns on the next touch.
+
 ## 0.29.0 (architecture pilot)
 - Load weekly chronology packages with last verified client cache. Retain the bundled 0.28.4 chronology as fallback and leave the player layout and scene assets unchanged.
 

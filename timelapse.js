@@ -397,10 +397,73 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const parL = el('label', 'tloption'); const parOn = el('input'); parOn.type = 'checkbox'; parOn.checked = true; parL.append(parOn, 'Parcels');
   let narrationOn = true, audioUnlocked = false, currentEvent = -1, voiceSequence = 0, voiceCue = null;
   const currentCue = cue => !!(on && cue && cue === voiceCue && cue.seq === voiceSequence && EV[currentEvent]?.id === cue.id);
+  // v0.30.0: device speech synthesis narrates every stop that has no recorded clip, including all English stops.
+  const synth = (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') ? window.speechSynthesis : null;
+  const SYNTH_LANG = { en: 'en-GB', cy: 'cy-GB', es: 'es-ES' };
+  let synthUtterance = null, synthActive = false, synthVoices = [];
+  function loadSynthVoices() { try { synthVoices = synth ? (synth.getVoices() || []) : []; } catch { synthVoices = []; } }
+  if (synth) { loadSynthVoices(); try { synth.addEventListener?.('voiceschanged', loadSynthVoices); } catch { /* older Safari */ } }
+  function pickSynthVoice(lang) {
+    const tag = (SYNTH_LANG[lang] || lang || 'en-GB').toLowerCase(), base = tag.split('-')[0];
+    const list = synthVoices.length ? synthVoices : (synth ? (synth.getVoices?.() || []) : []);
+    const norm = v => String(v.lang || '').toLowerCase().replace('_', '-');
+    return list.find(v => norm(v) === tag) || list.find(v => norm(v).startsWith(base + '-')) || list.find(v => norm(v).startsWith(base)) || null;
+  }
+  function cancelSynth() {
+    synthActive = false; synthUtterance = null;
+    if (!synth) return;
+    try { synth.cancel(); } catch { /* no speech on this device */ }
+  }
+  function speakWithSynth(text, lang, cue) {
+    if (!synth || !text) return false;
+    cancelSynth();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = SYNTH_LANG[lang] || lang || 'en-GB';
+    const v = pickSynthVoice(lang); if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
+    u.rate = 0.97; u.pitch = 1;
+    synthUtterance = u; synthActive = true;
+    if (cue) { cue.kind = 'synth'; cue.failed = false; }
+    voicePending = false;
+    const done = () => {
+      if (synthUtterance !== u) return;
+      synthUtterance = null; synthActive = false;
+      showCue(null);
+      if (cue && currentCue(cue) && currentEvent >= 0) {
+        const elapsed = readStartedAt ? (performance.now() - readStartedAt) / 1000 : readTime(EV[currentEvent]);
+        dwell = Math.max(0, readTime(EV[currentEvent]) - elapsed) + POST_GAP;
+        hearNowBtn.textContent = 'Hear';
+        narrationStatus.textContent = 'Ready · masked horseman guide follows the next narration';
+      }
+    };
+    u.addEventListener('start', () => {
+      if (cue && !currentCue(cue)) return;
+      synthActive = true; voicePending = false;
+      hearNowBtn.textContent = 'Playing';
+      narrationStatus.textContent = 'Playing · masked horseman guide';
+      if (cue) { frameCue(cue); showCue(cue); }
+    });
+    u.addEventListener('end', done);
+    u.addEventListener('error', ev => {
+      if (synthUtterance !== u) return;
+      synthUtterance = null; synthActive = false; showCue(null);
+      if (!cue || !currentCue(cue)) return;
+      cue.failed = true;
+      if (playing && currentEvent >= 0) { dwell = Math.max(dwell, readTime(EV[currentEvent])); readStartedAt = performance.now(); readPausedAt = 0; }
+      narrationStatus.textContent = ev?.error === 'not-allowed' ? 'Playback blocked · tap Hear to retry' : 'Audio unavailable · you can still read this event';
+      hearNowBtn.textContent = 'Retry';
+    });
+    const start = () => {
+      try { synth.speak(u); } catch { synthUtterance = null; synthActive = false; return; }
+      if (cue && currentCue(cue)) { frameCue(cue); showCue(cue); }
+    };
+    if (synth.speaking || synth.pending) setTimeout(start, 60); else start();
+    return true;
+  }
   function resetVoice() {
     const oldUrl = voiceCue?.url;
     voiceCue?.controller?.abort();
     voiceSequence++; voiceCue = null; voicePending = false; showCue(null);
+    cancelSynth();
     voiceAudio.pause(); voiceAudio.removeAttribute('src'); voiceAudio.load();
     if (oldUrl) URL.revokeObjectURL(oldUrl);
   }
@@ -485,6 +548,12 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     return !!voiceAnalyser;
   }
   function updateGuide(now) {
+    // v0.30.0: the horseman is part of the player chrome: he hides with the controller bar
+    // after idle and returns the moment the visitor touches the screen again.
+    const barEl = document.getElementById('tlbar');
+    const controlsHidden = !barEl || barEl.classList.contains('tl-idle') || document.body.classList.contains('w3d-interactive');
+    guideLayer.visible = on && !controlsHidden;
+    if (controlsHidden) return;
     // Keep the guide just beyond the camera near plane, scaling with the view so it remains
     // visible both in the close farmhouse view and in the high, whole-estate overview.
     const distance = Math.max(23, camera.near + 15);
@@ -495,7 +564,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     camera.updateMatrixWorld(true);
     guideLayer.position.copy(guideOffset).applyMatrix4(camera.matrixWorld);
     guideLayer.quaternion.copy(camera.quaternion);
-    const speaking = !voiceAudio.paused && !voiceAudio.ended;
+    const speaking = (!voiceAudio.paused && !voiceAudio.ended) || synthActive;
     let amplitude = 0;
     if (speaking && voiceAnalyser && voiceContext && voiceContext.state === 'running') {
       voiceAnalyser.getByteTimeDomainData(voiceSamples);
@@ -504,8 +573,8 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       const rms = Math.sqrt(sum / voiceSamples.length);
       amplitude = Math.max(0, Math.min(1, (rms - 0.012) * 12));
     } else if (speaking) {
-      // Graceful fallback for browsers without Web Audio: use the real media clock, never an idle loop.
-      amplitude = 0.16 + 0.16 * Math.abs(Math.sin(voiceAudio.currentTime * 14));
+      // Graceful fallback for browsers without Web Audio or device speech synthesis: use the real clock.
+      amplitude = 0.16 + 0.16 * Math.abs(Math.sin((synthActive ? now : voiceAudio.currentTime * 1000) * 0.014));
     }
     const envelope = amplitude > guideLevel ? 0.82 : 0.48;
     guideLevel += (amplitude - guideLevel) * envelope;
@@ -730,19 +799,32 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
 
   function speakHeadline(eventId, force = false) {
     if ((!narrationOn && !force) || !eventId) return;
-    const event = EV.find(item => item.id === eventId), row = episode(event);
+    const event = EV.find(item => item.id === eventId);
+    if (!event) return;
+    const row = episode(event);
     resetVoice();
-    const lang = tourLang, clip=RECORDINGS?.[eventId]?.[lang];
-    if (!clip && row.audio === 'not-recorded') { narrationStatus.textContent = 'Written record · no recording for this event'; hearNowBtn.textContent = 'Hear'; return; }
-    if (!event || (!clip && SCRIPT && !row.speech)) { if (followCamera && event) W.flyTo('tl_overview'); narrationStatus.textContent = SCRIPT ? 'Source notes for this event' : 'Narration data unavailable'; hearNowBtn.textContent='Hear'; return; }
-    const requestSequence = voiceSequence;
-    enableVoiceMeter();
-    if (lang === 'en' && !clip) {
-      narrationStatus.textContent = 'English captions · recorded audio in Cymraeg and Español';
+    const lang = tourLang, clip = RECORDINGS?.[eventId]?.[lang];
+    const local = cyOf(event)?.text_cy || esOf(event)?.text_es;
+    const body = (local || row.speech || row.summary || event.narration || event.text || '').trim();
+    const speech = [displayDate(event), body].filter(Boolean).join('. ');
+    if (!clip && !speech) {
+      narrationStatus.textContent = 'Written record · no narration for this event';
       hearNowBtn.textContent = 'Hear';
       return;
     }
-    const cue = voiceCue = {id:eventId, seq:requestSequence, url:null, parcels:parcelIdsFor(event), framed:false, controller:new AbortController()};
+    const requestSequence = voiceSequence;
+    const cue = voiceCue = {id:eventId, seq:requestSequence, url:null, parcels:parcelIdsFor(event), framed:false, controller:new AbortController(), kind:'synth', text:speech};
+    if (lang === 'en' && !clip) {
+      // No English recordings: speak every stop with the device voice.
+      if (speakWithSynth(speech, lang, cue)) {
+        narrationStatus.textContent = 'Playing narration…'; hearNowBtn.textContent = 'Playing';
+      } else {
+        narrationStatus.textContent = 'Narration unavailable on this device · you can still read this event';
+        hearNowBtn.textContent = 'Hear';
+      }
+      return;
+    }
+    enableVoiceMeter();
     narrationStatus.textContent = 'Loading narration…'; hearNowBtn.textContent = 'Loading';
     voicePending = true;
     const timer = setTimeout(() => cue.controller.abort(), 8000);
@@ -752,20 +834,26 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
         const bin = atob(b64.replace(/\s+/g, ''));
         const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
         cue.url = URL.createObjectURL(new Blob([bytes], {type:'audio/mpeg'}));
+        cue.kind = 'audio';
         voiceAudio.src = cue.url;
         return voiceAudio.play();
       })
       .catch(err => {
         if (!currentCue(cue) || cue.failed) return;
-        cue.failed = true; voicePending = false; showCue(null);
+        voicePending = false; showCue(null);
+        // A missing recording (for example on a newer stop) falls back to the device voice.
+        if (speech && speakWithSynth(speech, lang, cue)) {
+          narrationStatus.textContent = 'Playing narration…'; hearNowBtn.textContent = 'Playing';
+          return;
+        }
+        cue.failed = true; cue.kind = 'failed';
         narrationStatus.textContent = err?.name === 'NotAllowedError' ? 'Playback blocked · tap Hear to retry' : 'Audio unavailable · you can still read this event';
         hearNowBtn.textContent = 'Retry';
       }).finally(() => clearTimeout(timer));
-
   }
   function narrateHeadline(eventId) {
     if (!playing || !audioUnlocked) {
-      narrationStatus.textContent = tourLang === 'en' ? 'English captions' : 'Tap Hear or press Play';
+      narrationStatus.textContent = 'Tap Hear or press Play';
       hearNowBtn.textContent = 'Hear';
       return;
     }
@@ -778,7 +866,10 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   }
   hearNowBtn.addEventListener('click', () => {
     audioUnlocked = true; narrationOn = true;
-    if (currentCue(voiceCue) && !voiceCue.failed && !voiceAudio.ended && voiceAudio.currentTime > 0 && voiceAudio.paused && hearNowBtn.textContent === 'Resume narration') { resumeNarration(); return; }
+    if (hearNowBtn.textContent === 'Resume narration') {
+      if (synthActive && synth && synth.paused) { try { synth.resume(); } catch { /* ignore */ } hearNowBtn.textContent = 'Playing'; narrationStatus.textContent = 'Playing · masked horseman guide'; return; }
+      if (currentCue(voiceCue) && !voiceCue.failed && !voiceAudio.ended && voiceAudio.currentTime > 0 && voiceAudio.paused) { resumeNarration(); return; }
+    }
     speakHeadline(currentHeadlineId(), true);
   });
   narrationBtn.addEventListener('click', () => {
@@ -805,17 +896,22 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   function setPlaying(p) {
     playing = p;
     if (p && nfTime) { nfTime.setAttribute('aria-label', 'Time remaining'); nfTime.removeAttribute('aria-live'); }
+    const cueActive = !!(voiceCue && !voiceCue.failed && currentCue(voiceCue) && (voiceCue.kind === 'synth' ? synthActive : (!!voiceAudio.src && !voiceAudio.ended)));
     if (!p) {
       if (readStartedAt && !readPausedAt) readPausedAt = performance.now();
       if (voicePending && !voiceCue?.url) resetVoice();
+      if (synthActive && synth && !synth.paused) { try { synth.pause(); } catch { /* ignore */ } }
       voiceAudio.pause(); voicePending = false;
-      if (currentCue(voiceCue) && !voiceCue.failed && !voiceAudio.ended) {
-        hearNowBtn.textContent = voiceAudio.currentTime > 0 ? 'Resume narration' : 'Hear';
+      if (cueActive) {
+        hearNowBtn.textContent = (voiceCue.kind === 'synth' || voiceAudio.currentTime > 0) ? 'Resume narration' : 'Hear';
         narrationStatus.textContent = 'Paused · resume to continue this narration';
       }
     } else {
       if (readPausedAt) { readStartedAt += performance.now() - readPausedAt; readPausedAt = 0; }
-      if (currentCue(voiceCue) && !voiceCue.failed && voiceAudio.src && !voiceAudio.ended && voiceAudio.paused) resumeNarration();
+      if (voiceCue && currentCue(voiceCue) && !voiceCue.failed && voiceCue.kind === 'synth' && synth && synth.paused) {
+        try { synth.resume(); } catch { /* ignore */ }
+        hearNowBtn.textContent = 'Playing'; narrationStatus.textContent = 'Playing · masked horseman guide';
+      } else if (currentCue(voiceCue) && !voiceCue.failed && voiceAudio.src && !voiceAudio.ended && voiceAudio.paused) resumeNarration();
     }
     play.innerHTML = playIcon(p); play.setAttribute('aria-pressed', String(p));
   }
@@ -883,7 +979,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   play.addEventListener('click', () => {
  audioUnlocked=true;if(!on)setMode(true);if(playing){setPlaying(false);return;}
  if (finished) { seek(START); seekEvent(0); }
- const resumeCurrent=currentEvent>=0&&!!voiceAudio.getAttribute('src')&&!voiceAudio.ended&&!voiceCue?.failed;
+ const resumeCurrent=currentEvent>=0&&((!!voiceAudio.getAttribute('src')&&!voiceAudio.ended&&!voiceCue?.failed)||(!!synthUtterance&&!!synth&&synth.paused));
  if(resumeCurrent){dwell=Math.max(dwell,dwellFor(EV[currentEvent]));idx=Math.max(idx,currentEvent+1);}
     else if(currentEvent>=0 && !resumeCurrent){
       const e=EV[currentEvent]; dwell=dwellFor(e); idx=currentEvent+1;
@@ -907,7 +1003,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     requestAnimationFrame(frameTl); const dt = Math.min(0.1, (now - last) / 1000); last = now; if (!on) return;
     if (world.labels) world.labels.forEach(l => { l.visible = false; });
     if (playing) {
-      const narrationBusy = narrationOn && audioUnlocked && (voicePending || (!voiceAudio.paused && !voiceAudio.ended));
+      const narrationBusy = narrationOn && audioUnlocked && (voicePending || synthActive || (!voiceAudio.paused && !voiceAudio.ended));
       if (narrationBusy) {
         // 5× controls the normal dwell, but cannot cut off an event's spoken description.
         dwell = Math.max(dwell, 0.05);
@@ -941,7 +1037,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   }
   requestAnimationFrame(frameTl);
 
-  window.__tl = { updateGuideForRender: now => { if (on) updateGuide(now); }, get start(){return START;}, get end(){return END;}, get currentEventId(){return EV[currentEvent]?.id || null;}, get narratedParcelIds(){return litParcels.slice();}, get cameraFollowsNarration(){return followCamera;}, seek, seekEvent, play: () => { if (!playing) play.click(); }, stop: () => { if (playing) play.click(); }, events: EV, get t() { return t; }, get on() { return on; }, get guideTalking() { return !voiceAudio.paused && !voiceAudio.ended; }, get guideLevel() { return guideLevel; }, get guideMouthOpen() { return 0; }, get guideHeadTurn() { return guideHeadTurn; }, get guideScale() { return guide.scale.x; }, get guideIdentity() { return guideLayer.userData.identity; }, get guideVisible() { return guideLayer.visible; }, get guideTextureReady() { return !!(guideTexture.image && guideTexture.image.complete); }, get guideTextureSize() { return guideTexture.image ? [guideTexture.image.naturalWidth, guideTexture.image.naturalHeight] : null; }, get guidePosition() { return guideLayer.position.toArray(); } };
+  window.__tl = { updateGuideForRender: now => { if (on) updateGuide(now); }, get start(){return START;}, get end(){return END;}, get currentEventId(){return EV[currentEvent]?.id || null;}, get narratedParcelIds(){return litParcels.slice();}, get cameraFollowsNarration(){return followCamera;}, seek, seekEvent, play: () => { if (!playing) play.click(); }, stop: () => { if (playing) play.click(); }, events: EV, get t() { return t; }, get on() { return on; }, get guideTalking() { return (!voiceAudio.paused && !voiceAudio.ended) || synthActive; }, get guideLevel() { return guideLevel; }, get guideMouthOpen() { return 0; }, get guideHeadTurn() { return guideHeadTurn; }, get guideScale() { return guide.scale.x; }, get guideIdentity() { return guideLayer.userData.identity; }, get guideVisible() { return guideLayer.visible; }, get guideTextureReady() { return !!(guideTexture.image && guideTexture.image.complete); }, get guideTextureSize() { return guideTexture.image ? [guideTexture.image.naturalWidth, guideTexture.image.naturalHeight] : null; }, get guidePosition() { return guideLayer.position.toArray(); } };
   setMode(Q.get('tl') !== '0'); if (Q.get('tl') === '0') { year.hidden = true; }
   if (on) {
     const entry = EV.findIndex(e=>e.id===location.hash.slice(1));
