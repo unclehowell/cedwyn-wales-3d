@@ -6,9 +6,9 @@
 //   4. Cinematic orbit: a slow drift round the land while it plays; any touch or drag stops it for a while.
 //      Off for people who prefer reduced motion. Switch in Options.
 //   5. Export the whole chronology, with status and archive links, as CSV for lawyers and researchers (Options).
-// v0.32.0: also loads the institution NPC / street-view layer (npc.js) and the documented people layer (people-npcs.js).
+// v0.32.1: also loads the institution NPC / street-view layer (npc.js) and the documented people layer (people-npcs.js).
 import('./npc.js?v=0.31.0').catch(e => console.warn('npc layer failed to load:', e));
-import('./people-npcs.js?v=0.32.0').catch(e => console.warn('documented people layer failed to load:', e));
+import('./people-npcs.js?v=0.32.1').catch(e => console.warn('documented people layer failed to load:', e));
 const Q = new URLSearchParams(location.search);
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
