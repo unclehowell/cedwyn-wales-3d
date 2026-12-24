@@ -1,0 +1,36 @@
+name: wales-3d-0-30-0-ux-fix
+# One-time writer: v0.30.0 narration in English, mobile toolbar-safe player, horseman hides with controls.
+on:
+  push:
+    paths:
+      - '.github/wales-fix-0.30.0/GO'
+permissions:
+  contents: write
+concurrency:
+  group: wales-fix-0300
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply Wales 3D 0.30.0 fix
+        run: |
+          set -e
+          if [ ! -f .github/wales-fix-0.30.0/GO ]; then echo "already applied; nothing to do"; exit 0; fi
+          base64 -d .github/wales-fix-0.30.0/patch.py.gz.b64 | gunzip > /tmp/wales-patch.py
+          python3 /tmp/wales-patch.py .
+          printf '0.30.0\n' > VERSION
+          { printf '## 0.30.0 (2026-12-24)\n- Narration plays on every stop in English through the device voice; the Welsh and Spanish recordings fall back to the device voice when a clip is missing.\n- Keep the floating player clear of the phone bottom browser toolbar and home indicator using the visual viewport and safe-area insets.\n- The horseman hides with the player controls after 3 seconds of inactivity and returns on the next touch.\n\n'; cat CHANGELOG.md; } > /tmp/CHANGELOG.new && mv /tmp/CHANGELOG.new CHANGELOG.md
+          git config user.name "Pally (Wales 3D UX fix)"
+          git config user.email "hywelapbuckler@gmail.com"
+          git add timelapse.js index.html VERSION CHANGELOG.md
+          git commit -m "Wales 3D 0.30.0: narration plays in English, player above mobile toolbar, horseman hides with controls"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          git rm -r .github/wales-fix-0.30.0 .github/workflows/wales-fix-0300.yml
+          git commit -m "Remove one-time Wales 3D 0.30.0 fix payload"
+          git push origin HEAD:main
