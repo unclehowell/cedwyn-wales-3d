@@ -6,6 +6,8 @@
 //   4. Cinematic orbit: a slow drift round the land while it plays; any touch or drag stops it for a while.
 //      Off for people who prefer reduced motion. Switch in Options.
 //   5. Export the whole chronology, with status and archive links, as CSV for lawyers and researchers (Options).
+// v0.31.0: also loads the institution NPC / street-view layer (npc.js).
+import('./npc.js?v=0.31.0').catch(e => console.warn('npc layer failed to load:', e));
 const Q = new URLSearchParams(location.search);
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -89,7 +91,7 @@ function boot() {
     const rows = [['id', 'year', 'date', 'chapter', 'category', 'record_status', 'status_reason', 'title', 'text', 'archive_records']];
     EV.forEach(e => rows.push([e.id, Math.floor(e.t), e.date, chapterOf(e.t).name, e.category || '', e.status === 'dashed' ? 'reconstructed / not established' : e.status === 'catalogue-backed' ? 'catalogue backed' : 'source record seen', e.reason || '', e.title, e.text,
       (e.sources || []).map(s => s.t + ' <' + s.u + '>').join(' | ')]));
-    const blob = new Blob(['﻿' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const blob = new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const a = el('a'); a.href = URL.createObjectURL(blob); a.download = `tymawr-chronology-${Math.floor(START)}-today.csv`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   });
   body.append(orbitL, csvBtn);
