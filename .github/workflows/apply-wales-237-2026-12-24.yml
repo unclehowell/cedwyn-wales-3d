@@ -1,0 +1,28 @@
+name: apply-wales-237-2026-12-24
+# One-time writer: applies the 137 queued Wales 3D stops plus the 157-stop shortening overlays,
+# regenerates the 36 decade packs and the index, verifies the pinned index sha256, commits,
+# comments on issue 57, then removes itself and its payload.
+on:
+  push:
+    paths:
+      - '.github/wales-apply/GO'
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: apply-wales-237
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply rows and publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f .github/wales-apply/GO ]; then echo "payload already applied; nothing to do"; exit 0; fi
+          python3 .github/wales-apply/apply.py
