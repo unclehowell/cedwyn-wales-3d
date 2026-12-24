@@ -21,7 +21,7 @@ jobs:
         run: |
           set -e
           if [ ! -f .github/wales-fix-0.30.0/GO ]; then echo "already applied; nothing to do"; exit 0; fi
-          base64 -d .github/wales-fix-0.30.0/patch.py.gz.b64 | gunzip > /tmp/wales-patch.py
+          python3 -c 'import gzip,pathlib,base64;b=pathlib.Path(".github/wales-fix-0.30.0/patch.py.gz.b64").read_bytes();d=gzip.decompress(b if b[:2]==b"\x1f\x8b" else base64.b64decode(b));pathlib.Path("/tmp/wales-patch.py").write_bytes(d)'
           python3 /tmp/wales-patch.py .
           printf '0.30.0\n' > VERSION
           { printf '## 0.30.0 (2026-12-24)\n- Narration plays on every stop in English through the device voice; the Welsh and Spanish recordings fall back to the device voice when a clip is missing.\n- Keep the floating player clear of the phone bottom browser toolbar and home indicator using the visual viewport and safe-area insets.\n- The horseman hides with the player controls after 3 seconds of inactivity and returns on the next touch.\n\n'; cat CHANGELOG.md; } > /tmp/CHANGELOG.new && mv /tmp/CHANGELOG.new CHANGELOG.md
