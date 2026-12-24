@@ -1,0 +1,21 @@
+name: apply-wales-people-032
+on:
+  push:
+    paths:
+      - '.github/wales-people/GO'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Apply v0.32.0
+        run: |
+          python3 - <<'PY'
+          import base64, gzip
+          code = gzip.decompress(base64.b64decode(open('.github/wales-people/apply.b64').read())).decode('utf-8')
+          exec(compile(code, 'apply.py', 'exec'), {'__name__': '__main__'})
+          PY
