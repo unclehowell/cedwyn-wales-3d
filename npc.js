@@ -1,4 +1,4 @@
-// Wales 3D tour v0.33.0 — institution NPCs, sub-storylines, spotlight ring, street-view mode.
+// Wales 3D tour v0.34.0 — institution NPCs, sub-storylines, spotlight ring, street-view mode.
 // Additive: uses only the public hooks window.__w3d and window.__tl. Figures and flags are symbolic.
 import { DATA_GZIP_B64 } from './institution-data.js?v=0.31.0';
 const $ = s => document.querySelector(s);
@@ -32,8 +32,8 @@ async function loadData() {
   // ---------- styles injected here so index.html stays untouched ----------
   const css = document.createElement('style');
   css.textContent = `
-#w3dstreetbar{position:absolute;top:calc(env(safe-area-inset-top) + 9px);left:50%;transform:translateX(-50%);z-index:48;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center;max-width:calc(100% - 18px)}
-#w3dstreetbar .w3d-mode-toggle{position:static!important;inset:auto!important;transform:none!important;min-height:44px;margin:0}
+#w3dstreetbar{position:absolute;top:calc(env(safe-area-inset-top) + 61px);left:50%;transform:translateX(-50%);z-index:48;display:flex;flex-direction:column;gap:8px;align-items:center;width:max-content;max-width:calc(100% - 18px)}
+#w3d #w3dstreetbar .w3d-mode-toggle{position:static!important;inset:auto!important;transform:none!important;min-height:44px;margin:0}
 #w3dstreetbtn{display:none;align-items:center;gap:6px;color:#fff;background:#131923e8;border:1px solid #ffffff55;border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer;box-shadow:0 3px 16px #0006;white-space:nowrap}
 body.w3d-interactive #w3dstreetbtn{display:inline-flex}
 #w3dstreetbtn[aria-pressed="true"]{background:#e8eef7!important;color:#141a22!important;border-color:#fff!important;font-weight:700}
@@ -43,6 +43,14 @@ body.w3d-interactive #w3dstreetbtn{display:inline-flex}
 .w3djoy-base{width:124px;height:124px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.22),rgba(20,26,34,.72));border:2px solid rgba(255,255,255,.75);position:relative;touch-action:none}
 .w3djoy-knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#f2f2f2;box-shadow:0 2px 10px rgba(0,0,0,.6);pointer-events:none}
 body.w3d-street #w3dtop{display:none!important}
+body.w3d-interactive #w3d #w3dpersoncap{top:calc(env(safe-area-inset-top) + 113px)}
+body.w3d-street #w3dpersoncap{display:none!important}
+#w3dhud{position:absolute;right:10px;bottom:calc(env(safe-area-inset-bottom) + 26px);z-index:49;display:flex;flex-direction:column;gap:8px;align-items:stretch;max-width:46%}
+#w3dhud[hidden],#w3dnear[hidden]{display:none!important}
+#w3dhud button{min-height:44px;color:#fff;background:#131923e8;border:1px solid #ffffff55;border-radius:999px;padding:6px 12px;font:600 13px system-ui,sans-serif;cursor:pointer}
+#w3dhud .row{display:flex;gap:8px}#w3dhud .row button{flex:1}
+#w3dnear{position:absolute;left:10px;right:10px;margin:0 auto;max-width:440px;top:calc(env(safe-area-inset-top) + 116px);z-index:48;padding:8px 11px;border-radius:9px;border-left:3px solid #ffd479;background:rgba(10,14,20,.86);color:#fff;font:600 13px/1.4 system-ui,sans-serif;pointer-events:none}
+#w3dnear small{display:block;font-weight:400;opacity:.8;margin-top:3px}
 #w3d #tlsubtitle #tlsubstory{display:block;margin-top:4px;font:600 clamp(11px,1.4vw,14px)/1.3 system-ui,sans-serif;color:#ffe9b0}
 #w3d #tlsubtitle #tlsubstory[hidden]{display:none!important}
 #w3dInstitutions ol{padding-inline-start:22px;margin:6px 0 12px}#w3dInstitutions li{margin:0 0 8px}#w3dInstitutions summary{cursor:pointer;padding:4px 0;font-weight:600}`;
@@ -238,10 +246,8 @@ body.w3d-street #w3dtop{display:none!important}
 
   const barTop = document.createElement('div'); barTop.id = 'w3dstreetbar';
   root.append(barTop);
-  // Street View sits next to (wrapping under on narrow screens) the Playback/Interactive toggle.
-  // timelapse.js creates that toggle after its data load, so wait for it instead of querying once.
-  const adoptModeToggle = () => { const m = root.querySelector('.w3d-mode-toggle:not(#w3dstreetbtn)'); if (m && m.parentNode !== barTop) barTop.prepend(m); return !!m; };
-  if (!adoptModeToggle()) { const mo = new MutationObserver(() => { if (adoptModeToggle()) mo.disconnect(); }); mo.observe(root, { childList: true, subtree: true }); setTimeout(() => mo.disconnect(), 30000); }
+  const modeWrap = root.querySelector('.w3d-mode-toggle');
+  if (modeWrap) barTop.append(modeWrap);
   const streetBtn = document.createElement('button'); streetBtn.id = 'w3dstreetbtn'; streetBtn.type = 'button';
   streetBtn.className = 'w3d-mode-toggle'; streetBtn.innerHTML = '<span>Street view</span>'; streetBtn.setAttribute('aria-pressed', 'false');
   streetBtn.title = 'Walk the site at street level behind your own guide'; barTop.append(streetBtn);
@@ -262,23 +268,108 @@ body.w3d-street #w3dtop{display:none!important}
   const joyEnd = ev => { if (joyId !== ev.pointerId) return; joyId = null; street.jx = street.jy = 0; joyKnob.style.transform = ''; };
   joyBase.addEventListener('pointerup', joyEnd); joyBase.addEventListener('pointercancel', joyEnd);
 
+  // ---------- where to stand: in the crowd at the current stop, with a clear view ----------
+  const hud = document.createElement('div'); hud.id = 'w3dhud'; hud.hidden = true;
+  hud.innerHTML = '<button type="button" data-a="spot">Change viewpoint</button><button type="button" data-a="play">Play / pause</button><div class="row"><button type="button" data-a="prev" aria-label="Previous stop">‹ Stop</button><button type="button" data-a="next" aria-label="Next stop">Stop ›</button></div>';
+  const near = document.createElement('div'); near.id = 'w3dnear'; near.hidden = true; near.setAttribute('role', 'status');
+  root.append(hud, near);
+  const ray = new THREE.Raycaster();
+  const deployed = () => (window.__w3dPeople?.persons || []).filter(p => p.deployed && p.site);
+  let solids = [];
+  function collectSolids() {   // buildings, walls and stand-ins: not people, sprites, trees or ground overlays
+    const people = new Set([npcLayer, player, scene.getObjectByName('Documented people (evidence counts)')]);
+    solids = [];
+    (function walk(o) {
+      if (!o.visible || people.has(o)) return;
+      if (o.isMesh && !o.isInstancedMesh && o.material && o.material.colorWrite !== false) {
+        if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        const bb = o.geometry.boundingBox;
+        if (bb.max.y - bb.min.y > 1.5 && bb.max.x - bb.min.x < 400) solids.push(o);
+      }
+      o.children.forEach(walk);
+    })(scene);
+  }
+  function blocked(x, z, tx, tz, reach) {   // is there a wall between (x,z) and (tx,tz)?
+    const from = new THREE.Vector3(x, hAt(x, z) + LIFT + 1.4, z), dir = new THREE.Vector3(tx - x, 0, tz - z);
+    const len = dir.length(); if (len < 0.01) return false;
+    scene.updateMatrixWorld();
+    ray.set(from, dir.normalize()); ray.far = reach == null ? len : reach; ray.camera = camera;
+    return ray.intersectObjects(solids, false).length > 0;
+  }
+  const inside = (x, z) => [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(d => blocked(x, z, x + d[0], z + d[1], 3)).length >= 2;
+  function standAt(tx, tz, dist, house) {
+    const away = Math.atan2(tz + 0.01 - ah[1], tx + 0.01 - ah[0]);   // start on the far side from the house, looking back at it
+    const folk = deployed().map(p => p.site), crowded = (x, z) => folk.some(f => Math.hypot(f[0] - x, f[1] - z) < 2.8);
+    for (const r of [dist, dist + 2, dist + 4, dist + 7, dist + 11]) for (let k = 0; k < 16; k++) {
+      const a = away + (k % 2 ? -1 : 1) * Math.ceil(k / 2) * Math.PI / 8, x = tx + Math.cos(a) * r, z = tz + Math.sin(a) * r;
+      if (!crowded(x, z) && !inside(x, z) && !blocked(x, z, tx, tz, house ? Math.max(0.5, r - 11) : null)) return [x, z];
+    }
+    return [tx + Math.cos(away) * dist, tz + Math.sin(away) * dist];
+  }
+  function viewpoints() {
+    const groups = new Map();
+    for (const p of deployed()) { const k = p.siteKind; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); }
+    const names = { 'police-line': 'With the police line', door: 'With the bailiffs', 'door-front': 'At the front door', gate: 'At the gate', yard: 'In the yard', watching: 'With the onlookers', church: 'At the church', green: 'On the green' };
+    const list = [...groups].sort((a, b) => b[1].length - a[1].length).map(([k, m]) => ({ label: names[k] || 'With the people here',
+      x: m.reduce((t, p) => t + p.site[0], 0) / m.length, z: m.reduce((t, p) => t + p.site[1], 0) / m.length, dist: m.length > 8 ? 11 : 6 }));
+    const n = activeInst && npcs.get(activeInst);
+    if (n) { const v = n.visit || [n.group.position.x, n.group.position.z]; list.push({ label: 'Beside ' + n.inst.name, x: v[0], z: v[1], dist: 7 }); }
+    list.push({ label: 'Outside the house', x: ah[0], z: ah[1], dist: 18, house: true });
+    return list;
+  }
+  let spot = 0;
+  function goTo(i) {
+    collectSolids();
+    const list = viewpoints(); spot = ((i % list.length) + list.length) % list.length;
+    const v = list[spot], [x, z] = standAt(v.x, v.z, v.dist, v.house);
+    street.x = x; street.z = z; street.yaw = Math.atan2(-(v.x - x), -(v.z - z)); street.pitch = 0;
+    hud.querySelector('[data-a=spot]').textContent = v.label + (list.length > 1 ? ' ⟳' : '');
+  }
+  hud.addEventListener('click', ev => {
+    const a = ev.target.closest('button')?.dataset.a; if (!a) return;
+    if (a === 'spot') goTo(spot + 1);
+    else if (a === 'play') document.getElementById('tlplay')?.click();
+    else { const E = window.__tl?.events || [], i = E.findIndex(e => e.id === window.__tl.currentEventId);
+      window.__tl?.seekEvent(Math.max(0, Math.min(E.length - 1, i + (a === 'next' ? 1 : -1)))); }
+  });
+  // large map labels fill the screen at eye height, so they are put away while on foot
+  let hiddenLabels = [];
+  function hideLabels() {
+    scene.traverse(o => { if (o.isSprite && o.visible && !o.material.map?.userData.keep && o.parent?.userData.institution == null && o.scale.x > 4) { o.visible = false; hiddenLabels.push(o); } });
+  }
+  function showLabels() { hiddenLabels.forEach(o => { o.visible = true; }); hiddenLabels = []; }
+  // walk up to someone to see who the record says they are
+  let nearTick = 0;
+  function lookForPeople(now) {
+    if (now < nearTick) return; nearTick = now + 250;
+    hideLabels();
+    let best = null, bd = 4.5;
+    for (const p of deployed()) { const d = Math.hypot(p.group.position.x - street.x, p.group.position.z - street.z); if (d < bd) { bd = d; best = p; } }
+    if (!best) { near.hidden = true; return; }
+    const ev = window.__w3dPeople.EVENTS[best.event];
+    near.textContent = best.name + ' · ' + (ev.date || '');
+    near.append(Object.assign(document.createElement('small'), { textContent: 'Record: ' + ev.source }));
+    near.hidden = false;
+  }
+
   function enterStreet() {
     if (street.active) return;
     street.saved = { pos: camera.position.clone(), target: controls.target.clone() };
+    window.__w3d.cancelFlight?.();
+    street.saved.update = controls.update; street.saved.fov = camera.fov; camera.fov = 68; camera.updateProjectionMatrix();
     controls.enabled = false; controls.update = () => {};
     scene.position.y = LIFT;
     document.body.classList.add('w3d-street');
-    street.active = true; streetBtn.setAttribute('aria-pressed', 'true'); joy.hidden = false; player.visible = true;
-    street.x = ah[0] + 24; street.z = ah[1] + 20;
-    street.yaw = Math.atan2(-(ah[0] - street.x), -(ah[1] - street.z)); street.pitch = -0.05;
+    street.active = true; streetBtn.setAttribute('aria-pressed', 'true'); joy.hidden = false; hud.hidden = false;
     camera.rotation.order = 'YXZ';
+    goTo(0);
     streetUpdate(0, performance.now());
   }
   function exitStreet() {
     if (!street.active) return;
-    street.active = false; streetBtn.setAttribute('aria-pressed', 'false'); joy.hidden = true; player.visible = false;
+    street.active = false; streetBtn.setAttribute('aria-pressed', 'false'); joy.hidden = true; hud.hidden = true; near.hidden = true; showLabels();
     document.body.classList.remove('w3d-street');
-    scene.position.y = 0; delete controls.update; controls.enabled = true;
+    scene.position.y = 0; controls.update = street.saved.update; camera.fov = street.saved.fov; camera.updateProjectionMatrix(); controls.enabled = true;
     if (street.saved) { camera.position.copy(street.saved.pos); controls.target.copy(street.saved.target); }
     camera.rotation.set(0, 0, 0); controls.update(); controls.autoRotate = false;
   }
@@ -304,14 +395,12 @@ body.w3d-street #w3dtop{display:none!important}
     const mag = Math.hypot(fwd, str); if (mag > 1) { fwd /= mag; str /= mag; }
     const sin = Math.sin(street.yaw), cos = Math.cos(street.yaw);
     const dx = -sin * fwd + cos * str, dz = -cos * fwd - sin * str;
-    street.x = Math.max(-1900, Math.min(1900, street.x + dx * 7.5 * dt));
-    street.z = Math.max(-1900, Math.min(1900, street.z + dz * 7.5 * dt));
+    const nx = Math.max(-1900, Math.min(1900, street.x + dx * 4.5 * dt)), nz = Math.max(-1900, Math.min(1900, street.z + dz * 4.5 * dt));
+    if (mag > 0.05 && !blocked(street.x, street.z, street.x + dx, street.z + dz, 1.1)) { street.x = nx; street.z = nz; }
     const bob = (mag > 0.05 && !reduced) ? Math.sin(now / 130) * 0.05 : 0;
     camera.position.set(street.x, hAt(street.x, street.z) + 1.72 + bob, street.z);
     camera.rotation.set(street.pitch, street.yaw, 0);
-    const px = street.x + (-sin) * 4.2, pz = street.z + (-cos) * 4.2;
-    player.position.set(px, hAt(px, pz), pz);
-    player.rotation.y = Math.atan2(dx || -sin, dz || -cos);
+    lookForPeople(now);
   }
   window.__w3dStreet = { get active() { return street.active; }, update: streetUpdate, enter: enterStreet, exit: exitStreet };
   if (window.__tl && typeof window.__tl.updateGuideForRender === 'function') {
@@ -373,8 +462,8 @@ body.w3d-street #w3dtop{display:none!important}
   }, 500);
   const ctl = document.querySelector('#w3dctl .row.go');
   if (ctl && !document.getElementById('w3dInstBtn2')) { const b = document.createElement('button'); b.type = 'button'; b.id = 'w3dInstBtn2'; b.textContent = 'Institution stories'; b.onclick = () => dlg.showModal(); ctl.append(b); }
-  const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent)); if (vp) vp.textContent = 'Wales in 3D · Version 0.31.0';
-  root.setAttribute('data-version', '0.31.0');
+  const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent)); if (vp) vp.textContent = 'Wales in 3D · Version 0.34.0';
+  root.setAttribute('data-version', '0.34.0');
 
   // ---------- frame tick ----------
   let lastId = null, mapTick = 0, lastT = 0;
@@ -383,7 +472,7 @@ body.w3d-street #w3dtop{display:none!important}
     const dt = lastT ? Math.min(0.1, (now - lastT) / 1000) : 0.016; lastT = now;
     if (street.active) window.__w3dStreet.update(dt, now);
     const id = window.__tl ? window.__tl.currentEventId : null;
-    if (id !== lastId) { lastId = id; stopChanged(id); }
+    if (id !== lastId) { lastId = id; stopChanged(id); if (street.active) setTimeout(() => street.active && goTo(0), 700); }
     npcs.forEach(n => placeNpc(n, now));
     const npc = activeInst ? npcs.get(activeInst) : null;
     ring.visible = !!(tourOn() && npc);

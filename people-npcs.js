@@ -1,4 +1,4 @@
-// Wales 3D tour v0.33.0 — documented people as individual NPCs, and every NPC at its real building.
+// Wales 3D tour v0.34.0 — documented people as individual NPCs, and every NPC at its real building.
 // Counts, names, roles and places come only from the records quoted in EVENTS and PLACES below.
 // Each group member is its own figure. At home a person potters about the real place; at the stop that
 // records them the group deploys to the site. Institution figures are driven here by setting their
@@ -208,6 +208,89 @@ const waitFor = (fn, ms = 30000) => new Promise(res => { if (fn()) return res(fn
   {
     const close = document.createElement('button'); close.type = 'button'; close.className = 'close'; close.textContent = 'Close'; close.onclick = () => dlg.close();
     dlg.append(close, Object.assign(document.createElement('h2'), { textContent: 'Documented people & where the NPCs live' }));
-    dlg.append(Object.assign(document.createElement('p'), { textContent: 'Figures exist only where a record gives a count or names a person. People potter about their real building until the stop that records them; then they walk to the site. Institution figures (police, bailiffs, demolition) live at their named place and visit the farm only for the stop.' }));
+    dlg.append(Object.assign(document.createElement('p'), { textContent: 'Figures exist only where a record gives a count or names a person. People potter about their place until their own stop is on screen, then are shown at the site. The map is 4 km × 4 km, so a real building outside it is marked at the nearest edge point in its true direction, with the distance beyond the edge.' }));
+    dlg.append(Object.assign(document.createElement('h3'), { textContent: 'Residences (real buildings)' }));
+    const ul = document.createElement('ul');
+    N.npcs.forEach(n => { const h = homes.get(n.id); if (!h) return; ul.append(Object.assign(document.createElement('li'), { textContent: ((n.inst && (n.inst.full || n.inst.name)) || n.id) + ' — ' + h.address + (h.offKm > 0.05 ? ` · ${h.offKm.toFixed(1)} km beyond the map edge (marked at the edge point in its true direction)` : ' · on the map') })); });
+    for (const [k, sp] of Object.entries(PLACES)) { const h = homes.get(k); ul.append(Object.assign(document.createElement('li'), { textContent: sp.name + ' — ' + sp.address + (h && h.offKm > 0.05 ? ` · ${h.offKm.toFixed(1)} km beyond the map edge` : ' · on the map') + '. ' + sp.basis })); }
+    dlg.append(ul, Object.assign(document.createElement('h3'), { textContent: 'People by stop (evidence counts)' }));
+    const tbl = document.createElement('table'), tr0 = document.createElement('tr');
+    ['Stop', 'Date', 'People in the record', 'Source'].forEach(t => tr0.append(Object.assign(document.createElement('th'), { textContent: t })));
+    tbl.append(tr0);
+    for (const [id, ev] of Object.entries(EVENTS)) { const tr = document.createElement('tr'); [id, ev.date || '', ev.caption || '', ev.source || ''].forEach(t => tr.append(Object.assign(document.createElement('td'), { textContent: t }))); tbl.append(tr); }
+    dlg.append(tbl);
   }
-  // ... rest of the file continues with the same logic, truncated here for brevity in this example but full in actual call
+  root.append(dlg);
+  const timer = setInterval(() => {
+    const ctl = document.querySelector('#w3dctl .row.go');
+    if (ctl && !document.getElementById('w3dPeopleBtn')) {
+      const b = document.createElement('button'); b.type = 'button'; b.id = 'w3dPeopleBtn'; b.textContent = 'People & residences';
+      b.onclick = () => { dlg.showModal(); }; ctl.append(b); clearInterval(timer);
+    }
+  }, 500);
+  setTimeout(() => clearInterval(timer), 30000);
+  const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.34.0';
+  root.setAttribute('data-version', '0.34.0');
+
+  // ---------- per-person behaviour ----------
+  function setDeployed(p, on) {
+    if (p.deployed === on) return;
+    p.deployed = on; p.group.visible = on || !!p.home;
+    if (!on && !p.home) return;
+    if (on) {
+      const sx = p.site[0] + (p.phase % 1 - 0.5) * 3.5, sz = p.site[1] + ((p.phase * 0.7) % 1 - 0.5) * 3.5;
+      p.from = new THREE.Vector3(sx, hAt(sx, sz) + 0.25, sz); p.to = new THREE.Vector3(p.site[0], hAt(p.site[0], p.site[1]) + 0.25, p.site[1]);
+      p.group.position.copy(p.from); p.walkingIn = 1; p.walkMs = 900 + (p.phase % 1) * 1100; p.walkStart = performance.now(); p.wander.walking = false;
+    } else {
+      p.wander.tx = p.home.x; p.wander.tz = p.home.z; p.wander.walking = false; p.wander.nextAt = 0;
+      p.group.position.set(p.home.x + Math.cos(p.phase) * 2, hAt(p.home.x, p.home.z) + 0.2, p.home.z + Math.sin(p.phase) * 2);
+      p.walkingIn = 0;
+    }
+  }
+  function stepPerson(p, now, dt) {
+    const g = p.group;
+    if (p.deployed) {
+      if (p.walkingIn) {
+        const t = Math.min(1, (now - p.walkStart) / p.walkMs), e = t * t * (3 - 2 * t);
+        g.position.lerpVectors(p.from, p.to, e); g.position.y += Math.sin(t * Math.PI * 6) * (1 - t) * 0.18;
+        g.rotation.y = Math.atan2(p.to.x - p.from.x, p.to.z - p.from.z);
+        if (t >= 1) { p.walkingIn = 0; g.position.copy(p.to); }
+      } else {
+        g.position.x = p.site[0] + Math.sin(now / 2600 + p.phase) * 0.12;
+        g.position.z = p.site[1] + Math.cos(now / 3100 + p.phase) * 0.12;
+        g.position.y = hAt(g.position.x, g.position.z) + 0.25 + (reduced ? 0 : Math.sin(now / 800 + p.phase) * 0.03);
+        const fx = ah[0] - g.position.x, fz = ah[1] - g.position.z;
+        if (Math.hypot(fx, fz) > 1) g.rotation.y = Math.atan2(fx, fz);
+      }
+      return;
+    }
+    if (!p.home) return;
+    if (reduced) { g.position.x = p.home.x; g.position.z = p.home.z; g.position.y = hAt(g.position.x, g.position.z) + 0.2; return; }
+    const w = p.wander;
+    if (now >= w.nextAt) {
+      if (w.walking) { w.walking = false; w.nextAt = now + 1400 + Math.random() * 3600; }
+      else { const a = Math.random() * Math.PI * 2, r = 2 + Math.random() * 6; w.tx = p.home.x + Math.cos(a) * r; w.tz = p.home.z + Math.sin(a) * r; w.walking = true; }
+    }
+    let moving = false;
+    if (w.walking) {
+      const dx = w.tx - g.position.x, dz = w.tz - g.position.z, d = Math.hypot(dx, dz);
+      if (d < 0.22) { w.walking = false; w.nextAt = now + 1400 + Math.random() * 3600; }
+      else { const step = Math.min(d, 0.95 * dt); g.position.x += dx / d * step; g.position.z += dz / d * step; g.rotation.y = Math.atan2(dx, dz); moving = true; }
+    } else { g.rotation.y += Math.sin(now / 2300 + p.phase) * 0.0014; }
+    g.position.y = hAt(g.position.x, g.position.z) + 0.2 + (moving ? Math.abs(Math.sin(now / 190 + p.phase)) * 0.1 : 0.02 + Math.sin(now / 900 + p.phase) * 0.025);
+  }
+
+  let lastT = 0;
+  function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = lastT ? Math.min(0.1, (now - lastT) / 1000) : 0.016; lastT = now;
+    const id = (window.__tl && window.__tl.on) ? window.__tl.currentEventId : null;
+    if (id !== current) { current = id; persons.forEach(p => setDeployed(p, p.event === current)); setCaption(current); }
+    for (const p of persons) stepPerson(p, now, dt);
+    const focal = (window.__tl && window.__tl.on) ? N.activeInstitution : null;
+    for (const e of inst) driveInstitution(e, now, e.npc.id === focal);
+  }
+  requestAnimationFrame(tick);
+  window.__w3dPeople = { persons, homes, EVENTS, PLACES, get current() { return current; } };
+})().catch(e => console.warn('documented people layer:', e));
