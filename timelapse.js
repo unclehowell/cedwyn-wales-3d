@@ -20,8 +20,33 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const script = SCRIPT?.schema === 'wales-revival-tour/1' ? SCRIPT.events : {};
   const episode = e => e && Object.hasOwn(script,e.id) ? script[e.id] : {};
   const displayTitle = e => cyOf(e)?.title_cy || esOf(e)?.title_es || episode(e).title || e.title.replace(/^(?:By\s+)?\d{4}(?:[–-]\d{2,4})?\s*·\s*/, '').replace(/^Today\s*·\s*/, '');
-  const summaryOf = e => episode(e).summary || episode(e).speech || e.text || '';
-  const narrationText = e => (cyOf(e)?.text_cy || esOf(e)?.text_es || episode(e).speech || e.text || '');
+  // v0.33.0 (owner 25 Dec 2026): a stop says what happens in its own year, in one line.
+  // Later accounts about an earlier year are reworded to the event year; no detail beyond
+  // marker year + one-liner is spoken or shown in a modal.
+  const ONE_LINE = {
+    e1667: 'It is believed from later accounts that this year of 1667 is when the Williams family\u2019s occupation of Great House began.',
+    e1916: 'The family\u2019s yearly Bute estate tenancy is believed from later accounts to date from 1916.',
+    e1928: 'It is believed from later accounts that the family made its last rent payment in 1928.',
+    e1938: 'The eastern-fields interest is conveyed to Western Ground Rents.',
+    e1974plea: 'A possession hearing is adjourned.',
+    e1974: 'BP offers Mary Williams rent-free occupation.'
+  };
+  const ONE_LINE_TEXT = {
+    'Mary Williams traced her family\u2019s occupation of T\u0177 Mawr back to 1667.': ONE_LINE.e1667,
+    "Mary Williams traced her family's occupation of T\u0177 Mawr back to 1667.": ONE_LINE.e1667,
+    "1904 report dates John Williams's Llandough Farm tenancy to 1855.": 'John Williams\u2019s Llandough Farm tenancy is believed from later accounts to date from 1855.',
+    '1931 letter records spearhead, spur, six skeletons found at Church Farm.': 'A spearhead, spur and six skeletons are believed from later accounts to have been found at Church Farm around 1858.',
+    'The 1987 judgment traces the family\u2019s Bute tenancy back to 1916.': ONE_LINE.e1916,
+    'The family recalls making its last rent payment in 1928.': ONE_LINE.e1928,
+    'A later contract recites the eastern fields conveyed to Western Ground Rents.': ONE_LINE.e1938,
+    'Family account records a 1954 attempt to treat Frederick Buckler as tenant.': 'An attempt is made to treat Frederick Buckler as tenant, believed from family accounts.',
+    'A possession hearing is adjourned; Mary Williams later files an adverse-possession defence.': ONE_LINE.e1974plea,
+    'BP offers rent-free occupation; the court later treats it as a licence.': ONE_LINE.e1974,
+    'Family testimony recalls a Land Registry letter after Mary Williams\u2019s death.': 'A Land Registry letter is believed from family testimony to have arrived after Mary Williams\u2019s death.'
+  };
+  const oneLine = e => ONE_LINE[e.id] || ONE_LINE_TEXT[(episode(e).summary || '').trim()] || episode(e).summary || e.title || '';
+  const summaryOf = e => oneLine(e);
+  const narrationText = e => oneLine(e);
   const displayDate = e => episode(e).spokenDate || e.date;
   const histPlanIdx = EV.findIndex(e => e.id === 'e1824'), histIdx = EV.findIndex(e => e.id === 'e1841');
   const demIdx = EV.findIndex(e => e.demolish), modIdx = EV.findIndex(e => e.modern), splitIdx = EV.findIndex(e => e.id === 'e1877');
@@ -662,9 +687,6 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   stopsPanel = el('div', 'tlnf-stops'); stopsPanel.hidden = true;
   stopsPanel.setAttribute('role', 'dialog'); stopsPanel.setAttribute('aria-label', 'Tour events');
   stopsPanel.append(el('h2', null, 'Events'));
-  const sourceButton = el('button','tlnf-stop','Sources for this event'); sourceButton.type='button';
-  sourceButton.onclick = () => { if (currentEvent >= 0) { stopsPanel.hidden=true; setPlaying(false); showSources(EV[currentEvent]); } };
-  stopsPanel.append(sourceButton);
   const indexButton = i => { const e=EV[i], b=el('button','tlnf-stop',displayDate(e)+' · '+displayTitle(e)); b.type='button'; b.dataset.eventIndex=String(i); b.onclick=()=>{ stopsPanel.hidden=true; seekEvent(i); stopsBtn.focus(); }; return b; };
   const tracks = el('details','tlstorytracks'); tracks.append(el('summary',null,'Story tracks'));
   const lanes = {manorial:'Manorial title',cydwinLeasehold:'Cydwin leasehold',occupationAndTenancy:'Family occupation and tenancy',documentedFreeholdAndRegistry:'Freehold and title records',separateProceedings:'Possession and court proceedings',separateCommonAndGreen:'Common and village green',corporateChanges:'Corporate changes'};
@@ -675,7 +697,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   }
   if (SCRIPT?.chains) stopsPanel.append(tracks);
   EV.forEach((_,i)=>stopsPanel.append(indexButton(i)));
-  const toggleStops = () => { audioPanel.hidden = true; stopsPanel.hidden = !stopsPanel.hidden; if(stopsPanel.hidden) stopsBtn.focus(); else sourceButton.focus(); };
+  const toggleStops = () => { audioPanel.hidden = true; stopsPanel.hidden = !stopsPanel.hidden; if(stopsPanel.hidden) stopsBtn.focus(); else stopsBtn.focus(); };
   stopsBtn.addEventListener('click', toggleStops);
   const audioPanel = el('div', 'tlnf-stops'); audioPanel.hidden = true;
   audioPanel.setAttribute('role', 'dialog'); audioPanel.setAttribute('aria-label', 'Audio and subtitles');
@@ -747,35 +769,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     }
     legendBody.append(el('small', null, 'Colours show parties or interests identified in dated sources; they are not blanket findings of freehold title. Green figures represent Williams occupation, separately from title. Red/blue/white figures show other recorded parties or interests. Court orders, tenancy offers and village-green registration do not themselves convey freehold. All figures and flags are symbolic.'));
   }
-  // Explicit source notes are available under Events, separate from playback.
-  let dwell = 0;
-  const sourceDialog=el('dialog','tlrevival-sources'); sourceDialog.setAttribute('aria-label','Source notes and archive records'); root.append(sourceDialog);
-  function showSources(e) {
-    sourceDialog.replaceChildren();
-    const close=el('button',null,'Close'); close.type='button'; close.onclick=()=>sourceDialog.close();
-    sourceDialog.append(close,el('h2',null,'Source notes and archive records'),el('h3',null,displayDate(e)+' · '+displayTitle(e)));
-    if (episode(e).lane) sourceDialog.append(el('p',null,episode(e).lane));
-    sourceDialog.append(el('p',null,e.text || e.narration || ''));
-    if ((cyOf(e) || esOf(e)) && episode(e).speech && episode(e).audio !== 'not-recorded') {
-      const transcript = el('details'); transcript.lang = tourLang;
-      transcript.append(el('summary', null, tourLang === 'cy' ? 'Trawsgrifiad sain' : 'Transcripción del audio'), el('p', null, narrationText(e)));
-      sourceDialog.append(transcript);
-    }
-    if (episode(e).cameraBasis) sourceDialog.append(el('p',null,'Map locator: '+episode(e).cameraBasis+' It is not a legal boundary.'));
-    const changed=Object.entries(e.set || {});
-    if(changed.length) sourceDialog.append(el('p',null,'Mapped parties and interests: '+changed.map(([id,[holder,status]])=>TL.parcels[id]+': '+TL.holders[holder].short+(status==='dashed'?' (reconstructed)':'')).join('; ')));
-    if(e.id==='e1841') {
-      const r=el('details'); r.append(el('summary',null,'Historic parcel register · '+histDrawn.length+' mapped outlines / '+histParcels.length+' references'));
-      r.append(el('p',null,'Landowner and occupier are separate apportionment fields; composite references are not divided into guessed outlines.'));
-      for (const parcel of histParcels) r.append(el('p',null,'Plan '+(parcel.label||parcel.id||'unread')+' · tithe plot '+(parcel.plot||'not joined')+' · Landowner: '+(parcel.owner||'not joined')+' · Occupier: '+(parcel.occ||'not joined')+' · '+(parcel.rings.length?'outline mapped':(parcel.status||'not placed'))));
-      sourceDialog.append(r);
-    }
-    const list=el('ul'); for (const source of [...(episode(e).checkedSources||[]),...(e.sources||[])]) {
-      const li=el('li'); if(source.u) { const a=el('a',null,source.t); a.href=source.u; a.target='_blank'; a.rel='noopener'; li.append(a); } else li.textContent=source.t; list.append(li);
-    }
-    if(list.children.length) sourceDialog.append(list);
-    sourceDialog.showModal();
-  }
+  // v0.33.0: no detail modal on click; a stop shows marker year + one line only.
   const READ_WPS = 3, READ_SETTLE = 3, POST_GAP = 3;
   function readTime(e) {
     const words = (displayTitle(e) + ' ' + summaryOf(e)).trim().split(/\s+/).filter(Boolean).length;
@@ -788,7 +782,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     if (e) {
       const date = displayDate(e);
       const localizedTitle = cyOf(e)?.title_cy || esOf(e)?.title_es;
-      const subtitle = chooseSubtitle(e, episode(e), tourLang, localizedTitle);
+      const subtitle = { text: oneLine(e), lang: 'en' };
       subtitleDate.textContent = date;
       subtitleSummary.textContent = subtitle.text;
       subtitleSummary.lang = subtitle.lang;
@@ -803,9 +797,8 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     if (!event) return;
     const row = episode(event);
     resetVoice();
-    const lang = tourLang, clip = RECORDINGS?.[eventId]?.[lang];
-    const local = cyOf(event)?.text_cy || esOf(event)?.text_es;
-    const body = (local || row.speech || row.summary || event.narration || event.text || '').trim();
+    const lang = tourLang, clip = null; // v0.33.0: recorded clips carry more than the one-liner; device voice reads year + one line only
+    const body = oneLine(event).trim();
     const speech = [displayDate(event), body].filter(Boolean).join('. ');
     if (!clip && !speech) {
       narrationStatus.textContent = 'Written record · no narration for this event';

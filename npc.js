@@ -1,4 +1,4 @@
-// Wales 3D tour v0.31.0 — institution NPCs, sub-storylines, spotlight ring, street-view mode.
+// Wales 3D tour v0.33.0 — institution NPCs, sub-storylines, spotlight ring, street-view mode.
 // Additive: uses only the public hooks window.__w3d and window.__tl. Figures and flags are symbolic.
 import { DATA_GZIP_B64 } from './institution-data.js?v=0.31.0';
 const $ = s => document.querySelector(s);
@@ -32,7 +32,7 @@ async function loadData() {
   // ---------- styles injected here so index.html stays untouched ----------
   const css = document.createElement('style');
   css.textContent = `
-#w3dstreetbar{position:absolute;top:calc(env(safe-area-inset-top) + 9px);left:50%;transform:translateX(-50%);z-index:48;display:flex;gap:8px;align-items:center;max-width:calc(100% - 18px)}
+#w3dstreetbar{position:absolute;top:calc(env(safe-area-inset-top) + 9px);left:50%;transform:translateX(-50%);z-index:48;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center;max-width:calc(100% - 18px)}
 #w3dstreetbar .w3d-mode-toggle{position:static!important;inset:auto!important;transform:none!important;min-height:44px;margin:0}
 #w3dstreetbtn{display:none;align-items:center;gap:6px;color:#fff;background:#131923e8;border:1px solid #ffffff55;border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer;box-shadow:0 3px 16px #0006;white-space:nowrap}
 body.w3d-interactive #w3dstreetbtn{display:inline-flex}
@@ -238,8 +238,10 @@ body.w3d-street #w3dtop{display:none!important}
 
   const barTop = document.createElement('div'); barTop.id = 'w3dstreetbar';
   root.append(barTop);
-  const modeWrap = root.querySelector('.w3d-mode-toggle');
-  if (modeWrap) barTop.append(modeWrap);
+  // Street View sits next to (wrapping under on narrow screens) the Playback/Interactive toggle.
+  // timelapse.js creates that toggle after its data load, so wait for it instead of querying once.
+  const adoptModeToggle = () => { const m = root.querySelector('.w3d-mode-toggle:not(#w3dstreetbtn)'); if (m && m.parentNode !== barTop) barTop.prepend(m); return !!m; };
+  if (!adoptModeToggle()) { const mo = new MutationObserver(() => { if (adoptModeToggle()) mo.disconnect(); }); mo.observe(root, { childList: true, subtree: true }); setTimeout(() => mo.disconnect(), 30000); }
   const streetBtn = document.createElement('button'); streetBtn.id = 'w3dstreetbtn'; streetBtn.type = 'button';
   streetBtn.className = 'w3d-mode-toggle'; streetBtn.innerHTML = '<span>Street view</span>'; streetBtn.setAttribute('aria-pressed', 'false');
   streetBtn.title = 'Walk the site at street level behind your own guide'; barTop.append(streetBtn);

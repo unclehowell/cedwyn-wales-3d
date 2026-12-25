@@ -4,6 +4,7 @@ const details = document.querySelector('#wales-reading-events');
 const status = document.querySelector('#wales-reading-status');
 const list = document.querySelector('#wales-reading-list');
 let pending = false;
+const ONE_LINE = { e1667: 'It is believed from later accounts that this year of 1667 is when the Williams family\u2019s occupation of Great House began.', e1916: 'The family\u2019s yearly Bute estate tenancy is believed from later accounts to date from 1916.', e1928: 'It is believed from later accounts that the family made its last rent payment in 1928.', e1938: 'The eastern-fields interest is conveyed to Western Ground Rents.', e1974plea: 'A possession hearing is adjourned.', e1974: 'BP offers Mary Williams rent-free occupation.' };
 async function loadReading() {
   if (pending || list.childElementCount || !details.open) return;
   pending = true;
@@ -18,30 +19,8 @@ async function loadReading() {
       const title = document.createElement('strong');
       const text = document.createElement('p');
       title.textContent = revision?.title ? `${revision.spokenDate || event.date} · ${revision.title}` : event.title;
-      text.textContent = revision?.summary || revision?.speech || event.text || '';
+      text.textContent = ONE_LINE[event.id] || revision?.summary || '';
       row.append(title, text);
-      if (event.text || event.sources?.length || revision?.checkedSources?.length) {
-        const evidence = document.createElement('details');
-        const label = document.createElement('summary'); label.textContent = 'Sources and evidence notes'; evidence.append(label);
-        if (event.text) { const note = document.createElement('p'); note.textContent = event.text; evidence.append(note); }
-        const sources = [...(revision?.checkedSources || []), ...(event.sources || [])];
-        if (sources.length) {
-          const links = document.createElement('ul');
-          for (const source of sources) {
-            const item = document.createElement('li'); item.textContent = source.t;
-            if (source.u) {
-              const href = new URL(source.u, location.href);
-              if (['https:', 'http:'].includes(href.protocol)) {
-                const link = document.createElement('a'); link.href = href.href; link.textContent = source.t;
-                item.replaceChildren(link);
-              }
-            }
-            links.append(item);
-          }
-          evidence.append(links);
-        }
-        row.append(evidence);
-      }
       fragment.append(row);
     }
     list.append(fragment);
