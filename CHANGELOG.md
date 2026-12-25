@@ -1,3 +1,14 @@
+## 0.34.0 (2026-12-25)
+- Street View works: stands with the crowd at the current stop (police line / bailiffs / gate viewpoints), walk up to a figure to see who the record says they are, no walking through walls, leaving Street View no longer freezes the tour.
+- Documented people layer restored (people-npcs.js had been truncated, so police, bailiffs and family figures never loaded).
+- Street View button no longer overlaps the Playback / Interactive switch.
+- Preserves v0.33.0: event-year one-line narration, no detail modal. Merges PR #66 (Claude), completed and deployed on owner instruction 25 Dec 2026.
+
+## 0.33.0 (2026-12-25)
+- Owner direction: each stop says what happens in its own year in one line (1667 reworded from a later account to the event year, same flaw class audited across stops); narration and subtitle are marker year + one-liner only, recorded long clips no longer played.
+- No detail modal on click: Sources dialog removed; reading list shows year + one line.
+- Street View toggle sits next to/under the Playback/Interactive toggle (npc.js now waits for the mode toggle timelapse.js creates after data load).
+
 ## 0.30.0 (2026-12-24)
 - Narration plays on every stop in English through the device voice; the Welsh and Spanish recordings fall back to the device voice when a clip is missing.
 - Keep the floating player clear of the phone bottom browser toolbar and home indicator using the visual viewport and safe-area insets.

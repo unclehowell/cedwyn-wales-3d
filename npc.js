@@ -1,4 +1,4 @@
-// Wales 3D tour v0.31.0 — institution NPCs, sub-storylines, spotlight ring, street-view mode.
+// Wales 3D tour v0.34.0 — institution NPCs, sub-storylines, spotlight ring, street-view mode.
 // Additive: uses only the public hooks window.__w3d and window.__tl. Figures and flags are symbolic.
 import { DATA_GZIP_B64 } from './institution-data.js?v=0.31.0';
 const $ = s => document.querySelector(s);
@@ -462,8 +462,8 @@ body.w3d-street #w3dpersoncap{display:none!important}
   }, 500);
   const ctl = document.querySelector('#w3dctl .row.go');
   if (ctl && !document.getElementById('w3dInstBtn2')) { const b = document.createElement('button'); b.type = 'button'; b.id = 'w3dInstBtn2'; b.textContent = 'Institution stories'; b.onclick = () => dlg.showModal(); ctl.append(b); }
-  const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent)); if (vp) vp.textContent = 'Wales in 3D · Version 0.31.0';
-  root.setAttribute('data-version', '0.31.0');
+  const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent)); if (vp) vp.textContent = 'Wales in 3D · Version 0.34.0';
+  root.setAttribute('data-version', '0.34.0');
 
   // ---------- frame tick ----------
   let lastId = null, mapTick = 0, lastT = 0;

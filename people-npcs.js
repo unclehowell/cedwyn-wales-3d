@@ -1,4 +1,4 @@
-// Wales 3D tour v0.33.0 — documented people as individual NPCs, and every NPC at its real building.
+// Wales 3D tour v0.34.0 — documented people as individual NPCs, and every NPC at its real building.
 // Counts, names, roles and places come only from the records quoted in EVENTS and PLACES below.
 // Each group member is its own figure. At home a person potters about the real place; at the stop that
 // records them the group deploys to the site. Institution figures are driven here by setting their
@@ -230,8 +230,8 @@ const waitFor = (fn, ms = 30000) => new Promise(res => { if (fn()) return res(fn
   }, 500);
   setTimeout(() => clearInterval(timer), 30000);
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.33.0';
-  root.setAttribute('data-version', '0.33.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.34.0';
+  root.setAttribute('data-version', '0.34.0');
 
   // ---------- per-person behaviour ----------
   function setDeployed(p, on) {
