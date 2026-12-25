@@ -1,4 +1,4 @@
-// Wales 3D v0.35.0 — Levels / maps dropdown (owner 25 Dec 2026).
+// Wales 3D v0.35.1 — Levels / maps dropdown (owner 25 Dec 2026).
 // Level 1 = latest map, terrain and buildings; each higher level is the next
 // earliest era, grouping major parcel redraws, demolition and development.
 // Selecting a level seeks the tour to that era's first stop, so terrain,
@@ -34,21 +34,31 @@ waitTl(tl => {
   const root = document.getElementById('w3d'); if (!root) return;
   const style = document.createElement('style');
   style.textContent = `
-  #w3dlevels{position:absolute;top:calc(env(safe-area-inset-top) + 62px);left:9px;z-index:48;max-width:min(340px,62vw);min-height:44px;
-    background:#131923e8;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:6px 8px;font:600 13px system-ui,sans-serif;box-shadow:0 3px 16px #0006}
+  #w3dlevelsWrap{position:absolute;top:calc(env(safe-area-inset-top) + 62px);left:9px;z-index:48}
+  #w3dlevelsBtn{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff55;background:#131923e8;color:#fff;cursor:pointer;box-shadow:0 3px 16px #0006;display:grid;place-items:center;padding:0}
+  #w3dlevelsBtn svg{width:24px;height:24px;fill:currentColor}
+  #w3dlevels{position:absolute;top:52px;left:0;max-width:min(340px,82vw);min-height:44px;
+    background:#131923f2;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:6px 8px;font:600 13px system-ui,sans-serif;box-shadow:0 3px 16px #0006}
   #w3duk{position:absolute;inset:0;z-index:40;background:#0b1118;display:none}
   #w3duk.on{display:block} #w3duk canvas{width:100%;height:100%;display:block}
   #w3duk .uklabel{position:absolute;left:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);color:#dfe9f7;
     background:rgba(10,16,26,.85);border:1px solid #3a4a61;border-radius:10px;padding:8px 10px;font:600 13px system-ui,sans-serif;max-width:82vw}`;
   document.head.append(style);
 
-  const sel = document.createElement('select');
+  const wrap = document.createElement('div'); wrap.id='w3dlevelsWrap';
+  const gearBtn = document.createElement('button'); gearBtn.id='w3dlevelsBtn'; gearBtn.type='button';
+  gearBtn.setAttribute('aria-label','Level / map'); gearBtn.title='Level / map';
+  gearBtn.setAttribute('aria-haspopup','listbox'); gearBtn.setAttribute('aria-expanded','false');
+  gearBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L14.9 3h-4l-.4 3a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 3h4l.4-3a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>';
+  const sel = document.createElement('select'); sel.hidden=true;
   sel.id = 'w3dlevels'; sel.setAttribute('aria-label', 'Tour level or map');
+  gearBtn.addEventListener('click',()=>{ sel.hidden=!sel.hidden; gearBtn.setAttribute('aria-expanded',String(!sel.hidden)); if(!sel.hidden) sel.focus(); });
+  document.addEventListener('pointerdown',e=>{ if(!wrap.contains(e.target)){ sel.hidden=true; gearBtn.setAttribute('aria-expanded','false'); } });
   const gMap = document.createElement('optgroup'); gMap.label = 'Maps';
   gMap.innerHTML = '<option value="detail">Map · Llandough / Leckwith detail</option><option value="uk">Map · UK Uber H3 wireframe</option>';
   const gLvl = document.createElement('optgroup'); gLvl.label = 'Levels (latest → earliest)';
   LEVELS.forEach(l => { const o = document.createElement('option'); o.value = 'level:' + l.n; o.textContent = l.label; gLvl.append(o); });
-  sel.append(gMap, gLvl); root.append(sel);
+  sel.append(gMap, gLvl); wrap.append(gearBtn, sel); root.append(wrap);
 
   const uk = document.createElement('div'); uk.id = 'w3duk';
   uk.innerHTML = '<canvas aria-label="UK Uber H3 wireframe map, Cedwyn estate highlighted"></canvas><div class="uklabel">UK · Uber H3 wireframe — only Llandough / Leckwith (Cedwyn estate) highlighted, with landscape. Choose a level or Llandough detail to return.</div>';
@@ -91,7 +101,7 @@ waitTl(tl => {
 
   let userSet = false;
   sel.addEventListener('change', () => {
-    userSet = true;
+    userSet = true; sel.hidden=true; gearBtn.setAttribute('aria-expanded','false');
     if (sel.value === 'uk') { uk.classList.add('on'); drawUK(); return; }
     uk.classList.remove('on');
     if (sel.value.startsWith('level:')) {

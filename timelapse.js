@@ -427,7 +427,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const SYNTH_LANG = { en: 'en-GB', cy: 'cy-GB', es: 'es-ES' };
   let synthUtterance = null, synthActive = false, synthVoices = [];
   function loadSynthVoices() { try { synthVoices = synth ? (synth.getVoices() || []) : []; } catch { synthVoices = []; } }
-  if (synth) { loadSynthVoices(); try { synth.addEventListener?.('voiceschanged', loadSynthVoices); } catch { /* older Safari */ } }
+  if (synth) { loadSynthVoices(); try { synth.addEventListener?.('voiceschanged', () => { loadSynthVoices(); if (playing && audioUnlocked && !synthActive && currentEvent >= 0 && voiceCue?.failed) speakHeadline(EV[currentEvent].id); }); } catch { /* older Safari */ } }
   function pickSynthVoice(lang) {
     const tag = (SYNTH_LANG[lang] || lang || 'en-GB').toLowerCase(), base = tag.split('-')[0];
     const list = synthVoices.length ? synthVoices : (synth ? (synth.getVoices?.() || []) : []);
@@ -481,7 +481,8 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       try { synth.speak(u); } catch { synthUtterance = null; synthActive = false; return; }
       if (cue && currentCue(cue)) { frameCue(cue); showCue(cue); }
     };
-    if (synth.speaking || synth.pending) setTimeout(start, 60); else start();
+    // v0.35.1: cancel() then speak() in same tick drops utterance (Chrome); always defer + resume
+    setTimeout(() => { try { synth.resume(); } catch {} start(); }, 90);
     return true;
   }
   function resetVoice() {
@@ -1041,9 +1042,15 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     // starts; device-voice narration is attempted and, if the browser blocks it
     // before a gesture, the first tap/keypress unlocks narration for the current stop.
     if (entry < 0 && Q.get('tl') !== 'pause') {
-      setTimeout(() => { try { audioUnlocked = true; dwell = dwellFor(EV[currentEvent]); readStartedAt = performance.now(); readPausedAt = 0; speakHeadline(EV[currentEvent].id); setPlaying(true); last = performance.now(); } catch { setPlaying(false); } }, 700);
-      const unlock = () => { if (playing && !synthActive && currentEvent >= 0) { audioUnlocked = true; speakHeadline(EV[currentEvent].id); } };
-      addEventListener('pointerdown', unlock, { once: true }); addEventListener('keydown', unlock, { once: true });
+      // v0.35.1: audio must play on load too. Set playing first (speakHeadline
+      // before setPlaying was paused/cancelled), attempt immediately, retry
+      // while not speaking, and first tap/key/click anywhere unlocks+speak
+      // current stop without needing Play. Browsers blocking pre-gesture
+      // speech get instant speech on that first interaction.
+      const trySpeak = () => { if (playing && !synthActive && currentEvent >= 0) { audioUnlocked = true; dwell = dwellFor(EV[currentEvent]); readStartedAt = performance.now(); readPausedAt = 0; speakHeadline(EV[currentEvent].id); } };
+      setTimeout(() => { try { audioUnlocked = true; setPlaying(true); last = performance.now(); trySpeak(); [600,1400,2600].forEach(ms=>setTimeout(trySpeak,ms)); } catch { setPlaying(false); } }, 350);
+      const unlock = () => { audioUnlocked = true; try { synth?.resume(); } catch {} if (playing && !synthActive) trySpeak(); };
+      ['pointerdown','touchstart','click','keydown'].forEach(ev=>addEventListener(ev, unlock, { passive: true }));
     }
     addEventListener('hashchange', () => { const i=EV.findIndex(e=>e.id===location.hash.slice(1)); if (i>=0) seekEvent(i); });
   }

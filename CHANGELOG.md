@@ -1,3 +1,8 @@
+## 0.35.1 (2026-12-25)
+- Fix audio autoplay regression: narration plays on page load (playing state set before speaking, cancel/speak deferred, voiceschanged + timed retries, first tap/key/click anywhere unlocks and speaks current stop if browser blocked pre-gesture speech).
+- One level/map selector only: duplicate Era/map select removed from Settings; selector is a gear icon opening levels 1-12 + UK H3 map + Llandough detail.
+- Preserves 1667 start, year + one-line, Street View/people.
+
 ## 0.35.0 (2026-12-25)
 - Tour begins in 1667 on page load and tries to autoplay (visual playback always; device-voice narration attempted, first tap unlocks it if the browser blocks pre-gesture speech). Prev/Next event and scrub reach all the way back before 1667 and forward to today.
 - Levels dropdown: Level 1 latest map/terrain/buildings, then descending eras grouping major parcel redraws, demolition and development (post-demolition, 1988, BP/Ideal, 1950s-70s, 1939-49, 1928, 1877 severance, 1800s tithe, 1700s, 1667 origin, before 1667). Selecting a level jumps to its first stop; terrain/buildings/parcels follow that era, later buildings hidden in earlier levels.
