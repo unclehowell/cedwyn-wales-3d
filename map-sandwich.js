@@ -167,7 +167,7 @@ function boot() {
     const name = document.createElement('div'); name.className = 'mapname';
     const year = document.createElement('span'); year.className = 'mapyear';
     year.textContent = 'Level ' + (idx + 1) + ' · ' + p.year;
-    const title = document.createElement('span'); title.textContent = p.label.replace(/^\\d{4}\\s*/, '');
+    const title = document.createElement('span'); title.textContent = p.label.replace(/^\d{4}\s*/, '');
     name.append(year, title);
     const opacity = document.createElement('select'); opacity.setAttribute('aria-label','Opacity for ' + p.label);
     for (let n=1;n<=10;n++) { const o=document.createElement('option'); o.value=String(n/10); o.textContent=(n/10).toFixed(1); opacity.append(o); }
