@@ -1,3 +1,6 @@
+## 0.37.1 (2026-12-26)
+- 1793 stop updated to completed research: "1793 — Earl of Bute buys the manors of Llandough, Cogan and Kibbor-and-Cardiff (White Friars) from Calvert Richard Jones for £19,000: lordship and chief rents pass, Great House freehold not named." Classification lordship primary, other/multiple secondary (advowsons, chief rents, Kibbor/White Friars); no ownership dot, because the tracks model has no GAP badge and a dot would imply a proved Great House freehold transfer (unnamed messuages remain a GAP in the stop text); no tenant/occupancy change. Updated timeline, revival, Welsh/Spanish locales, subtitles, reading list, weekly-content slot and hash-named weekly pack + index.
+
 ## 0.37.0 (2026-12-26)
 - Subtitles colour-coded by track (ownership/freehold, lordship, tenant/virtual freeholder, occupancy, other/multiple): primary colour on border and year, dots for every track a stop touches, key in Settings. All 237 stops classified in `data/tracks.json` and in each stop's `tracks`/`primaryTrack` fields; held 244-stop bundle (#57) not published, stop count unchanged.
 - 1793 corrected to the provisional lordship wording: "Bute buys Cogan/Cardiff estates; Llandough lordship link to be proved" — no farmhouse/fields conveyance claimed.

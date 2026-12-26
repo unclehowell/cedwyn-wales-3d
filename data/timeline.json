@@ -263,22 +263,26 @@
     "id": "e1793",
     "t": 1793,
     "date": "1793",
-    "title": "1793 · Bute buys Cogan/Cardiff estates; Llandough lordship link to be proved",
+    "title": "1793 · Earl of Bute buys the Llandough, Cogan and Kibbor-and-Cardiff (White Friars) manors",
     "category": "Manorial lordship",
     "status": "dashed",
-    "reason": "archive catalogue and historical account; original instrument not inspected",
-    "text": "Cardiff Records says the Earl of Bute purchased Cogan in 1793 and treats Llandough’s later manorial history as following Cogan’s. The catalogue lists Llandough manor presentments from 1793. Neither source identifies a dated conveyance of the farmhouse or fields to Bute.",
+    "reason": "archive catalogue and historical account; original instrument not inspected; unnamed messuages are a GAP for Great House freehold",
+    "text": "The National Library catalogue (Bute D95/32-6) records a 1793 lease and release from Calvert Richard Jones of Swansea to John, Earl of Bute, of the manors of Llandough, Cogan, and Kibbor and Cardiff otherwise White Friars, the advowsons of Llandough, Cogan, Lecwith and Roath, and unnamed messuages in Llandough, Cogan, Penarth and elsewhere, for £19,000. Bute rentals treat Llandough chief rents as part of the 1792–93 Hurst-and-Jones purchase, and Llandough manor presentments begin in 1793. No record read names Great House, Tŷ Mawr or Parcel A in the 1793 instrument: lordship and chief rents pass, the Great House freehold is not named, and no tenant or occupier change is shown. The farm freehold is separately placed in the early nineteenth century (1806 agreement / 1807 exchange with Mark Wood).",
     "sources": [
-      {
-        "t": "Manorial evidence guide: Cardiff Records and Llandough",
-        "u": "https://raw.githubusercontent.com/unclehowell/cedwyn-docs/18ef00274fa4722704749527adddb37d16202eaa/ghf_wiki/rg_llandoughpenarthcydfintymawrmanorialevid/latest/source/1-record.rst"
-      },
-      {
-        "t": "EV-0278: Llandough manor presentments catalogue",
-        "u": "https://raw.githubusercontent.com/unclehowell/cedwyn-docs/18ef00274fa4722704749527adddb37d16202eaa/ghf_evidence/ev_0278/latest/source/1-record.rst"
-      }
+          {
+                "t": "EV-0867: NLW Bute D95/32-6, 1793 lease and release, £19,000, messuages unnamed",
+                "u": "https://bucklerfamily.estate/catalogue/?id=EV-0867"
+          },
+          {
+                "t": "Cardiff Records vol.2: Cogan and Llandough purchased 1793 by the Earl of Bute",
+                "u": "https://www.british-history.ac.uk/cardiff-records/vol2/pp8-41"
+          },
+          {
+                "t": "Heneb HER GGAT02038s: Great House freehold acquired by Bute Estate early 19th century",
+                "u": "http://www.archwilio.org.uk/her/app/php/herumd.php?group=GGAT&level=3&docid=301368873"
+          }
     ],
-    "narration": "Cardiff Records says the Earl of Bute purchased Cogan in 1793 and treats Llandough’s later manorial history as following Cogan’s. The catalogue lists Llandough manor presentments from 1793. Neither source identifies a dated conveyance of the farmhouse or fields to Bute.",
+    "narration": "Earl of Bute buys the manors of Llandough, Cogan and Kibbor-and-Cardiff (White Friars) from Calvert Richard Jones for £19,000: lordship and chief rents pass, Great House freehold not named.",
     "highlight": [
       "AN",
       "AM",

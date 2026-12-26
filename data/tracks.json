@@ -1,7 +1,7 @@
 {
  "schema": "wales-tour-tracks/1",
- "version": "0.37.0",
- "note": "Four tracks centred on occupancy of the manor of Llandough, plus other/multiple. primary drives the subtitle colour; tracks lists every track the stop touches (dots in the subtitle). Classification is by the stop's lane/category subject, with summary keywords for secondary tracks; key stops (1667, 1793, 1841, 1877, 1916, 1928, 1938, 1939, 1974, 1988) are hand-set. 1793 is lordship only: the Cogan/Cardiff purchase is recorded, a Llandough lordship link is to be proved, and no farmhouse/fields conveyance is claimed.",
+ "version": "0.37.1",
+ "note": "Four tracks centred on occupancy of the manor of Llandough, plus other/multiple. primary drives the subtitle colour; tracks lists every track the stop touches (dots in the subtitle). Classification is by the stop's lane/category subject, with summary keywords for secondary tracks; key stops (1667, 1793, 1841, 1877, 1916, 1928, 1938, 1939, 1974, 1988) are hand-set. 1793 is lordship primary with other/multiple secondary (advowsons, chief rents, Kibbor-and-Cardiff/White Friars): the Earl of Bute bought the manors of Llandough, Cogan and Kibbor-and-Cardiff (White Friars) from Calvert Richard Jones for £19,000. No ownership track is ticked: the model has no GAP badge, the 1793 messuages are unnamed, and a dot would misleadingly imply a proved Great House freehold transfer; that GAP is stated in the stop text. No tenant/occupancy change.",
  "tracks": {
   "ownership": {
    "label": "Ownership / freehold",
@@ -159,7 +159,8 @@
   },
   "e1793": {
    "tracks": [
-    "lordship"
+    "lordship",
+    "other"
    ],
    "primary": "lordship"
   },

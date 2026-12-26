@@ -1,6 +1,6 @@
 import { chooseSubtitle } from './tour-subtitles.mjs?v=1';
 import { getTourData, getTourRecording } from './weekly-tour-data.js?v=1';
-import { farmhouseShouldShow } from './farmhouse-era.js?v=0.37.0';
+import { farmhouseShouldShow } from './farmhouse-era.js?v=0.37.1';
 // Wales 3D tour v0.23.0 — white/grey Netflix-layout controls, no duplicate controls;
 // v0.37.0: no large guide figure; narration is voice + subtitle only.
 // The 3D world stays orbitable. Optional subtitles describe each stop without interrupting playback.
@@ -14,7 +14,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r => addEventListener('w3d:ready', () => r(window.__w3d), { once: true }));
 
 (async function () {
-  const [W, {timeline:TL, revival:SCRIPT, cy:CY, es:ES, recordings:RECORDINGS}, TRACKDATA, GJ, HIST] = await Promise.all([ready(), getTourData(), fetch(DATA + 'tracks.json?v=0.37.0').then(r => r.ok ? r.json() : null).catch(() => null), fetch(DATA + 'family-parcels.geojson?v=0.8.0').then(r => r.json()), fetch(DATA + 'parcels59.json?v=0.8.0').then(r => r.json())]);
+  const [W, {timeline:TL, revival:SCRIPT, cy:CY, es:ES, recordings:RECORDINGS}, TRACKDATA, GJ, HIST] = await Promise.all([ready(), getTourData(), fetch(DATA + 'tracks.json?v=0.37.1').then(r => r.ok ? r.json() : null).catch(() => null), fetch(DATA + 'family-parcels.geojson?v=0.8.0').then(r => r.json()), fetch(DATA + 'parcels59.json?v=0.8.0').then(r => r.json())]);
   const { THREE, scene, camera, controls, world, ovl } = W;
   const root = $('#w3d'); if (!root) return;
   const EV = TL.events, START = TL.start, END = TL.end;
@@ -31,7 +31,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     e1938: 'The eastern-fields interest is conveyed to Western Ground Rents.',
     e1974plea: 'A possession hearing is adjourned.',
     e1974: 'BP offers Mary Williams rent-free occupation.',
-    e1793: 'Bute buys Cogan/Cardiff estates; Llandough lordship link to be proved.'
+    e1793: 'Earl of Bute buys the manors of Llandough, Cogan and Kibbor-and-Cardiff (White Friars) from Calvert Richard Jones for £19,000: lordship and chief rents pass, Great House freehold not named.'
   };
   const ONE_LINE_TEXT = {
     'Mary Williams traced her family\u2019s occupation of T\u0177 Mawr back to 1667.': ONE_LINE.e1667,

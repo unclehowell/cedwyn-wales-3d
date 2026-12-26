@@ -4,7 +4,7 @@ const details = document.querySelector('#wales-reading-events');
 const status = document.querySelector('#wales-reading-status');
 const list = document.querySelector('#wales-reading-list');
 let pending = false;
-const ONE_LINE = { e1667: 'It is believed from later accounts that this year of 1667 is when the Williams family\u2019s occupation of Great House began.', e1916: 'The family\u2019s yearly Bute estate tenancy is believed from later accounts to date from 1916.', e1928: 'It is believed from later accounts that the family made its last rent payment in 1928.', e1938: 'The eastern-fields interest is conveyed to Western Ground Rents.', e1974plea: 'A possession hearing is adjourned.', e1974: 'BP offers Mary Williams rent-free occupation.' };
+const ONE_LINE = { e1667: 'It is believed from later accounts that this year of 1667 is when the Williams family\u2019s occupation of Great House began.', e1916: 'The family\u2019s yearly Bute estate tenancy is believed from later accounts to date from 1916.', e1928: 'It is believed from later accounts that the family made its last rent payment in 1928.', e1938: 'The eastern-fields interest is conveyed to Western Ground Rents.', e1974plea: 'A possession hearing is adjourned.', e1974: 'BP offers Mary Williams rent-free occupation.', e1793: 'Earl of Bute buys the manors of Llandough, Cogan and Kibbor-and-Cardiff (White Friars) from Calvert Richard Jones for £19,000: lordship and chief rents pass, Great House freehold not named.' };
 async function loadReading() {
   if (pending || list.childElementCount || !details.open) return;
   pending = true;

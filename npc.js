@@ -436,7 +436,7 @@ body.w3d-street #w3dpersoncap{display:none!important}
   }, 500);
   const ctl = document.querySelector('#w3dctl .row.go');
   if (ctl && !document.getElementById('w3dInstBtn2')) { const b = document.createElement('button'); b.type = 'button'; b.id = 'w3dInstBtn2'; b.textContent = 'Institution stories'; b.onclick = () => dlg.showModal(); ctl.append(b); }
-  const APP_VERSION = '0.37.0';
+  const APP_VERSION = '0.37.1';
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent)); if (vp) vp.textContent = 'Wales in 3D · Version ' + APP_VERSION;
   root.setAttribute('data-version', APP_VERSION);
 

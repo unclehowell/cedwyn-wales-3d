@@ -6,7 +6,7 @@ const EVENT_TITLES = {
   "e1547": "1547 · a separate Herbert–Vaughan lease is recorded",
   "e1667": "1667 · the Williams family at Tŷ Mawr",
   "e1767": "By 1767 · the manor passes to Hurst and Jones",
-  "e1793": "1793 · the Earl of Bute acquires the manorial lordship",
+  "e1793": "1793 — Earl of Bute buys the manors of Llandough, Cogan and Kibbor-and-Cardiff (White Friars) from Calvert Richard Jones for £19,000: lordship and chief rents pass, Great House freehold not named.",
   "e1824": "1824 · plan 19 names “Cedfin or Ty Mawr Farm”",
   "e1841": "1841 · John Williams occupies 36 parcels across Llandough and Leckwith",
   "e1877": "1877 · agreement recorded for the house, woodland and eastern fields",
