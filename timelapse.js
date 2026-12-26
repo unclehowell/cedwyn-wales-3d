@@ -1,5 +1,6 @@
 import { chooseSubtitle } from './tour-subtitles.mjs?v=1';
 import { getTourData, getTourRecording } from './weekly-tour-data.js?v=1';
+import { farmhouseShouldShow } from './farmhouse-era.js?v=0.36.0';
 // Wales 3D tour v0.23.0 — white/grey Netflix-layout controls, no duplicate controls;
 // full-horse masked guide (owner green-screen image), head turns instead of a mouth.
 // The 3D world stays orbitable. Optional subtitles describe each stop without interrupting playback.
@@ -198,7 +199,15 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   function startDust() { const base = house.position; for (let i = 0; i < NP; i++) { dpos[i * 3] = base.x + (Math.random() - 0.5) * 12; dpos[i * 3 + 1] = base.y + Math.random() * 3; dpos[i * 3 + 2] = base.z + (Math.random() - 0.5) * 8;
       dvel[i * 3] = (Math.random() - 0.5) * 2.2; dvel[i * 3 + 1] = 1.2 + Math.random() * 3; dvel[i * 3 + 2] = (Math.random() - 0.5) * 2.2; }
     dust.geometry.attributes.position.needsUpdate = true; dust.visible = true; dustAt = performance.now(); }
-  function houseState(demolished, modernOn) { demoAt = 0; dust.visible = false; house.visible = !modernOn; church.visible = !modernOn; [hWalls, hRoof, chim, barn, bRoof].forEach(o => { o.visible = true; }); setDemo(demolished ? 1 : 0); }
+  function houseOnFor(k) { return farmhouseShouldShow(EV[k], { index: k, demIdx }); }
+  function houseState(demolished, modernOn, houseOn = !modernOn) {
+    demoAt = 0; dust.visible = false;
+    house.visible = !!houseOn && !modernOn;
+    church.visible = !modernOn;
+    [hWalls, hRoof, chim, barn, bRoof].forEach(o => { o.visible = true; });
+    setDemo(demolished ? 1 : 0);
+    if (world.houseLabel) world.houseLabel.visible = house.visible && !on && W.state.labels;
+  }
 
 
   // ---------- symbolic standard-bearers for changing control and family presence ----------
@@ -434,10 +443,13 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     const norm = v => String(v.lang || '').toLowerCase().replace('_', '-');
     return list.find(v => norm(v) === tag) || list.find(v => norm(v).startsWith(base + '-')) || list.find(v => norm(v).startsWith(base)) || null;
   }
+  function duckScore(onDuck) { try { window.__w3dDuckMusic?.(!!onDuck); } catch { /* score optional */ } }
+  function narrationIsLive() { return synthActive || (!voiceAudio.paused && !voiceAudio.ended && !!voiceAudio.src); }
   function cancelSynth() {
     synthActive = false; synthUtterance = null;
     if (!synth) return;
     try { synth.cancel(); } catch { /* no speech on this device */ }
+    if (!narrationIsLive()) duckScore(false);
   }
   function speakWithSynth(text, lang, cue) {
     if (!synth || !text) return false;
@@ -463,14 +475,15 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     u.addEventListener('start', () => {
       if (cue && !currentCue(cue)) return;
       synthActive = true; voicePending = false;
+      duckScore(true);
       hearNowBtn.textContent = 'Playing';
       narrationStatus.textContent = 'Playing · masked horseman guide';
       if (cue) { frameCue(cue); showCue(cue); }
     });
-    u.addEventListener('end', done);
+    u.addEventListener('end', () => { duckScore(false); done(); });
     u.addEventListener('error', ev => {
       if (synthUtterance !== u) return;
-      synthUtterance = null; synthActive = false; showCue(null);
+      synthUtterance = null; synthActive = false; showCue(null); duckScore(false);
       if (!cue || !currentCue(cue)) return;
       cue.failed = true;
       if (playing && currentEvent >= 0) { dwell = Math.max(dwell, readTime(EV[currentEvent])); readStartedAt = performance.now(); readPausedAt = 0; }
@@ -492,6 +505,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     cancelSynth();
     voiceAudio.pause(); voiceAudio.removeAttribute('src'); voiceAudio.load();
     if (oldUrl) URL.revokeObjectURL(oldUrl);
+    duckScore(false);
   }
   function syncCue() {
     const cue = voiceCue;
@@ -513,9 +527,10 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     }
     narrationStatus.textContent = 'Audio unavailable · you can still read this event'; hearNowBtn.textContent = 'Retry';
   });
-  for (const type of ['playing','seeked']) voiceAudio.addEventListener(type, syncCue);
-  for (const type of ['waiting','pause','seeking','emptied','abort']) voiceAudio.addEventListener(type, () => showCue(null));
+  for (const type of ['playing','seeked']) voiceAudio.addEventListener(type, () => { duckScore(true); syncCue(); });
+  for (const type of ['waiting','pause','seeking','emptied','abort']) voiceAudio.addEventListener(type, () => { showCue(null); if (voiceAudio.paused) duckScore(false); });
   voiceAudio.addEventListener('ended', () => {
+    duckScore(false);
     if (!voiceAudio.ended || !currentCue(voiceCue)) return;
     voicePending = false; showCue(null);
     if (playing && currentEvent >= 0) {
@@ -662,7 +677,29 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   nextStopBtn.setAttribute('aria-label', 'Next Event'); nextStopBtn.lastChild.textContent = 'Next';
   const gear=document.getElementById('w3dsettingsbtn'); if(gear){ gear.classList.add('tlnf-gear'); nfActions.append(gear); }
   const modeWrap=el('label','w3d-mode-toggle'); modeWrap.innerHTML='<span>Playback</span><input type="checkbox" id="w3dmode" aria-label="Interactive mode"><span class="w3d-mode-track"><span class="w3d-mode-thumb"></span></span><span>Interactive</span>';
-  modeWrap.querySelector('input').addEventListener('change',e=>{ document.body.classList.toggle('w3d-interactive',e.target.checked); bar.classList.toggle('tl-interactive',e.target.checked); });
+  function pauseTourForExplore() {
+    if (playing) setPlaying(false);
+    else { resetVoice(); duckScore(false); }
+  }
+  function setExploreMode(interactive) {
+    const input = modeWrap.querySelector('input');
+    if (input && input.checked !== interactive) input.checked = interactive;
+    document.body.classList.toggle('w3d-interactive', interactive);
+    bar.classList.toggle('tl-interactive', interactive);
+    if (interactive) {
+      pauseTourForExplore();
+      if (window.__w3dStreet?.active) { /* street view stays inside interactive */ }
+    } else if (window.__w3dStreet?.active) {
+      window.__w3dStreet.exit();
+    }
+    window.__w3dMode = interactive ? (window.__w3dStreet?.active ? 'street' : 'interactive') : 'guided';
+  }
+  modeWrap.querySelector('input').addEventListener('change', e => setExploreMode(e.target.checked));
+  window.__w3dSetMode = mode => {
+    if (mode === 'guided') { window.__w3dStreet?.exit?.(); setExploreMode(false); return; }
+    if (mode === 'interactive') { window.__w3dStreet?.exit?.(); setExploreMode(true); return; }
+    if (mode === 'street') { setExploreMode(true); window.__w3dStreet?.enter?.(); window.__w3dMode = 'street'; }
+  };
   const cc = el('button','tl-cc'); cc.type = 'button'; cc.id = 'tlcc';
   cc.setAttribute('aria-label', 'Subtitles'); cc.setAttribute('aria-controls', 'tlsubtitle');
   const ccMark = el('span', null, 'CC'); ccMark.setAttribute('aria-hidden', 'true'); cc.append(ccMark);
@@ -875,7 +912,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   });
 
   // ---------- control ----------
-  let on = false, playing = false, finished = false, t = START, idx = 0, last = performance.now();
+  let on = false, playing = false, finished = false, t = START, idx = 0, last = performance.now(), dwell = 0;
   syncSubtitle();
   function resumeNarration() {
     const cue = voiceCue;
@@ -896,7 +933,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       if (readStartedAt && !readPausedAt) readPausedAt = performance.now();
       if (voicePending && !voiceCue?.url) resetVoice();
       if (synthActive && synth && !synth.paused) { try { synth.pause(); } catch { /* ignore */ } }
-      voiceAudio.pause(); voicePending = false;
+      voiceAudio.pause(); voicePending = false; duckScore(false);
       if (cueActive) {
         hearNowBtn.textContent = (voiceCue.kind === 'synth' || voiceAudio.currentTime > 0) ? 'Resume narration' : 'Hear';
         narrationStatus.textContent = 'Paused · resume to continue this narration';
@@ -915,24 +952,29 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     planMode = k >= histPlanIdx && k < splitIdx; historyInfo = k >= histIdx && k < splitIdx;
     const dem = demIdx >= 0 && k >= demIdx, mod = modIdx >= 0 && k >= modIdx;
     const landscapeOnly = EV[k]?.landscapeContext === true;
+    const houseOn = houseOnFor(k);
     root.classList.toggle('tl-landscape-only', landscapeOnly);
-    if (W.setHouseVisible) W.setHouseVisible(!landscapeOnly && (demIdx < 0 || k < demIdx));
-    houseState(dem, mod); if (landscapeOnly) { house.visible = false; church.visible = false; } setModern(mod, false); syncSoldiers(k, false); showCue(null); redraw(); updateLegend();
+    if (W.setHouseVisible) W.setHouseVisible(houseOn);
+    houseState(dem && houseOn, mod, houseOn); if (landscapeOnly || !houseOn) { house.visible = false; if (landscapeOnly) church.visible = false; } setModern(mod, false); syncSoldiers(k, false); showCue(null); redraw(); updateLegend();
+    if (W.state) { W.state.sat = (EV[k]?.t || 0) >= 1994; W.applyLayers?.(); }
   }
   function trigger(i) {
     const e = EV[i]; currentEvent = i;
     const wasLandscape = EV[i - 1]?.landscapeContext === true;
     const landscapeOnly = e.landscapeContext === true;
+    const houseOn = houseOnFor(i);
     root.classList.toggle('tl-landscape-only', landscapeOnly);
-    if (W.setHouseVisible) W.setHouseVisible(!landscapeOnly && (demIdx < 0 || i < demIdx));
-    if (landscapeOnly) { house.visible = false; church.visible = false; }
-    else if (wasLandscape) houseState(false, false);
+    if (W.setHouseVisible) W.setHouseVisible(houseOn);
+    if (landscapeOnly || !houseOn) { house.visible = false; if (landscapeOnly) church.visible = false; }
+    else if (wasLandscape || !house.visible) houseState(false, false, true);
     cur = foldTo(i); curNote = noteFor(i); split = i >= splitIdx;
     planMode = i >= histPlanIdx && i < splitIdx; historyInfo = i >= histIdx && i < splitIdx; if (i === 0) { split = false; applyInstant(0); split = false; redraw(); updateLegend(); }
     resetVoice();
     if (followCamera) W.flyTo('tl_overview');
-    if (e.demolish) { houseState(false, false); demoAt = performance.now(); startDust(); }
+    if (e.demolish) { houseState(false, false, true); demoAt = performance.now(); startDust(); }
     if (e.modern) { house.visible = false; church.visible = false; rubble.visible = false; setModern(true, true); }
+    if (!houseOnFor(i) && !e.demolish) { house.visible = false; rubble.visible = false; }
+    if (W.state) { W.state.sat = (e.t || 0) >= 1994; W.applyLayers?.(); }
     syncSoldiers(i, true); redraw(); updateLegend();
     updateBanner(i);
     readStartedAt = performance.now(); readPausedAt = 0;
@@ -1032,7 +1074,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   }
   requestAnimationFrame(frameTl);
 
-  window.__tl = { updateGuideForRender: now => { if (on) updateGuide(now); }, get start(){return START;}, get end(){return END;}, get currentEventId(){return EV[currentEvent]?.id || null;}, get currentEventIndex(){return currentEvent;}, get currentYear(){return EV[currentEvent]?.t ?? null;}, get playing(){return playing;}, get narratedParcelIds(){return litParcels.slice();}, get cameraFollowsNarration(){return followCamera;}, seek, seekEvent, play: () => { if (!playing) play.click(); }, stop: () => { if (playing) play.click(); }, events: EV, get t() { return t; }, get on() { return on; }, get guideTalking() { return (!voiceAudio.paused && !voiceAudio.ended) || synthActive; }, get guideLevel() { return guideLevel; }, get guideMouthOpen() { return 0; }, get guideHeadTurn() { return guideHeadTurn; }, get guideScale() { return guide.scale.x; }, get guideIdentity() { return guideLayer.userData.identity; }, get guideVisible() { return guideLayer.visible; }, get guideTextureReady() { return !!(guideTexture.image && guideTexture.image.complete); }, get guideTextureSize() { return guideTexture.image ? [guideTexture.image.naturalWidth, guideTexture.image.naturalHeight] : null; }, get guidePosition() { return guideLayer.position.toArray(); } };
+  window.__tl = { updateGuideForRender: now => { if (on) updateGuide(now); }, get start(){return START;}, get end(){return END;}, get currentEventId(){return EV[currentEvent]?.id || null;}, get currentEventIndex(){return currentEvent;}, get currentYear(){return EV[currentEvent]?.t ?? null;}, get playing(){return playing;}, get narratedParcelIds(){return litParcels.slice();}, get cameraFollowsNarration(){return followCamera;}, seek, seekEvent, play: () => { if (!playing) play.click(); }, stop: () => { if (playing) play.click(); else { resetVoice(); duckScore(false); } }, events: EV, get t() { return t; }, get on() { return on; }, mapLayer: 'today', setMap: id => { window.__tl.mapLayer = id; window.__w3dMaps?.apply?.(id, { fromTour: true }); }, get houseVisible() { return house.visible; }, get guideTalking() { return (!voiceAudio.paused && !voiceAudio.ended) || synthActive; }, get guideLevel() { return guideLevel; }, get guideMouthOpen() { return 0; }, get guideHeadTurn() { return guideHeadTurn; }, get guideScale() { return guide.scale.x; }, get guideIdentity() { return guideLayer.userData.identity; }, get guideVisible() { return guideLayer.visible; }, get guideTextureReady() { return !!(guideTexture.image && guideTexture.image.complete); }, get guideTextureSize() { return guideTexture.image ? [guideTexture.image.naturalWidth, guideTexture.image.naturalHeight] : null; }, get guidePosition() { return guideLayer.position.toArray(); } };
   setMode(Q.get('tl') !== '0'); if (Q.get('tl') === '0') { year.hidden = true; }
   if (on) {
     const entry = EV.findIndex(e=>e.id===location.hash.slice(1));

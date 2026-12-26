@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="wales-week-index" content="./weekly-publish/index.json">
+<meta name="wales-map-week-index" content="./map-weeks/manifest.json">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wales in 3D · Llandough, Leckwith and the Cedwyn estate</title>
 <meta name="description" content="Explore Llandough, Leckwith and the Cedwyn estate in a narrated 3D historical tour. Select each compact event banner to open its linked archive record.">
@@ -181,6 +182,14 @@ main.w3dw{flex:1 1 auto;min-height:0}#w3d{height:100%!important;min-height:0!imp
 #w3d #tlbar.tlnf{position:absolute!important}
 #w3d #tlbanner{position:absolute!important}
 #w3dsettings .w3d-hide{display:none!important}
+/* v0.36.0 Google Maps-style settings: one gear, all layers visible */
+#w3dsettings{width:min(94vw,460px);background:rgba(32,33,36,.97)!important;border:1px solid #5f6368!important;color:#e8eaed!important}
+#w3dsettings h2{font-size:20px;font-weight:500;margin:2px 0 10px}
+#w3dsettings .w3d-settings-section{margin:10px 0 4px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#9aa0a6}
+#w3dsettings .row,#w3dsettings #w3dHistoricMaps{padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.08)}
+#w3dMapSelect,#w3dWorldLayer,#w3dlevels{width:100%;min-height:42px;border-radius:8px;background:#3c4043;color:#e8eaed;border:1px solid #5f6368;padding:6px 10px;font:inherit}
+#w3dHistoricMaps.is-active,#w3dWorldLayerWrap.is-active{box-shadow:inset 0 0 0 2px #8ab4f8;border-radius:10px;background:rgba(138,180,248,.12)}
+#w3dlevelsWrap{display:none!important}
 @media(max-width:640px){.bfe-nav a:nth-child(n+4){display:none}.bfe-header{gap:12px;padding:0 12px}}
 /* v0.26.0 owner UX */
 html,body{height:auto!important}body.w3d{display:block!important;overflow-y:auto}
@@ -268,7 +277,7 @@ main.w3dw:has(#w3d[data-engine="unavailable"]){height:250px;min-height:0}
 <noscript><header class="bfe-header"><a class="bfe-brand" href="https://bucklerfamily.estate/">bucklerfamily.estate</a><nav class="bfe-nav" aria-label="Webapps"><a href="https://bucklerfamily.estate/wales-3d/" aria-current="page">Wales 3D</a><a href="https://bucklerfamily.estate/catalogue/">Catalogue</a><a href="https://bucklerfamily.estate/chronology/">Chronology</a><a href="https://bucklerfamily.estate/familytree/">Family tree</a><a href="https://bucklerfamily.estate/theories/">Theories</a><a href="https://bucklerfamily.estate/preservation/">Preservation</a></nav></header></noscript>
 
 <main class="w3dw" data-scope="wales online">
-<div id="w3d" data-version="0.35.1">
+<div id="w3d" data-version="0.36.0">
   <canvas id="w3dc" aria-label="3D view of Llandough and Leckwith"></canvas>
   <div id="w3dtop">
     <button id="w3dsettingsbtn" type="button" aria-haspopup="dialog" aria-controls="w3dsettings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L14.9 3h-4l-.4 3a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 3h4l.4-3a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg></button>
@@ -277,12 +286,25 @@ main.w3dw:has(#w3d[data-engine="unavailable"]){height:250px;min-height:0}
     <form method="dialog" class="w3d-evidence-close"><button type="submit" aria-label="Close settings">Close</button></form>
     <h2 id="w3dsettingsTitle">Settings</h2>
     <div class="w3d-settings-scroll">
+    <div class="w3d-settings-section">Map type</div>
+    <div class="row w3d-map-switch" id="w3dWorldLayerWrap"><b>Time-machine 3D world</b>
+      <select id="w3dWorldLayer" aria-label="Time-machine 3D world layer">
+        <option value="present">Present day · satellite</option>
+        <option value="farm" selected>Farm era · 1667–1988</option>
+        <option value="tithe">1841 tithe landscape</option>
+        <option value="post">Post-demolition housing</option>
+      </select>
+      <p class="small">Present day uses a satellite-style surface. Earlier layers hide later buildings.</p>
+    </div>
+    <div class="row" id="w3dLevelsHost"><b>Tour level</b><span class="small">Levels jump the guided tour; the UK overview uses genuine Uber H3 cells.</span></div>
     <span id="w3dttl" role="group" aria-label="Show or hide"><button id="tgh3" class="tg" type="button" aria-pressed="false" title="Show or hide the Uber H3 cells">Uber H3</button><button id="tgbld" class="tg" type="button" aria-pressed="true" title="Show or hide the buildings">buildings</button></span>
     <details id="w3dctl" open><summary>Layers</summary>
+      <div class="w3d-settings-section">Layers</div>
       <div class="row"><label><input type="checkbox" id="roads" checked> Roads</label><br><span class="small">Present-day mapped roads (OpenStreetMap); ochre: Tŷ Mawr through-drive (approximate reconstruction).</span></div>
-      <div class="row"><label><input type="checkbox" id="ctr" checked> Contours (2 m, 10 m bold)</label></div>
+      <div class="row"><label><input type="checkbox" id="ctr" checked> Contours / terrain (2 m, 10 m bold)</label></div>
       <div class="row"><label><input type="checkbox" id="trees" checked> LiDAR trees & hedges</label></div>
       <div class="row"><label><input type="checkbox" id="lbl" checked> Labels</label></div>
+      <div class="row"><label><input type="checkbox" id="mapOverlayOn" checked> Period map overlay</label></div>
       <div class="row"><b>Time</b> <input type="range" id="hour" min="0" max="24" step="0.25"> <span id="hourv"></span>
         <button id="now" type="button">Now</button></div>
       <div class="row"><b>Relief</b> <input type="range" id="vex" min="1" max="3" step="0.25" value="1"> <span id="vexv">×1</span></div>
@@ -301,13 +323,22 @@ main.w3dw:has(#w3d[data-engine="unavailable"]){height:250px;min-height:0}
       <div id="w3dtlsettings" aria-label="Tour playback settings"></div>
     </div>
   </dialog>
-  <script>(function(){var b=document.getElementById('w3dsettingsbtn'),d=document.getElementById('w3dsettings');b.addEventListener('click',function(){d.showModal()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
+  <script>(function(){var b=document.getElementById('w3dsettingsbtn'),d=document.getElementById('w3dsettings');b.addEventListener('click',function(){d.showModal()});d.addEventListener('click',function(e){if(e.target===d)d.close()});
+  function wireWorld(){var sel=document.getElementById('w3dWorldLayer'); if(!sel||sel.dataset.wired) return; sel.dataset.wired='1';
+    sel.addEventListener('change',function(){
+      var v=sel.value, wrap=document.getElementById('w3dWorldLayerWrap'); if(wrap) wrap.classList.toggle('is-active', v!=='present');
+      if(window.__w3dWorldLayer) window.__w3dWorldLayer(v);
+    });
+    var ov=document.getElementById('mapOverlayOn'); if(ov) ov.addEventListener('change',function(){ if(window.__w3d){ window.__w3d.state.parcels=ov.checked; window.__w3d.drawOverlay?.(); }});
+  }
+  wireWorld(); setInterval(wireWorld,800);
+  })();</script>
   <div id="w3dinfo" class="small" aria-live="polite"></div>
   <div id="w3dpar" hidden aria-live="polite"></div>
   <dialog id="tymawrEvidence" class="w3d-evidence" aria-labelledby="tymawrEvidenceTitle" aria-describedby="tymawrEvidenceIntro">
     <form method="dialog" class="w3d-evidence-close"><button type="submit" aria-label="Close house evidence panel">Close</button></form>
     <h2 id="tymawrEvidenceTitle">Tŷ Mawr · Evidence / Best guess</h2>
-    <p id="tymawrEvidenceIntro">The house model reuses the same GLB asset as the Argentina reconstruction. It is shown in the 1841 view and during timeline stops before the demolition event.</p>
+    <p id="tymawrEvidenceIntro">The house model reuses the same GLB asset as the Argentina reconstruction. It is shown from the 1667 occupation stop through the 6 December 1988 demolition stop, and stays hidden before 1667 and after demolition.</p>
     <div class="w3d-evidence-scroll">
       <table>
         <thead><tr><th scope="col">Part</th><th scope="col">Evidence</th><th scope="col">Best guess</th></tr></thead>
@@ -635,7 +666,7 @@ const sky = new Sky(); sky.scale.setScalar(30000); scene.add(sky);
 const su = sky.material.uniforms; su.turbidity.value = 2; su.rayleigh.value = 1.0; su.mieCoefficient.value = 0.002; su.mieDirectionalG.value = 0.8;
 
 // ---------- state ----------
-const state = { era: 'today', hour: null, weather: 'clear', contours: true, roads: true, trees: true, labels: true, vex: 1, sound: true, h3: false, h3res: 14, bld: true, parcels: true, hidden: new Set(), sel: null };
+const state = { era: 'today', hour: null, weather: 'clear', contours: true, roads: true, trees: true, labels: true, vex: 1, sound: true, h3: false, h3res: 14, bld: true, parcels: true, sat: true, worldLayer: 'present', hidden: new Set(), sel: null };
 
 // ---------- sun from real date/time (NOAA approximation) ----------
 function sunPos(date) {
@@ -692,7 +723,7 @@ void main(){
 const TF = `
 uniform sampler2D hTex; uniform sampler2D cTex; uniform sampler2D eTex;
 uniform vec3 sunDir; uniform vec3 sunCol; uniform vec3 skyCol; uniform vec3 gndCol;
-uniform float vex; uniform float ctr; uniform float era; uniform float wet; uniform float time; uniform vec4 eBox;
+uniform float vex; uniform float ctr; uniform float era; uniform float sat; uniform float wet; uniform float time; uniform vec4 eBox;
 uniform sampler2D oTex; uniform float oOn; uniform vec4 oBox;
 uniform sampler2D roadsTex; uniform sampler2D driveTex; uniform float roadsOn; uniform vec4 driveBox;
 varying vec3 vW; varying vec2 vUv;
@@ -715,6 +746,11 @@ void main(){
   vec3 grass = mix(vec3(0.075,0.135,0.028), vec3(0.150,0.190,0.050), f1);
   grass = mix(grass, vec3(0.140,0.135,0.060), smoothstep(0.55,0.8,fbm(vW.xz*0.004+7.0))*0.6);
   grass *= 0.85 + 0.3*f2;
+  if (sat > 0.0) {
+    vec3 satGrass = mix(vec3(0.16,0.28,0.11), vec3(0.29,0.36,0.14), f1);
+    satGrass = mix(satGrass, vec3(0.33,0.30,0.18), smoothstep(0.5,0.85,fbm(vW.xz*0.006+3.0))*0.55);
+    grass = mix(grass, satGrass * (0.9 + 0.22*f2), sat);
+  }
   vec3 soil = vec3(0.13,0.095,0.06) * (0.8+0.4*f2);
   vec3 col = mix(grass, soil, smoothstep(0.25, 0.6, slope));
   vec3 wood = vec3(0.030,0.045,0.016) * (0.7+0.6*f2);
@@ -828,7 +864,7 @@ function buildTerrain(hTex, cTex) {
     uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
       hTex: { value: null }, cTex: { value: null }, eTex: { value: null }, sunDir: { value: new THREE.Vector3(0, 1, 0) },
       sunCol: { value: new THREE.Color(1, 1, 1) }, skyCol: { value: new THREE.Color(0.3, 0.35, 0.45) }, gndCol: { value: new THREE.Color(0.1, 0.09, 0.05) },
-      vex: { value: 1 }, ctr: { value: 1 }, era: { value: 0 }, wet: { value: 0 }, time: { value: 0 }, eBox: { value: new THREE.Vector4(0, 0, 1, 1) },
+      vex: { value: 1 }, ctr: { value: 1 }, era: { value: 0 }, sat: { value: 1 }, wet: { value: 0 }, time: { value: 0 }, eBox: { value: new THREE.Vector4(0, 0, 1, 1) },
       oTex: { value: null }, oOn: { value: 0 }, oBox: { value: new THREE.Vector4(0, 0, 1, 1) },
       roadsTex: { value: null }, driveTex: { value: null }, roadsOn: { value: 1 }, driveBox: { value: new THREE.Vector4(-260, 640, 128, 128) } }]),
     vertexShader: TV, fragmentShader: TF, fog: false });
@@ -1192,6 +1228,7 @@ function applyEra() {
 }
 function applyLayers() {
   terrainMat.uniforms.ctr.value = state.contours ? 1 : 0; $('#ctr').checked = state.contours;
+  if (terrainMat.uniforms.sat) terrainMat.uniforms.sat.value = state.sat ? 1 : 0;
   terrainMat.uniforms.roadsOn.value = state.roads ? 1 : 0; $('#roads').checked = state.roads;
   [world.trees, world.shrubs, world.trunks].forEach(m => m && (m.visible = state.trees)); $('#trees').checked = state.trees;
   world.labels.forEach(s => s.visible = state.labels); $('#lbl').checked = state.labels; applyBld(); drawOverlay();
@@ -1291,10 +1328,17 @@ function startAudio() {
   if (audio.timer) clearInterval(audio.timer);
   playStep();
   audio.timer = setInterval(playStep, 920);
-  window.__w3dDuckMusic = duck => { if(audio.nodes.music) audio.nodes.music.gain.setTargetAtTime(duck?0:(state.sound?1:0), ctx.currentTime, 0.2); };
+  audio.ducked = false;
+  window.__w3dDuckMusic = duck => {
+    audio.ducked = !!duck;
+    if (!audio.nodes.music || !audio.ctx) return;
+    const level = !state.sound ? 0 : (audio.ducked ? 0.14 : 1);
+    audio.nodes.music.gain.setTargetAtTime(level, audio.ctx.currentTime, 0.2);
+  };
   audio.update = () => {
     if (!audio.ctx || !audio.nodes.music) return;
-    audio.nodes.music.gain.setTargetAtTime(state.sound ? 1 : 0, ctx.currentTime, 0.45);
+    const level = !state.sound ? 0 : (audio.ducked ? 0.14 : 1);
+    audio.nodes.music.gain.setTargetAtTime(level, ctx.currentTime, 0.45);
   };
   audio.update();
 }
@@ -1332,7 +1376,9 @@ function wireUi() {
   });
   $('#vex').onchange = e => { state.vex = +e.target.value; applyVex(); };
   $('#snd').onclick = e => { state.sound = !state.sound; if (state.sound && !audio.ctx) startAudio(); if (audio.ctx && audio.ctx.state === 'suspended') audio.ctx.resume();
-    e.target.textContent = state.sound ? 'Sound on' : 'Sound off'; e.target.setAttribute('aria-pressed', state.sound); audio.update(); };
+    e.target.textContent = state.sound ? 'Sound on' : 'Sound off'; e.target.setAttribute('aria-pressed', state.sound); audio.update();
+    if (!state.sound) { try { window.speechSynthesis?.cancel(); } catch {} document.querySelectorAll('audio').forEach(a => { a.muted = true; a.pause(); }); window.__w3dDuckMusic?.(false); window.__tl?.stop?.(); }
+    else { document.querySelectorAll('audio').forEach(a => { a.muted = false; }); } };
   document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => flyTo(b.dataset.go));
   $('#steer').onsubmit = async e => { e.preventDefault(); const txt = $('#steert').value.trim(); if (!txt) return;
     const patch = await backend.steer(txt); $('#steero').textContent = Object.keys(patch).length ? 'Applied: ' + JSON.stringify(patch) : 'Not understood yet. Try “dusk” or “go back to 1840”.'; };
@@ -1413,12 +1459,12 @@ let backend;
     const ely = wj.rivers.filter(r => /ely/i.test(r.n || '') && r.c === 'river').flatMap(r => r.p);
     if (ely.length) { const near = ely.slice().sort((p, q) => Math.hypot(p[0] - anchor[0], p[1] - anchor[1]) - Math.hypot(q[0] - anchor[0], q[1] - anchor[1]))[0]; world.anchors.ely = near; }
     // vegetation from LiDAR canopy heights
-    const leaf = PHONE ? new THREE.IcosahedronGeometry(1, 0) : new THREE.IcosahedronGeometry(1, 1);
+    const leaf = PHONE ? new THREE.IcosahedronGeometry(1, 0) : new THREE.IcosahedronGeometry(1, 2);
     const tcol = (c, i, h) => c.setRGB(0.07 + 0.05 * hash(i), 0.12 + 0.07 * hash(i + 1), 0.035 + 0.03 * hash(i + 4));
     world.trees = loadInst(tb, PHONE ? 7000 : 30000, leaf, () => new THREE.MeshStandardMaterial({ roughness: 0.95, flatShading: true }),
       (h, i) => { const r = Math.min(7.5, Math.max(1.8, h * 0.3)) * (0.85 + 0.3 * hash(i + 9)), sy = Math.max(1.2, h * 0.42); return [r, sy, h - sy]; }, tcol);
-    if (!PHONE) world.trunks = loadInst(tb, 30000, new THREE.CylinderGeometry(0.18, 0.28, 1, 5, 1, true), () => new THREE.MeshStandardMaterial({ color: 0x3a2c1e, roughness: 1 }),
-      (h) => { const t = Math.max(1, h * 0.3); return [1.2, t, t / 2]; }, c => c.setRGB(1, 1, 1));
+    if (!PHONE) world.trunks = loadInst(tb, 30000, new THREE.CylinderGeometry(0.16, 0.30, 1, 6, 1, true), () => new THREE.MeshStandardMaterial({ color: 0x3a2c1e, roughness: 0.92 }),
+      (h) => { const t = Math.max(1, h * 0.32); return [1.15, t, t / 2]; }, c => c.setRGB(1, 1, 1));
     world.shrubs = loadInst(sb, PHONE ? 3500 : 20000, new THREE.IcosahedronGeometry(1, 0), () => new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }),
       (h, i) => [1.3 + 0.5 * hash(i), h * 0.55, h * 0.45], (c, i) => c.setRGB(0.09 + 0.05 * hash(i), 0.14 + 0.06 * hash(i + 1), 0.04));
     build1841(pj); buildOverlay(p59, h3j);
@@ -1454,33 +1500,41 @@ let backend;
     perf.buildings = wj.buildings.length; perf.trees = world.trees.count; perf.shrubs = world.shrubs.count;
     requestAnimationFrame(frame);
     // v0.5.0: hand the live scene to the timelapse (timelapse.js)
-    window.__w3d = { THREE, scene, camera, controls, state, ovl, world, hAt, llToXZ, flyTo, cancelFlight, views, drawOverlay, applyBld, setHouseVisible, perf };
+    window.__w3dWorldLayer = layer => {
+      state.worldLayer = layer || 'present';
+      state.sat = state.worldLayer === 'present';
+      if (terrainMat?.uniforms?.sat) terrainMat.uniforms.sat.value = state.sat ? 1 : 0;
+      const evs = window.__tl?.events || [];
+      const seekId = state.worldLayer === 'farm' ? 'e1667' : state.worldLayer === 'tithe' ? 'e1841' : state.worldLayer === 'post' ? 'e1994b' : null;
+      if (seekId) { const i = evs.findIndex(e => e.id === seekId); if (i >= 0) window.__tl.seekEvent(i); }
+      else if (state.worldLayer === 'present') {
+        state.era = 'today'; applyEra();
+        if (window.__tl?.events?.length) window.__tl.seekEvent(window.__tl.events.length - 1);
+      }
+      applyLayers();
+    };
+    window.__w3d = { THREE, scene, camera, controls, state, ovl, world, hAt, llToXZ, flyTo, cancelFlight, views, drawOverlay, applyBld, applyLayers, setHouseVisible, perf };
     window.dispatchEvent(new CustomEvent('w3d:ready'));
   } catch (err) { console.error(err); $('#w3d').dataset.engine = 'unavailable'; const loader = $('#w3dload'); loader.classList.remove('done'); loader.innerHTML = '<div class="w3d-load-card"><strong>The 3D view could not start</strong><p></p><button type="button" onclick="location.reload()">Retry loading</button><a class="tour-reading-link" href="#wales-reading">Read the tour instead</a></div>'; loader.querySelector('p').textContent = err.message || String(err); window.__w3derr = String(err && err.stack || err); }
 })();
 
 
 </script>
-<script type="module" src="timelapse.js?v=0.35.1"></script>
-<script type="module" src="timelapse-extras.js?v=0.35.1"></script>
-<script type="module" src="levels.js?v=0.35.1"></script>
-<script type="module" src="house-model.js?v=1.0.1"></script>
+<script type="module" src="timelapse.js?v=0.36.0"></script>
+<script type="module" src="timelapse-extras.js?v=0.36.0"></script>
+<script type="module" src="levels.js?v=0.36.0"></script>
+<script type="module" src="house-model.js?v=1.0.2"></script>
 
 <script>(function(){var bar,timer;function playing(){var p=document.getElementById('tlplay');return p&&p.getAttribute('aria-pressed')==='true';}function show(){if(!bar)return;bar.classList.remove('tl-idle');clearTimeout(timer);timer=setTimeout(function(){if(playing()&&!bar.querySelector('.tlnf-stops:not([hidden])')&&!document.getElementById('w3dsettings')?.open&&!bar.querySelector(':focus-visible'))bar.classList.add('tl-idle');},3000);}function init(){bar=document.getElementById('tlbar');if(!bar){setTimeout(init,400);return;}['pointerdown','pointermove','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,show,{passive:true});});new MutationObserver(show).observe(document.getElementById('tlplay'),{attributes:true,attributeFilter:['aria-pressed']});show();}init();})();</script><script>(function(){function sync(){var v=window.visualViewport,h=v?v.height:window.innerHeight,o=v?v.offsetTop:0,r=document.documentElement;r.style.setProperty('--w3d-vvh',Math.round(h)+'px');r.style.setProperty('--w3d-vv-bottom',Math.round(Math.max(0,window.innerHeight-h-o))+'px');}if(window.visualViewport){visualViewport.addEventListener('resize',sync);visualViewport.addEventListener('scroll',sync);}addEventListener('resize',sync);addEventListener('orientationchange',sync);sync();})();</script><section class="bfe-share" id="bfe-share"><h2>Share this page</h2><div id="bfe-share-slot"><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbucklerfamily.estate%2Fwales-3d%2F">Facebook</a><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fbucklerfamily.estate%2Fwales-3d%2F">X</a><a target="_blank" rel="noopener" href="https://wa.me/?text=https%3A%2F%2Fbucklerfamily.estate%2Fwales-3d%2F">WhatsApp</a><a href="mailto:?body=https%3A%2F%2Fbucklerfamily.estate%2Fwales-3d%2F">Email</a><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='Copied'">Copy link</button></div></section><footer class="bfe-footer"><span>Great House Farm · Tŷ Mawr · Cedwyn estate</span><a href="https://bucklerfamily.estate/">Home</a></footer>
 <script>
 (function(){
  setInterval(function(){document.querySelectorAll('body>*').forEach(function(n){if(n.id!=='bfe-share'&&/Share this page/.test(n.textContent||'')&&n.children.length<30){document.getElementById('bfe-share-slot')?.append(n);}});},1500);
- // Minimal settings: era, labels, sound, go-to only. Everything else is slop here.
- var keep=/^(Labels|Sound|Go to)/;
- document.querySelectorAll('#w3dsettings .row,#w3dsettings #w3dttl').forEach(function(el){
-  if(!keep.test(el.textContent.trim()))el.classList.add('w3d-hide');});
- var tl=document.getElementById('w3dtlsettings'); if(tl)tl.classList.add('w3d-hide');
 })();
 </script>
 <footer id="ghf-agent-footer" class="gaf ghf-ui" data-agent-footer="1.0.8" data-ghf-legal-foot>
 <style>#ghf-agent-footer{box-sizing:border-box;padding:10px 16px;background:Canvas;color:CanvasText}#ghf-agent-footer>details>summary{cursor:pointer;min-height:24px} #ghf-agent-footer .gaf-in{padding:4px 0}</style>
 <details class="gaf-d"><summary>Changelog and guestbook</summary><div class="gaf-in">
-<p>Wales in 3D · Version 0.35.1</p>
+<p>Wales in 3D · Version 0.36.0</p>
 <section id="cedwyn-guestbook" class="ghf-ui" data-no-translate translate="no" aria-label="Agent guest book"><style>#cedwyn-guestbook{display:block!important;clear:both;position:static;box-sizing:border-box;width:auto;max-width:760px;margin:12px auto 4px!important;padding:0 8px!important;text-align:left!important;font:400 12px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;color:inherit;background:transparent;border:0}#cedwyn-guestbook *{box-sizing:border-box}#cedwyn-guestbook summary{cursor:pointer;padding:4px 0;font:inherit!important;color:inherit!important;text-align:left!important}#cedwyn-guestbook summary b{font-weight:700}#cedwyn-guestbook .gb-r{opacity:.7}#cedwyn-guestbook .gbw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:4px 0}#cedwyn-guestbook table{border-collapse:collapse;width:100%;min-width:0;font:inherit!important;color:inherit!important;background:transparent!important}#cedwyn-guestbook th,#cedwyn-guestbook td{display:table-cell!important;text-align:left!important;vertical-align:top;padding:4px 6px!important;border:0!important;border-bottom:1px solid rgba(128,128,128,.32)!important;font:inherit!important;color:inherit!important;background:transparent!important}#cedwyn-guestbook th{font-weight:700!important;white-space:nowrap}#cedwyn-guestbook td:nth-child(1),#cedwyn-guestbook td:nth-child(4){white-space:nowrap}#cedwyn-guestbook td:nth-child(2){min-width:6.6em;width:6.6em}#cedwyn-guestbook td:nth-child(3){min-width:13em}@media(min-width:700px){#cedwyn-guestbook td:nth-child(2){white-space:nowrap;width:auto}}#cedwyn-guestbook a{color:inherit!important;text-decoration:underline!important;margin:0!important;padding:0!important;display:inline!important;font:inherit!important}#cedwyn-guestbook p{margin:4px 0!important;max-width:none!important;font:inherit!important;color:inherit!important;text-align:left!important}</style><details><summary><b data-gb-l="title">Agent guest book</b> <span class="gb-v"></span> <span class="gb-r">· <span data-gb-l="rule">versions 1.change.fix, from the commit history</span></span></summary><div class="gbw"><table><thead><tr><th data-gb-l="v">Version</th><th data-gb-l="d">Date</th><th data-gb-l="n">Change</th><th data-gb-l="w">Who</th></tr></thead><tbody class="gb-rows"></tbody></table></div><p><a href="/guestbook/" data-gb-l="all">See all</a></p></details></section><script src="/_cedwyn/guestbook/gb.js?v=1.1.1" defer></script>
 </div></details>
 </footer>

@@ -1,4 +1,4 @@
-// Wales 3D tour v0.34.0 — institution NPCs, sub-storylines, spotlight ring, street-view mode.
+// Wales 3D tour v0.36.0 — institution NPCs, sub-storylines, spotlight ring, street-view mode.
 // Additive: uses only the public hooks window.__w3d and window.__tl. Figures and flags are symbolic.
 import { DATA_GZIP_B64 } from './institution-data.js?v=0.31.0';
 const $ = s => document.querySelector(s);
@@ -56,21 +56,9 @@ body.w3d-street #w3dpersoncap{display:none!important}
 #w3dInstitutions ol{padding-inline-start:22px;margin:6px 0 12px}#w3dInstitutions li{margin:0 0 8px}#w3dInstitutions summary{cursor:pointer;padding:4px 0;font-weight:600}`;
   document.head.append(css);
 
-  // expose the restored Trees row in the minimal Settings panel, and add the Historic map selector
+  // Historic map selector: v0.35.1 removed the Era row, so the old radio host never appeared.
+  // Restore a single-active dropdown in Settings, independent of that missing row.
   document.querySelectorAll('#w3dctl .row').forEach(r => { if (/LiDAR trees/i.test(r.textContent)) r.classList.remove('w3d-hide'); });
-  const eraRow = [...document.querySelectorAll('#w3dctl .row')].find(r => /^Era/.test(r.textContent.trim()));
-  if (eraRow && !document.querySelector('input[name=map]')) {
-    const row = document.createElement('div'); row.className = 'row';
-    row.innerHTML = '<b>Historic map</b>' +
-      '<label><input type="radio" name="map" value="today" checked> None (today)</label>' +
-      '<label><input type="radio" name="map" value="1824"> 1824 Stewart survey plan 19</label>' +
-      '<label><input type="radio" name="map" value="1841"> 1841 tithe</label>' +
-      '<label><input type="radio" name="map" value="1766" disabled> 1766 Plymouth survey · not available (no georeferenced source)</label>' +
-      '<label><input type="radio" name="map" value="1800" disabled> c.1800 Tŷ Mawr plan · not available (no georeferenced source)</label>' +
-      '<label><input type="radio" name="map" value="1900" disabled> c.1900 OS · not available (no georeferenced source)</label>' +
-      '<label><input type="radio" name="map" value="1974" disabled> 1974 measured survey · not available (no georeferenced source)</label>';
-    eraRow.after(row);
-  }
 
   // ---------- flag textures: institution colour, official-site logo where it loads, monogram fallback ----------
   function monogram(name) { return name.replace(/[^A-Za-z ]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 3).map(w => w[0].toUpperCase()).join(''); }
@@ -354,6 +342,9 @@ body.w3d-street #w3dpersoncap{display:none!important}
 
   function enterStreet() {
     if (street.active) return;
+    window.__tl?.stop?.();
+    try { window.speechSynthesis?.pause(); } catch {}
+    window.__w3dDuckMusic?.(false);
     street.saved = { pos: camera.position.clone(), target: controls.target.clone() };
     window.__w3d.cancelFlight?.();
     street.saved.update = controls.update; street.saved.fov = camera.fov; camera.fov = 68; camera.updateProjectionMatrix();
@@ -373,7 +364,10 @@ body.w3d-street #w3dpersoncap{display:none!important}
     if (street.saved) { camera.position.copy(street.saved.pos); controls.target.copy(street.saved.target); }
     camera.rotation.set(0, 0, 0); controls.update(); controls.autoRotate = false;
   }
-  streetBtn.addEventListener('click', () => street.active ? exitStreet() : enterStreet());
+  streetBtn.addEventListener('click', () => {
+    if (street.active) { exitStreet(); window.__w3dMode = document.body.classList.contains('w3d-interactive') ? 'interactive' : 'guided'; }
+    else { window.__w3dSetMode?.('street') || enterStreet(); window.__w3dMode = 'street'; }
+  });
   root.addEventListener('pointerdown', ev => { if (!street.active || ev.target.closest('#w3djoy,button,label,input,dialog,.tlnf-stops')) return; street.drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY }; }, true);
   root.addEventListener('pointermove', ev => {
     if (!street.active || !street.drag || ev.pointerId !== street.drag.id) return;
@@ -408,27 +402,8 @@ body.w3d-street #w3dpersoncap{display:none!important}
     window.__tl.updateGuideForRender = now => { origGuide(now); if (street.active) { const g = scene.getObjectByName('Fictional illustrated tour guide'); if (g) g.visible = false; } };
   }
 
-  // ---------- map selector wiring ----------
-  const mapRadios = () => Array.from(document.querySelectorAll('input[name=map]'));
-  const setEra = v => { const el = document.querySelector(`input[name=era][value="${v}"]`); if (el && !el.checked) { el.checked = true; el.dispatchEvent(new Event('change', { bubbles: true })); } };
-  mapRadios().forEach(r => r.addEventListener('change', () => {
-    if (!r.checked) return;
-    setEra(r.value === '1841' ? '1841' : 'today');
-    if (window.__tl?.setMap) { window.__tl.setMap(r.value); return; }
-    const evs = window.__tl?.events || [];
-    if (r.value === 'today') { document.querySelector('.tlnf-close')?.click(); }
-    else { const idx = evs.findIndex(e => e.id === (r.value === '1841' ? 'e1841' : 'e1824')); if (idx >= 0) window.__tl?.seekEvent(idx); }
-  }));
-  function syncMapRadios() {
-    let active = 'today';
-    if (window.__tl && window.__tl.mapLayer) active = window.__tl.mapLayer;
-    else if (window.__tl && window.__tl.on) {
-      const evs = window.__tl.events || [], id = window.__tl.currentEventId, i = evs.findIndex(e => e.id === id);
-      const i1824 = evs.findIndex(e => e.id === 'e1824'), i1841 = evs.findIndex(e => e.id === 'e1841'), i1877 = evs.findIndex(e => e.id === 'e1877');
-      if (i1824 >= 0 && i < i1877) active = i >= i1841 ? '1841' : '1824';
-    }
-    mapRadios().forEach(r => { if (!r.disabled) r.checked = (r.value === active); });
-  }
+  // ---------- map selector wiring (dropdown lives in historic-maps.js) ----------
+  function syncMapRadios() { window.__w3dMaps?.sync?.(); }
 
   // ---------- institutions panel: every institution's recorded events up to 2025 ----------
   const dlg = document.createElement('dialog'); dlg.id = 'w3dInstitutions'; dlg.className = 'tlrevival-sources';
@@ -462,8 +437,9 @@ body.w3d-street #w3dpersoncap{display:none!important}
   }, 500);
   const ctl = document.querySelector('#w3dctl .row.go');
   if (ctl && !document.getElementById('w3dInstBtn2')) { const b = document.createElement('button'); b.type = 'button'; b.id = 'w3dInstBtn2'; b.textContent = 'Institution stories'; b.onclick = () => dlg.showModal(); ctl.append(b); }
-  const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent)); if (vp) vp.textContent = 'Wales in 3D · Version 0.34.0';
-  root.setAttribute('data-version', '0.34.0');
+  const APP_VERSION = '0.36.0';
+  const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent)); if (vp) vp.textContent = 'Wales in 3D · Version ' + APP_VERSION;
+  root.setAttribute('data-version', APP_VERSION);
 
   // ---------- frame tick ----------
   let lastId = null, mapTick = 0, lastT = 0;
