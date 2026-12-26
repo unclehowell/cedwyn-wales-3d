@@ -1,4 +1,4 @@
-// Wales 3D v0.37.2 — Levels / maps dropdown (owner 25 Dec 2026).
+// Wales 3D v0.38.0 — Levels / maps dropdown (owner 25 Dec 2026).
 // Level 1 = latest map, terrain and buildings; each higher level is the next
 // earliest era, grouping major parcel redraws, demolition and development.
 // Selecting a level seeks the tour to that era's first stop, so terrain,
@@ -182,3 +182,6 @@ waitTl(tl => {
   }, 800);
   window.__w3dLevels = { levels: LEVELS, select: sel, h3res: UK_H3_RES, showUK: () => { sel.value = 'uk'; sel.dispatchEvent(new Event('change')); } };
 });
+
+// v0.38.0: exploded map sandwich, one plane per identified map (owner 26 Dec).
+import('./map-sandwich.js?v=0.38.0').catch(e => console.warn('map sandwich failed to load:', e));
