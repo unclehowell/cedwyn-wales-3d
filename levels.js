@@ -1,4 +1,4 @@
-// Wales 3D v0.39.0 — Levels / maps dropdown (owner 25 Dec 2026).
+// Wales 3D v0.39.1 — Levels / maps dropdown (owner 25 Dec 2026).
 // v0.39.0 (owner 26 Dec): no settings gear on the loading screen. Hide it
 // until the loader reports done (or the engine reports unavailable, so the
 // error screen is not left gearless); it appears once the world is ready.
@@ -206,4 +206,104 @@ waitTl(tl => {
 });
 
 // v0.39.0: exploded map sandwich, one plane per identified map (owner 26 Dec).
-import('./map-sandwich.js?v=0.39.0').catch(e => console.warn('map sandwich failed to load:', e));
+import('./map-sandwich.js?v=0.39.1').catch(e => console.warn('map sandwich failed to load:', e));
+
+// v0.39.1 (owner 26 Dec): top toggle fades after 3s untouched; year flashes
+// top-left on narration start, fades after 4s; description reveals
+// word-by-word bottom-middle as narrated (timing estimate, current highlighted).
+(function narrationChrome() {
+  const style = document.createElement('style');
+  style.textContent = `
+  .w3d-mode-toggle{transition:opacity .6s ease}
+  .w3d-mode-toggle.w3d-idle-fade{opacity:0!important;pointer-events:none!important}
+  #w3dyearflash{position:absolute;inset:calc(env(safe-area-inset-top) + 12px) auto auto 14px;z-index:48;
+    font-size:clamp(28px,6vw,54px);font-weight:800;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.75);
+    opacity:0;transition:opacity .45s ease;pointer-events:none}
+  #w3dyearflash.on{opacity:1}
+  #w3d #tlsubtitle{text-align:center}
+  #w3d #tlsubtitle .w3d-word{opacity:0;transition:opacity .18s ease}
+  #w3d #tlsubtitle .w3d-word.shown{opacity:.82}
+  #w3d #tlsubtitle .w3d-word.current{opacity:1;font-weight:800;text-decoration:underline;text-underline-offset:3px}`;
+  document.head.append(style);
+  const root = () => document.getElementById('w3d') || document.body;
+  let yearEl = null, idleTimer = null, yearTimer = null, wordTimer = null, lastText = '', lastYear = '';
+  function ensureYear() {
+    if (!yearEl || !yearEl.isConnected) {
+      yearEl = document.createElement('div'); yearEl.id = 'w3dyearflash'; yearEl.setAttribute('aria-hidden', 'true');
+      root().append(yearEl);
+    }
+    return yearEl;
+  }
+  function flashYear(y) {
+    if (!y) return;
+    const el = ensureYear(); el.textContent = y; el.classList.add('on');
+    clearTimeout(yearTimer); yearTimer = setTimeout(() => el.classList.remove('on'), 4000);
+  }
+  function revealWords(summary) {
+    const text = (summary.dataset.w3dText || summary.textContent || '').trim();
+    if (!text || text === lastText) return;
+    lastText = text;
+    const words = text.split(/\s+/);
+    summary.dataset.w3dText = text;
+    summary.replaceChildren(...words.flatMap((w, i) => {
+      const s = document.createElement('span'); s.className = 'w3d-word'; s.textContent = w;
+      return i ? [document.createTextNode(' '), s] : [s];
+    }));
+    const spans = [...summary.querySelectorAll('.w3d-word')];
+    let i = 0; clearInterval(wordTimer);
+    const step = () => {
+      if (i > 0) spans[i - 1].classList.remove('current');
+      if (i >= spans.length) { clearInterval(wordTimer); return; }
+      spans[i].classList.add('shown', 'current'); i++;
+      if (i >= spans.length) setTimeout(() => spans[spans.length - 1].classList.remove('current'), 420);
+    };
+    step();
+    // ~2.7 words/sec narration estimate; boundary events are not exposed
+    // to this overlay, so timing is the fallback sync.
+    wordTimer = setInterval(step, 370);
+  }
+  function narrationStart() {
+    const y = document.querySelector('#tlsubtitle .tl-subtitle-date')?.textContent?.trim()
+      || document.getElementById('tlyear')?.textContent?.trim();
+    if (y && y !== '—') { flashYear(y); lastYear = y; }
+    const summary = document.querySelector('#tlsubtitle .tl-subtitle-summary');
+    if (summary) revealWords(summary);
+  }
+  function armIdle() {
+    const t = document.querySelector('.w3d-mode-toggle');
+    if (t) t.classList.remove('w3d-idle-fade');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      const t2 = document.querySelector('.w3d-mode-toggle');
+      if (t2 && !t2.matches(':focus-within')) t2.classList.add('w3d-idle-fade');
+    }, 3000);
+  }
+  for (const ev of ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'wheel'])
+    addEventListener(ev, armIdle, { passive: true });
+  armIdle();
+  // Narration start signals: status text, voice audio playing, subtitle change.
+  const seen = new WeakSet();
+  function watch() {
+    document.querySelectorAll('.tlnarrationstatus').forEach(el => {
+      if (seen.has(el)) return; seen.add(el);
+      new MutationObserver(() => { if (/playing/i.test(el.textContent)) narrationStart(); })
+        .observe(el, { childList: true, characterData: true, subtree: true });
+    });
+    document.querySelectorAll('#tlvoiceaudio').forEach(el => {
+      if (seen.has(el)) return; seen.add(el);
+      el.addEventListener('playing', narrationStart);
+    });
+    const summary = document.querySelector('#tlsubtitle .tl-subtitle-summary');
+    if (summary && !seen.has(summary)) {
+      seen.add(summary);
+      new MutationObserver(() => {
+        const text = summary.textContent.trim();
+        // Ignore our own span rewrites (same text); real change = new stop.
+        if (text && text !== lastText) narrationStart();
+      }).observe(summary, { childList: true, characterData: true, subtree: true });
+    }
+  }
+  watch();
+  new MutationObserver(watch).observe(document.documentElement, { childList: true, subtree: true });
+  window.__w3dNarrationChrome = { flashYear, narrationStart, armIdle };
+})();
