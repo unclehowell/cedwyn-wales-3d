@@ -68,7 +68,7 @@ function boot() {
   const group = new THREE.Group(); group.name = 'map-layers'; scene.add(group);
   const loader = new THREE.TextureLoader();
 
-  const planes = [...MAPS].sort((a,b)=>b.year-a.year).map((m, i) => {
+  const planes = [...MAPS].sort((a,b)=>a.id==='lidar2022'?1:b.id==='lidar2022'?-1:b.year-a.year).map((m, i) => {
     const img = MAP_IMAGES[m.id], PW = m.width, PH = PW * img.aspect;
     const cx = chx - (m.church[0]-0.5)*PW, cz = chz + (m.church[1]-0.5)*PH;
     const layer = new THREE.Group(); layer.position.set(cx, terrainY, cz);
