@@ -176,8 +176,6 @@ function boot() {
     p.mapMaterial.opacity = p.opacity;
     row.append(show,name,opacity); drop.append(row);
   });
-  const close = document.createElement('button'); close.type='button'; close.className='mapclose'; close.textContent='Close';
-  close.addEventListener('click', () => setOpen(false)); drop.append(close);
   root.append(btn,drop);
   const setOpen = open => { drop.hidden=!open; btn.setAttribute('aria-expanded',String(open)); };
   btn.addEventListener('click',()=>setOpen(drop.hidden));
