@@ -1,4 +1,4 @@
-// Wales 3D v0.37.0 — Levels / maps dropdown (owner 25 Dec 2026).
+// Wales 3D v0.37.2 — Levels / maps dropdown (owner 25 Dec 2026).
 // Level 1 = latest map, terrain and buildings; each higher level is the next
 // earliest era, grouping major parcel redraws, demolition and development.
 // Selecting a level seeks the tour to that era's first stop, so terrain,
@@ -18,7 +18,8 @@ const LEVELS = [
   { n: 11, label: 'Level 11 · 1667 origin', from: 1667 },
   { n: 12, label: 'Level 12 · Before 1667 (earliest landscape)', from: -Infinity },
 ];
-const UK_H3_RES = 4;
+const UK_H3_RES = 4; // initial resolution; camera zoom changes it (3-9)
+const UK_H3_MAX_CELLS = 900; // bounded count: resolution drops until under this
 const levelForYear = y => LEVELS.find(l => y >= l.from) || LEVELS[LEVELS.length - 1];
 
 // Simplified UK coastline (lon,lat), Great Britain + Northern Ireland.
@@ -58,7 +59,7 @@ waitTl(tl => {
   const sel = document.createElement('select');
   sel.id = 'w3dlevels'; sel.setAttribute('aria-label', 'Tour level or map');
   const gMap = document.createElement('optgroup'); gMap.label = 'Maps';
-  gMap.innerHTML = '<option value="detail">Map · Llandough / Leckwith detail</option><option value="uk">Map · UK Uber H3 cells (res 4)</option>';
+  gMap.innerHTML = '<option value="detail">Map · Llandough / Leckwith detail</option><option value="uk">Map · UK Uber H3 cells (camera)</option>';
   const gLvl = document.createElement('optgroup'); gLvl.label = 'Levels (latest → earliest)';
   LEVELS.forEach(l => { const o = document.createElement('option'); o.value = 'level:' + l.n; o.textContent = l.label; gLvl.append(o); });
   sel.append(gMap, gLvl);
@@ -67,26 +68,52 @@ waitTl(tl => {
   root.append(wrap);
 
   const uk = document.createElement('div'); uk.id = 'w3duk';
-  uk.innerHTML = '<canvas aria-label="UK Uber H3 cells at resolution 4, Cedwyn estate highlighted"></canvas><div class="uklabel">UK · Uber H3 cells, resolution 4 — only Llandough / Leckwith (Cedwyn estate) highlighted, with landscape. Choose a level or Llandough detail to return.</div>';
+  uk.innerHTML = '<canvas aria-label="UK Uber H3 cells, drag to move, scroll or pinch to zoom, Cedwyn estate highlighted"></canvas><div class="uklabel"></div>';
   root.append(uk);
   const cv = uk.querySelector('canvas');
 
+  // Camera-following computed H3: centre + pixels-per-degree scale.
+  // Resolution follows zoom; cells are real h3-js indexes for the viewport,
+  // bounded by UK_H3_MAX_CELLS (resolution drops until the count fits).
+  const cam = { lon: -3.4, lat: 54.4, scale: null }; // scale set on first draw to fit UK
+  const resForScale = sc => sc < 55 ? 3 : sc < 110 ? 4 : sc < 220 ? 5 : sc < 440 ? 6 : sc < 900 ? 7 : sc < 1800 ? 8 : 9;
+  let drawSeq = 0;
   async function drawUK() {
+    const seq = ++drawSeq;
     const r = root.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
     cv.width = r.width * dpr; cv.height = r.height * dpr;
     const g = cv.getContext('2d'); g.scale(dpr, dpr);
     g.fillStyle = '#0b1118'; g.fillRect(0, 0, r.width, r.height);
-    const sx = r.width / 10.6, sy = r.height / 8.9, s = Math.min(sx, sy * 1.55);
-    const ox = (r.width - 10.6 * s) / 2, oy = (r.height - 8.9 * s / 1.55) / 2;
-    const X = lon => ox + (lon + 8.6) * s, Y = lat => oy + (58.8 - lat) * s / 1.55;
+    if (!cam.scale) cam.scale = Math.min(r.width / 10.6, r.height / 8.9 * 1.55);
+    const s = cam.scale, kx = s, ky = s / 1.55;
+    const X = lon => r.width / 2 + (lon - cam.lon) * kx, Y = lat => r.height / 2 - (lat - cam.lat) * ky;
     let h3lib;
     try { h3lib = await loadH3(); } catch (e) {
       g.fillStyle = '#f2c14e'; g.font = '600 14px system-ui,sans-serif';
       g.fillText('Uber H3 library could not load; UK cells are unavailable.', 16, 32);
       return;
     }
-    const cells = [...h3lib.polygonToCells(toLatLng(GB), UK_H3_RES), ...h3lib.polygonToCells(toLatLng(NI), UK_H3_RES)];
-    const home = h3lib.latLngToCell(CEDWYN[1], CEDWYN[0], UK_H3_RES);
+    if (seq !== drawSeq) return; // a newer camera move superseded this draw
+    // Viewport polygon (lat,lng), padded; intersect with land by testing cell centres in GB/NI at low res only via polygonToCells on land clipped to viewport bbox.
+    const lon0 = cam.lon - r.width / 2 / kx - .5, lon1 = cam.lon + r.width / 2 / kx + .5;
+    const lat0 = cam.lat - r.height / 2 / ky - .5, lat1 = cam.lat + r.height / 2 / ky + .5;
+    const clip = ring => ring.filter(([lon, lat]) => lon >= lon0 - 2 && lon <= lon1 + 2 && lat >= lat0 - 2 && lat <= lat1 + 2);
+    let res = resForScale(s), cells = [];
+    for (; res >= 2; res--) {
+      const seen = new Set(); cells = [];
+      for (const ring of [GB, NI]) {
+        const part = clip(ring); if (part.length < 3) continue;
+        for (const c of h3lib.polygonToCells(toLatLng(part), res)) {
+          if (seen.has(c)) continue; seen.add(c);
+          const [clat, clon] = h3lib.cellToLatLng(c);
+          if (clon >= lon0 && clon <= lon1 && clat >= lat0 && clat <= lat1) cells.push(c);
+        }
+      }
+      // Zoomed in past the simplified coastline: fall back to viewport cells so grid still follows camera.
+      if (!cells.length) cells = h3lib.polygonToCells([[lat0, lon0], [lat0, lon1], [lat1, lon1], [lat1, lon0]], res);
+      if (cells.length <= UK_H3_MAX_CELLS) break;
+    }
+    const home = h3lib.latLngToCell(CEDWYN[1], CEDWYN[0], res);
     g.lineWidth = 1;
     for (const cell of cells) {
       const ring = h3lib.cellToBoundary(cell);
@@ -97,14 +124,44 @@ waitTl(tl => {
       g.strokeStyle = cell === home ? '#ffe9a8' : 'rgba(140,175,220,.55)';
       g.stroke();
     }
-    const cx = X(CEDWYN[0]), cy = Y(CEDWYN[1]);
-    g.fillStyle = '#fff'; g.font = '700 13px system-ui,sans-serif';
-    g.fillText('Llandough / Leckwith', cx + 18, cy - 4);
-    g.font = '600 12px system-ui,sans-serif'; g.fillText('Cedwyn estate · H3 res ' + UK_H3_RES, cx + 18, cy + 13);
-    uk.dataset.h3res = String(UK_H3_RES);
+    if (CEDWYN[0] >= lon0 && CEDWYN[0] <= lon1 && CEDWYN[1] >= lat0 && CEDWYN[1] <= lat1) {
+      const cx = X(CEDWYN[0]), cy = Y(CEDWYN[1]);
+      g.fillStyle = '#fff'; g.font = '700 13px system-ui,sans-serif';
+      g.fillText('Llandough / Leckwith', cx + 18, cy - 4);
+      g.font = '600 12px system-ui,sans-serif'; g.fillText('Cedwyn estate · H3 res ' + res, cx + 18, cy + 13);
+    }
+    uk.querySelector('.uklabel').textContent =
+      'UK · computed Uber H3 cells, resolution ' + res + ' · ' + cells.length + ' cells · drag to move, scroll/pinch to zoom. ' +
+      'Cedwyn home cell ' + home + '. Choose a level or Llandough detail to return.';
+    uk.dataset.h3res = String(res);
     uk.dataset.h3count = String(cells.length);
     uk.dataset.h3home = home;
+    window.__w3dH3 = { res, count: cells.length, home, centre: [cam.lat, cam.lon], scale: s,
+      cellAt: (lat, lon, r2 = res) => h3lib.latLngToCell(lat, lon, r2),
+      boundary: c => h3lib.cellToBoundary(c), camera: cam, redraw: drawUK };
   }
+  // Camera controls: drag pan, wheel zoom, pinch zoom. Playback is untouched.
+  let drag = null; const pointers = new Map();
+  cv.style.touchAction = 'none';
+  cv.addEventListener('pointerdown', e => { pointers.set(e.pointerId, [e.clientX, e.clientY]); drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => {
+    if (!pointers.has(e.pointerId)) return;
+    const prev = [...pointers.values()];
+    pointers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pointers.size === 2 && prev.length === 2) {
+      const now = [...pointers.values()];
+      const d0 = Math.hypot(prev[0][0] - prev[1][0], prev[0][1] - prev[1][1]);
+      const d1 = Math.hypot(now[0][0] - now[1][0], now[0][1] - now[1][1]);
+      if (d0) cam.scale = Math.max(25, Math.min(6000, (cam.scale || 60) * d1 / d0));
+    } else if (drag && cam.scale) {
+      cam.lon -= (e.clientX - drag[0]) / cam.scale;
+      cam.lat += (e.clientY - drag[1]) / (cam.scale / 1.55);
+    }
+    drag = [e.clientX, e.clientY]; drawUK();
+  });
+  const endP = e => { pointers.delete(e.pointerId); drag = null; };
+  cv.addEventListener('pointerup', endP); cv.addEventListener('pointercancel', endP);
+  cv.addEventListener('wheel', e => { e.preventDefault(); cam.scale = Math.max(25, Math.min(6000, (cam.scale || 60) * (e.deltaY < 0 ? 1.18 : 1 / 1.18))); drawUK(); }, { passive: false });
 
   sel.addEventListener('change', () => {
     if (sel.value === 'uk') { uk.classList.add('on'); drawUK(); return; }

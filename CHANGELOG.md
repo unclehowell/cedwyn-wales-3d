@@ -1,3 +1,6 @@
+## 0.37.2 (2026-12-26)
+- UK map is now a camera-following computed H3 grid: drag to move, scroll/pinch to zoom, resolution follows zoom (3-9), cells are real h3-js 4.1.0 indexes (Apache-2.0) for the viewport, bounded at 900 cells (resolution drops until the count fits). Label shows resolution, cell count and the Cedwyn home cell index for spot-checking; window.__w3dH3 exposes res/count/home/cellAt. Playback unchanged: year + one line, no modal, continuous, track colours, NPC ground circles preserved.
+
 ## 0.37.1 (2026-12-26)
 - 1793 stop updated to completed research: "1793 — Earl of Bute buys the manors of Llandough, Cogan and Kibbor-and-Cardiff (White Friars) from Calvert Richard Jones for £19,000: lordship and chief rents pass, Great House freehold not named." Classification lordship primary, other/multiple secondary (advowsons, chief rents, Kibbor/White Friars); no ownership dot, because the tracks model has no GAP badge and a dot would imply a proved Great House freehold transfer (unnamed messuages remain a GAP in the stop text); no tenant/occupancy change. Updated timeline, revival, Welsh/Spanish locales, subtitles, reading list, weekly-content slot and hash-named weekly pack + index.
 
