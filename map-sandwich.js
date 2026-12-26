@@ -1,4 +1,4 @@
-// Wales 3D v0.38.1 — exploded map sandwich (owner 26 Dec 2026).
+// Wales 3D v0.39.0 — exploded map sandwich (owner 26 Dec 2026).
 // One terrain/map plane per identified map, stacked earliest (bottom) to
 // latest (top), aligned on St Dochdwy's church with a virtual pole.
 // Planes are schematic redraws from the owner's uploaded photographs,
@@ -12,11 +12,13 @@
 // present church anchor.
 const MAPS = [
   { id:'stewart1824', year:1824, label:'1824 Stewart survey plan 19 · Cedfin/Tŷ Mawr', note:'Blue parcels, River Ely, Village of Landough. EV-0211/EV-2516.', col:'#7fb3d5', parcels:['8','10','11','16','20','21','22','25','28','35','40','45','54','55'] },
+  { id:'tithe1841', year:1841, label:'c.1841 tithe copy D/D Xif 61/13/1 · Village of Landough, Great House Farm', note:'Blue west/south, pink north/east, red village plots, green woods. Pencil “of Tithe map 1812?” — tithe maps post-1836, so 1812 unproved/misread; Llandough tithe 1841, Llandough parish 1843. Parcels to 126, River Ely uncoloured.', col:'#8fb6d9', parcels:['30','42','70','76','78','83','95','102','108','122','124','126'] },
   { id:'glebe1890', year:1890, label:'1890 glebe indenture plan 27651 · OS 160/162/163', note:'ECE/6/3/372, 1 Mar 1890. 160 2a1r34p + 162 2a1r28p + 163 2a2r20p = 7.51 acres.', col:'#a9cce3', parcels:['160\n2.1.34','162\n2.1.28','163\n2.2.20'] },
   { id:'os25', year:1900, label:'OS 25-inch · Ty-mawr 70/71/72 (edition undated in screenshot)', note:'NLS 25-inch England & Wales 1841–1952. 70=1.334, 71=1.577, 72=.923 acres.', col:'#f5e6c8', parcels:['45\n1.670','70\n1.334','71\n1.577','72\n.923'] },
   { id:'os25k', year:1937, label:'OS 1:25,000 1937–1961 · NLS georeferenced', note:'Screenshot over ESRI World Image; exact sheet year unread.', col:'#e8dcc0', parcels:['Ty-mawr','Church','Leckwith Rd'] },
   { id:'pink1939', year:1939, label:'1939 DBDT/123/7 · pink 5.30 acres, John Williams', note:'EV-0023. Witness H. R. Homer, Lloyds Bank Cardiff (reading). House not included.', col:'#f2a7bb', parcels:['PINK\n5.30 ac','Ty-mawr','Church','Llandough Farm'] },
   { id:'redoutline', year:1970, label:'Red-outline plan · Ty mawr 70=.800, 46=2.500 (undated)', note:'Parcel 70 shrunk from 1.334 (OS 25-inch) to .800: later subdivision, date unproved.', col:'#f6c9c9', parcels:['46\n2.500','70\n.800','Ty mawr','St Dochdwy'] },
+  { id:'lidar2022', year:2022, label:'2020–22 Welsh Government LiDAR · DataMapWales DTM/DSM (OGL)', note:'White polygon in owner screenshot = missing/unrendered LiDAR segments, base-map streets showing through — not a structure. Giant structures suspected/unproved; terrain is valleys, quarries, field boundaries. Settling: labelled DTM hillshade at fixed coordinates + Heneb HER search.', col:'#9ccc65', parcels:['DTM\nbare earth','DSM\n+buildings','WHITE =\nno-data','Ely valley','Dinas Powys','Llandough'] },
   { id:'wa231076', year:1989, label:'WA231076 title plan · subdivided plots', note:'Title first registered 30 Nov 1982; plan shows later plot titles WA74–WA81….', col:'#a9dfbf', parcels:['WA76722','WA76113','WA75670','WA764515','WA747028','WA748086'] },
 ];
 const CHURCH_UV = [0.42, 0.62];
@@ -45,6 +47,8 @@ function texture(THREE, m, i) {
     p.split('\n').forEach((line, li) => g.fillText(line, x + w/2, y + h/2 + li*28 - 8));
     g.textAlign = 'left';
   });
+  if (m.id==='lidar2022') { g.fillStyle='#ffffff'; g.globalAlpha=.92; g.beginPath(); g.moveTo(430,300); g.lineTo(560,250); g.lineTo(640,360); g.lineTo(600,520); g.lineTo(470,560); g.lineTo(410,430); g.closePath(); g.fill(); g.globalAlpha=1; g.strokeStyle='#c0392b'; g.lineWidth=4; g.stroke(); g.fillStyle='#c0392b'; g.font='700 24px Georgia,serif'; g.fillText('WHITE = missing LiDAR / base map', 360, 610); }
+  if (m.id==='tithe1841') { g.fillStyle='#2e5f8a'; g.globalAlpha=.45; g.fillRect(70,300,380,360); g.fillStyle='#d98c8c'; g.fillRect(560,180,400,300); g.fillStyle='#c0392b'; g.globalAlpha=.8; g.fillRect(600,430,90,70); g.globalAlpha=1; g.fillStyle='#26303a'; g.font='700 24px Georgia,serif'; g.fillText('BLUE west · PINK east · RED village', 300, 700); }
   // church cross at the alignment point
   const cx = CHURCH_UV[0]*1024, cy = (1-CHURCH_UV[1])*768;
   g.strokeStyle = '#7b241c'; g.lineWidth = 7; g.beginPath();
@@ -65,7 +69,7 @@ function boot() {
   const group = new THREE.Group(); group.name = 'map-sandwich'; scene.add(group);
   const PW = 1150, PH = 860;
   const centreX = chx - (CHURCH_UV[0]-0.5)*PW, centreZ = chz + (CHURCH_UV[1]-0.5)*PH;
-  const planes = MAPS.map((m, i) => {
+  const planes = [...MAPS].sort((a,b)=>a.year-b.year).map((m, i) => {
     const mat = new THREE.MeshBasicMaterial({ map: texture(THREE, m, i), transparent: true, opacity: 0.4, side: THREE.DoubleSide, depthWrite: false });
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), mat);
     mesh.rotation.x = -Math.PI/2;
@@ -178,8 +182,8 @@ function boot() {
     apply();
   }, 700);
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.38.1';
-  root.setAttribute('data-version', '0.38.1');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.39.0';
+  root.setAttribute('data-version', '0.39.0');
   window.__w3dSandwich = { maps: MAPS, planes, panel, close: () => setPanelOpen(false),
     open: () => setPanelOpen(true), get active() { return activeId; },
     setActive(id) { activeId = id; follow.checked = false; apply(); } };

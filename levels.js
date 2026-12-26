@@ -1,5 +1,5 @@
-// Wales 3D v0.38.1 — Levels / maps dropdown (owner 25 Dec 2026).
-// v0.38.1 (owner 26 Dec): no settings gear on the loading screen. Hide it
+// Wales 3D v0.39.0 — Levels / maps dropdown (owner 25 Dec 2026).
+// v0.39.0 (owner 26 Dec): no settings gear on the loading screen. Hide it
 // until the loader reports done (or the engine reports unavailable, so the
 // error screen is not left gearless); it appears once the world is ready.
 (function hideGearWhileLoading() {
@@ -205,5 +205,5 @@ waitTl(tl => {
   window.__w3dLevels = { levels: LEVELS, select: sel, h3res: UK_H3_RES, showUK: () => { sel.value = 'uk'; sel.dispatchEvent(new Event('change')); } };
 });
 
-// v0.38.1: exploded map sandwich, one plane per identified map (owner 26 Dec).
-import('./map-sandwich.js?v=0.38.1').catch(e => console.warn('map sandwich failed to load:', e));
+// v0.39.0: exploded map sandwich, one plane per identified map (owner 26 Dec).
+import('./map-sandwich.js?v=0.39.0').catch(e => console.warn('map sandwich failed to load:', e));
