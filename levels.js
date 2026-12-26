@@ -1,4 +1,26 @@
-// Wales 3D v0.38.0 — Levels / maps dropdown (owner 25 Dec 2026).
+// Wales 3D v0.38.1 — Levels / maps dropdown (owner 25 Dec 2026).
+// v0.38.1 (owner 26 Dec): no settings gear on the loading screen. Hide it
+// until the loader reports done (or the engine reports unavailable, so the
+// error screen is not left gearless); it appears once the world is ready.
+(function hideGearWhileLoading() {
+  const style = document.createElement('style');
+  style.textContent = `#w3d:not([data-engine="unavailable"]):has(#w3dload:not(.done)) #w3dsettingsbtn{display:none!important}
+  #w3d.w3d-loading #w3dsettingsbtn{display:none!important}`;
+  document.head.append(style);
+  const sync = () => {
+    const root = document.getElementById('w3d'), load = document.getElementById('w3dload');
+    if (!root) return false;
+    const loading = !!load && !load.classList.contains('done') && root.dataset.engine !== 'unavailable';
+    root.classList.toggle('w3d-loading', loading);
+    return !loading;
+  };
+  if (!sync()) {
+    const iv = setInterval(() => { if (sync()) clearInterval(iv); }, 250);
+    setTimeout(() => clearInterval(iv), 120000);
+    new MutationObserver(sync).observe(document.documentElement,
+      { subtree: true, attributes: true, attributeFilter: ['class', 'data-engine'] });
+  }
+})();
 // Level 1 = latest map, terrain and buildings; each higher level is the next
 // earliest era, grouping major parcel redraws, demolition and development.
 // Selecting a level seeks the tour to that era's first stop, so terrain,
@@ -183,5 +205,5 @@ waitTl(tl => {
   window.__w3dLevels = { levels: LEVELS, select: sel, h3res: UK_H3_RES, showUK: () => { sel.value = 'uk'; sel.dispatchEvent(new Event('change')); } };
 });
 
-// v0.38.0: exploded map sandwich, one plane per identified map (owner 26 Dec).
-import('./map-sandwich.js?v=0.38.0').catch(e => console.warn('map sandwich failed to load:', e));
+// v0.38.1: exploded map sandwich, one plane per identified map (owner 26 Dec).
+import('./map-sandwich.js?v=0.38.1').catch(e => console.warn('map sandwich failed to load:', e));

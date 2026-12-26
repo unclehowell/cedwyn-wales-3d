@@ -1,4 +1,4 @@
-// Wales 3D v0.38.0 — exploded map sandwich (owner 26 Dec 2026).
+// Wales 3D v0.38.1 — exploded map sandwich (owner 26 Dec 2026).
 // One terrain/map plane per identified map, stacked earliest (bottom) to
 // latest (top), aligned on St Dochdwy's church with a virtual pole.
 // Planes are schematic redraws from the owner's uploaded photographs,
@@ -87,12 +87,45 @@ function boot() {
   // multiselector
   const style = document.createElement('style');
   style.textContent = `#w3dSandwich{position:absolute;left:10px;top:64px;z-index:45;background:rgba(10,16,26,.88);color:#eef;border:1px solid #3a4a61;border-radius:12px;padding:10px 12px;font:600 12px system-ui,sans-serif;max-width:min(340px,86vw)}
-  #w3dSandwich h3{margin:0 0 6px;font-size:13px} #w3dSandwich label{display:flex;gap:6px;align-items:flex-start;margin:5px 0;cursor:pointer}
+  #w3dSandwich[hidden]{display:none!important}
+  #w3dSandwich .w3dSandwichHead{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+  #w3dSandwich h3{margin:0;font-size:13px;flex:1}
+  #w3dSandwichClose{flex:none;width:52px;height:52px;min-width:52px;min-height:52px;font-size:26px;line-height:1;border-radius:12px;background:#2b3648;color:#fff;border:1px solid #6a7a94;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #w3dSandwichClose:focus-visible,#w3dSandwichOpen:focus-visible{outline:3px solid #ffe9a8;outline-offset:2px}
+  #w3dSandwichOpen{position:absolute;left:10px;top:64px;z-index:45;min-width:48px;min-height:48px;padding:12px 16px;border-radius:999px;background:rgba(10,16,26,.88);color:#eef;border:1px solid #3a4a61;font:600 13px system-ui,sans-serif;cursor:pointer}
+  #w3dSandwichOpen[hidden]{display:none!important}
+  #w3dSandwich label{display:flex;gap:6px;align-items:flex-start;margin:5px 0;cursor:pointer}
   #w3dSandwich .note{font-weight:400;opacity:.85;margin:6px 0 0} #w3dSandwich button{background:#2b3648;color:#eef;border:1px solid #4a5870;border-radius:6px;padding:2px 7px;cursor:pointer}
+  #w3dSandwich .w3dSandwichHead button{background:#2b3648}
   #w3dSandwich .active{color:#ffe9a8}`;
   document.head.append(style);
   const panel = document.createElement('div'); panel.id = 'w3dSandwich';
-  panel.innerHTML = '<h3>Map layers · exploded sandwich (earliest ↓)</h3>';
+  panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Map layers');
+  const head = document.createElement('div'); head.className = 'w3dSandwichHead';
+  const title = document.createElement('h3'); title.textContent = 'Map layers · exploded sandwich (earliest ↓)';
+  const closeBtn = document.createElement('button');
+  closeBtn.id = 'w3dSandwichClose'; closeBtn.type = 'button'; closeBtn.textContent = '✕';
+  closeBtn.title = 'Close map layers'; closeBtn.setAttribute('aria-label', 'Close map layers');
+  head.append(title, closeBtn); panel.append(head);
+  const openBtn = document.createElement('button');
+  openBtn.id = 'w3dSandwichOpen'; openBtn.type = 'button'; openBtn.textContent = 'Map layers';
+  openBtn.title = 'Open map layers'; openBtn.setAttribute('aria-label', 'Open map layers');
+  openBtn.hidden = true;
+  function setPanelOpen(open) {
+    panel.hidden = !open; openBtn.hidden = open;
+    root.dataset.mapPanel = open ? 'open' : 'closed';
+    if (open) closeBtn.focus({ preventScroll: true });
+  }
+  closeBtn.addEventListener('click', () => setPanelOpen(false));
+  openBtn.addEventListener('click', () => setPanelOpen(true));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !panel.hidden) setPanelOpen(false);
+  });
+  // Backdrop equivalent: a tap/click anywhere outside the panel closes it.
+  document.addEventListener('pointerdown', e => {
+    if (!panel.hidden && !panel.contains(e.target) && e.target !== openBtn) setPanelOpen(false);
+  }, true);
+  root.dataset.mapPanel = 'open';
   const boxes = planes.map(p => {
     const lab = document.createElement('label');
     const box = document.createElement('input'); box.type = 'checkbox'; box.checked = true; box.dataset.map = p.id;
@@ -112,7 +145,7 @@ function boot() {
   followLab.append(follow, document.createTextNode('Follow tour year (climb the layers)')); panel.append(followLab);
   const note = document.createElement('p'); note.className = 'note';
   note.textContent = 'Pole = St Dochdwy\u2019s. Orange kink: medieval church south of present church, demolished 1820; present church 1866. Planes are schematic estimates, not scans.';
-  panel.append(note); root.append(panel);
+  panel.append(note); root.append(panel, openBtn);
 
   let activeId = planes[0].id;
   function apply() {
@@ -145,9 +178,10 @@ function boot() {
     apply();
   }, 700);
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.38.0';
-  root.setAttribute('data-version', '0.38.0');
-  window.__w3dSandwich = { maps: MAPS, planes, panel, get active() { return activeId; },
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.38.1';
+  root.setAttribute('data-version', '0.38.1');
+  window.__w3dSandwich = { maps: MAPS, planes, panel, close: () => setPanelOpen(false),
+    open: () => setPanelOpen(true), get active() { return activeId; },
     setActive(id) { activeId = id; follow.checked = false; apply(); } };
   apply();
   return true;

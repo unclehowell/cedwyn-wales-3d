@@ -1,3 +1,6 @@
+## 0.38.1 (2026-12-26)
+- Map layers panel now closes: large 52px ✕ tap target, Esc key, and tap/click outside the panel (backdrop) all close it; a 48px 'Map layers' pill reopens it. Settings gear hidden during the loading screen, shown only after the world is ready. Sandwich layers, computed H3, year + one line, track colours and continuous playback preserved.
+
 ## 0.38.0 (2026-12-26)
 - Exploded map sandwich: one terrain/map plane per identified map, earliest at the bottom (1824 Stewart plan 19; 1890 glebe plan 27651 OS 160/162/163 = 7.51 acres; OS 25-inch Ty-mawr 70/71/72; OS 1:25,000 1937-1961; 1939 DBDT/123/7 pink 5.30 acres; undated red-outline Ty mawr 70=.800/46=2.500; WA231076 subdivided title plan). Multiselector checkboxes + Go buttons; follow-tour climbs layers as playback year advances; zoomed out layers explode apart, zoomed in only the active layer drapes. Virtual pole through St Dochdwy's church anchor (tithe alignment RMS 6.8 m, church residual 5.6 m), orange kink south for the medieval church demolished 1820, present church 1866. Planes are schematic redraws from owner photographs, labelled estimate, not georeferenced scans and not to be measured. Year + one line, track colours, continuous playback, NPC rings and computed H3 preserved.
 
