@@ -8,4 +8,14 @@ This is an offline pilot based on the verified 0.28.4 app tree. App CSS, scene a
 - Playback uses the existing static recording clips, which the client can cache. A separately approved recorded clip can be added through a slot’s optional language-to-hash `episode.recordings` map and the publisher’s `--recordings` directory. The byte-checked static recording is pinned to the data payload commit, so a recorded slot can be filled without an app redeploy. Missing recordings stay text-only; do not substitute a synthetic voice or invoke a server-side service. The existing parcel camera reacts to recorded playback. Existing geometry is unchanged. Both 3D and no-WebGL reader resolve the same validated index.
 - The shipped app should configure the remote stable index only after publishing and verifying the initial data commits. Shut off a bad data release by restoring the last index commit, not by undoing the shell or mutating immutable packs. New repo/branch creation, production verification and the catalogue/master feed are separate gates.
 
+## Map-week flywheel (alongside the weekly-content pilot)
+
+Historical map weeks use a separate sparse-checkout layout and do not replace `weekly-content/`:
+
+- century repo: `wales-maps-<centuryStart>-<centuryEnd>`
+- decade branch: `decade-<YYYY>`
+- year folder / ISO week: `<year>/W<week>/map-week.xml`
+
+The app reads `map-weeks/manifest.json` (`wales-map-week-index/1`). Missing scans stay listed as awaiting; geometry is never invented. Chronology playback still loads `weekly-publish/index.json` first and falls back to the bundled timeline.
+
 Catalogue backfill is not applied. The prospective immutable offline input is Central Chronology v1.57.0 (660 CH IDs, pinned Wayback export dated 10 November 2026). A separately reviewed crosswalk maps CH to tour IDs by sourced event and keeps EV/MR identifiers as citations. Neither a sort-only date nor a range endpoint establishes an exact week. Refresh/publish and public eligibility have not been approved.
