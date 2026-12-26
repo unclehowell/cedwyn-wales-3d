@@ -68,7 +68,7 @@ function boot() {
   const group = new THREE.Group(); group.name = 'map-layers'; scene.add(group);
   const loader = new THREE.TextureLoader();
 
-  const planes = [...MAPS].sort((a,b)=>a.year-b.year).map((m, i) => {
+  const planes = [...MAPS].sort((a,b)=>b.year-a.year).map((m, i) => {
     const img = MAP_IMAGES[m.id], PW = m.width, PH = PW * img.aspect;
     const cx = chx - (m.church[0]-0.5)*PW, cz = chz + (m.church[1]-0.5)*PH;
     const layer = new THREE.Group(); layer.position.set(cx, terrainY, cz);
@@ -84,8 +84,10 @@ function boot() {
     geo.computeVertexNormals();
     const tex = loader.load(img.data);
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-    const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
-      map: tex, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 }));
+    const mapMaterial = new THREE.MeshBasicMaterial({
+      map: tex, side: THREE.DoubleSide, transparent: true, opacity: 0.1,
+      depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+    const mesh = new THREE.Mesh(geo, mapMaterial);
     mesh.renderOrder = 20 + i; layer.add(mesh);
     // Fluorescent parcels, each a different colour, just above the map.
     const parcelGroup = new THREE.Group();
@@ -117,7 +119,7 @@ function boot() {
       new THREE.LineBasicMaterial({ color: FLUORO[i % FLUORO.length] }));
     edge.rotation.x = -Math.PI/2; edge.position.y = 3; layer.add(edge);
     group.add(layer);
-    return { ...m, layer, parcelGroup, i, y: 0, targetY: 0 };
+    return { ...m, layer, parcelGroup, mapMaterial, opacity: (i + 1) / 10, shown: true, i, y: 0, targetY: 0 };
   });
 
   // Church pole through the stack (orange kink = pre-1820 church, estimate).
@@ -128,117 +130,85 @@ function boot() {
     new THREE.MeshBasicMaterial({ color: 0xe67e22 }));
   oldPole.position.set(chx - 4, terrainY - 30, chz + 20); group.add(oldPole);
 
-  // ---- Top-left map icon + dropdown (owner: map icon, not settings) ----
+  // ---- Compact all-level map control ----
   const style = document.createElement('style');
   style.textContent = `
   #w3dmapbtn{position:absolute;left:calc(env(safe-area-inset-left) + 10px);top:calc(env(safe-area-inset-top) + 10px);z-index:50;
-    width:52px;height:52px;border-radius:50%;border:1px solid rgba(194,216,245,.45);background:rgba(8,14,24,.88);
+    width:48px;height:48px;border-radius:50%;border:1px solid rgba(194,216,245,.45);background:rgba(8,14,24,.9);
     color:#ffe9a8;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.4)}
-  #w3dmapbtn svg{width:28px;height:28px}
-  #w3dmapbtn:focus-visible{outline:3px solid #ffe9a8;outline-offset:2px}
-  #w3d:not([data-engine="unavailable"]):has(#w3dload:not(.done)) #w3dmapbtn{display:none!important}
-  #w3dmapdrop{position:absolute;left:calc(env(safe-area-inset-left) + 10px);top:calc(env(safe-area-inset-top) + 70px);z-index:50;
-    background:rgba(10,16,26,.94);color:#eef;border:1px solid #3a4a61;border-radius:12px;padding:12px;
-    font:600 13px system-ui,sans-serif;width:min(340px,88vw)}
+  #w3dmapbtn svg{width:26px;height:26px}
+  #w3dmapdrop{position:fixed;inset:calc(env(safe-area-inset-top) + 8px) 8px calc(env(safe-area-inset-bottom) + 8px);
+    z-index:100;background:rgba(10,16,26,.97);color:#eef;border:1px solid #3a4a61;border-radius:12px;
+    padding:12px;width:auto;max-width:620px;margin:auto;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);
+    overflow:auto;box-sizing:border-box;font:500 13px system-ui,sans-serif}
   #w3dmapdrop[hidden]{display:none!important}
-  #w3dmapdrop label{display:block;margin:0 0 6px}
-  #w3dmapselect{width:100%;min-height:48px;background:#2b3648;color:#fff;border:1px solid #5f708c;border-radius:8px;
-    padding:8px;font:600 14px system-ui,sans-serif}
-  #w3dmapdrop .follow{display:flex;gap:8px;align-items:center;margin:10px 0 0;cursor:pointer;min-height:36px}
-  #w3dmapdrop .note{font-weight:400;opacity:.85;margin:8px 0 0;line-height:1.35}
+  #w3dmapdrop .maprow{display:grid;grid-template-columns:28px minmax(0,1fr) 92px;gap:8px;align-items:center;
+    min-height:48px;padding:4px 0;border-bottom:1px solid rgba(160,180,210,.16)}
+  #w3dmapdrop .maprow input[type=checkbox]{width:20px;height:20px;margin:0}
+  #w3dmapdrop .mapname{min-width:0;line-height:1.2}
+  #w3dmapdrop .mapyear{display:block;color:#b9c9df;font-size:11px;font-weight:700}
+  #w3dmapdrop select{width:100%;min-width:0;min-height:38px;background:#2b3648;color:#fff;border:1px solid #5f708c;border-radius:7px;padding:5px;font:600 12px system-ui,sans-serif}
+  #w3dmapdrop .mapclose{position:sticky;bottom:0;width:100%;margin-top:8px;min-height:40px;background:#2b3648;color:#fff;border:1px solid #5f708c;border-radius:8px}
+  @media(max-height:560px){#w3dmapdrop{padding:7px}#w3dmapdrop .maprow{min-height:38px;padding:2px 0}}
   #w3dyearflash{left:74px!important}`;
   document.head.append(style);
   const btn = document.createElement('button');
-  btn.id = 'w3dmapbtn'; btn.type = 'button';
-  btn.title = 'Map layers'; btn.setAttribute('aria-label', 'Map layers');
-  btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
+  btn.id = 'w3dmapbtn'; btn.type = 'button'; btn.title = 'Map layers';
+  btn.setAttribute('aria-label', 'Map layers'); btn.setAttribute('aria-haspopup', 'dialog');
+  btn.setAttribute('aria-expanded', 'false');
   btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>';
   const drop = document.createElement('div');
-  drop.id = 'w3dmapdrop'; drop.hidden = true;
-  drop.setAttribute('role', 'dialog'); drop.setAttribute('aria-label', 'Map layers');
-  const lab = document.createElement('label'); lab.htmlFor = 'w3dmapselect';
-  lab.textContent = 'Map layer on the terrain';
-  const sel = document.createElement('select'); sel.id = 'w3dmapselect';
-  const optAll = document.createElement('option');
-  optAll.value = 'all'; optAll.textContent = 'All layers exploded (zoom out)';
-  const optNone = document.createElement('option');
-  optNone.value = 'none'; optNone.textContent = 'Terrain only (no map)';
-  sel.append(optAll, optNone);
-  planes.forEach(p => {
-    const o = document.createElement('option');
-    o.value = p.id; o.textContent = p.label; sel.append(o);
+  drop.id = 'w3dmapdrop'; drop.hidden = true; drop.setAttribute('role','dialog'); drop.setAttribute('aria-label','Map layers');
+  planes.forEach((p, idx) => {
+    const row = document.createElement('div'); row.className = 'maprow';
+    const show = document.createElement('input'); show.type = 'checkbox'; show.checked = true;
+    show.setAttribute('aria-label', 'Show ' + p.label);
+    show.addEventListener('change', () => { p.shown = show.checked; p.layer.visible = p.shown; syncLayers(); });
+    const name = document.createElement('div'); name.className = 'mapname';
+    const year = document.createElement('span'); year.className = 'mapyear';
+    year.textContent = 'Level ' + (idx + 1) + ' · ' + p.year;
+    const title = document.createElement('span'); title.textContent = p.label.replace(/^\\d{4}\\s*/, '');
+    name.append(year, title);
+    const opacity = document.createElement('select'); opacity.setAttribute('aria-label','Opacity for ' + p.label);
+    for (let n=1;n<=10;n++) { const o=document.createElement('option'); o.value=String(n/10); o.textContent=(n/10).toFixed(1); opacity.append(o); }
+    opacity.value = String((idx+1)/10);
+    opacity.addEventListener('change', () => { p.opacity=Number(opacity.value); p.mapMaterial.opacity=p.opacity; });
+    p.mapMaterial.opacity = p.opacity;
+    row.append(show,name,opacity); drop.append(row);
   });
-  const followLab = document.createElement('label'); followLab.className = 'follow';
-  const follow = document.createElement('input'); follow.type = 'checkbox'; follow.checked = true;
-  followLab.append(follow, document.createTextNode('Follow tour year'));
-  const note = document.createElement('p'); note.className = 'note';
-  note.textContent = 'Real uploaded maps on the terrain, parcels in fluorescent colours. ' +
-    'Selecting one pushes the layers above it far up out of sight; zoom out to see the whole exploded stack. ' +
-    'Aligned on St Dochdwy\u2019s church by photograph — estimate, not to be measured.';
-  drop.append(lab, sel, followLab, note);
-  root.append(btn, drop);
-  const setOpen = open => { drop.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
-  btn.addEventListener('click', () => setOpen(drop.hidden));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
-  document.addEventListener('pointerdown', e => {
-    if (!drop.hidden && !drop.contains(e.target) && !btn.contains(e.target)) setOpen(false);
-  }, true);
-
-  let activeId = planes[0].id, mode = 'follow'; // follow | one | all | none
-  sel.addEventListener('change', () => {
-    if (sel.value === 'all') mode = 'all';
-    else if (sel.value === 'none') mode = 'none';
-    else { mode = 'one'; activeId = sel.value; follow.checked = false; }
-  });
-  follow.addEventListener('change', () => { if (follow.checked) mode = 'follow'; });
-
-  function targets() {
-    const dist = camera.position.distanceTo(new THREE.Vector3(chx, terrainY, chz));
-    // Zoomed right out the stack explodes; zoomed in the layers above the
-    // selected one are pushed far up, practically out of sight looking up.
-    const explode = THREE.MathUtils.clamp((dist - 700) / 1600, 0, 1);
-    const spacing = 26 + explode * 110;
-    const aboveGap = 1400 - explode * (1400 - spacing);
-    const selIdx = planes.findIndex(p => p.id === activeId);
-    planes.forEach(p => {
-      p.layer.visible = mode !== 'none';
-      if (mode === 'all') p.targetY = 8 + p.i * spacing;
-      else if (p.i < selIdx) p.targetY = 8 + p.i * 13;               // stack on terrain
-      else if (p.i === selIdx) p.targetY = 8 + selIdx * 13 + 6;      // selected on top of stack
-      else p.targetY = 8 + selIdx * 13 + 6 + aboveGap + (p.i - selIdx - 1) * spacing;
-      p.parcelGroup.visible = true;
-    });
-    root.dataset.mapActive = mode === 'all' ? 'all' : mode === 'none' ? 'none' : activeId;
-    root.dataset.mapExploded = (mode === 'all' || explode > 0.55) ? '1' : '0';
-    root.dataset.mapLayers = planes.filter(p => p.layer.visible).map(p => p.id).join(',');
+  const close = document.createElement('button'); close.type='button'; close.className='mapclose'; close.textContent='Close';
+  close.addEventListener('click', () => setOpen(false)); drop.append(close);
+  root.append(btn,drop);
+  const setOpen = open => { drop.hidden=!open; btn.setAttribute('aria-expanded',String(open)); };
+  btn.addEventListener('click',()=>setOpen(drop.hidden));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});
+  function syncLayers() {
+    root.dataset.mapLayers = planes.filter(p=>p.shown).map(p=>p.id).join(',');
   }
-  // Smooth height animation toward targets (selection rises/falls, not jumps).
+  // All map sheets stay stacked together: newest available above, LiDAR below.
+  planes.forEach(p => { p.targetY = (planes.length - p.i) * 0.25; p.layer.visible = p.shown; });
+  function targets() {
+    planes.forEach(p => { p.targetY = (planes.length - p.i) * 0.25; });
+    root.dataset.mapActive = 'all';
+    root.dataset.mapExploded = '0';
+    syncLayers();
+  }
   (function animate() {
     requestAnimationFrame(animate);
     planes.forEach(p => {
-      p.y += (p.targetY - p.y) * 0.06;
-      if (Math.abs(p.targetY - p.y) < 0.05) p.y = p.targetY;
-      p.layer.position.y = terrainY + p.y;
+      p.y += (p.targetY-p.y)*0.12;
+      if (Math.abs(p.targetY-p.y)<0.01) p.y=p.targetY;
+      p.layer.position.y=terrainY+p.y;
     });
   })();
-  setInterval(() => {
-    if (mode === 'follow') {
-      const y = window.__tl?.currentYear;
-      if (y != null) {
-        let cur = planes[0];
-        planes.forEach(p => { if (y >= p.year) cur = p; });
-        activeId = cur.id;
-        if (document.activeElement !== sel) sel.value = activeId;
-      }
-    }
-    targets();
-  }, 400);
   targets();
-  planes.forEach(p => { p.y = p.targetY; });
-
+  planes.forEach(p=>{p.y=p.targetY;p.layer.position.y=terrainY+p.y;});
+  window.__w3dSandwich = { maps: MAPS, planes, button: btn, get mode(){return 'all';},
+    setActive(id){const p=planes.find(x=>x.id===id);if(p){p.shown=true;p.layer.visible=true;syncLayers();}},
+    heights:()=>planes.map(p=>[p.id,Math.round(p.targetY*100)/100]) };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.40.0';
-  root.setAttribute('data-version', '0.40.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.41.0';
+  root.setAttribute('data-version', '0.41.0');
   window.__w3dSandwich = { maps: MAPS, planes, select: sel, button: btn,
     get active() { return activeId; }, get mode() { return mode; },
     setActive(id) { sel.value = id; sel.dispatchEvent(new Event('change')); targets(); },
