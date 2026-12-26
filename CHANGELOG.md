@@ -1,3 +1,9 @@
+## 0.40.0 (2026-12-26)
+- Owner correction: schematic redraw planes removed. The green contoured terrain is the base level; each of the nine layers is the owner's actual uploaded map photograph (1824 Stewart, c.1841 tithe, 1890 glebe, OS 25-inch, OS 1:25,000, 1939 pink, red-outline, WA231076, LiDAR), cropped of phone/browser chrome, draped over the terrain heightfield and aligned on St Dochdwy's church, with every parcel picked out in a different fluorescent colour (fill + outline traced from the visible boundaries, estimate).
+- Zooming out explodes the stack (spacing grows with camera distance) so all nine real maps are visible at once; zoomed in, selecting a layer drops it onto the terrain stack and pushes every layer above it ~1,400 m up, practically out of sight looking up, with smooth height animation.
+- Selector is now a map icon at top-left opening a dropdown (All layers exploded / Terrain only / each map, follow-tour-year toggle); the old checkbox panel and 'Map layers' pill are gone. Settings gear stays top-right for tracks/settings. Year flash offset clear of the map icon.
+- Alignment remains photograph estimate by church anchor + scale, not georeferenced; do not measure. Tour, subtitles, track colours, continuous playback, NPC rings and computed UK H3 preserved.
+
 ## 0.39.1 (2026-12-26)
 - Top Playback/Interactive toggle fades after 3s untouched, reappears on touch/move/key. Year flashes top-left when narration begins, fades after 4s. Year description reveals word-by-word bottom-middle as narrated (timing-estimate sync, current word highlighted). Sandwich/H3/close/gear/year-one-line/no-modal/continuous preserved.
 
