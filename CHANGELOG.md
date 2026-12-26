@@ -1,3 +1,10 @@
+## 0.36.0 (2026-12-26)
+- Farmhouse and Tŷ Mawr GLB appear only from the 1667 stop through the 6 Dec 1988 demolition stop; hidden on 1535–c.1650 and after demolition. Pre-housing eras stay free of modern housing.
+- Guided Playback, Interactive and Street View are mutually exclusive: Interactive and Street View pause narration and the timeline. Narration ducks the background score via the existing `__w3dDuckMusic` hook; mute/stop clears both tracks.
+- Single-active historical map dropdown restored in Settings (the v0.35.1 Era-row removal had hidden the npc.js radios). Tour auto-selects the applicable map until the visitor chooses one. Adds Church of England slots EV-0316 (awaiting archival scan) and ECE/6/3/372 plan 27651 (awaiting geometry) without inventing parcels.
+- One Google Maps-style Settings panel: trees, roads, terrain, labels, sound, period overlay, go-to, plus a Time-machine 3D world layer switcher (present-day satellite style). Footer version is 0.36.0.
+- UK overview draws genuine Uber H3 cells at resolution 4. house-model.js matches issue #42 church-side placement and gravel-yard fade. Trees keep instancing with a slightly richer crown. Map-week flywheel loader sits beside the weekly-content pilot.
+
 ## 0.35.1 (2026-12-25)
 - Fix audio autoplay regression: narration plays on page load (playing state set before speaking, cancel/speak deferred, voiceschanged + timed retries, first tap/key/click anywhere unlocks and speaks current stop if browser blocked pre-gesture speech).
 - One level/map selector only: duplicate Era/map select removed from Settings; selector is a gear icon opening levels 1-12 + UK H3 map + Llandough detail.

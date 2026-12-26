@@ -1,4 +1,4 @@
-// Wales 3D · Tŷ Mawr model v1.0.0 (30 Nov 2026, bucklerfamily-estate#97 WS5)
+// Wales 3D · Tŷ Mawr model v1.0.2 (issue #42 parity: church-side placement, gravel-yard fade)
 // Puts the Tŷ Mawr (Great House) model on its own ground in the narrated 3D world, in place of the plain stand-in block.
 // The model is the one Great House II uses in Patagonia (/argentina-3d/models/tymawr.glb v0.2.3: house, pantile range,
 // stable range, west barn, yard walls, gate), built from the 1974 measured survey and the family album photographs.
@@ -10,7 +10,7 @@ const MODEL = '/argentina-3d/models/tymawr.glb?v=0.2.3';
 const LOADER = '/argentina-3d/vendor/GLTFLoader.js?v=0.160.0';
 // The stand-in group is turned -0.3 rad; the model is drawn true to north, as in Patagonia (long side about east-west,
 // matching the 1974 survey's 089° true), so it is turned back by the same amount.
-const UNDO_STANDIN_TURN = 0.3, SINK = -0.25;
+const UNDO_STANDIN_TURN = 0.3 + Math.PI / 180, SINK = 0;
 
 const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r => addEventListener('w3d:ready', () => r(window.__w3d), { once: true }));
 
@@ -39,7 +39,7 @@ const EVIDENCE = '<b>Tŷ Mawr (Great House), as it stood</b><p style="margin:.4e
   '<ul style="margin:0;padding-left:1.1em"><li><b>Evidence:</b> two storeys, lime-washed front, stone gable-end bay at the west end, slate roof, three chimneys, small gabled porch (house-front and aerial photographs; 1974 survey for the main range)</li>' +
   '<li><b>Evidence:</b> pantile range to the east, stable range with green doors and stone barn to the west (photographs)</li>' +
   '<li><b>Best guess:</b> window sizes, the back of the house, lengths of the outbuildings, the line of each wall</li>' +
-  '<li><b>Placement:</b> on the farmhouse footprint at the survey anchor beside St Dochdwy’s; Church View Close stands here today</li></ul>' +
+  '<li><b>Placement:</b> at the church-side plot-209 reconstruction point; the model’s placement is approximate</li></ul>' +
   '<p style="margin:.5em 0 0"><a href="/argentina-3d/" style="color:#9cc3ff">See it rebuilt in Patagonia ›</a></p>';
 
 (async () => {
@@ -54,15 +54,38 @@ const EVIDENCE = '<b>Tŷ Mawr (Great House), as it stood</b><p style="margin:.4e
     const { GLTFLoader } = await import(LOADER);
     const gl = await new Promise((ok, no) => new GLTFLoader().load(MODEL, ok, undefined, no));
     const model = gl.scene; model.name = 'tymawr-model';
-    model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    const yard = [];
+    model.traverse(o => {
+      if (!o.isMesh) return;
+      o.castShadow = true; o.receiveShadow = true;
+      if (o.material && o.material.name === 'gravel') {
+        o.material = o.material.clone(); yard.push(o.material);
+      }
+    });
+    // The flat gravel infill can mask the draped drive where the yard crosses it.
+    // Fade only that infill while Roads is enabled; the buildings and walls are unchanged.
+    let roadMode;
+    function syncYard() {
+      if (roadMode === W.state.roads) return;
+      roadMode = W.state.roads;
+      yard.forEach(m => { m.opacity = roadMode ? 0.18 : 1; m.transparent = !!roadMode; m.depthWrite = !roadMode; m.needsUpdate = true; });
+    }
+    syncYard();
+    document.getElementById('roads')?.addEventListener('change', syncYard);
     model.rotation.y = UNDO_STANDIN_TURN; model.position.y = SINK;
     const body = standIn.children.filter(c => c.isMesh);            // walls, roof, chimney, barn, barn roof
     const walls = body[0];
     const hide = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
     body.forEach(m => { m.userData.orig = m.material; m.material = hide; });
     standIn.add(model); window.__w3dHouse = 'glb';
-    // follow the demolition: walls.scale.y runs 1 -> 0.14
-    const follow = () => { requestAnimationFrame(follow); const s = walls.scale.y; model.visible = s > 0.3; model.scale.y = Math.max(0.05, (s - 0.14) / 0.86); };
+    // follow the demolition: walls.scale.y runs 1 -> 0.14; stay hidden when the stand-in is gated off
+    const follow = () => {
+      requestAnimationFrame(follow);
+      const s = walls.scale.y;
+      model.visible = standIn.visible && s > 0.3;
+      model.scale.y = Math.max(0.05, (s - 0.14) / 0.86);
+      syncYard();
+    };
     requestAnimationFrame(follow);
     // tap the house for its evidence
     const ray = new THREE.Raycaster(), v = new THREE.Vector2(); let down = null;

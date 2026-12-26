@@ -1,0 +1,20 @@
+{
+  "schema": "wales-map-week-index/1",
+  "note": "Sparse-checkout flywheel: century repo, decade branch, year folder, ISO-week map-week.xml. Empty or missing slots stay unpublished. The weekly-content/ pilot remains the chronology source.",
+  "slots": [
+    {
+      "repo": "wales-maps-1800-1899",
+      "branch": "decade-1820",
+      "path": "1824/W01/map-week.xml",
+      "year": 1824,
+      "week": 1
+    },
+    {
+      "repo": "wales-maps-1800-1899",
+      "branch": "decade-1890",
+      "path": "1890/W10/map-week.xml",
+      "year": 1890,
+      "week": 10
+    }
+  ]
+}

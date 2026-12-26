@@ -230,8 +230,8 @@ const waitFor = (fn, ms = 30000) => new Promise(res => { if (fn()) return res(fn
   }, 500);
   setTimeout(() => clearInterval(timer), 30000);
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.34.0';
-  root.setAttribute('data-version', '0.34.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.36.0';
+  root.setAttribute('data-version', '0.36.0');
 
   // ---------- per-person behaviour ----------
   function setDeployed(p, on) {
