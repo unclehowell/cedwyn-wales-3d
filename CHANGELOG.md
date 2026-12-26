@@ -282,3 +282,10 @@
 - Sun and sky from the real date and time at Llandough; time slider; clear / overcast / rain / fog; fog.
 - 1841 layer: the 43 Tithe H3 parcels (Stewart plan via the 1841 tithe map) draped on the ground by land use, modern buildings faded.
 - WorldBackend interface (ThreeBackend live, Genie4Backend stub, flag off); "steer the world" text box (local parser); procedural sound (wind, rain, River Ely, church bell on the hour).
+
+
+## 0.41.0 — 26 December 2026
+- Reversed the map stack so the newer historical plans sit above the older plans, with 2020–22 LiDAR fixed as the bottom reference layer.
+- Replaced the single-map/follow/exploded selector with independently visible map rows and per-map opacity presets (0.1–1.0); defaults step by level (0.1, 0.2, …).
+- Removed explanatory copy from the map-layer control and fitted the compact layer list to the available screen height.
+- The current-day Google Maps image layer is not yet present in the repository and remains to be supplied/added as Level 1.
