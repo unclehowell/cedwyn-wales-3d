@@ -1,0 +1,1506 @@
+{
+ "schema": "wales-tour-tracks/1",
+ "version": "0.37.0",
+ "note": "Four tracks centred on occupancy of the manor of Llandough, plus other/multiple. primary drives the subtitle colour; tracks lists every track the stop touches (dots in the subtitle). Classification is by the stop's lane/category subject, with summary keywords for secondary tracks; key stops (1667, 1793, 1841, 1877, 1916, 1928, 1938, 1939, 1974, 1988) are hand-set. 1793 is lordship only: the Cogan/Cardiff purchase is recorded, a Llandough lordship link is to be proved, and no farmhouse/fields conveyance is claimed.",
+ "tracks": {
+  "ownership": {
+   "label": "Ownership / freehold",
+   "colour": "#f2c14e"
+  },
+  "lordship": {
+   "label": "Lordship",
+   "colour": "#b388ff"
+  },
+  "tenant": {
+   "label": "Tenant / virtual freeholder",
+   "colour": "#2fb5a8"
+  },
+  "occupancy": {
+   "label": "Occupancy",
+   "colour": "#4ade80"
+  },
+  "other": {
+   "label": "Other / multiple",
+   "colour": "#9aa7b8"
+  }
+ },
+ "stops": {
+  "e0650burials": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1100tewkesbury": {
+   "tracks": [
+    "lordship",
+    "ownership"
+   ],
+   "primary": "lordship"
+  },
+  "e1392cydfin": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1535": {
+   "tracks": [
+    "lordship",
+    "ownership"
+   ],
+   "primary": "lordship"
+  },
+  "e1543": {
+   "tracks": [
+    "lordship",
+    "ownership"
+   ],
+   "primary": "lordship"
+  },
+  "e1544cogangrant": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1545": {
+   "tracks": [
+    "lordship",
+    "tenant",
+    "ownership"
+   ],
+   "primary": "lordship"
+  },
+  "e1547": {
+   "tracks": [
+    "tenant"
+   ],
+   "primary": "tenant"
+  },
+  "e1552lease": {
+   "tracks": [
+    "tenant",
+    "lordship"
+   ],
+   "primary": "tenant"
+  },
+  "e1618lease": {
+   "tracks": [
+    "tenant",
+    "lordship"
+   ],
+   "primary": "tenant"
+  },
+  "e1600housefabric": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1667": {
+   "tracks": [
+    "occupancy",
+    "ownership"
+   ],
+   "primary": "occupancy"
+  },
+  "e1719lease": {
+   "tracks": [
+    "tenant",
+    "lordship"
+   ],
+   "primary": "tenant"
+  },
+  "e1740cydwinassignment": {
+   "tracks": [
+    "tenant"
+   ],
+   "primary": "tenant"
+  },
+  "e1740lease": {
+   "tracks": [
+    "tenant",
+    "lordship"
+   ],
+   "primary": "tenant"
+  },
+  "e1766eyre": {
+   "tracks": [
+    "tenant",
+    "ownership"
+   ],
+   "primary": "tenant"
+  },
+  "e1767": {
+   "tracks": [
+    "lordship",
+    "ownership"
+   ],
+   "primary": "lordship"
+  },
+  "e1770vaughandeath": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1770vaughanburial": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1790dmatplan": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1793": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1800corbettplan": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1807exchange": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1811house": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1815lease": {
+   "tracks": [
+    "tenant",
+    "lordship"
+   ],
+   "primary": "tenant"
+  },
+  "e1813sale": {
+   "tracks": [
+    "ownership",
+    "lordship"
+   ],
+   "primary": "ownership"
+  },
+  "e1819gedrych": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1821rentals": {
+   "tracks": [
+    "other",
+    "tenant"
+   ],
+   "primary": "other"
+  },
+  "e1824": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1824gedrick": {
+   "tracks": [
+    "tenant"
+   ],
+   "primary": "tenant"
+  },
+  "e1824llandoughfarm": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1841": {
+   "tracks": [
+    "occupancy",
+    "ownership"
+   ],
+   "primary": "occupancy"
+  },
+  "e1847plough": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1853probate": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1855landfarm": {
+   "tracks": [
+    "tenant"
+   ],
+   "primary": "tenant"
+  },
+  "e1858chfarm": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1852marriage": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1853emilia": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1865directory": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1868slaters": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1862apples": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1864pig": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1864amy": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1866baptism": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1867baptism": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1868overseers": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1869gedrych": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1872rates": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1873owners": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1875brick": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1876limeworks": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1877country": {
+   "tracks": [
+    "other",
+    "tenant"
+   ],
+   "primary": "other"
+  },
+  "e1877": {
+   "tracks": [
+    "ownership",
+    "tenant",
+    "occupancy"
+   ],
+   "primary": "ownership"
+  },
+  "e1877julylease": {
+   "tracks": [
+    "tenant"
+   ],
+   "primary": "tenant"
+  },
+  "e1870overseers": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1871census": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1872baptism": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1875show": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1877apples": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1877family": {
+   "tracks": [
+    "tenant",
+    "occupancy"
+   ],
+   "primary": "tenant"
+  },
+  "e1878apples": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1880bowling": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1881census": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1882elmcottage": {
+   "tracks": [
+    "occupancy",
+    "ownership"
+   ],
+   "primary": "occupancy"
+  },
+  "e1885measure": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1886rees": {
+   "tracks": [
+    "occupancy",
+    "tenant"
+   ],
+   "primary": "occupancy"
+  },
+  "e1887limeworks": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1889orchard": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1891owen": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1890glebe": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1890apples": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1891overseers": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1891geese": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1893timber": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1894corbett": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1894lamb": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1894swine": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1894leet": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1895poaching": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1895sheepfeb": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1895sheepnov": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1898licensing": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1899orchard": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1900will": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1903cydfinwood": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1903llandoughfarm": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1904leet": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1905cardiff": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1907": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1908courtleet": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1901leet": {
+   "tracks": [
+    "lordship",
+    "occupancy"
+   ],
+   "primary": "lordship"
+  },
+  "e1902oak": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1902leet": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1902coppice": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1903footpath": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1904audit": {
+   "tracks": [
+    "occupancy",
+    "tenant"
+   ],
+   "primary": "occupancy"
+  },
+  "e1904fine": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1905assizes": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1905leet": {
+   "tracks": [
+    "lordship",
+    "ownership"
+   ],
+   "primary": "lordship"
+  },
+  "e1906milk": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1906orchard": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1906leet": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1907bolt": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1907leet": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1908reynolds": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1908johnwilliams": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1909leet": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1910valuation": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1915leet": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1916": {
+   "tracks": [
+    "tenant",
+    "occupancy"
+   ],
+   "primary": "tenant"
+  },
+  "e1916leet": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1917leet": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1918leet": {
+   "tracks": [
+    "lordship",
+    "occupancy"
+   ],
+   "primary": "lordship"
+  },
+  "e1919leet": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1919memorial": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1910leet": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1913marriage": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1913leet": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1914heifer": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1914water": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1914leet": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1915mary": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1917dog": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1922hospital": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1922mountjoy": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1923": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1924corbett": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1925dogs": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1926": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1926hospital": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1928": {
+   "tracks": [
+    "tenant",
+    "ownership",
+    "occupancy"
+   ],
+   "primary": "tenant"
+  },
+  "e1928stone": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1924drain": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1925quarry": {
+   "tracks": [
+    "other",
+    "ownership"
+   ],
+   "primary": "other"
+  },
+  "e1933": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1939": {
+   "tracks": [
+    "tenant",
+    "occupancy"
+   ],
+   "primary": "tenant"
+  },
+  "e1932leet": {
+   "tracks": [
+    "lordship"
+   ],
+   "primary": "lordship"
+  },
+  "e1933opening": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1936wedding": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1938": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1941farmreturn": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1942": {
+   "tracks": [
+    "other",
+    "ownership"
+   ],
+   "primary": "other"
+  },
+  "e1942stock": {
+   "tracks": [
+    "occupancy",
+    "ownership"
+   ],
+   "primary": "occupancy"
+  },
+  "e1944farmsurvey": {
+   "tracks": [
+    "occupancy",
+    "tenant"
+   ],
+   "primary": "occupancy"
+  },
+  "e1949": {
+   "tracks": [
+    "tenant",
+    "occupancy"
+   ],
+   "primary": "tenant"
+  },
+  "e1953rent": {
+   "tracks": [
+    "tenant"
+   ],
+   "primary": "tenant"
+  },
+  "e1954tenancy": {
+   "tracks": [
+    "tenant"
+   ],
+   "primary": "tenant"
+  },
+  "e1959": {
+   "tracks": [
+    "tenant",
+    "occupancy"
+   ],
+   "primary": "tenant"
+  },
+  "e1955notice": {
+   "tracks": [
+    "tenant"
+   ],
+   "primary": "tenant"
+  },
+  "e1955": {
+   "tracks": [
+    "ownership",
+    "occupancy"
+   ],
+   "primary": "ownership"
+  },
+  "e1956harrier": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1958wgrnotice": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1958crichel": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1959hurt": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1965": {
+   "tracks": [
+    "tenant",
+    "ownership",
+    "occupancy"
+   ],
+   "primary": "tenant"
+  },
+  "e1965frederick": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1961": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1962leasehold": {
+   "tracks": [
+    "tenant",
+    "ownership"
+   ],
+   "primary": "tenant"
+  },
+  "e1962": {
+   "tracks": [
+    "ownership",
+    "occupancy"
+   ],
+   "primary": "ownership"
+  },
+  "e1965school": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1972cwm": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1974film": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1974withdrawal": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1975survey": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1979": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1969": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1970": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1974openday": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1974survey": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1974plea": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1974leave": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1974": {
+   "tracks": [
+    "occupancy",
+    "tenant"
+   ],
+   "primary": "occupancy"
+  },
+  "e1974stay": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1975": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1982": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1983": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1983fire": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1983mary": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1983notice": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1984": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1985cwm": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1986rcahmw": {
+   "tracks": [
+    "other",
+    "occupancy"
+   ],
+   "primary": "other"
+  },
+  "e1987council": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1987m": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1988attempt": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1988interim": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1988l": {
+   "tracks": [
+    "other",
+    "ownership"
+   ],
+   "primary": "other"
+  },
+  "e1988possession": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1988s": {
+   "tracks": [
+    "other",
+    "ownership"
+   ],
+   "primary": "other"
+  },
+  "e1989bus": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1989mar": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1982ggat": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1983cons": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1986highcourt": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1987aerial": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1987": {
+   "tracks": [
+    "ownership",
+    "occupancy"
+   ],
+   "primary": "ownership"
+  },
+  "e1988leave": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1988mp": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1988cadw": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1988summons": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1988": {
+   "tracks": [
+    "occupancy",
+    "other"
+   ],
+   "primary": "occupancy"
+  },
+  "e1988bail": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1988refused": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1988dec13": {
+   "tracks": [
+    "other",
+    "occupancy"
+   ],
+   "primary": "other"
+  },
+  "e1989jan": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1989mar4": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1989resurvey": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1989strasbourg": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1989app": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1989nov": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1990trenches": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1993": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1993ggatwarns": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1994b": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1994exc": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1995": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1996h": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1996p": {
+   "tracks": [
+    "other",
+    "ownership"
+   ],
+   "primary": "other"
+  },
+  "e1990bid": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1990mar1": {
+   "tracks": [
+    "ownership",
+    "occupancy"
+   ],
+   "primary": "ownership"
+  },
+  "e1990": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1990probate": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1990billy": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1990deathnotice": {
+   "tracks": [
+    "occupancy"
+   ],
+   "primary": "occupancy"
+  },
+  "e1990jun1": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e1992res": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1994homes": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1994": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e1996wgrwind": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e2003framework": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e2005": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e2005cemeteryreport": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "e2011mountjoy": {
+   "tracks": [
+    "ownership"
+   ],
+   "primary": "ownership"
+  },
+  "e2016cemeterydiet": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  },
+  "now": {
+   "tracks": [
+    "other",
+    "ownership",
+    "lordship",
+    "tenant",
+    "occupancy"
+   ],
+   "primary": "other"
+  },
+  "e2025": {
+   "tracks": [
+    "other",
+    "occupancy"
+   ],
+   "primary": "other"
+  },
+  "e2026cadwdisclosure": {
+   "tracks": [
+    "other"
+   ],
+   "primary": "other"
+  }
+ }
+}

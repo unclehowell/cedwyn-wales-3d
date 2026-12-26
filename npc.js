@@ -1,4 +1,4 @@
-// Wales 3D tour v0.36.0 — institution NPCs, sub-storylines, spotlight ring, street-view mode.
+// Wales 3D tour v0.37.0 — institution NPCs, sub-storylines, spotlight ring, street-view mode.
 // Additive: uses only the public hooks window.__w3d and window.__tl. Figures and flags are symbolic.
 import { DATA_GZIP_B64 } from './institution-data.js?v=0.31.0';
 const $ = s => document.querySelector(s);
@@ -131,8 +131,9 @@ body.w3d-street #w3dpersoncap{display:none!important}
     addMesh(group, geo.pole, mat('pole', 0x2b2620), 0.8, 1.7, -0.05);
     const flag = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeFlag(inst), transparent: true }));
     flag.position.set(1.95, 3.45, 0); flag.scale.set(3.4, 2.12, 1); group.add(flag);
-    group.scale.setScalar(0.95);
+    group.scale.setScalar(0.36); // human-scale, about 1.8 m
     const radius = 26 + (i % 5) * 13, phase = i * 0.9, speed = (0.055 + (i % 3) * 0.012) * (i % 2 ? 1 : -1);
+    group.visible = false; // appears only while the narrator talks about it
     const npc = { id, inst, group, flag, radius, phase, speed, visit: null, angle: phase };
     group.userData.institution = id; group.userData.symbolic = true;
     npcLayer.add(group); npcs.set(id, npc);
@@ -209,7 +210,7 @@ body.w3d-street #w3dpersoncap{display:none!important}
     npcs.forEach(n => { n.visit = null; });
     const subs = SUBSTORY[id] || [];
     const texts = subs.map(s => s.text);
-    if (subEl) { subEl.textContent = texts.join(' '); subEl.hidden = !texts.length; }
+    if (subEl) { subEl.textContent = ''; subEl.hidden = true; } // year + one line only; no substory line
     activeInst = subs.length ? subs[0].inst : (EVENT_INST[id] && EVENT_INST[id][0]) || null;
     for (const s of subs) {
       const npc = npcs.get(s.inst);
@@ -342,9 +343,7 @@ body.w3d-street #w3dpersoncap{display:none!important}
 
   function enterStreet() {
     if (street.active) return;
-    window.__tl?.stop?.();
-    try { window.speechSynthesis?.pause(); } catch {}
-    window.__w3dDuckMusic?.(false);
+    // v0.37.0: Street View / Interactive never stops narration or progression.
     street.saved = { pos: camera.position.clone(), target: controls.target.clone() };
     window.__w3d.cancelFlight?.();
     street.saved.update = controls.update; street.saved.fov = camera.fov; camera.fov = 68; camera.updateProjectionMatrix();
@@ -410,7 +409,7 @@ body.w3d-street #w3dpersoncap{display:none!important}
   dlg.setAttribute('aria-label', 'Institution storylines up to 2025');
   { const close = document.createElement('button'); close.type = 'button'; close.textContent = 'Close'; close.onclick = () => dlg.close();
     dlg.append(close, Object.assign(document.createElement('h2'), { textContent: 'Institution storylines · every recorded event up to 2025' }));
-    const p = document.createElement('p'); p.textContent = 'Compiled from the project timeline and the public catalogue. Events dated up to 2025 only; the 2024–2026 correspondence campaign is left out. Figures and flags on the map are symbolic.'; dlg.append(p);
+    const p = document.createElement('p'); p.textContent = 'Compiled from the project timeline and the public catalogue. Events dated up to 2025 only; the 2024–2026 correspondence campaign is left out. Small figures appear only while the narrator talks about their stop, with a pulsing ground circle; they are symbolic.'; dlg.append(p);
     Object.keys(STORY).sort((a, b) => STORY[b].length - STORY[a].length).forEach(id => {
       const inst = INST.get(id), det = document.createElement('details');
       const sum = document.createElement('summary'); const items = STORY[id];
@@ -437,7 +436,7 @@ body.w3d-street #w3dpersoncap{display:none!important}
   }, 500);
   const ctl = document.querySelector('#w3dctl .row.go');
   if (ctl && !document.getElementById('w3dInstBtn2')) { const b = document.createElement('button'); b.type = 'button'; b.id = 'w3dInstBtn2'; b.textContent = 'Institution stories'; b.onclick = () => dlg.showModal(); ctl.append(b); }
-  const APP_VERSION = '0.36.0';
+  const APP_VERSION = '0.37.0';
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent)); if (vp) vp.textContent = 'Wales in 3D · Version ' + APP_VERSION;
   root.setAttribute('data-version', APP_VERSION);
 
@@ -449,11 +448,14 @@ body.w3d-street #w3dpersoncap{display:none!important}
     if (street.active) window.__w3dStreet.update(dt, now);
     const id = window.__tl ? window.__tl.currentEventId : null;
     if (id !== lastId) { lastId = id; stopChanged(id); if (street.active) setTimeout(() => street.active && goTo(0), 700); }
-    npcs.forEach(n => placeNpc(n, now));
+    npcs.forEach(n => { n.group.visible = !!(tourOn() && n.id === activeInst); if (n.group.visible) placeNpc(n, now); });
     const npc = activeInst ? npcs.get(activeInst) : null;
     ring.visible = !!(tourOn() && npc);
     if (ring.visible) {
-      const p = npc.group.position, pulse = reduced ? 1 : 1 + Math.sin(now / 360) * 0.06, size = 5.2 * pulse;
+      const p = npc.group.position;
+      const phase = reduced ? 0.5 : (now % 1600) / 1600;
+      const size = 2.6 + phase * 2.8;
+      ring.material.opacity = reduced ? 0.9 : 0.95 * (1 - phase * 0.75);
       ring.position.set(p.x, hAt(p.x, p.z) + 0.35, p.z); ring.scale.set(size, size, 1);
     }
     for (const e of effects) {

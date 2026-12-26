@@ -1,7 +1,7 @@
 // Preserve source qualifiers instead of truncating a longer sentence.
 const shortEnglish = Object.freeze({
   e1544cogangrant: 'Cardiff Records dates Henry VIII’s grant of Cogan manor to Sir George Herbert.',
-  e1793: 'Bute buys Cogan; Cardiff Records links Llandough’s manorial history to it.',
+  e1793: 'Bute buys Cogan/Cardiff estates; Llandough lordship link to be proved.',
   e1877: 'A catalogue lists a Bute agreement; its instrument and terms remain unverified.',
   e1953rent: 'The Court of Appeal records Frederick Buckler’s last rent payment under an arrears judgment.',
   e1961: 'The woodland register cites a three-party deed involving Western Ground Rents and Cardiff Corporation.',

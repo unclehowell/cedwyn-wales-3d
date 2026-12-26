@@ -1,8 +1,8 @@
 import { chooseSubtitle } from './tour-subtitles.mjs?v=1';
 import { getTourData, getTourRecording } from './weekly-tour-data.js?v=1';
-import { farmhouseShouldShow } from './farmhouse-era.js?v=0.36.0';
+import { farmhouseShouldShow } from './farmhouse-era.js?v=0.37.0';
 // Wales 3D tour v0.23.0 — white/grey Netflix-layout controls, no duplicate controls;
-// full-horse masked guide (owner green-screen image), head turns instead of a mouth.
+// v0.37.0: no large guide figure; narration is voice + subtitle only.
 // The 3D world stays orbitable. Optional subtitles describe each stop without interrupting playback.
 // Data: timeline.json, family-parcels.geojson and parcels59.json (59 historical plan references; 44 drawn outlines).
 // Status shown on every event: solid = a record has been seen; dashed = the family's case or a record not yet seen.
@@ -14,7 +14,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r => addEventListener('w3d:ready', () => r(window.__w3d), { once: true }));
 
 (async function () {
-  const [W, {timeline:TL, revival:SCRIPT, cy:CY, es:ES, recordings:RECORDINGS}, GJ, HIST] = await Promise.all([ready(), getTourData(), fetch(DATA + 'family-parcels.geojson?v=0.8.0').then(r => r.json()), fetch(DATA + 'parcels59.json?v=0.8.0').then(r => r.json())]);
+  const [W, {timeline:TL, revival:SCRIPT, cy:CY, es:ES, recordings:RECORDINGS}, TRACKDATA, GJ, HIST] = await Promise.all([ready(), getTourData(), fetch(DATA + 'tracks.json?v=0.37.0').then(r => r.ok ? r.json() : null).catch(() => null), fetch(DATA + 'family-parcels.geojson?v=0.8.0').then(r => r.json()), fetch(DATA + 'parcels59.json?v=0.8.0').then(r => r.json())]);
   const { THREE, scene, camera, controls, world, ovl } = W;
   const root = $('#w3d'); if (!root) return;
   const EV = TL.events, START = TL.start, END = TL.end;
@@ -30,7 +30,8 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     e1928: 'It is believed from later accounts that the family made its last rent payment in 1928.',
     e1938: 'The eastern-fields interest is conveyed to Western Ground Rents.',
     e1974plea: 'A possession hearing is adjourned.',
-    e1974: 'BP offers Mary Williams rent-free occupation.'
+    e1974: 'BP offers Mary Williams rent-free occupation.',
+    e1793: 'Bute buys Cogan/Cardiff estates; Llandough lordship link to be proved.'
   };
   const ONE_LINE_TEXT = {
     'Mary Williams traced her family\u2019s occupation of T\u0177 Mawr back to 1667.': ONE_LINE.e1667,
@@ -46,6 +47,34 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     'Family testimony recalls a Land Registry letter after Mary Williams\u2019s death.': 'A Land Registry letter is believed from family testimony to have arrived after Mary Williams\u2019s death.'
   };
   const oneLine = e => ONE_LINE[e.id] || ONE_LINE_TEXT[(episode(e).summary || '').trim()] || episode(e).summary || e.title || '';
+
+  // v0.37.0: subtitle colour-coding by track. Four tracks centred on occupancy
+  // of the manor, plus other/multiple. Primary track drives the colour; every
+  // track a stop touches is shown as a dot. Data: data/tracks.json and each
+  // stop's tracks/primaryTrack fields; category fallback for bundled data.
+  const TRACKS = {
+    ownership: { label: 'Ownership / freehold', colour: '#f2c14e' },
+    lordship: { label: 'Lordship', colour: '#b388ff' },
+    tenant: { label: 'Tenant / virtual freeholder', colour: '#2fb5a8' },
+    occupancy: { label: 'Occupancy', colour: '#4ade80' },
+    other: { label: 'Other / multiple', colour: '#9aa7b8' }
+  };
+  const trackOf = e => {
+    const fromData = TRACKDATA && TRACKDATA.stops && TRACKDATA.stops[e.id];
+    let tracks = (Array.isArray(e.tracks) && e.tracks.length ? e.tracks : fromData && fromData.tracks) || null;
+    let primary = e.primaryTrack || (fromData && fromData.primary) || null;
+    if (!tracks || !TRACKS[primary]) {
+      const s = ((episode(e).lane || '') + ' | ' + (e.category || '')).toLowerCase();
+      primary = /manor court|manorial|lordship/.test(s) && !/lease/.test(s) ? 'lordship'
+        : /lease|tenancy|tenant/.test(s) ? 'tenant'
+        : /freehold|title|conveyance|registration|parcel/.test(s) ? 'ownership'
+        : /occupation|possession|family|farm life|census/.test(s) ? 'occupancy' : 'other';
+      tracks = [primary];
+    }
+    tracks = tracks.filter(x => TRACKS[x]);
+    if (!tracks.includes(primary)) tracks.unshift(primary);
+    return { tracks, primary, colour: TRACKS[primary].colour, label: TRACKS[primary].label };
+  };
   const summaryOf = e => oneLine(e);
   const narrationText = e => oneLine(e);
   const displayDate = e => episode(e).spokenDate || e.date;
@@ -85,7 +114,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const cx = (bb.x0 + bb.x1) / 2, cz = (bb.z0 + bb.z1) / 2, span = Math.max(bb.x1 - bb.x0, bb.z1 - bb.z0);
   const ah = world.anchors.tymawr || [cx, cz];
   W.views.tl_overview = [cx, cz, Math.max(370, span * 2.22), 72, 0];
-  W.views.tl_aerial = [cx, cz, Math.max(220, span * 1.35), 63, 0];   // tighter north-up framing so standard-bearers read on phones
+  W.views.tl_aerial = [cx, cz, Math.max(220, span * 1.35), 63, 0];   // tighter north-up framing so the cast reads on phones
   W.views.tl_house = [ah[0], ah[1], 105, 24, 140];
   W.views.tl_history = [histCx, histCz, Math.max(2100, histSpan * 1.5), 63, 0];
 
@@ -210,33 +239,9 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   }
 
 
-  // ---------- symbolic standard-bearers for changing control and family presence ----------
+  // ---------- small cast figures for the current stop only (v0.37.0) ----------
   // Figures are visual markers only, not evidence that soldiers were physically present.
   const soldierLayer = new THREE.Group(); soldierLayer.visible = false; scene.add(soldierLayer);
-  const flagTexture = (welsh) => {
-    const c = document.createElement('canvas'); c.width = 320; c.height = 200; const g = c.getContext('2d');
-    if (welsh) {
-      g.fillStyle = '#fff'; g.fillRect(0, 0, 320, 100); g.fillStyle = '#168447'; g.fillRect(0, 100, 320, 100);
-      g.save(); g.translate(160, 100); g.fillStyle = '#d52835';
-      g.beginPath(); g.moveTo(-82, 54); g.bezierCurveTo(-44, 45, -40, 16, -7, 6); g.bezierCurveTo(24, -2, 26, -32, 10, -48);
-      g.bezierCurveTo(31, -44, 48, -30, 46, -11); g.lineTo(68, -28); g.lineTo(60, -2); g.lineTo(86, 3);
-      g.lineTo(59, 15); g.lineTo(73, 35); g.lineTo(43, 25); g.bezierCurveTo(30, 54, -5, 58, -26, 41);
-      g.bezierCurveTo(-42, 66, -62, 68, -82, 54); g.closePath(); g.fill();
-      g.beginPath(); g.moveTo(-4, -42); g.lineTo(-28, -63); g.lineTo(-20, -38); g.lineTo(-43, -49); g.lineTo(-25, -21); g.fill();
-      g.beginPath(); g.moveTo(29, -37); g.lineTo(50, -59); g.lineTo(46, -31); g.fill(); g.restore();
-    } else {
-      g.fillStyle = '#17345f'; g.fillRect(0, 0, 320, 200); g.lineCap = 'square';
-      g.strokeStyle = '#fff'; g.lineWidth = 34; g.beginPath(); g.moveTo(0, 0); g.lineTo(320, 200); g.moveTo(320, 0); g.lineTo(0, 200); g.stroke();
-      g.strokeStyle = '#c9233a'; g.lineWidth = 13; g.beginPath(); g.moveTo(0, 0); g.lineTo(320, 200); g.moveTo(320, 0); g.lineTo(0, 200); g.stroke();
-      g.fillStyle = '#fff'; g.fillRect(0, 77, 320, 46); g.fillRect(137, 0, 46, 200);
-      g.fillStyle = '#c9233a'; g.fillRect(0, 88, 320, 24); g.fillRect(148, 0, 24, 200);
-    }
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
-  };
-  const flags = {
-    welsh: new THREE.SpriteMaterial({ map: flagTexture(true), transparent: false }),
-    union: new THREE.SpriteMaterial({ map: flagTexture(false), transparent: false })
-  };
   const soldierMaterials = {
     family: new THREE.MeshStandardMaterial({ color: 0x20844a, roughness: 0.8 }),
     familyDark: new THREE.MeshStandardMaterial({ color: 0x145d34, roughness: 0.85 }),
@@ -250,7 +255,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     boot: new THREE.BoxGeometry(1.25, 0.62, 1.8), leg: new THREE.CylinderGeometry(0.48, 0.58, 2.0, 7),
     torso: new THREE.CylinderGeometry(0.92, 1.18, 2.8, 8), head: new THREE.SphereGeometry(0.78, 10, 8),
     cap: new THREE.CylinderGeometry(0.86, 0.92, 0.42, 8), arm: new THREE.CylinderGeometry(0.34, 0.42, 2.15, 7),
-    pole: new THREE.CylinderGeometry(0.075, 0.095, 7.5, 6), flag: new THREE.PlaneGeometry(4.5, 2.8),
+    strap2: new THREE.BoxGeometry(0.1, 0.1, 0.1),
     strap: new THREE.BoxGeometry(2.15, 0.28, 0.12), belt: new THREE.BoxGeometry(2.15, 0.26, 1.75)
   };
   function soldierMesh(group, geometry, material, x, y, z, rx, ry, rz) {
@@ -279,15 +284,14 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       soldierMesh(group, soldierGeometry.strap, soldierMaterials.white, -0.05, 3.55, 0.94, 0, 0, -0.55);
       soldierMesh(group, soldierGeometry.belt, soldierMaterials.white, 0, 2.35, 0);
     }
-    soldierMesh(group, soldierGeometry.pole, soldierMaterials.boots, 1.3, 4.25, -0.05);
-    const flagGroup = new THREE.Group(); flagGroup.position.set(1.3, plant ? 4.3 : 6.1, -0.05); group.add(flagGroup);
-    const flag = new THREE.Sprite(family ? flags.welsh : flags.union); flag.position.set(2.3, 0, 0); flag.scale.set(6.2, 3.9, 1); flagGroup.add(flag);
-    group.scale.setScalar(figureScale || 3.0);
+    // v0.37.0: no UK/Welsh flags and no large people. Cast figures are
+    // human-scale (about 1.9 m) and appear only for their stop (syncSoldiers).
+    group.scale.setScalar(figureScale || 0.30);
     const pos = anchor || pointForParcel(parcelId, slot, family ? 1 : 0);
     group.position.set(pos[0], W.hAt(pos[0], pos[1]) + (plant ? -1.2 : 0), pos[1]); soldierLayer.add(group);
-    return { group, flag, flagGroup, kind, parcelId, holder, slot: slot || 0, targetId: parcelId,
-      from: null, to: null, moveAt: 0, moveMs: 0, plantAt: plant ? performance.now() : 0,
-      flagStartY: plant ? 4.3 : 6.1, flagTargetY: 6.1, flagScaleY: 3.9, phase: (slot || 0) * 1.7 + (family ? 0.4 : 1.2) };
+    return { group, kind, parcelId, holder, slot: slot || 0, targetId: parcelId,
+      from: null, to: null, moveAt: 0, moveMs: 0, plantAt: 0,
+      phase: (slot || 0) * 1.7 + (family ? 0.4 : 1.2) };
   }
   function moveSoldier(actor, x, z, duration) {
     actor.from = actor.group.position.clone(); actor.to = new THREE.Vector3(x, W.hAt(x, z) + 0.35, z);
@@ -325,8 +329,9 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
         const n = familyActors.length, id = familyStartIds[n];
         familyActors.push(createSoldier('family', id, n, 'Williams family · occupation', false));
       }
+      const castTracks = EV[k] ? trackOf(EV[k]).tracks : [];
       familyActors.forEach((actor, n) => {
-        actor.group.visible = !historicPlan;
+        actor.group.visible = !historicPlan && castTracks.some(x => x === 'occupancy' || x === 'tenant');
         const target = familyTargetFor(actor, n, k);
         const pt = target.off ? offLandPoint(n) : pointForParcel(target.id, n, 1);
         if (actor.targetId !== target.id) {
@@ -347,18 +352,18 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
         britishActors[p.id] = createSoldier('british', p.id, n, h, animate);
       }
     });
-    Object.values(britishActors).forEach(actor => { actor.group.visible = !historicPlan; });
+    Object.values(britishActors).forEach(actor => { actor.group.visible = !historicPlan && (EV[k] ? trackOf(EV[k]).tracks : []).some(x => x === 'ownership' || x === 'lordship'); });
 
     if (historicInfo && !historicalActorsBuilt) {
       histDrawn.forEach((p, n) => {
         const spread = 4.5;
         if (p.familyOccupier) {
           historicalActors.push(createSoldier('family', 'historic-family-' + p.id, n, 'Williams family · occupier c.1841',
-            false, [p.c[0] - spread, p.c[1] - spread], 1.65));
+            false, [p.c[0] - spread, p.c[1] - spread], 0.30));
         }
         p.ownerSet.forEach((owner, k) => {
           historicalActors.push(createSoldier('british', 'historic-owner-' + p.id, n, owner,
-            !!animate, [p.c[0] + spread + k * 2, p.c[1] + spread], 1.65));
+            !!animate, [p.c[0] + spread + k * 2, p.c[1] + spread], 0.30));
         });
       });
       historicalActorsBuilt = true;
@@ -373,14 +378,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
         actor.group.position.y += Math.sin(p * Math.PI * 8) * (1 - p) * 0.35;
         if (p >= 1) { actor.from = actor.to = null; actor.moveAt = 0; }
       }
-      if (actor.plantAt) {
-        const p = Math.min(1, (now - actor.plantAt) / 1050), e = p * p * (3 - 2 * p);
-        actor.flagGroup.position.y = actor.flagStartY + (actor.flagTargetY - actor.flagStartY) * e;
-        actor.flag.scale.y = actor.flagScaleY * Math.max(0.04, e);
-        if (p >= 1) { actor.plantAt = 0; actor.flagGroup.position.y = actor.flagTargetY; actor.flag.scale.y = actor.flagScaleY; }
-      }
-      const dx = camera.position.x - actor.group.position.x, dz = camera.position.z - actor.group.position.z;
-      actor.flag.rotation.z = Math.sin(now / 620 + actor.phase) * 0.035;
+      // gentle idle sway only; figures leave with their stop
     });
   }
 
@@ -421,7 +419,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     if (nextStopBtn) nextStopBtn.disabled = k >= EV.length - 1;
     if (stopsPanel) stopsPanel.querySelectorAll('[data-event-index]').forEach(b => b.classList.toggle('current', Number(b.dataset.eventIndex) === k));
   }
-  const ticks = EV.map((e, i) => { const b = el('button', 'tltick' + (e.status === 'dashed' ? ' dashed' : '')); b.type = 'button'; b.style.left = pct(e.t) + '%'; b.title = e.title; b.setAttribute('aria-label', e.title);
+  const ticks = EV.map((e, i) => { const b = el('button', 'tltick' + (e.status === 'dashed' ? ' dashed' : '')); b.type = 'button'; b.style.left = pct(e.t) + '%'; b.title = e.title + ' · ' + trackOf(e).label; b.setAttribute('aria-label', e.title); b.style.setProperty('--track', trackOf(e).colour); b.dataset.track = trackOf(e).primary;
     b.addEventListener('click', ev => { ev.stopPropagation(); seekEvent(i); }); b.addEventListener('pointerdown', ev => ev.stopPropagation()); track.append(b); return b; });
   track.append(head);
   const ends = el('div'); ends.id = 'tlends'; ends.append(el('span', null, firstYear), el('span', null, 'today')); ends.style.top = '-2px'; track.append(ends);
@@ -469,15 +467,16 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
         const elapsed = readStartedAt ? (performance.now() - readStartedAt) / 1000 : readTime(EV[currentEvent]);
         dwell = Math.max(0, readTime(EV[currentEvent]) - elapsed) + POST_GAP;
         hearNowBtn.textContent = 'Hear';
-        narrationStatus.textContent = 'Ready · masked horseman guide follows the next narration';
+        narrationStatus.textContent = 'Ready';
       }
     };
-    u.addEventListener('start', () => {
+    cue.synthStartedAt = performance.now(); cue.synthSpoke = false;
+    u.addEventListener('start', () => { cue.synthSpoke = true;
       if (cue && !currentCue(cue)) return;
       synthActive = true; voicePending = false;
       duckScore(true);
       hearNowBtn.textContent = 'Playing';
-      narrationStatus.textContent = 'Playing · masked horseman guide';
+      narrationStatus.textContent = 'Playing narration';
       if (cue) { frameCue(cue); showCue(cue); }
     });
     u.addEventListener('end', () => { duckScore(false); done(); });
@@ -547,7 +546,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   guideLayer.name = 'Fictional illustrated tour guide'; scene.add(guideLayer);
   guideLayer.userData.identity = 'Fictional illustrated guide; no historical identity assigned';
   const guide = new THREE.Group(); guideLayer.add(guide);
-  const guideTexture=new THREE.TextureLoader().load('masked-guide.webp?v=0.23.1');guideTexture.colorSpace=THREE.SRGBColorSpace;guideTexture.anisotropy=4;
+  const guideTexture=new THREE.Texture(); // guide image not loaded (large person removed)
   const glowCanvas=document.createElement('canvas');glowCanvas.width=256;glowCanvas.height=256;
   const glowContext=glowCanvas.getContext('2d'),glowGradient=glowContext.createRadialGradient(128,128,12,128,128,126);
   glowGradient.addColorStop(0,'rgba(177,218,255,0.28)');glowGradient.addColorStop(0.42,'rgba(126,185,239,0.12)');glowGradient.addColorStop(1,'rgba(80,140,210,0)');
@@ -588,7 +587,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     if (voiceContext.state === 'suspended') voiceContext.resume().catch(err => console.warn('Ghost guide audio context:', err));
     return !!voiceAnalyser;
   }
-  function updateGuide(now) {
+  function updateGuide(now) { guideLayer.visible = false; return; // v0.37.0: large guide figure removed from the model
     // v0.30.0: the horseman is part of the player chrome: he hides with the controller bar
     // after idle and returns the moment the visitor touches the screen again.
     const barEl = document.getElementById('tlbar');
@@ -633,11 +632,11 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     guideGlow.material.opacity = speaking ? 0.28 + guideLevel * 0.12 : 0.15 + Math.sin(now * 0.0012) * 0.025;
   }
 
-  const narrationStatus = el('small', 'tlnarrationstatus', 'Masked horseman guide · head turns as he speaks');
+  const narrationStatus = el('small', 'tlnarrationstatus', 'Narration');
   const hearNowBtn = el('button', 'tlvoicebtn', 'Hear');
   hearNowBtn.id = 'tlvoice'; hearNowBtn.type = 'button'; hearNowBtn.title = 'Enable narration and play the current event';
-  voiceAudio.addEventListener('ended', () => { if (currentCue(voiceCue)) { hearNowBtn.textContent = 'Hear'; narrationStatus.textContent = 'Ready · masked horseman guide follows the next narration'; } });
-  voiceAudio.addEventListener('playing', () => { if (currentCue(voiceCue) && !voiceAudio.paused) { hearNowBtn.textContent = 'Playing'; narrationStatus.textContent = 'Playing · masked horseman guide'; } });
+  voiceAudio.addEventListener('ended', () => { if (currentCue(voiceCue)) { hearNowBtn.textContent = 'Hear'; narrationStatus.textContent = 'Ready'; } });
+  voiceAudio.addEventListener('playing', () => { if (currentCue(voiceCue) && !voiceAudio.paused) { hearNowBtn.textContent = 'Playing'; narrationStatus.textContent = 'Playing narration'; } });
   const narrationBtn = el('button', 'tloptionbtn', 'Auto narration: On'); narrationBtn.type = 'button';
   narrationBtn.title = 'Turn automatic narration on or off';
   const exit = el('button', 'tloptionbtn', 'Exit'); exit.type = 'button'; exit.title = 'Leave the timelapse and return to the normal world';
@@ -678,8 +677,9 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const gear=document.getElementById('w3dsettingsbtn'); if(gear){ gear.classList.add('tlnf-gear'); nfActions.append(gear); }
   const modeWrap=el('label','w3d-mode-toggle'); modeWrap.innerHTML='<span>Playback</span><input type="checkbox" id="w3dmode" aria-label="Interactive mode"><span class="w3d-mode-track"><span class="w3d-mode-thumb"></span></span><span>Interactive</span>';
   function pauseTourForExplore() {
-    if (playing) setPlaying(false);
-    else { resetVoice(); duckScore(false); }
+    // v0.37.0 owner fix: toggling Interactive never stops narration or
+    // playback progression. The tour keeps playing underneath exploration;
+    // returning to Playback is seamless because nothing was paused.
   }
   function setExploreMode(interactive) {
     const input = modeWrap.querySelector('input');
@@ -725,7 +725,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   stopsPanel = el('div', 'tlnf-stops'); stopsPanel.hidden = true;
   stopsPanel.setAttribute('role', 'dialog'); stopsPanel.setAttribute('aria-label', 'Tour events');
   stopsPanel.append(el('h2', null, 'Events'));
-  const indexButton = i => { const e=EV[i], b=el('button','tlnf-stop',displayDate(e)+' · '+displayTitle(e)); b.type='button'; b.dataset.eventIndex=String(i); b.onclick=()=>{ stopsPanel.hidden=true; seekEvent(i); stopsBtn.focus(); }; return b; };
+  const indexButton = i => { const e=EV[i], b=el('button','tlnf-stop',displayDate(e)+' · '+displayTitle(e)); b.type='button'; b.dataset.eventIndex=String(i); b.dataset.track=trackOf(e).primary; b.style.borderLeft='5px solid '+trackOf(e).colour; b.onclick=()=>{ stopsPanel.hidden=true; seekEvent(i); stopsBtn.focus(); }; return b; };
   const tracks = el('details','tlstorytracks'); tracks.append(el('summary',null,'Story tracks'));
   const lanes = {manorial:'Manorial title',cydwinLeasehold:'Cydwin leasehold',occupationAndTenancy:'Family occupation and tenancy',documentedFreeholdAndRegistry:'Freehold and title records',separateProceedings:'Possession and court proceedings',separateCommonAndGreen:'Common and village green',corporateChanges:'Corporate changes'};
   for (const [key,name] of Object.entries(lanes)) {
@@ -771,18 +771,22 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   bar.append(nfBottom, stopsPanel, audioPanel, chronology); root.append(bar);
   const tlSettingsHost = document.getElementById('w3dtlsettings');
   if (tlSettingsHost) { more.open = true; tlSettingsHost.append(more); } else { bar.append(more); }
-  const legend = el('details'); legend.id = 'tllegend'; const legendTitle = el('summary', null, 'Land & standards');
+  const legend = el('details'); legend.id = 'tllegend'; const legendTitle = el('summary', null, 'Subtitle track key & land');
   const legendBody = el('div'); legendBody.className = 'tllegendbody'; legend.append(legendTitle, legendBody); moreBody.append(legend);
-  legend.open = false; more.open = !!tlSettingsHost;
+  legend.open = true; more.open = !!tlSettingsHost;
   const creditDetails = $('#w3dcred'); if (creditDetails) creditDetails.open = false;
   const banner = el('div', 'tl-subtitle'); banner.id = 'tlsubtitle'; banner.hidden = true;
   banner.setAttribute('aria-live', 'polite'); banner.setAttribute('aria-atomic', 'true');
   const subtitleDate = el('span','tl-subtitle-date');
   const subtitleSummary = el('span','tl-subtitle-summary');
-  banner.append(subtitleDate, document.createTextNode(' · '), subtitleSummary); nfBottom.prepend(banner);
+  const subtitleTracks = el('span','tl-subtitle-tracks'); subtitleTracks.setAttribute('aria-hidden','true');
+  banner.append(subtitleTracks, subtitleDate, document.createTextNode(' · '), subtitleSummary); nfBottom.prepend(banner);
 
   function updateLegend() {
     legendBody.replaceChildren();
+    legendBody.append(el('b', null, 'Subtitle colour = track'));
+    Object.values(TRACKS).forEach(tr => { const d = el('div'); const sw = el('i','d'); sw.style.background = tr.colour; d.append(sw, tr.label); legendBody.append(d); });
+    legendBody.append(el('small', null, 'The subtitle border and year take the primary track colour. Dots before the year show every track that stop touches, so a multi-track stop keeps its primary colour and still shows the others. Grey is other / multiple with no single primary track.'));
     if (planMode) {
       legendBody.append(el('b', null, historyInfo ? 'c.1841 · occupation and landowner join' : '1824 · Stewart estate-plan outlines'));
       if (historyInfo) {
@@ -806,7 +810,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       polys.forEach(p => { const c = cur[p.id], H = TL.holders[c.h], d = el('div'); const i = el('i', c.s === 'dashed' ? 'd' : ''); i.style.background = rgba(H.col, 0.8); i.style.borderColor = dark(H.col);
         d.append(i, TL.parcels[p.id] + ' · ' + H.short + (curNote[p.id] ? ' (' + curNote[p.id] + ')' : '')); legendBody.append(d); });
     }
-    legendBody.append(el('small', null, 'Colours show parties or interests identified in dated sources; they are not blanket findings of freehold title. Green figures represent Williams occupation, separately from title. Red/blue/white figures show other recorded parties or interests. Court orders, tenancy offers and village-green registration do not themselves convey freehold. All figures and flags are symbolic.'));
+    legendBody.append(el('small', null, 'Colours show parties or interests identified in dated sources; they are not blanket findings of freehold title. Small cast figures appear only while the narrator is talking about their stop, then leave. There are no UK or Welsh flags. Court orders, tenancy offers and village-green registration do not themselves convey freehold. All figures and flags are symbolic.'));
   }
   // v0.33.0: no detail modal on click; a stop shows marker year + one line only.
   const READ_WPS = 3, READ_SETTLE = 3, POST_GAP = 3;
@@ -824,6 +828,14 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       const subtitle = { text: oneLine(e), lang: 'en' };
       subtitleDate.textContent = date;
       subtitleSummary.textContent = subtitle.text;
+      const tr = trackOf(e);
+      banner.dataset.track = tr.primary;
+      banner.dataset.tracks = tr.tracks.join(' ');
+      banner.style.borderLeft = '6px solid ' + tr.colour;
+      banner.style.boxShadow = 'inset 0 0 0 1px ' + tr.colour + '66, 0 4px 18px rgba(0,0,0,.35)';
+      subtitleDate.style.color = tr.colour;
+      subtitleTracks.replaceChildren(...tr.tracks.map(x => { const d = el('i','tl-track-dot'); d.style.background = TRACKS[x].colour; d.title = TRACKS[x].label; return d; }));
+      banner.setAttribute('aria-label', tr.label + (tr.tracks.length > 1 ? ' (also ' + tr.tracks.filter(x => x !== tr.primary).map(x => TRACKS[x].label).join(', ') + ')' : '') + ': ' + date + ' · ' + subtitle.text);
       subtitleSummary.lang = subtitle.lang;
       if (nfTitle) nfTitle.textContent = date + ' · ' + displayTitle(e);
     }
@@ -899,7 +911,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   hearNowBtn.addEventListener('click', () => {
     audioUnlocked = true; narrationOn = true;
     if (hearNowBtn.textContent === 'Resume narration') {
-      if (synthActive && synth && synth.paused) { try { synth.resume(); } catch { /* ignore */ } hearNowBtn.textContent = 'Playing'; narrationStatus.textContent = 'Playing · masked horseman guide'; return; }
+      if (synthActive && synth && synth.paused) { try { synth.resume(); } catch { /* ignore */ } hearNowBtn.textContent = 'Playing'; narrationStatus.textContent = 'Playing narration'; return; }
       if (currentCue(voiceCue) && !voiceCue.failed && !voiceAudio.ended && voiceAudio.currentTime > 0 && voiceAudio.paused) { resumeNarration(); return; }
     }
     speakHeadline(currentHeadlineId(), true);
@@ -942,7 +954,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       if (readPausedAt) { readStartedAt += performance.now() - readPausedAt; readPausedAt = 0; }
       if (voiceCue && currentCue(voiceCue) && !voiceCue.failed && voiceCue.kind === 'synth' && synth && synth.paused) {
         try { synth.resume(); } catch { /* ignore */ }
-        hearNowBtn.textContent = 'Playing'; narrationStatus.textContent = 'Playing · masked horseman guide';
+        hearNowBtn.textContent = 'Playing'; narrationStatus.textContent = 'Playing narration';
       } else if (currentCue(voiceCue) && !voiceCue.failed && voiceAudio.src && !voiceAudio.ended && voiceAudio.paused) resumeNarration();
     }
     play.innerHTML = playIcon(p); play.setAttribute('aria-pressed', String(p));
@@ -980,12 +992,19 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     readStartedAt = performance.now(); readPausedAt = 0;
     narrateHeadline(e.id); dwell = dwellFor(e); updateYearTriplet();
   }
-  function seek(nt) { finished = false; // manual seeking pauses and clears the old event dwell
-    if (playing) setPlaying(false); resetVoice(); readStartedAt = readPausedAt = 0; dwell = 0;
+  function seek(nt, opts) { finished = false;
+    // v0.37.0: scrubbing while playing keeps playing from the new stop.
+    const wasPlaying = playing;
+    resetVoice(); readStartedAt = readPausedAt = 0; dwell = 0;
     t = Math.max(START, Math.min(END, nt)); let k = -1; EV.forEach((e, i) => { if (e.t <= t) k = i; }); idx = k + 1; currentEvent = k; updateBanner(k); applyInstant(k); if(followCamera) W.flyTo('tl_overview'); updateYearTriplet();
     if (k < splitIdx) { split = false; redraw(); updateLegend(); }
+    if (wasPlaying && k >= 0) {
+      if (opts && opts.deferNarration) { dwell = dwellFor(EV[k]); }
+      else { trigger(k); }
+      setPlaying(true); last = performance.now();
+    }
   }
-  function seekEvent(i) { finished = false; if (i < 0 || i >= EV.length) return; if (!on) setMode(true); if (playing) setPlaying(false); dwell = 0; applyInstant(i - 1); if (i < splitIdx) { split = false; } t = EV[i].t; idx = i + 1; trigger(i); }
+  function seekEvent(i) { finished = false; if (i < 0 || i >= EV.length) return; if (!on) setMode(true); const wasPlaying = playing; dwell = 0; applyInstant(i - 1); if (i < splitIdx) { split = false; } t = EV[i].t; idx = i + 1; trigger(i); if (wasPlaying) { setPlaying(true); last = performance.now(); } }
   function seekSeconds(delta) {
     if (currentEvent < 0) { if (delta > 0 && EV.length) seekEvent(0); return; }
     const hasAudio = voiceAudio.src && Number.isFinite(voiceAudio.duration) && voiceAudio.duration > 0;
@@ -1008,7 +1027,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     else { finished = true; setPlaying(false); narrationStatus.textContent = 'End of tour · press Play to start again'; if (nfTime) { nfTime.setAttribute('aria-label', 'End of tour'); nfTime.setAttribute('aria-live', 'polite'); } }
   }
   function setMode(m) {
-    on = m; root.classList.toggle('tl', m); bar.hidden = !m; modeWrap.hidden = !m; stage.visible = m; soldierLayer.visible = !!m; guideLayer.visible = !!m; legend.hidden = !m; syncSubtitle();
+    on = m; root.classList.toggle('tl', m); bar.hidden = !m; modeWrap.hidden = !m; stage.visible = m; soldierLayer.visible = !!m; guideLayer.visible = false; legend.hidden = !m; syncSubtitle();
     if (world.labels) world.labels.forEach(l => { l.visible = !m && W.state.labels; }); bar.querySelectorAll('#tltrack,#tlchronology,#tlback,#tlfwd,#tlmore').forEach(n => n.hidden = !m);
     exit.textContent = m ? 'Exit' : '⏱ Timelapse'; exit.title = m ? 'Leave the timelapse and return to the normal world' : 'Open the ' + firstYear + ' to today land, lordship and occupation timelapse';
     if (m) { ovl.custom = parOn.checked ? custom : () => {}; seek(t); } else { setPlaying(false); resetVoice(); W.cancelFlight?.(); if (W.setHouseVisible) W.setHouseVisible(null); ovl.custom = null; world.gate = undefined; bmat().forEach(mm => { mm.opacity = 1; }); W.applyBld(); redraw(); }
@@ -1030,8 +1049,8 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   exit.addEventListener('click', () => setMode(!on));
   parOn.addEventListener('change', () => { if (on) { ovl.custom = parOn.checked ? custom : () => {}; redraw(); } });
   const trackT = ev => { const r = track.getBoundingClientRect(); return START + Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * (END - START); };
-  let dragging = false; track.addEventListener('pointerdown', ev => { dragging = true; track.setPointerCapture(ev.pointerId); seek(trackT(ev)); });
-  track.addEventListener('pointermove', ev => { if (dragging) seek(trackT(ev)); }); track.addEventListener('pointerup', () => { dragging = false; });
+  let dragging = false; track.addEventListener('pointerdown', ev => { dragging = true; track.setPointerCapture(ev.pointerId); seek(trackT(ev), { deferNarration: true }); });
+  track.addEventListener('pointermove', ev => { if (dragging) seek(trackT(ev), { deferNarration: true }); }); track.addEventListener('pointerup', () => { const wasPlaying = playing; dragging = false; if (wasPlaying && currentEvent >= 0) { trigger(currentEvent); setPlaying(true); last = performance.now(); } });
   track.addEventListener('keydown', ev => { if (ev.key === 'ArrowRight') { seek(t + 1); ev.preventDefault(); } else if (ev.key === 'ArrowLeft') { seek(t - 1); ev.preventDefault(); } });
   addEventListener('keydown', ev => { if (ev.code === 'Space' && on && !document.querySelector('dialog[open]') && !ev.target.closest?.('input, textarea, select, button, a, summary, [contenteditable], .tlnf-stops, #wales-reading')) { ev.preventDefault(); play.click(); } else if (ev.key === 'Escape' && !document.querySelector('dialog[open]')) { if (!stopsPanel.hidden) { stopsPanel.hidden = true; stopsBtn.focus(); } else if (!audioPanel.hidden) { audioPanel.hidden = true; audioBtn.focus(); } } });
 
@@ -1039,7 +1058,12 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   function frameTl(now) {
     requestAnimationFrame(frameTl); const dt = Math.min(0.1, (now - last) / 1000); last = now; if (!on) return;
     if (world.labels) world.labels.forEach(l => { l.visible = false; });
-    if (playing) {
+    if (playing && !dragging) {
+      if (synthActive && voiceCue && voiceCue.kind === 'synth' && currentEvent >= 0 &&
+          performance.now() - (voiceCue.synthStartedAt || 0) > (readTime(EV[currentEvent]) + 8) * 1000) {
+        // Blocked or silently dropped speech: do not loop this year forever.
+        cancelSynth(); if (voiceCue) voiceCue.failed = true; dwell = Math.min(Math.max(dwell, 0.05), POST_GAP);
+      }
       const narrationBusy = narrationOn && audioUnlocked && (voicePending || synthActive || (!voiceAudio.paused && !voiceAudio.ended));
       if (narrationBusy) {
         // 5× controls the normal dwell, but cannot cut off an event's spoken description.
@@ -1089,9 +1113,9 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       // while not speaking, and first tap/key/click anywhere unlocks+speak
       // current stop without needing Play. Browsers blocking pre-gesture
       // speech get instant speech on that first interaction.
-      const trySpeak = () => { if (playing && !synthActive && currentEvent >= 0) { audioUnlocked = true; dwell = dwellFor(EV[currentEvent]); readStartedAt = performance.now(); readPausedAt = 0; speakHeadline(EV[currentEvent].id); } };
+      let autoplaySpokeFor = null; const trySpeak = () => { if (playing && !synthActive && currentEvent >= 0 && autoplaySpokeFor !== EV[currentEvent].id) { autoplaySpokeFor = EV[currentEvent].id; audioUnlocked = true; speakHeadline(EV[currentEvent].id); } };
       setTimeout(() => { try { audioUnlocked = true; setPlaying(true); last = performance.now(); trySpeak(); [600,1400,2600].forEach(ms=>setTimeout(trySpeak,ms)); } catch { setPlaying(false); } }, 350);
-      const unlock = () => { audioUnlocked = true; try { synth?.resume(); } catch {} if (playing && !synthActive) trySpeak(); };
+      let unlockedOnce = false; const unlock = () => { audioUnlocked = true; try { synth?.resume(); } catch {} if (!unlockedOnce) { unlockedOnce = true; if (playing && !synthActive) trySpeak(); } };
       ['pointerdown','touchstart','click','keydown'].forEach(ev=>addEventListener(ev, unlock, { passive: true }));
     }
     addEventListener('hashchange', () => { const i=EV.findIndex(e=>e.id===location.hash.slice(1)); if (i>=0) seekEvent(i); });

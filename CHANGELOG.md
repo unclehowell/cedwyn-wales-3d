@@ -1,3 +1,10 @@
+## 0.37.0 (2026-12-26)
+- Subtitles colour-coded by track (ownership/freehold, lordship, tenant/virtual freeholder, occupancy, other/multiple): primary colour on border and year, dots for every track a stop touches, key in Settings. All 237 stops classified in `data/tracks.json` and in each stop's `tracks`/`primaryTrack` fields; held 244-stop bundle (#57) not published, stop count unchanged.
+- 1793 corrected to the provisional lordship wording: "Bute buys Cogan/Cardiff estates; Llandough lordship link to be proved" — no farmhouse/fields conveyance claimed.
+- Continuous playback: scrub, Prev/Next, skip and event-stepping while playing keep playing and narrating from the new stop; toggling Interactive or Street View no longer pauses narration or progression; autoplay at 1667 with first-tap audio unlock, and a speech watchdog so a blocked utterance cannot loop the same year.
+- All large people removed (standard-bearers, guide figure, idle pottering) and UK/Welsh flags removed. Cast NPCs are human-scale, appear only while the narrator talks about their stop with an animated pulsing ground circle, and disappear after the stop. Year + one line only: substory and people caption lines removed.
+- Levels, single gear selector, genuine UK H3 cells and Street View preserved (#64 not duplicated).
+
 ## 0.36.0 (2026-12-26)
 - Farmhouse and Tŷ Mawr GLB appear only from the 1667 stop through the 6 Dec 1988 demolition stop; hidden on 1535–c.1650 and after demolition. Pre-housing eras stay free of modern housing.
 - Guided Playback, Interactive and Street View are mutually exclusive: Interactive and Street View pause narration and the timeline. Narration ducks the background score via the existing `__w3dDuckMusic` hook; mute/stop clears both tracks.

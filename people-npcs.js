@@ -128,7 +128,7 @@ const waitFor = (fn, ms = 30000) => new Promise(res => { if (fn()) return res(fn
     else if (L[2] === 'hard') add(g, geo.hard, mat(L[3]), 0, 3.3, 0);
     else if (L[2] === 'cap') add(g, geo.cap, mat(L[3]), 0, 3.3, 0);
     add(g, geo.arm, coat, -0.66, 2.05, 0, -0.12); add(g, geo.arm, coat, 0.66, 2.1, 0, 0.22);
-    g.scale.setScalar(role === 'child' ? (age === 2 ? 0.33 : age === 3 ? 0.41 : 0.49) : 0.62);
+    g.scale.setScalar(role === 'child' ? (age === 2 ? 0.26 : age === 3 ? 0.32 : 0.39) : 0.50); // human-scale
     return g;
   }
   function makeLabel(text) {
@@ -158,7 +158,7 @@ const waitFor = (fn, ms = 30000) => new Promise(res => { if (fn()) return res(fn
     const site = sitePoint(p.siteKind, p.siteIndex, total), ph = (idx * 1.618) % 6.283;
     const hx = home ? home.x : site[0], hz = home ? home.z : site[1];
     g.position.set(hx + Math.cos(ph) * (home ? 1.5 + (idx % 5) : 0), hAt(hx, hz) + 0.2, hz + Math.sin(ph) * (home ? 1.5 + (idx % 5) : 0));
-    g.visible = !!home; g.userData.person = p.id; g.userData.event = p.event; layer.add(g);
+    g.visible = false; // cast appears only for its own stop g.userData.person = p.id; g.userData.event = p.event; layer.add(g);
     persons.push({ ...p, group: g, home, site, phase: ph, deployed: false, walkingIn: 0, walkMs: 1, from: null, to: null, wander: { tx: hx, tz: hz, nextAt: 0, walking: false } });
   });
 
@@ -196,6 +196,7 @@ const waitFor = (fn, ms = 30000) => new Promise(res => { if (fn()) return res(fn
   document.head.append(style);
   let current;
   function setCaption(id) {
+    cap.hidden = true; cap.textContent = ''; return; // year + one line only; cast detail stays in Settings panel
     const ev = id && EVENTS[id];
     if (!ev) { cap.hidden = true; cap.textContent = ''; return; }
     const n = persons.filter(p => p.event === id).length;
@@ -208,7 +209,7 @@ const waitFor = (fn, ms = 30000) => new Promise(res => { if (fn()) return res(fn
   {
     const close = document.createElement('button'); close.type = 'button'; close.className = 'close'; close.textContent = 'Close'; close.onclick = () => dlg.close();
     dlg.append(close, Object.assign(document.createElement('h2'), { textContent: 'Documented people & where the NPCs live' }));
-    dlg.append(Object.assign(document.createElement('p'), { textContent: 'Figures exist only where a record gives a count or names a person. People potter about their place until their own stop is on screen, then are shown at the site. The map is 4 km × 4 km, so a real building outside it is marked at the nearest edge point in its true direction, with the distance beyond the edge.' }));
+    dlg.append(Object.assign(document.createElement('p'), { textContent: 'Figures exist only where a record gives a count or names a person. People appear at the site only while the narrator is talking about their stop, then disappear. The map is 4 km × 4 km, so a real building outside it is marked at the nearest edge point in its true direction, with the distance beyond the edge.' }));
     dlg.append(Object.assign(document.createElement('h3'), { textContent: 'Residences (real buildings)' }));
     const ul = document.createElement('ul');
     N.npcs.forEach(n => { const h = homes.get(n.id); if (!h) return; ul.append(Object.assign(document.createElement('li'), { textContent: ((n.inst && (n.inst.full || n.inst.name)) || n.id) + ' — ' + h.address + (h.offKm > 0.05 ? ` · ${h.offKm.toFixed(1)} km beyond the map edge (marked at the edge point in its true direction)` : ' · on the map') })); });
@@ -230,13 +231,13 @@ const waitFor = (fn, ms = 30000) => new Promise(res => { if (fn()) return res(fn
   }, 500);
   setTimeout(() => clearInterval(timer), 30000);
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.36.0';
-  root.setAttribute('data-version', '0.36.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.37.0';
+  root.setAttribute('data-version', '0.37.0');
 
   // ---------- per-person behaviour ----------
   function setDeployed(p, on) {
     if (p.deployed === on) return;
-    p.deployed = on; p.group.visible = on || !!p.home;
+    p.deployed = on; p.group.visible = on; // disappears after its stop
     if (!on && !p.home) return;
     if (on) {
       const sx = p.site[0] + (p.phase % 1 - 0.5) * 3.5, sz = p.site[1] + ((p.phase * 0.7) % 1 - 0.5) * 3.5;

@@ -1,4 +1,4 @@
-// Wales 3D v0.36.0 — Levels / maps dropdown (owner 25 Dec 2026).
+// Wales 3D v0.37.0 — Levels / maps dropdown (owner 25 Dec 2026).
 // Level 1 = latest map, terrain and buildings; each higher level is the next
 // earliest era, grouping major parcel redraws, demolition and development.
 // Selecting a level seeks the tour to that era's first stop, so terrain,

@@ -8,11 +8,10 @@
 //   5. Export the whole chronology, with status and archive links, as CSV for lawyers and researchers (Options).
 // v0.32.2: also loads the institution NPC / street-view layer (npc.js), the documented people layer (people-npcs.js)
 // and the idle pottering layer for the symbolic standard-bearers (people-idle.js).
-import('./npc.js?v=0.36.0').catch(e => console.warn('npc layer failed to load:', e));
-import('./people-npcs.js?v=0.36.0').catch(e => console.warn('documented people layer failed to load:', e));
-import('./people-idle.js?v=0.32.2').catch(e => console.warn('idle figures layer failed to load:', e));
-import('./historic-maps.js?v=0.36.0').catch(e => console.warn('historic map selector failed to load:', e));
-import('./map-week-loader.js?v=0.36.0').catch(e => console.warn('map-week flywheel loader failed to load:', e));
+import('./npc.js?v=0.37.0').catch(e => console.warn('npc layer failed to load:', e));
+import('./people-npcs.js?v=0.37.0').catch(e => console.warn('documented people layer failed to load:', e));
+import('./historic-maps.js?v=0.37.0').catch(e => console.warn('historic map selector failed to load:', e));
+import('./map-week-loader.js?v=0.37.0').catch(e => console.warn('map-week flywheel loader failed to load:', e));
 const Q = new URLSearchParams(location.search);
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -33,7 +32,7 @@ function boot() {
   const pct = t => Math.max(0, Math.min(100, (t - START) / (END - START) * 100));
   const playBtn = $('#tlplay'), isPlaying = () => playBtn && playBtn.getAttribute('aria-pressed') === 'true';
   const currentIdx = () => { const ts = [...track.querySelectorAll('.tltick')]; return ts.findIndex(b => b.classList.contains('on')); };
-  const go = i => { if (i < 0 || i >= N) return; TLH.seekEvent(i); if (isPlaying()) playBtn.click(); };   // step manually: pause on the event
+  const go = i => { if (i < 0 || i >= N) return; TLH.seekEvent(i); };   // step manually: keep playing from the new stop
 
   // ---- styles ----
   const css = el('style'); css.textContent = `
