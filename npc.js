@@ -266,7 +266,7 @@ body.w3d-street #w3dpersoncap{display:none!important}
   const deployed = () => (window.__w3dPeople?.persons || []).filter(p => p.deployed && p.site);
   let solids = [];
   function collectSolids() {   // buildings, walls and stand-ins: not people, sprites, trees or ground overlays
-    const people = new Set([npcLayer, player, scene.getObjectByName('Documented people (evidence counts)')]);
+    const people = new Set([npcLayer, player, scene.getObjectByName('Documented people (evidence counts)'), scene.getObjectByName('map-layers')]);
     solids = [];
     (function walk(o) {
       if (!o.visible || people.has(o)) return;
@@ -343,14 +343,20 @@ body.w3d-street #w3dpersoncap{display:none!important}
 
   function enterStreet() {
     if (street.active) return;
-    // v0.37.0: Street View / Interactive never stops narration or progression.
+    // v0.43.0 (owner 27 Dec): street view stands on the closest visible map
+    // level, isolated, and requires the tour paused. While the tour plays it
+    // overrides street/interactive controls and jumps to the narrated era.
+    if (window.__tl?.playing) { window.__w3dSandwich?.tourOverride?.(true); return; }
+    street.level = window.__w3dSandwich?.beginStreet?.() || null;
     street.saved = { pos: camera.position.clone(), target: controls.target.clone() };
     window.__w3d.cancelFlight?.();
     street.saved.update = controls.update; street.saved.fov = camera.fov; camera.fov = 68; camera.updateProjectionMatrix();
     controls.enabled = false; controls.update = () => {};
     scene.position.y = LIFT;
     document.body.classList.add('w3d-street');
-    street.active = true; streetBtn.setAttribute('aria-pressed', 'true'); joy.hidden = false; hud.hidden = false;
+    street.active = true; streetBtn.setAttribute('aria-pressed', 'true');
+    streetBtn.innerHTML = '<span>Street view' + (street.level ? ' · Level ' + street.level.level : '') + ' — exit</span>';
+    joy.hidden = false; hud.hidden = false;
     camera.rotation.order = 'YXZ';
     goTo(0);
     streetUpdate(0, performance.now());
@@ -358,6 +364,7 @@ body.w3d-street #w3dpersoncap{display:none!important}
   function exitStreet() {
     if (!street.active) return;
     street.active = false; streetBtn.setAttribute('aria-pressed', 'false'); joy.hidden = true; hud.hidden = true; near.hidden = true; showLabels();
+    window.__w3dSandwich?.endStreet?.(); street.level = null;
     document.body.classList.remove('w3d-street');
     scene.position.y = 0; controls.update = street.saved.update; camera.fov = street.saved.fov; camera.updateProjectionMatrix(); controls.enabled = true;
     if (street.saved) { camera.position.copy(street.saved.pos); controls.target.copy(street.saved.target); }
@@ -395,7 +402,7 @@ body.w3d-street #w3dpersoncap{display:none!important}
     camera.rotation.set(street.pitch, street.yaw, 0);
     lookForPeople(now);
   }
-  window.__w3dStreet = { get active() { return street.active; }, update: streetUpdate, enter: enterStreet, exit: exitStreet };
+  window.__w3dStreet = { get active() { return street.active; }, get level() { return street.level || null; }, update: streetUpdate, enter: enterStreet, exit: exitStreet };
   if (window.__tl && typeof window.__tl.updateGuideForRender === 'function') {
     const origGuide = window.__tl.updateGuideForRender;
     window.__tl.updateGuideForRender = now => { origGuide(now); if (street.active) { const g = scene.getObjectByName('Fictional illustrated tour guide'); if (g) g.visible = false; } };
@@ -436,7 +443,7 @@ body.w3d-street #w3dpersoncap{display:none!important}
   }, 500);
   const ctl = document.querySelector('#w3dctl .row.go');
   if (ctl && !document.getElementById('w3dInstBtn2')) { const b = document.createElement('button'); b.type = 'button'; b.id = 'w3dInstBtn2'; b.textContent = 'Institution stories'; b.onclick = () => dlg.showModal(); ctl.append(b); }
-  const APP_VERSION = '0.37.1';
+  const APP_VERSION = '0.43.0';
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent)); if (vp) vp.textContent = 'Wales in 3D · Version ' + APP_VERSION;
   root.setAttribute('data-version', APP_VERSION);
 

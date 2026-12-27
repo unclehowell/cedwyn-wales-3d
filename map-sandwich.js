@@ -1,17 +1,25 @@
-// Wales 3D v0.41.1 — stacked map layers and independent controls (27 Dec 2026).
-// The green contoured terrain is the base level. Each available owner map is
-// an uploaded photograph draped over the same town area and aligned on
-// St Dochdwy's church. Dated plans are stacked newest above oldest; LiDAR
-// remains the bottom reference. Each layer has its own visibility and opacity.
-// Alignment is by church anchor + estimated scale: photographs, not
-// georeferenced scans — do not measure from them.
-import { MAP_IMAGES } from './maps-data.js?v=0.41.1';
+// Wales 3D v0.43.0 — exploded sandwich of per-map terrain levels (27 Dec 2026).
+// Every map is its own level: its own flattened terrain model (heightfield
+// slab + skirt) with the real owner map photograph draped on it, fluorescent
+// parcels and contour lines. Levels stack newest (Level 1) above oldest,
+// LiDAR at the bottom, exploded apart so the side view is a sandwich and
+// the top view aligns every level's house on one vertical house line.
+// The pole is through the HOUSE (Tŷ Mawr anchor), not the church: the house
+// stood for centuries before the church moved in 1820, so nothing kinks.
+// Each photograph is house-anchored (house:[u,v] in the cropped image) with
+// a calibrated width/rotation estimate — photographs, not georeferenced
+// scans; do not measure from them. Opacity runs 0–1: opacity 0 peels a
+// level (map + terrain) away to reveal the level below. Hiding a level
+// hides its terrain model with it. Street view (paused tour) isolates the
+// closest visible level; while the tour plays it overrides these controls
+// and jumps to the narrated era's level.
+import { MAP_IMAGES } from './maps-data.js?v=0.43.0';
 
 const FLUORO = [0x39ff14,0xff10f0,0x00e5ff,0xffe600,0xff6d00,0x7c4dff,0x00ffa3,0xff1744,0x76ff03,0x18ffff,0xffea00,0xd500f9,0x64dd17,0x00b0ff,0xff3d00,0xaeea00];
 // parcels: [u,v] polygons in cropped-image space (v from top), traced
 // approximately from the visible parcel boundaries in each photograph.
 const MAPS = [
- { id:'stewart1824', year:1824, label:'1824 Stewart survey plan 19 · Cedfin/Tŷ Mawr', width:1500, church:[.63,.68], parcels:[
+ { id:'stewart1824', year:1824, label:'1824 Stewart survey plan 19 · Cedfin/Tŷ Mawr', width:1500, house:[.62,.78], rot:-4, parcels:[
    [[.06,.38],[.17,.34],[.18,.48],[.08,.52]],[[.17,.34],[.30,.30],[.31,.45],[.18,.48]],
    [[.30,.30],[.42,.30],[.42,.44],[.31,.45]],[[.42,.30],[.54,.33],[.53,.46],[.42,.44]],
    [[.18,.48],[.31,.45],[.32,.58],[.20,.60]],[[.31,.45],[.42,.44],[.43,.57],[.32,.58]],
@@ -19,7 +27,7 @@ const MAPS = [
    [[.08,.52],[.20,.60],[.19,.72],[.09,.68]],[[.20,.60],[.32,.58],[.33,.72],[.19,.72]],
    [[.32,.58],[.43,.57],[.44,.73],[.33,.72]],[[.43,.57],[.52,.58],[.52,.72],[.44,.73]],
    [[.74,.28],[.90,.30],[.88,.48],[.74,.55]],[[.52,.58],[.64,.60],[.63,.72],[.52,.72]] ]},
- { id:'tithe1841', year:1841, label:'c.1841 tithe copy D/D Xif 61/13/1 · Great House Farm', width:1700, church:[.68,.39], parcels:[
+ { id:'tithe1841', year:1841, label:'c.1841 tithe copy D/D Xif 61/13/1 · Great House Farm', width:1700, house:[.64,.42], rot:2, parcels:[
    [[.38,.10],[.52,.08],[.55,.20],[.42,.24]],[[.52,.08],[.66,.12],[.64,.24],[.55,.20]],
    [[.30,.24],[.42,.24],[.44,.36],[.32,.38]],[[.42,.24],[.55,.20],[.58,.34],[.44,.36]],
    [[.55,.20],[.64,.24],[.66,.36],[.58,.34]],[[.10,.38],[.30,.36],[.32,.52],[.14,.56]],
@@ -27,184 +35,564 @@ const MAPS = [
    [[.14,.56],[.32,.52],[.34,.66],[.20,.68]],[[.32,.52],[.45,.52],[.46,.66],[.34,.66]],
    [[.45,.52],[.60,.50],[.62,.64],[.46,.66]],[[.60,.50],[.72,.48],[.74,.62],[.62,.64]],
    [[.34,.70],[.58,.68],[.60,.84],[.40,.86]],[[.72,.48],[.84,.56],[.92,.72],[.78,.70]] ]},
- { id:'glebe1890', year:1890, label:'1890 glebe plan 27651 · OS 160/162/163 = 7.51 acres', width:750, church:[1.18,.42], parcels:[
+ { id:'glebe1890', year:1890, label:'1890 glebe plan 27651 · OS 160/162/163 = 7.51 acres', width:460, house:[1.02,.34], rot:-8, parcels:[
    [[.16,.46],[.33,.45],[.40,.72],[.27,.78]],[[.33,.45],[.46,.38],[.52,.62],[.40,.72]],
    [[.46,.38],[.55,.30],[.68,.45],[.52,.62]] ]},
- { id:'os25', year:1900, label:'OS 25-inch · Ty-mawr 70/71/72', width:480, church:[.59,.40], parcels:[
+ { id:'os25', year:1900, label:'OS 25-inch · Ty-mawr 70/71/72', width:250, house:[.24,.24], rot:-6, parcels:[
    [[.28,.04],[.58,.02],[.60,.30],[.30,.34]],[[.10,.34],[.34,.30],[.36,.58],[.12,.62]],
    [[.60,.28],[.92,.24],[.94,.54],[.62,.58]],[[.12,.62],[.36,.58],[.38,.86],[.14,.90]] ]},
- { id:'os25k', year:1937, label:'OS 1:25,000 1937–1961 · NLS', width:520, church:[.37,.40], parcels:[
+ { id:'os25k', year:1937, label:'OS 1:25,000 1937–1961 · NLS', width:380, house:[.38,.42], rot:-3, parcels:[
    [[.06,.10],[.34,.04],[.40,.34],[.12,.42]],[[.40,.04],[.70,.10],[.66,.40],[.40,.34]],
    [[.12,.42],[.40,.34],[.44,.66],[.16,.74]],[[.40,.34],[.66,.40],[.62,.70],[.44,.66]],
    [[.16,.74],[.44,.66],[.48,.96],[.20,.98]],[[.44,.66],[.62,.70],[.60,.98],[.48,.96]] ]},
- { id:'pink1939', year:1939, label:'1939 DBDT/123/7 · pink 5.30 acres', width:950, church:[.36,.50], parcels:[
+ { id:'pink1939', year:1939, label:'1939 DBDT/123/7 · pink 5.30 acres', width:480, house:[.40,.42], rot:1, parcels:[
    [[.42,.16],[.66,.10],[.86,.34],[.62,.46],[.44,.38]],[[.20,.30],[.42,.26],[.44,.48],[.24,.54]],
    [[.44,.48],[.62,.46],[.66,.62],[.46,.66]],[[.06,.46],[.24,.54],[.22,.74],[.04,.68]] ]},
- { id:'redoutline', year:null, label:'Red-outline plan · Ty mawr 70=.800, 46=2.500', width:480, church:[.55,.71], parcels:[
+ { id:'redoutline', year:null, label:'Red-outline plan · Ty mawr 70=.800, 46=2.500', width:150, house:[.47,.63], rot:4, parcels:[
    [[.34,.34],[.62,.30],[.78,.44],[.60,.60],[.38,.58]],[[.55,.02],[.92,.10],[.80,.34],[.52,.26]],
    [[.04,.40],[.34,.34],[.38,.58],[.10,.66]] ]},
- { id:'wa231076', year:1989, label:'WA231076 title plan · subdivided plots', width:560, church:[.67,.48], parcels:[
+ { id:'wa231076', year:1989, label:'WA231076 title plan · subdivided plots', width:220, house:[.55,.55], rot:0, parcels:[
    [[.34,.16],[.52,.12],[.54,.24],[.36,.27]],[[.52,.12],[.72,.16],[.70,.28],[.54,.24]],
    [[.34,.27],[.54,.24],[.54,.34],[.35,.37]],[[.35,.37],[.54,.34],[.53,.44],[.36,.47]],
    [[.36,.47],[.53,.44],[.52,.54],[.37,.57]],[[.37,.57],[.52,.54],[.51,.64],[.38,.67]],
    [[.30,.64],[.46,.60],[.48,.72],[.33,.77]],[[.18,.74],[.36,.70],[.38,.82],[.22,.87]],
    [[.10,.84],[.30,.80],[.32,.92],[.14,.95]],[[.46,.60],[.60,.62],[.58,.76],[.48,.72]],
    [[.32,.90],[.52,.86],[.54,.97],[.36,.99]],[[.52,.76],[.66,.78],[.64,.90],[.54,.88]] ]},
- { id:'lidar2022', year:2022, label:'2020–22 LiDAR · DataMapWales DTM/DSM', width:3600, church:[.31,.39], parcels:[
+ { id:'lidar2022', year:2022, label:'2020–22 LiDAR · DataMapWales DTM/DSM', width:3600, house:[.47,.35], rot:0, parcels:[
    [[.04,.08],[.36,.04],[.40,.34],[.08,.40]],[[.36,.04],[.70,.08],[.66,.38],[.40,.34]],
    [[.08,.40],[.40,.34],[.44,.66],[.12,.72]],[[.40,.34],[.66,.38],[.62,.70],[.44,.66]],
    [[.12,.72],[.44,.66],[.48,.96],[.16,.98]],[[.44,.66],[.62,.70],[.60,.98],[.48,.96]] ]},
 ];
+const RELIEF = 0.14;          // flattened relief while levels form the sandwich
+const DEFAULT_GAP = 46;       // metres between exploded levels
+const clamp01 = v => Math.max(0, Math.min(1, v));
 
 function boot() {
   const W = window.__w3d, root = document.getElementById('w3d');
-  if (!W || !root || !W.world?.anchors?.church) return false;
-  const { THREE, scene, camera, hAt } = W;
-  const [chx, chz] = W.world.anchors.church;
-  const terrainY = hAt ? hAt(chx, chz) : 0;
+  if (!W || !root || !W.world?.anchors?.tymawr) return false;
+  const { THREE, scene, camera, controls, hAt } = W;
+  const [hx, hz] = W.world.anchors.tymawr;
+  const houseY = hAt ? hAt(hx, hz) : 0;
   const group = new THREE.Group(); group.name = 'map-layers'; scene.add(group);
   const loader = new THREE.TextureLoader();
+  const phone = matchMedia('(max-width: 700px)').matches;
 
-  const planes = [...MAPS].sort((a,b)=>a.id==='lidar2022'?1:b.id==='lidar2022'?-1:b.year-a.year).map((m, i) => {
+  const state = {
+    gap: DEFAULT_GAP, contours: W.state?.contours !== false,
+    streetLevel: null, tourLevelId: null, tourTouched: false, groupY: 0, groupTargetY: 0,
+  };
+
+  // Newest dated map on top (Level 1); LiDAR is the bottom reference level.
+  const ordered = [...MAPS].sort((a, b) =>
+    a.id === 'lidar2022' ? 1 : b.id === 'lidar2022' ? -1 : (b.year ?? 1900) - (a.year ?? 1900));
+
+  const planes = ordered.map((m, i) => {
     const img = MAP_IMAGES[m.id], PW = m.width, PH = PW * img.aspect;
-    const cx = chx - (m.church[0]-0.5)*PW, cz = chz + (m.church[1]-0.5)*PH;
-    const layer = new THREE.Group(); layer.position.set(cx, terrainY, cz);
-    layer.name = 'map-layer-' + m.id;
-    // Draped plane: segmented, vertices follow the terrain heightfield.
-    const geo = new THREE.PlaneGeometry(PW, PH, 40, 30);
-    geo.rotateX(-Math.PI/2);
-    const pos = geo.attributes.position;
+    const rot = (m.rot || 0) * Math.PI / 180;
+    // Layer origin is the house itself, on every level: the house in each
+    // photograph is placed exactly over the house anchor, so the vertical
+    // house line passes through every level's house. No church kink.
+    const ox = -(m.house[0] - 0.5) * PW, oz = (m.house[1] - 0.5) * PH;
+    const layer = new THREE.Group();
+    layer.name = 'map-level-' + m.id;
+    layer.position.set(hx, houseY, hz);
+    layer.rotation.y = rot;
+    layer.scale.y = RELIEF;
+    // Sample the real heightfield at the world point a local point lands on.
+    const cos = Math.cos(rot), sin = Math.sin(rot);
+    const sampleY = (lx, lz) => {
+      const wx = hx + lx * cos + lz * sin, wz = hz - lx * sin + lz * cos;
+      return (hAt ? hAt(wx, wz) : houseY) - houseY;
+    };
+
+    // --- this level's own terrain model (flattened slab + skirt) ---
+    const segX = phone ? 36 : 52, segZ = Math.max(18, Math.round(segX * PH / PW));
+    const geo = new THREE.PlaneGeometry(PW, PH, segX, segZ);
+    geo.rotateX(-Math.PI / 2);
+    const pos = geo.attributes.position, colours = new Float32Array(pos.count * 3);
+    const cLow = new THREE.Color(0x3f6b35), cMid = new THREE.Color(0x6d8a45),
+          cHigh = new THREE.Color(0x9a8a5e), tmpC = new THREE.Color();
+    let hMin = Infinity, hMax = -Infinity;
+    const heights = new Float32Array(pos.count);
     for (let k = 0; k < pos.count; k++) {
-      const wx = cx + pos.getX(k), wz = cz + pos.getZ(k);
-      pos.setY(k, (hAt ? hAt(wx, wz) : terrainY) - terrainY);
+      const y = sampleY(ox + pos.getX(k), oz + pos.getZ(k));
+      heights[k] = y; pos.setY(k, y);
+      if (y < hMin) hMin = y; if (y > hMax) hMax = y;
     }
+    for (let k = 0; k < pos.count; k++) {
+      const t = hMax > hMin ? (heights[k] - hMin) / (hMax - hMin) : 0.5;
+      tmpC.copy(t < 0.55 ? cLow.clone().lerp(cMid, t / 0.55) : cMid.clone().lerp(cHigh, (t - 0.55) / 0.45));
+      colours.set([tmpC.r, tmpC.g, tmpC.b], k * 3);
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(colours, 3));
     geo.computeVertexNormals();
+    const terrainMaterial = new THREE.MeshStandardMaterial({
+      vertexColors: true, roughness: 0.95, metalness: 0, side: THREE.DoubleSide,
+      transparent: true, opacity: 1 });
+    const terrain = new THREE.Mesh(geo, terrainMaterial);
+    terrain.position.set(ox, -0.6, oz); terrain.name = 'terrain-' + m.id;
+    layer.add(terrain);
+    // Skirt so each level reads as a solid model of the ground from the side.
+    const skirtPts = [];
+    const edgeAt = (u, v) => [ox + (u - 0.5) * PW, oz + (v - 0.5) * PH];
+    const per = [];
+    for (let s = 0; s <= 24; s++) per.push(edgeAt(s / 24, 0));
+    for (let s = 1; s <= 24; s++) per.push(edgeAt(1, s / 24));
+    for (let s = 1; s <= 24; s++) per.push(edgeAt(1 - s / 24, 1));
+    for (let s = 1; s < 24; s++) per.push(edgeAt(0, 1 - s / 24));
+    for (let s = 0; s < per.length; s++) {
+      const [ax, az] = per[s], [bx, bz] = per[(s + 1) % per.length];
+      const ay = sampleY(ax, az) - 0.6, by = sampleY(bx, bz) - 0.6, drop = 42; // local units; scaled by relief
+      skirtPts.push(ax, ay, az, bx, by, bz, ax, ay - drop, az, bx, by, bz, bx, by - drop, bz, ax, ay - drop, az);
+    }
+    const skirtGeo = new THREE.BufferGeometry();
+    skirtGeo.setAttribute('position', new THREE.Float32BufferAttribute(skirtPts, 3));
+    skirtGeo.computeVertexNormals();
+    const skirtMaterial = new THREE.MeshStandardMaterial({
+      color: 0x4a3d2c, roughness: 1, side: THREE.DoubleSide, transparent: true, opacity: 1 });
+    layer.add(new THREE.Mesh(skirtGeo, skirtMaterial));
+
+    // --- the real map photograph, draped on this level's terrain ---
     const tex = loader.load(img.data);
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     const mapMaterial = new THREE.MeshBasicMaterial({
-      map: tex, side: THREE.DoubleSide, transparent: true, opacity: 0.1,
+      map: tex, side: THREE.DoubleSide, transparent: true, opacity: 1,
       depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
     const mesh = new THREE.Mesh(geo, mapMaterial);
-    mesh.renderOrder = 20 + i; layer.add(mesh);
-    // Fluorescent parcels, each a different colour, just above the map.
+    mesh.position.set(ox, 0.5, oz); mesh.renderOrder = 20 + i; mesh.name = 'map-' + m.id;
+    layer.add(mesh);
+
+    // --- contour lines over the map (marching squares on the heightfield) ---
+    const contourGroup = new THREE.Group(); contourGroup.name = 'contours-' + m.id;
+    const gridN = phone ? 44 : 64, gridM = Math.max(24, Math.round(gridN * PH / PW));
+    const grid = [];
+    for (let j = 0; j <= gridM; j++) { grid.push([]);
+      for (let i2 = 0; i2 <= gridN; i2++)
+        grid[j].push(sampleY(ox + (i2 / gridN - 0.5) * PW, oz + (j / gridM - 0.5) * PH) + houseY);
+    }
+    const mkContours = (step, colour, opacity) => {
+      const pts = [];
+      const lo = Math.floor(hMin + houseY), hi = Math.ceil(hMax + houseY);
+      for (let level = Math.ceil(lo / step) * step; level <= hi; level += step) {
+        for (let j = 0; j < gridM; j++) for (let i2 = 0; i2 < gridN; i2++) {
+          const x0 = ox + (i2 / gridN - 0.5) * PW, x1 = ox + ((i2 + 1) / gridN - 0.5) * PW;
+          const z0 = oz + (j / gridM - 0.5) * PH, z1 = oz + ((j + 1) / gridM - 0.5) * PH;
+          const v = [grid[j][i2], grid[j][i2 + 1], grid[j + 1][i2 + 1], grid[j + 1][i2]];
+          const px = [x0, x1, x1, x0], pz = [z0, z0, z1, z1], cross = [];
+          for (let e = 0; e < 4; e++) {
+            const a = v[e], b = v[(e + 1) % 4];
+            if ((a - level) * (b - level) < 0) {
+              const t = (level - a) / (b - a);
+              cross.push([px[e] + (px[(e + 1) % 4] - px[e]) * t,
+                          pz[e] + (pz[(e + 1) % 4] - pz[e]) * t]);
+            }
+          }
+          if (cross.length >= 2) {
+            const y = level - houseY + 2.4;
+            pts.push(cross[0][0], y, cross[0][1], cross[1][0], y, cross[1][1]);
+            if (cross.length === 4) pts.push(cross[2][0], y, cross[2][1], cross[3][0], y, cross[3][1]);
+          }
+        }
+      }
+      if (!pts.length) return null;
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+      const lines = new THREE.LineSegments(g, new THREE.LineBasicMaterial({
+        color: colour, transparent: true, opacity, depthWrite: false }));
+      lines.renderOrder = 60 + i;
+      return lines;
+    };
+    const cThin = mkContours(2, 0xffffff, 0.34), cBold = mkContours(10, 0xffe9a8, 0.75);
+    if (cThin) contourGroup.add(cThin);
+    if (cBold) contourGroup.add(cBold);
+    contourGroup.visible = state.contours;
+    layer.add(contourGroup);
+
+    // --- fluorescent parcels on this level ---
     const parcelGroup = new THREE.Group();
     m.parcels.forEach((poly, pi) => {
-      const shape = new THREE.Shape(poly.map(([u,v]) =>
-        new THREE.Vector2((u-0.5)*PW, (0.5-v)*PH)));
-      const pg = new THREE.ShapeGeometry(shape); pg.rotateX(-Math.PI/2);
+      const shape = new THREE.Shape(poly.map(([u, v]) =>
+        new THREE.Vector2(ox + (u - 0.5) * PW, -(oz + (v - 0.5) * PH))));
+      const pg = new THREE.ShapeGeometry(shape); pg.rotateX(-Math.PI / 2);
       const pp = pg.attributes.position;
-      for (let k = 0; k < pp.count; k++) {
-        const wx = cx + pp.getX(k), wz = cz + pp.getZ(k);
-        pp.setY(k, (hAt ? hAt(wx, wz) : terrainY) - terrainY + 2.2);
-      }
+      for (let k = 0; k < pp.count; k++)
+        pp.setY(k, sampleY(pp.getX(k), pp.getZ(k)) + 3.4);
       const col = FLUORO[pi % FLUORO.length];
-      const fill = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({
-        color: col, transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false }));
-      fill.renderOrder = 40 + i; parcelGroup.add(fill);
-      const pts = poly.map(([u,v]) => {
-        const x = (u-0.5)*PW, z = (v-0.5)*PH;
-        return new THREE.Vector3(x, (hAt ? hAt(cx+x, cz+z) : terrainY) - terrainY + 3.2, z);
+      const fillMat = new THREE.MeshBasicMaterial({
+        color: col, transparent: true, opacity: 0.30, side: THREE.DoubleSide, depthWrite: false });
+      const fill = new THREE.Mesh(pg, fillMat); fill.renderOrder = 40 + i;
+      parcelGroup.add(fill);
+      const pts = poly.map(([u, v]) => {
+        const x = ox + (u - 0.5) * PW, z = oz + (v - 0.5) * PH;
+        return new THREE.Vector3(x, sampleY(x, z) + 4.6, z);
       });
       pts.push(pts[0].clone());
-      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
-        new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.95 }));
+      const lineMat = new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.95 });
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat);
       line.renderOrder = 41 + i; parcelGroup.add(line);
+      (parcelGroup.userData.mats ||= []).push([fillMat, 0.30], [lineMat, 0.95]);
     });
     layer.add(parcelGroup);
-    // Fluorescent edge frame so each exploded layer reads as its own map.
-    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(PW, PH)),
-      new THREE.LineBasicMaterial({ color: FLUORO[i % FLUORO.length] }));
-    edge.rotation.x = -Math.PI/2; edge.position.y = 3; layer.add(edge);
+
+    // Edge frame + house marker at the layer origin (the house, every level).
+    const edgeMat = new THREE.LineBasicMaterial({ color: FLUORO[i % FLUORO.length], transparent: true, opacity: 0.9 });
+    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(PW, PH)), edgeMat);
+    edge.rotation.x = -Math.PI / 2; edge.position.set(ox, 5.5, oz); layer.add(edge);
+    const marker = new THREE.Group(); marker.name = 'house-marker-' + m.id;
+    const mScale = Math.max(6, Math.min(26, PW * 0.045));
+    const mBody = new THREE.Mesh(new THREE.BoxGeometry(mScale, mScale * 0.62, mScale * 0.8),
+      new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    mBody.position.y = mScale * 0.31;
+    const mRoof = new THREE.Mesh(new THREE.ConeGeometry(mScale * 0.72, mScale * 0.5, 4),
+      new THREE.MeshBasicMaterial({ color: 0xc0392b }));
+    mRoof.position.y = mScale * 0.87; mRoof.rotation.y = Math.PI / 4;
+    const mRing = new THREE.Mesh(new THREE.RingGeometry(mScale * 0.85, mScale * 1.05, 40),
+      new THREE.MeshBasicMaterial({ color: 0xffe9a8, side: THREE.DoubleSide, transparent: true, opacity: 0.95, depthWrite: false }));
+    mRing.rotation.x = -Math.PI / 2; mRing.position.y = 6;
+    marker.add(mBody, mRoof, mRing);
+    // Marker sits on the flattened terrain at the house; counter-scale so the
+    // house glyph itself is not squashed by the relief flattening.
+    marker.scale.y = 1 / RELIEF;
+    layer.add(marker);
+
     group.add(layer);
-    return { ...m, layer, parcelGroup, mapMaterial, opacity: (i + 1) / 10, shown: true, i, y: 0, targetY: 0 };
+    return { ...m, layer, terrain, contourGroup, parcelGroup, mapMaterial, terrainMaterial,
+      skirtMaterial, edgeMat, marker, PW, PH, i, level: i + 1,
+      shown: true, userOpacity: 1, opacity: 1, y: 0, targetY: 0, relief: RELIEF, reliefTarget: RELIEF };
   });
 
-  // Church pole through the stack (orange kink = pre-1820 church, estimate).
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.4,1400,10),
-    new THREE.MeshBasicMaterial({ color: 0xffe9a8 }));
-  pole.position.set(chx, terrainY + 700, chz); group.add(pole);
-  const oldPole = new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.4,90,10),
-    new THREE.MeshBasicMaterial({ color: 0xe67e22 }));
-  oldPole.position.set(chx - 4, terrainY - 30, chz + 20); group.add(oldPole);
+  // Vertical house line through every level's house (disappears under the
+  // top house marker when viewed from directly above, as it should).
+  const poleMat = new THREE.MeshBasicMaterial({ color: 0xffe9a8, transparent: true, opacity: 0.9 });
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 1, 10), poleMat);
+  pole.name = 'house-pole'; pole.position.set(hx, houseY, hz); group.add(pole);
 
-  // ---- Compact all-level map control ----
+  const levelY = p => houseY + (planes.length - 1 - p.i) * state.gap;
+  function layout() {
+    planes.forEach(p => { p.targetY = levelY(p); });
+    const top = levelY(planes[0]), bottom = levelY(planes[planes.length - 1]);
+    pole.scale.y = Math.max(1, top - bottom + 90);
+    pole.position.y = (top + bottom) / 2;
+  }
+
+  function applyEffective() {
+    const playing = !!window.__tl?.playing;
+    planes.forEach(p => {
+      let eff = p.userOpacity, vis = p.shown;
+      if (state.streetLevel) {
+        vis = p === state.streetLevel; eff = vis ? 1 : 0;
+      } else if (playing && state.tourLevelId) {
+        vis = true; eff = p.id === state.tourLevelId ? 1 : 0.07;
+      }
+      p.opacity = eff;
+      p.layer.visible = vis && eff > 0.003;
+      p.mapMaterial.opacity = eff;
+      p.terrainMaterial.opacity = eff;
+      p.skirtMaterial.opacity = eff;
+      p.edgeMat.opacity = 0.9 * eff;
+      (p.parcelGroup.userData.mats || []).forEach(([mat, base]) => { mat.opacity = base * eff; });
+      p.contourGroup.visible = state.contours;
+      p.contourGroup.children.forEach((c, ci) => { c.material.opacity = (ci === 0 ? 0.34 : 0.75) * eff; });
+      p.marker.visible = eff > 0.03 && p !== state.streetLevel;
+      const depth = eff > 0.95;
+      p.terrainMaterial.depthWrite = depth; p.skirtMaterial.depthWrite = depth;
+    });
+    pole.visible = !state.streetLevel;
+    root.dataset.mapLayers = planes.filter(p => p.layer.visible).map(p => p.id).join(',');
+    root.dataset.mapActive = state.streetLevel ? state.streetLevel.id
+      : (playing && state.tourLevelId) ? state.tourLevelId : 'all';
+    root.dataset.mapExploded = state.gap > 4 ? '1' : '0';
+    updateStreetLabel();
+  }
+
+  // Closest clearly-visible level to the camera / orbit target: the level
+  // street view will stand on. Opacity-0 and hidden levels are skipped, so
+  // peeling Level 1 and 2 away makes Level 3 the street level.
+  function closestVisibleLevel() {
+    const cands = planes.filter(p => p.shown && p.userOpacity > 0.03);
+    if (!cands.length) return planes[0];
+    const cy = camera.position.y, ty = controls?.target?.y ?? cy;
+    return cands.slice().sort((a, b) =>
+      (Math.abs(cy - levelY(a)) + 0.6 * Math.abs(ty - levelY(a))) -
+      (Math.abs(cy - levelY(b)) + 0.6 * Math.abs(ty - levelY(b))))[0];
+  }
+
+  function focusLevel(p, aerial = true) {
+    if (!controls) return;
+    W.cancelFlight?.();
+    const y = levelY(p), d = Math.max(180, Math.min(2400, Math.max(p.PW, p.PH) * 1.12));
+    controls.target.set(hx, y, hz);
+    if (aerial) camera.position.set(hx + d * 0.34, y + d * 0.82, hz + d * 0.52);
+    else camera.position.set(hx, y + d * 0.16, hz + d);
+    controls.update();
+  }
+  function stackView(top) {
+    if (!controls) return;
+    W.cancelFlight?.();
+    const midY = (levelY(planes[0]) + levelY(planes[planes.length - 1])) / 2;
+    const d = top ? 1500 : 2100;
+    controls.target.set(hx, top ? levelY(planes[0]) : midY, hz);
+    camera.position.set(hx + (top ? 2 : 420), top ? levelY(planes[0]) + d : midY + 190, hz + (top ? 2 : d));
+    controls.update();
+  }
+
+  // ---- compact fit-to-content map panel with a real close button ----
   const style = document.createElement('style');
   style.textContent = `
   #w3dmapbtn{position:absolute;left:calc(env(safe-area-inset-left) + 10px);top:calc(env(safe-area-inset-top) + 10px);z-index:50;
     width:48px;height:48px;border-radius:50%;border:1px solid rgba(194,216,245,.45);background:rgba(8,14,24,.9);
     color:#ffe9a8;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.4)}
   #w3dmapbtn svg{width:26px;height:26px}
-  #w3dmapdrop{position:fixed;inset:calc(env(safe-area-inset-top) + 8px) 8px calc(env(safe-area-inset-bottom) + 8px);
+  #w3dmapdrop{position:fixed;left:calc(env(safe-area-inset-left) + 8px);top:calc(env(safe-area-inset-top) + 66px);
     z-index:100;background:rgba(10,16,26,.97);color:#eef;border:1px solid #3a4a61;border-radius:12px;
-    padding:12px;width:auto;max-width:620px;margin:auto;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);
-    overflow:auto;box-sizing:border-box;font:500 13px system-ui,sans-serif}
+    padding:0;width:min(520px,calc(100vw - 16px));height:fit-content;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 76px);
+    overflow:auto;overscroll-behavior:contain;box-sizing:border-box;font:500 13px system-ui,sans-serif;box-shadow:0 10px 34px rgba(0,0,0,.55)}
   #w3dmapdrop[hidden]{display:none!important}
-  #w3dmapdrop .maprow{display:grid;grid-template-columns:28px minmax(0,1fr) 92px;gap:8px;align-items:center;
-    min-height:48px;padding:4px 0;border-bottom:1px solid rgba(160,180,210,.16);box-sizing:border-box}
+  #w3dmapdrop .maphead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;
+    background:rgba(10,16,26,.98);padding:8px 8px 8px 12px;border-bottom:1px solid rgba(160,180,210,.25)}
+  #w3dmapdrop .maphead b{font-size:14px;margin-right:auto}
+  #w3dmapclose{flex:0 0 auto;width:48px;height:48px;border-radius:10px;border:1px solid #7d90ad;
+    background:#e8eef7;color:#101722;font-size:26px;font-weight:800;line-height:1;cursor:pointer}
+  #w3dmapdrop .maptools{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 12px;
+    border-bottom:1px solid rgba(160,180,210,.16)}
+  #w3dmapdrop .maptools label{display:inline-flex;gap:6px;align-items:center;min-height:36px;cursor:pointer}
+  #w3dmapdrop .maptools input[type=checkbox]{width:20px;height:20px;margin:0}
+  #w3dmapdrop .maptools input[type=range]{width:110px}
+  #w3dmapdrop .maprow{display:grid;grid-template-columns:28px minmax(0,1fr) 104px 40px;gap:8px;align-items:center;
+    min-height:46px;padding:3px 12px;border-bottom:1px solid rgba(160,180,210,.14);box-sizing:border-box}
   #w3dmapdrop .maprow input[type=checkbox]{width:20px;height:20px;margin:0}
-  #w3dmapdrop .mapname{min-width:0;line-height:1.2}
+  #w3dmapdrop .mapname{min-width:0;line-height:1.18}
   #w3dmapdrop .mapyear{display:block;color:#b9c9df;font-size:11px;font-weight:700}
-  #w3dmapdrop select{width:100%;min-width:0;min-height:38px;background:#2b3648;color:#fff;border:1px solid #5f708c;border-radius:7px;padding:5px;font:600 12px system-ui,sans-serif}
-  @media(max-height:560px){#w3dmapdrop{padding:7px}#w3dmapdrop .maprow{min-height:34px;padding:0;gap:6px}#w3dmapdrop .mapname{font-size:11px;line-height:1.05}#w3dmapdrop .mapyear{font-size:10px}#w3dmapdrop select{min-height:32px}}
+  #w3dmapdrop .mapop{display:flex;align-items:center;gap:5px}
+  #w3dmapdrop .mapop input[type=range]{width:72px;margin:0}
+  #w3dmapdrop .mapop output{width:27px;text-align:right;font:700 11px system-ui,sans-serif;color:#cfe0f5}
+  #w3dmapdrop .mapfocus{width:40px;height:40px;border-radius:9px;border:1px solid #5f708c;background:#2b3648;
+    color:#ffe9a8;font-size:19px;cursor:pointer;padding:0}
+  #w3dmapdrop .mapfoot{display:flex;flex-wrap:wrap;gap:7px;padding:9px 12px 11px}
+  #w3dmapdrop .mapfoot button{min-height:42px;border-radius:9px;border:1px solid #5f708c;background:#2b3648;
+    color:#fff;font:600 12.5px system-ui,sans-serif;padding:7px 11px;cursor:pointer}
+  #w3dmapdrop .mapnote{padding:0 12px 11px;color:#aebfd6;font-size:11.5px;line-height:1.35}
+  @media(max-height:560px){#w3dmapdrop .maprow{min-height:38px}#w3dmapdrop .mapname{font-size:11.5px}}
   #w3dyearflash{left:74px!important}`;
   document.head.append(style);
   const btn = document.createElement('button');
-  btn.id = 'w3dmapbtn'; btn.type = 'button'; btn.title = 'Map layers';
-  btn.setAttribute('aria-label', 'Map layers'); btn.setAttribute('aria-haspopup', 'dialog');
-  btn.setAttribute('aria-expanded', 'false');
+  btn.id = 'w3dmapbtn'; btn.type = 'button'; btn.title = 'Map levels';
+  btn.setAttribute('aria-label', 'Map levels'); btn.setAttribute('aria-haspopup', 'dialog');
+  btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'w3dmapdrop');
   btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>';
   const drop = document.createElement('div');
-  drop.id = 'w3dmapdrop'; drop.hidden = true; drop.setAttribute('role','dialog'); drop.setAttribute('aria-label','Map layers');
-  planes.forEach((p, idx) => {
-    const row = document.createElement('div'); row.className = 'maprow';
+  drop.id = 'w3dmapdrop'; drop.hidden = true; drop.setAttribute('role', 'dialog');
+  drop.setAttribute('aria-modal', 'false'); drop.setAttribute('aria-label', 'Map levels');
+  const head = document.createElement('div'); head.className = 'maphead';
+  const title = document.createElement('b'); title.textContent = 'Map levels · exploded sandwich';
+  const closeBtn = document.createElement('button');
+  closeBtn.id = 'w3dmapclose'; closeBtn.type = 'button'; closeBtn.textContent = '×';
+  closeBtn.title = 'Close map levels'; closeBtn.setAttribute('aria-label', 'Close map levels');
+  head.append(title, closeBtn); drop.append(head);
+
+  const tools = document.createElement('div'); tools.className = 'maptools';
+  const ctrLabel = document.createElement('label');
+  const ctrBox = document.createElement('input'); ctrBox.type = 'checkbox'; ctrBox.checked = state.contours;
+  ctrBox.setAttribute('aria-label', 'Contour lines on all map levels');
+  ctrLabel.append(ctrBox, document.createTextNode('Contours on all levels'));
+  const gapLabel = document.createElement('label');
+  const gapRange = document.createElement('input');
+  gapRange.type = 'range'; gapRange.min = '0'; gapRange.max = '90'; gapRange.step = '2';
+  gapRange.value = String(state.gap); gapRange.setAttribute('aria-label', 'Exploded sandwich spacing');
+  gapLabel.append(document.createTextNode('Explode'), gapRange);
+  tools.append(ctrLabel, gapLabel); drop.append(tools);
+  ctrBox.addEventListener('change', () => setContours(ctrBox.checked, true));
+  gapRange.addEventListener('input', () => { state.gap = Number(gapRange.value); layout(); });
+
+  function setContours(on, fromPanel) {
+    state.contours = !!on; ctrBox.checked = state.contours;
+    if (W.state) W.state.contours = state.contours;
+    const settingsBox = document.getElementById('ctr');
+    if (settingsBox && settingsBox.checked !== state.contours) {
+      settingsBox.checked = state.contours;
+      if (!fromPanel) { /* already synced */ }
+      else settingsBox.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    applyEffective();
+  }
+  document.getElementById('ctr')?.addEventListener('change', e => {
+    if (state.contours !== e.target.checked) setContours(e.target.checked, false);
+  });
+
+  planes.forEach(p => {
+    const row = document.createElement('div'); row.className = 'maprow'; row.dataset.level = p.id;
     const show = document.createElement('input'); show.type = 'checkbox'; show.checked = true;
-    show.setAttribute('aria-label', 'Show ' + p.label);
-    show.addEventListener('change', () => { p.shown = show.checked; p.layer.visible = p.shown; syncLayers(); });
+    show.setAttribute('aria-label', 'Show level ' + p.level + ' ' + p.label + ' and its terrain');
+    show.addEventListener('change', () => {
+      p.shown = show.checked; state.tourTouched = true; applyEffective();
+    });
     const name = document.createElement('div'); name.className = 'mapname';
     const year = document.createElement('span'); year.className = 'mapyear';
-    year.textContent = 'Level ' + (idx + 1) + ' · ' + (p.year == null ? 'Undated' : p.year);
-    const title = document.createElement('span'); title.textContent = p.label.replace(/^\d{4}\s*/, '');
-    name.append(year, title);
-    const opacity = document.createElement('select'); opacity.setAttribute('aria-label','Opacity for ' + p.label);
-    for (let n=1;n<=10;n++) { const o=document.createElement('option'); o.value=String(n/10); o.textContent=(n/10).toFixed(1); opacity.append(o); }
-    opacity.value = String((idx+1)/10);
-    opacity.addEventListener('change', () => { p.opacity=Number(opacity.value); p.mapMaterial.opacity=p.opacity; });
-    p.mapMaterial.opacity = p.opacity;
-    row.append(show,name,opacity); drop.append(row);
+    year.textContent = 'Level ' + p.level + ' · ' + (p.year == null ? 'Undated' : p.year) + ' · own terrain';
+    const label = document.createElement('span'); label.textContent = p.label.replace(/^\d{4}\s*/, '');
+    name.append(year, label);
+    const opWrap = document.createElement('span'); opWrap.className = 'mapop';
+    const opacity = document.createElement('input');
+    opacity.type = 'range'; opacity.min = '0'; opacity.max = '1'; opacity.step = '0.05'; opacity.value = '1';
+    opacity.setAttribute('aria-label', 'Opacity for level ' + p.level + ' ' + p.label);
+    const out = document.createElement('output'); out.textContent = '1.0';
+    opacity.addEventListener('input', () => {
+      p.userOpacity = clamp01(Number(opacity.value));
+      out.textContent = p.userOpacity.toFixed(2).replace(/0$/, '');
+      state.tourTouched = true; applyEffective();
+    });
+    p.opacityInput = opacity; p.opacityOut = out; p.showInput = show;
+    opWrap.append(opacity, out);
+    const focus = document.createElement('button');
+    focus.type = 'button'; focus.className = 'mapfocus'; focus.textContent = '◎';
+    focus.title = 'Fly to level ' + p.level; focus.setAttribute('aria-label', 'Fly to level ' + p.level + ' ' + p.label);
+    focus.addEventListener('click', () => { setOpen(false); focusLevel(p, true); });
+    row.append(show, name, opWrap, focus); drop.append(row);
   });
-  root.append(btn,drop);
-  const setOpen = open => { drop.hidden=!open; btn.setAttribute('aria-expanded',String(open)); };
-  btn.addEventListener('click',()=>setOpen(drop.hidden));
-  // The panel itself is the backdrop: tapping unused space dismisses it on touch screens.
-  drop.addEventListener('click',e=>{if(e.target===drop)setOpen(false);});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});
-  function syncLayers() {
-    root.dataset.mapLayers = planes.filter(p=>p.shown).map(p=>p.id).join(',');
+
+  const foot = document.createElement('div'); foot.className = 'mapfoot';
+  const topBtn = document.createElement('button'); topBtn.type = 'button'; topBtn.textContent = 'Top view · houses aligned';
+  topBtn.addEventListener('click', () => { setOpen(false); stackView(true); });
+  const sideBtn = document.createElement('button'); sideBtn.type = 'button'; sideBtn.textContent = 'Side view · sandwich';
+  sideBtn.addEventListener('click', () => { setOpen(false); stackView(false); });
+  const streetBtn = document.createElement('button'); streetBtn.type = 'button'; streetBtn.id = 'w3dmapstreet';
+  streetBtn.addEventListener('click', () => {
+    setOpen(false);
+    if (window.__tl?.playing) { tourOverride(true); return; }
+    window.__w3dSetMode?.('street');
+  });
+  foot.append(topBtn, sideBtn, streetBtn); drop.append(foot);
+  const note = document.createElement('div'); note.className = 'mapnote';
+  note.textContent = 'Every level is its own flattened terrain model with its real map photograph on it, '
+    + 'house-anchored on the vertical house line. Opacity 0 peels a level away to reveal the one below. '
+    + 'Street view stands on the closest visible level (pause the tour first; while it plays, the tour '
+    + 'overrides these controls and jumps to the narrated era). Alignment is a photograph estimate, not georeferenced.';
+  drop.append(note);
+  root.append(btn, drop);
+
+  function updateStreetLabel() {
+    const p = state.streetLevel || closestVisibleLevel();
+    streetBtn.textContent = 'Street view · Level ' + p.level;
+    const npcBtn = document.getElementById('w3dstreetbtn');
+    if (npcBtn && !window.__w3dStreet?.active)
+      npcBtn.innerHTML = '<span>Street view · Level ' + p.level + '</span>';
   }
-  // All map sheets stay stacked together: newest available above, LiDAR below.
-  planes.forEach(p => { p.targetY = (planes.length - p.i) * 0.25; p.layer.visible = p.shown; });
-  function targets() {
-    planes.forEach(p => { p.targetY = (planes.length - p.i) * 0.25; });
-    root.dataset.mapActive = 'all';
-    root.dataset.mapExploded = '0';
-    syncLayers();
+  const setOpen = open => {
+    drop.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+    if (open) { updateStreetLabel(); closeBtn.focus({ preventScroll: true }); }
+    else if (document.activeElement === closeBtn) btn.focus({ preventScroll: true });
+  };
+  btn.addEventListener('click', e => { e.stopPropagation(); setOpen(drop.hidden); });
+  closeBtn.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drop.hidden) setOpen(false); });
+  document.addEventListener('pointerdown', e => {
+    if (!drop.hidden && !drop.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+  }, true);
+
+  // ---- tour override: while playing, the narrated era owns the stack ----
+  const eraLevelId = year => {
+    if (year == null) return null;
+    if (year >= 1989) return 'wa231076';
+    if (year >= 1939) return 'pink1939';
+    if (year >= 1937) return 'os25k';
+    if (year >= 1900) return 'os25';
+    if (year >= 1890) return 'glebe1890';
+    if (year >= 1841) return 'tithe1841';
+    if (year >= 1824) return 'stewart1824';
+    return 'lidar2022';
+  };
+  function tourOverride(forceCamera) {
+    const tl = window.__tl; if (!tl?.playing) return;
+    if (window.__w3dStreet?.active) window.__w3dStreet.exit();
+    if (document.body.classList.contains('w3d-interactive')) window.__w3dSetMode?.('guided');
+    const id = eraLevelId(tl.currentYear);
+    const changed = id !== state.tourLevelId;
+    state.tourLevelId = id;
+    applyEffective();
+    if ((changed || forceCamera || state.tourTouched) && id) {
+      const p = planes.find(x => x.id === id);
+      if (p) focusLevel(p, true);
+    }
+    state.tourTouched = false;
   }
+  let wasPlaying = false;
+  setInterval(() => {
+    const playing = !!window.__tl?.playing;
+    if (playing) tourOverride(false);
+    else if (wasPlaying) { state.tourLevelId = null; applyEffective(); }
+    wasPlaying = playing;
+    if (!drop.hidden) updateStreetLabel();
+  }, 600);
+
+  // ---- street view on the closest visible level, isolated ----
+  function beginStreet() {
+    if (window.__tl?.playing) { tourOverride(true); return null; }
+    const p = closestVisibleLevel();
+    state.streetLevel = p;
+    p.reliefTarget = 1; // un-flatten the level you are standing on
+    // Drop the whole stack so this level's terrain sits exactly on the world
+    // ground: house, buildings and eye height all line up on this level only.
+    state.groupTargetY = -(levelY(p) - houseY);
+    state.groupY = state.groupTargetY; group.position.y = state.groupY;
+    p.layer.position.y = levelY(p);
+    applyEffective();
+    root.dataset.streetLevel = p.id;
+    return { id: p.id, level: p.level, label: p.label };
+  }
+  function endStreet() {
+    if (!state.streetLevel) return;
+    state.streetLevel.reliefTarget = RELIEF;
+    state.streetLevel = null;
+    state.groupTargetY = 0; state.groupY = 0; group.position.y = 0;
+    delete root.dataset.streetLevel;
+    applyEffective();
+  }
+
+  layout();
+  planes.forEach(p => { p.y = p.targetY; p.layer.position.y = p.y; });
+  applyEffective();
   (function animate() {
     requestAnimationFrame(animate);
     planes.forEach(p => {
-      p.y += (p.targetY-p.y)*0.12;
-      if (Math.abs(p.targetY-p.y)<0.01) p.y=p.targetY;
-      p.layer.position.y=terrainY+p.y;
+      p.y += (p.targetY - p.y) * 0.10;
+      if (Math.abs(p.targetY - p.y) < 0.02) p.y = p.targetY;
+      if (!state.streetLevel || p !== state.streetLevel) p.layer.position.y = p.y;
+      p.relief += (p.reliefTarget - p.relief) * 0.08;
+      if (Math.abs(p.reliefTarget - p.relief) < 0.002) p.relief = p.reliefTarget;
+      p.layer.scale.y = p.relief;
+      p.marker.scale.y = 1 / Math.max(0.05, p.relief);
     });
   })();
-  targets();
-  planes.forEach(p=>{p.y=p.targetY;p.layer.position.y=terrainY+p.y;});
-  window.__w3dSandwich = { maps: MAPS, planes, button: btn, get mode(){return 'all';},
-    setActive(id){const p=planes.find(x=>x.id===id);if(p){p.shown=true;p.layer.visible=true;syncLayers();}},
-    heights:()=>planes.map(p=>[p.id,Math.round(p.targetY*100)/100]) };
+
+  window.__w3dSandwich = {
+    maps: MAPS, planes, button: btn, panel: drop, closeButton: closeBtn,
+    get mode() { return state.streetLevel ? 'street' : window.__tl?.playing ? 'tour' : 'sandwich'; },
+    get gap() { return state.gap; },
+    setGap(v) { state.gap = Math.max(0, Math.min(90, Number(v) || 0)); gapRange.value = String(state.gap); layout(); },
+    setContours: on => setContours(on, true),
+    get contours() { return state.contours; },
+    closestVisibleLevel: () => { const p = closestVisibleLevel(); return { id: p.id, level: p.level, label: p.label }; },
+    focusLevel: id => { const p = planes.find(x => x.id === id); if (p) focusLevel(p, true); },
+    stackView, tourOverride, beginStreet, endStreet,
+    setActive(id) {
+      const p = planes.find(x => x.id === id); if (!p) return;
+      p.shown = true; p.userOpacity = 1;
+      if (p.showInput) p.showInput.checked = true;
+      if (p.opacityInput) { p.opacityInput.value = '1'; p.opacityOut.textContent = '1.0'; }
+      applyEffective(); focusLevel(p, true);
+    },
+    setOpacity(id, v) {
+      const p = planes.find(x => x.id === id); if (!p) return;
+      p.userOpacity = clamp01(Number(v));
+      if (p.opacityInput) { p.opacityInput.value = String(p.userOpacity); p.opacityOut.textContent = p.userOpacity.toFixed(2).replace(/0$/, ''); }
+      applyEffective();
+    },
+    heights: () => planes.map(p => [p.id, Math.round(levelY(p) * 100) / 100]),
+    houseAnchor: [hx, houseY, hz],
+  };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.41.1';
-  root.setAttribute('data-version', '0.41.1');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.43.0';
+  root.setAttribute('data-version', '0.43.0');
   return true;
 }
 const iv = setInterval(() => { try { if (boot()) clearInterval(iv); } catch (e) { clearInterval(iv); console.warn('map layers:', e); } }, 300);

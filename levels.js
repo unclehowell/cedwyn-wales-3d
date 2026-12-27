@@ -1,4 +1,4 @@
-// Wales 3D v0.42.0 — Levels / maps dropdown (owner 25 Dec 2026).
+// Wales 3D v0.43.0 — Levels / maps dropdown (owner 25 Dec 2026).
 // v0.39.0 (owner 26 Dec): no settings gear on the loading screen. Hide it
 // until the loader reports done (or the engine reports unavailable, so the
 // error screen is not left gearless); it appears once the world is ready.
@@ -207,9 +207,9 @@ waitTl(tl => {
   window.__w3dLevels = { levels: LEVELS, select: sel, h3res: UK_H3_RES, showUK: () => { sel.value = 'uk'; sel.dispatchEvent(new Event('change')); } };
 });
 
-// v0.40.0: real uploaded map photographs draped on the terrain, fluorescent
-// parcels, exploded stack on zoom-out, top-left map-icon dropdown (owner 26 Dec).
-import('./map-sandwich.js?v=0.41.1').catch(e => console.warn('map sandwich failed to load:', e));
+// v0.43.0: exploded sandwich of per-map terrain levels, house pole, opacity
+// peel to 0, contours on all levels, fit-to-content panel with close button.
+import('./map-sandwich.js?v=0.43.0').catch(e => console.warn('map sandwich failed to load:', e));
 
 // v0.39.1 (owner 26 Dec): top toggle fades after 3s untouched; year flashes
 // top-left on narration start, fades after 4s; description reveals
