@@ -1,4 +1,3 @@
-## 0.40.0 (2026-12-26)
 ## 0.41.1 — 27 December 2026
 - Corrected the red-outline plan's date to **Undated**; the previous 1970 label was unsupported.
 - Removed the stale single-select reference that caused a boot-time error after the new layer controls were created.
@@ -6,6 +5,13 @@
 - Updated the layer asset cache key and release version to 0.41.1.
 - The current-day Google Maps image layer is still outstanding; the highest dated map remains the 1989 WA231076 title plan until a legitimate Google Maps image source is added.
 
+## 0.41.0 — 26 December 2026
+- Reversed the map stack so the newer historical plans sit above the older plans, with 2020–22 LiDAR fixed as the bottom reference layer.
+- Replaced the single-map/follow/exploded selector with independently visible map rows and per-map opacity presets (0.1–1.0); defaults step by level (0.1, 0.2, …).
+- Removed explanatory copy from the map-layer control and fitted the compact layer list to the available screen height.
+- The current-day Google Maps image layer is not yet present in the repository and remains to be supplied/added as Level 1.
+
+## 0.40.0 (2026-12-26)
 - Owner correction: schematic redraw planes removed. The green contoured terrain is the base level; each of the nine layers is the owner's actual uploaded map photograph (1824 Stewart, c.1841 tithe, 1890 glebe, OS 25-inch, OS 1:25,000, 1939 pink, red-outline, WA231076, LiDAR), cropped of phone/browser chrome, draped over the terrain heightfield and aligned on St Dochdwy's church, with every parcel picked out in a different fluorescent colour (fill + outline traced from the visible boundaries, estimate).
 - Zooming out explodes the stack (spacing grows with camera distance) so all nine real maps are visible at once; zoomed in, selecting a layer drops it onto the terrain stack and pushes every layer above it ~1,400 m up, practically out of sight looking up, with smooth height animation.
 - Selector is now a map icon at top-left opening a dropdown (All layers exploded / Terrain only / each map, follow-tour-year toggle); the old checkbox panel and 'Map layers' pill are gone. Settings gear stays top-right for tracks/settings. Year flash offset clear of the map icon.
@@ -289,10 +295,3 @@
 - Sun and sky from the real date and time at Llandough; time slider; clear / overcast / rain / fog; fog.
 - 1841 layer: the 43 Tithe H3 parcels (Stewart plan via the 1841 tithe map) draped on the ground by land use, modern buildings faded.
 - WorldBackend interface (ThreeBackend live, Genie4Backend stub, flag off); "steer the world" text box (local parser); procedural sound (wind, rain, River Ely, church bell on the hour).
-
-
-## 0.41.0 — 26 December 2026
-- Reversed the map stack so the newer historical plans sit above the older plans, with 2020–22 LiDAR fixed as the bottom reference layer.
-- Replaced the single-map/follow/exploded selector with independently visible map rows and per-map opacity presets (0.1–1.0); defaults step by level (0.1, 0.2, …).
-- Removed explanatory copy from the map-layer control and fitted the compact layer list to the available screen height.
-- The current-day Google Maps image layer is not yet present in the repository and remains to be supplied/added as Level 1.
