@@ -1,3 +1,8 @@
+## 0.44.0 — 27 December 2026
+- DataMapWales LiDAR test added to the existing single selector: DTM (bare-earth terrain), DSM (surface features) and hillshade, real Welsh Government LiDAR 2020-2023 1 m COGs clipped to a 3 km Llandough/Dinas Powys window (EPSG:27700 x315500-318500, y170500-173500), OGL v3.0, source links shown with each layer.
+- White-polygon test: nodata is 0.0% in all three products in this clip, so the pale polygon in the earlier viewer screenshot was missing/unrendered viewer segments — absence of data, not terrain and not a structure. Missing data renders magenta-hatched, never terrain-coloured; claimed giant structures remain unproved.
+- One selector, year + one-line playback, exploded sandwich, OS OpenData and UK H3 preserved. Sources: https://datamap.gov.wales/maps/lidar-viewer/
+
 ## 0.43.0 — 27 December 2026
 - Exploded sandwich rebuilt as owner directed: every map is its own level with its own flattened terrain model (heightfield slab + skirt, relief ×0.14) and its real photograph draped on that model; hiding a level hides its terrain with it. Levels stack newest (Level 1) above oldest with LiDAR at the bottom, 46 m apart by default (Explode slider 0–90 m): side view is the exploded sandwich, top view aligns every level's house on one vertical line.
 - The pole now runs through the HOUSE (Tŷ Mawr anchor), not the church, with a house marker on every level; no 1820 church-move kink. Each photograph is house-anchored with recalibrated width/rotation (several maps were roughly double scale, e.g. OS 25-inch 480 m → 250 m, red-outline 480 m → 150 m, 1939 pink 950 m → 480 m) so aerial alignment is far closer; still a photograph estimate, not georeferenced.
