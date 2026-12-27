@@ -211,7 +211,7 @@ waitTl(tl => {
 
 // v0.43.0: exploded sandwich of per-map terrain levels, house pole, opacity
 // peel to 0, contours on all levels, fit-to-content panel with close button.
-import('./map-sandwich.js?v=0.44.0').catch(e => console.warn('map sandwich failed to load:', e));
+import('./map-sandwich.js?v=0.45.0').catch(e => console.warn('map sandwich failed to load:', e));
 
 // v0.39.1 (owner 26 Dec): top toggle fades after 3s untouched; year flashes
 // top-left on narration start, fades after 4s; description reveals
@@ -316,5 +316,5 @@ import('./map-sandwich.js?v=0.44.0').catch(e => console.warn('map sandwich faile
 // v0.42.0: OS OpenData current-day PMTiles base map, lazy-loaded on selection only.
 import('./os-opendata.js?v=0.42.0').catch(e => console.warn('OS OpenData map failed to load:', e));
 
-// v0.44.0: DataMapWales LiDAR DTM/DSM/hillshade test layers in the same selector.
-import('./lidar.js?v=0.44.0').catch(e => console.warn('LiDAR layers failed to load:', e));
+// v0.45.0: DataMapWales LiDAR DTM/DSM/hillshade test layers in the same selector.
+import('./lidar.js?v=0.45.0').catch(e => console.warn('LiDAR layers failed to load:', e));

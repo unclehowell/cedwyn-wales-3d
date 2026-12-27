@@ -1,4 +1,4 @@
-// Wales 3D v0.43.0 — exploded sandwich of per-map terrain levels (27 Dec 2026).
+// Wales 3D v0.45.0 — two-skewer aligned exploded sandwich of per-map terrain levels (27 Dec 2026).
 // Every map is its own level: its own flattened terrain model (heightfield
 // slab + skirt) with the real owner map photograph draped on it, fluorescent
 // parcels and contour lines. Levels stack newest (Level 1) above oldest,
@@ -13,13 +13,13 @@
 // hides its terrain model with it. Street view (paused tour) isolates the
 // closest visible level; while the tour plays it overrides these controls
 // and jumps to the narrated era's level.
-import { MAP_IMAGES } from './maps-data.js?v=0.43.0';
+import { MAP_IMAGES } from './maps-data.js?v=0.45.0';
 
 const FLUORO = [0x39ff14,0xff10f0,0x00e5ff,0xffe600,0xff6d00,0x7c4dff,0x00ffa3,0xff1744,0x76ff03,0x18ffff,0xffea00,0xd500f9,0x64dd17,0x00b0ff,0xff3d00,0xaeea00];
 // parcels: [u,v] polygons in cropped-image space (v from top), traced
 // approximately from the visible parcel boundaries in each photograph.
 const MAPS = [
- { id:'stewart1824', year:1824, label:'1824 Stewart survey plan 19 · Cedfin/Tŷ Mawr', width:1500, house:[.62,.78], rot:-4, parcels:[
+ { id:'stewart1824', year:1824, label:'1824 Stewart survey plan 19 · Cedfin/Tŷ Mawr', width:1500, house:[.605,.655], pin:{type:'ely',at:[.82,.285],world:[650,-450]}, rot:0, parcels:[
    [[.06,.38],[.17,.34],[.18,.48],[.08,.52]],[[.17,.34],[.30,.30],[.31,.45],[.18,.48]],
    [[.30,.30],[.42,.30],[.42,.44],[.31,.45]],[[.42,.30],[.54,.33],[.53,.46],[.42,.44]],
    [[.18,.48],[.31,.45],[.32,.58],[.20,.60]],[[.31,.45],[.42,.44],[.43,.57],[.32,.58]],
@@ -27,7 +27,7 @@ const MAPS = [
    [[.08,.52],[.20,.60],[.19,.72],[.09,.68]],[[.20,.60],[.32,.58],[.33,.72],[.19,.72]],
    [[.32,.58],[.43,.57],[.44,.73],[.33,.72]],[[.43,.57],[.52,.58],[.52,.72],[.44,.73]],
    [[.74,.28],[.90,.30],[.88,.48],[.74,.55]],[[.52,.58],[.64,.60],[.63,.72],[.52,.72]] ]},
- { id:'tithe1841', year:1841, label:'c.1841 tithe copy D/D Xif 61/13/1 · Great House Farm', width:1700, house:[.64,.42], rot:2, parcels:[
+ { id:'tithe1841', year:1841, label:'c.1841 tithe copy D/D Xif 61/13/1 · Great House Farm', width:1700, house:[.685,.365], pin:{type:'ely',at:[.48,.67],world:[650,-450]}, rot:0, parcels:[
    [[.38,.10],[.52,.08],[.55,.20],[.42,.24]],[[.52,.08],[.66,.12],[.64,.24],[.55,.20]],
    [[.30,.24],[.42,.24],[.44,.36],[.32,.38]],[[.42,.24],[.55,.20],[.58,.34],[.44,.36]],
    [[.55,.20],[.64,.24],[.66,.36],[.58,.34]],[[.10,.38],[.30,.36],[.32,.52],[.14,.56]],
@@ -35,30 +35,30 @@ const MAPS = [
    [[.14,.56],[.32,.52],[.34,.66],[.20,.68]],[[.32,.52],[.45,.52],[.46,.66],[.34,.66]],
    [[.45,.52],[.60,.50],[.62,.64],[.46,.66]],[[.60,.50],[.72,.48],[.74,.62],[.62,.64]],
    [[.34,.70],[.58,.68],[.60,.84],[.40,.86]],[[.72,.48],[.84,.56],[.92,.72],[.78,.70]] ]},
- { id:'glebe1890', year:1890, label:'1890 glebe plan 27651 · OS 160/162/163 = 7.51 acres', width:460, house:[1.02,.34], rot:-8, parcels:[
+ { id:'glebe1890', year:1890, label:'1890 glebe plan 27651 · OS 160/162/163 = 7.51 acres', width:460, house:[-0.15,.30], pin:{type:'junction',at:[.905,.455],world:[260,90]}, rot:0, parcels:[
    [[.16,.46],[.33,.45],[.40,.72],[.27,.78]],[[.33,.45],[.46,.38],[.52,.62],[.40,.72]],
    [[.46,.38],[.55,.30],[.68,.45],[.52,.62]] ]},
- { id:'os25', year:1900, label:'OS 25-inch · Ty-mawr 70/71/72', width:250, house:[.24,.24], rot:-6, parcels:[
+ { id:'os25', year:1900, label:'OS 25-inch · Ty-mawr 70/71/72', width:250, house:[.255,.235], pin:{type:'church',at:[.275,.445],world:[6,58]}, rot:0, parcels:[
    [[.28,.04],[.58,.02],[.60,.30],[.30,.34]],[[.10,.34],[.34,.30],[.36,.58],[.12,.62]],
    [[.60,.28],[.92,.24],[.94,.54],[.62,.58]],[[.12,.62],[.36,.58],[.38,.86],[.14,.90]] ]},
- { id:'os25k', year:1937, label:'OS 1:25,000 1937–1961 · NLS', width:380, house:[.38,.42], rot:-3, parcels:[
+ { id:'os25k', year:1937, label:'OS 1:25,000 1937–1961 · NLS', width:380, house:[.385,.305], pin:{type:'church',at:[.39,.435],world:[2,58]}, rot:0, parcels:[
    [[.06,.10],[.34,.04],[.40,.34],[.12,.42]],[[.40,.04],[.70,.10],[.66,.40],[.40,.34]],
    [[.12,.42],[.40,.34],[.44,.66],[.16,.74]],[[.40,.34],[.66,.40],[.62,.70],[.44,.66]],
    [[.16,.74],[.44,.66],[.48,.96],[.20,.98]],[[.44,.66],[.62,.70],[.60,.98],[.48,.96]] ]},
- { id:'pink1939', year:1939, label:'1939 DBDT/123/7 · pink 5.30 acres', width:480, house:[.40,.42], rot:1, parcels:[
+ { id:'pink1939', year:1939, label:'1939 DBDT/123/7 · pink 5.30 acres', width:480, house:[.435,.395], pin:{type:'church',at:[.365,.475],world:[-30,50]}, rot:0, parcels:[
    [[.42,.16],[.66,.10],[.86,.34],[.62,.46],[.44,.38]],[[.20,.30],[.42,.26],[.44,.48],[.24,.54]],
    [[.44,.48],[.62,.46],[.66,.62],[.46,.66]],[[.06,.46],[.24,.54],[.22,.74],[.04,.68]] ]},
- { id:'redoutline', year:null, label:'Red-outline plan · Ty mawr 70=.800, 46=2.500', width:150, house:[.47,.63], rot:4, parcels:[
+ { id:'redoutline', year:null, label:'Red-outline plan · Ty mawr 70=.800, 46=2.500', width:150, house:[.525,.715], pin:{type:'church',at:[.575,.845],world:[18,55]}, rot:0, parcels:[
    [[.34,.34],[.62,.30],[.78,.44],[.60,.60],[.38,.58]],[[.55,.02],[.92,.10],[.80,.34],[.52,.26]],
    [[.04,.40],[.34,.34],[.38,.58],[.10,.66]] ]},
- { id:'wa231076', year:1989, label:'WA231076 title plan · subdivided plots', width:220, house:[.55,.55], rot:0, parcels:[
+ { id:'wa231076', year:1989, label:'WA231076 title plan · subdivided plots', width:220, house:[.56,.39], pin:{type:'church',at:[.645,.485],world:[35,45]}, rot:0, parcels:[
    [[.34,.16],[.52,.12],[.54,.24],[.36,.27]],[[.52,.12],[.72,.16],[.70,.28],[.54,.24]],
    [[.34,.27],[.54,.24],[.54,.34],[.35,.37]],[[.35,.37],[.54,.34],[.53,.44],[.36,.47]],
    [[.36,.47],[.53,.44],[.52,.54],[.37,.57]],[[.37,.57],[.52,.54],[.51,.64],[.38,.67]],
    [[.30,.64],[.46,.60],[.48,.72],[.33,.77]],[[.18,.74],[.36,.70],[.38,.82],[.22,.87]],
    [[.10,.84],[.30,.80],[.32,.92],[.14,.95]],[[.46,.60],[.60,.62],[.58,.76],[.48,.72]],
    [[.32,.90],[.52,.86],[.54,.97],[.36,.99]],[[.52,.76],[.66,.78],[.64,.90],[.54,.88]] ]},
- { id:'lidar2022', year:2022, label:'2020–22 LiDAR · DataMapWales DTM/DSM', width:3600, house:[.47,.35], rot:0, parcels:[
+ { id:'lidar2022', year:2022, label:'2020–22 LiDAR · DataMapWales DTM/DSM', width:3600, house:[.47,.52], pin:{type:'ely',at:[.66,.40],world:[650,-450]}, rot:0, parcels:[
    [[.04,.08],[.36,.04],[.40,.34],[.08,.40]],[[.36,.04],[.70,.08],[.66,.38],[.40,.34]],
    [[.08,.40],[.40,.34],[.44,.66],[.12,.72]],[[.40,.34],[.66,.38],[.62,.70],[.44,.66]],
    [[.12,.72],[.44,.66],[.48,.96],[.16,.98]],[[.44,.66],[.62,.70],[.60,.98],[.48,.96]] ]},
@@ -79,16 +79,27 @@ function boot() {
 
   const state = {
     gap: DEFAULT_GAP, contours: W.state?.contours !== false,
-    streetLevel: null, tourLevelId: null, tourTouched: false, groupY: 0, groupTargetY: 0,
+    streetLevel: null, tourLevelId: null, tourTouched: false, groupY: 0, groupTargetY: 0, baseMode: 'green', soloId: null,
   };
 
   // Newest dated map on top (Level 1); LiDAR is the bottom reference level.
   const ordered = [...MAPS].sort((a, b) =>
     a.id === 'lidar2022' ? 1 : b.id === 'lidar2022' ? -1 : (b.year ?? 1900) - (a.year ?? 1900));
 
+  // Chronological order (oldest = toggle 1 / 12 o'clock) for the left rail
+  // and the clock-position year overlays. Undated red-outline sits after 1939.
+  const chrono = [...MAPS].sort((a,b)=>(a.year??1950)-(b.year??1950));
+  const chronoIdx = id => chrono.findIndex(m=>m.id===id);
   const planes = ordered.map((m, i) => {
-    const img = MAP_IMAGES[m.id], PW = m.width, PH = PW * img.aspect;
-    const rot = (m.rot || 0) * Math.PI / 180;
+    const img = MAP_IMAGES[m.id];
+    // Two-skewer similarity solve: house pin -> house anchor, second pin
+    // (Ely bend / church / junction) -> its world offset. Scale AND rotation
+    // come from that vector, so fading between levels keeps house, church,
+    // barn/courtyard and the Ely U-bend registered. Photograph estimate.
+    const du = m.pin.at[0]-m.house[0], dv = (m.pin.at[1]-m.house[1])*img.aspect;
+    const PW = Math.hypot(m.pin.world[0],m.pin.world[1]) / Math.hypot(du,dv);
+    const PH = PW * img.aspect;
+    const rot = Math.atan2(dv,du) - Math.atan2(m.pin.world[1],m.pin.world[0]);
     // Layer origin is the house itself, on every level: the house in each
     // photograph is placed exactly over the house anchor, so the vertical
     // house line passes through every level's house. No church kink.
@@ -154,7 +165,10 @@ function boot() {
 
     // --- the real map photograph, draped on this level's terrain ---
     const tex = loader.load(img.data);
-    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = W.renderer?.capabilities?.getMaxAnisotropy?.() || 16;
+    tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.generateMipmaps = true;
     const mapMaterial = new THREE.MeshBasicMaterial({
       map: tex, side: THREE.DoubleSide, transparent: true, opacity: 1,
       depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
@@ -227,9 +241,17 @@ function boot() {
         return new THREE.Vector3(x, sampleY(x, z) + 4.6, z);
       });
       pts.push(pts[0].clone());
-      const lineMat = new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.95 });
-      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat);
-      line.renderOrder = 41 + i; parcelGroup.add(line);
+      const lineMat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.95, depthWrite: false });
+      // Crisp parcel edges as thin cylinders (line width is ignored by GPUs),
+      // so boundaries stay sharp however far the photograph is enlarged.
+      const rEdge = Math.max(0.35, PW * 0.0016);
+      for (let e = 0; e < pts.length - 1; e++) {
+        const a = pts[e], b = pts[e+1], len = a.distanceTo(b); if (len < 0.01) continue;
+        const seg = new THREE.Mesh(new THREE.CylinderGeometry(rEdge, rEdge, len, 5), lineMat);
+        seg.position.copy(a).lerp(b, 0.5);
+        seg.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), b.clone().sub(a).normalize());
+        seg.renderOrder = 41 + i; parcelGroup.add(seg);
+      }
       (parcelGroup.userData.mats ||= []).push([fillMat, 0.30], [lineMat, 0.95]);
     });
     layer.add(parcelGroup);
@@ -254,11 +276,55 @@ function boot() {
     // house glyph itself is not squashed by the relief flattening.
     marker.scale.y = 1 / RELIEF;
     layer.add(marker);
+    // Crisp vector landmarks at their true world offsets, drawn only where
+    // this map actually covers them: church (cross), barn/courtyard west of
+    // the house, Ely U-bend (blue ring). These are the alignment silhouettes.
+    const worldToLocal = ([dx,dz]) => [dx*Math.cos(rot)-dz*Math.sin(rot), dx*Math.sin(rot)+dz*Math.cos(rot)];
+    const inFrame = ([dx,dz]) => { const [lx,lz]=worldToLocal([dx,dz]);
+      const u=m.house[0]+lx/PW, v=m.house[1]+lz/PH; return u>=-0.02&&u<=1.02&&v>=-0.02&&v<=1.02; };
+    const glyphMats = [];
+    const glyph = (world, build) => { if (!inFrame(world)) return;
+      const [lx,lz]=worldToLocal(world); const g=new THREE.Group();
+      g.position.set(lx, sampleY(lx,lz)+7, lz); g.scale.y=1/RELIEF; g.rotation.y=-rot;
+      build(g); layer.add(g); };
+    const gMat = c => { const mm=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0.95,depthWrite:false}); glyphMats.push(mm); return mm; };
+    glyph(m.pin.type==='church'?m.pin.world:[0,58], g => { const sc=Math.max(5,Math.min(20,PW*0.035));
+      const nave=new THREE.Mesh(new THREE.BoxGeometry(sc*1.5,sc*0.55,sc*0.8),gMat(0xffffff)); nave.position.y=sc*0.28;
+      const roof=new THREE.Mesh(new THREE.ConeGeometry(sc*0.62,sc*0.5,4),gMat(0x334155)); roof.position.y=sc*0.8; roof.rotation.y=Math.PI/4; roof.scale.x=1.7;
+      const crossV=new THREE.Mesh(new THREE.BoxGeometry(sc*0.12,sc*0.85,sc*0.12),gMat(0xffe9a8)); crossV.position.y=sc*1.25;
+      const crossH=new THREE.Mesh(new THREE.BoxGeometry(sc*0.5,sc*0.12,sc*0.12),gMat(0xffe9a8)); crossH.position.y=sc*1.32;
+      g.add(nave,roof,crossV,crossH); });
+    glyph([-58,4], g => { const sc=Math.max(5,Math.min(20,PW*0.035));
+      const barn=new THREE.Mesh(new THREE.BoxGeometry(sc*1.7,sc*0.5,sc*0.75),gMat(0xd6c39a)); barn.position.y=sc*0.25;
+      const roof=new THREE.Mesh(new THREE.ConeGeometry(sc*0.6,sc*0.45,4),gMat(0x7c4a21)); roof.position.y=sc*0.72; roof.rotation.y=Math.PI/4; roof.scale.x=2.0;
+      const yard=new THREE.Mesh(new THREE.RingGeometry(sc*0.95,sc*1.12,4),gMat(0xffffff));
+      yard.rotation.x=-Math.PI/2; yard.rotation.z=Math.PI/4; yard.position.y=1; g.add(barn,roof,yard); });
+    glyph([650,-450], g => { const ring=new THREE.Mesh(new THREE.RingGeometry(26,34,48),gMat(0x38bdf8));
+      ring.rotation.x=-Math.PI/2; ring.position.y=2; g.add(ring); });
+    // Year overlay at clock position round the house skewer: oldest at
+    // 12 o'clock (north), next at 1, and so on — years never overlap in
+    // aerial view however many levels are faded in together.
+    const ci = chronoIdx(m.id), ang = ci * Math.PI / 6;
+    const yearR = Math.max(58, Math.min(135, PW * 0.30));
+    const yc = document.createElement('canvas'); yc.width=512; yc.height=192;
+    const yx = yc.getContext('2d');
+    yx.font='900 118px system-ui,sans-serif'; yx.textAlign='center'; yx.textBaseline='middle';
+    yx.lineWidth=18; yx.strokeStyle='rgba(0,0,0,0.85)';
+    const ytxt = m.year==null ? 'Undated' : String(m.year);
+    if (m.year==null) yx.font='900 82px system-ui,sans-serif';
+    yx.strokeText(ytxt,256,100); yx.fillStyle='#ffe9a8'; yx.fillText(ytxt,256,100);
+    const ytex=new THREE.CanvasTexture(yc); ytex.colorSpace=THREE.SRGBColorSpace; ytex.anisotropy=8;
+    const yearMat=new THREE.MeshBasicMaterial({map:ytex,transparent:true,opacity:1,depthWrite:false,side:THREE.DoubleSide});
+    const yearW=Math.max(46,Math.min(110,PW*0.24));
+    const yearMesh=new THREE.Mesh(new THREE.PlaneGeometry(yearW,yearW*0.375),yearMat);
+    yearMesh.rotation.x=-Math.PI/2; yearMesh.renderOrder=90+i; yearMesh.name='year-clock-'+m.id;
+    yearMesh.userData.clock=[Math.sin(ang)*yearR, -Math.cos(ang)*yearR];
+    group.add(yearMesh);
 
     group.add(layer);
     return { ...m, layer, terrain, contourGroup, parcelGroup, mapMaterial, terrainMaterial,
       skirtMaterial, edgeMat, marker, PW, PH, i, level: i + 1,
-      shown: true, userOpacity: 1, opacity: 1, y: 0, targetY: 0, relief: RELIEF, reliefTarget: RELIEF };
+      shown: true, userOpacity: 1, opacity: 1, y: 0, targetY: 0, relief: RELIEF, reliefTarget: RELIEF, glyphMats, yearMesh, yearMat, chrono: ci, solvedWidth: PW, solvedRotDeg: rot*180/Math.PI };
   });
 
   // Vertical house line through every level's house (disappears under the
@@ -266,6 +332,10 @@ function boot() {
   const poleMat = new THREE.MeshBasicMaterial({ color: 0xffe9a8, transparent: true, opacity: 0.9 });
   const pole = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 1, 10), poleMat);
   pole.name = 'house-pole'; pole.position.set(hx, houseY, hz); group.add(pole);
+  // Second skewer through the Ely U-bend apex, same stack height.
+  const elyPoleMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 });
+  const elyPole = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 1, 10), elyPoleMat);
+  elyPole.name = 'ely-bend-pole'; elyPole.position.set(hx + 650, houseY, hz - 450); group.add(elyPole);
 
   const levelY = p => houseY + (planes.length - 1 - p.i) * state.gap;
   function layout() {
@@ -273,6 +343,7 @@ function boot() {
     const top = levelY(planes[0]), bottom = levelY(planes[planes.length - 1]);
     pole.scale.y = Math.max(1, top - bottom + 90);
     pole.position.y = (top + bottom) / 2;
+    elyPole.scale.y = pole.scale.y; elyPole.position.y = pole.position.y;
   }
 
   function applyEffective() {
@@ -287,8 +358,12 @@ function boot() {
       p.opacity = eff;
       p.layer.visible = vis && eff > 0.003;
       p.mapMaterial.opacity = eff;
-      p.terrainMaterial.opacity = eff;
-      p.skirtMaterial.opacity = eff;
+      const baseOff = state.baseMode === 'invisible';
+      p.terrainMaterial.opacity = baseOff ? 0 : eff;
+      p.skirtMaterial.opacity = baseOff ? 0 : eff;
+      p.terrain.visible = !baseOff; p.yearMesh.visible = vis && eff > 0.03;
+      p.yearMat.opacity = eff;
+      p.glyphMats.forEach(mm => { mm.opacity = 0.95 * eff; });
       p.edgeMat.opacity = 0.9 * eff;
       (p.parcelGroup.userData.mats || []).forEach(([mat, base]) => { mat.opacity = base * eff; });
       p.contourGroup.visible = state.contours;
@@ -297,7 +372,7 @@ function boot() {
       const depth = eff > 0.95;
       p.terrainMaterial.depthWrite = depth; p.skirtMaterial.depthWrite = depth;
     });
-    pole.visible = !state.streetLevel;
+    pole.visible = !state.streetLevel; elyPole.visible = !state.streetLevel;
     root.dataset.mapLayers = planes.filter(p => p.layer.visible).map(p => p.id).join(',');
     root.dataset.mapActive = state.streetLevel ? state.streetLevel.id
       : (playing && state.tourLevelId) ? state.tourLevelId : 'all';
@@ -400,8 +475,30 @@ function boot() {
   gapRange.type = 'range'; gapRange.min = '0'; gapRange.max = '90'; gapRange.step = '2';
   gapRange.value = String(state.gap); gapRange.setAttribute('aria-label', 'Exploded sandwich spacing');
   gapLabel.append(document.createTextNode('Explode'), gapRange);
-  tools.append(ctrLabel, gapLabel); drop.append(tools);
+  const baseLabel = document.createElement('label');
+  const baseSel = document.createElement('select'); baseSel.id='w3dbasemode';
+  baseSel.setAttribute('aria-label','Green contour base: green, black, white or invisible');
+  [['green','Base: green'],['black','Base: black'],['white','Base: white'],['invisible','Base: invisible']]
+    .forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;baseSel.append(o);});
+  baseSel.addEventListener('change',()=>setBaseMode(baseSel.value));
+  baseLabel.append(baseSel);
+  tools.append(ctrLabel, gapLabel, baseLabel); drop.append(tools);
   ctrBox.addEventListener('change', () => setContours(ctrBox.checked, true));
+  function setBaseMode(mode) {
+    state.baseMode = mode; baseSel.value = mode;
+    planes.forEach(p => {
+      if (mode === 'black' || mode === 'white') {
+        p.terrainMaterial.vertexColors = false;
+        p.terrainMaterial.color.set(mode === 'black' ? 0x050505 : 0xf5f5f5);
+        p.skirtMaterial.color.set(mode === 'black' ? 0x111111 : 0xd9d9d9);
+      } else {
+        p.terrainMaterial.vertexColors = true; p.terrainMaterial.color.set(0xffffff);
+        p.skirtMaterial.color.set(0x4a3d2c);
+      }
+      p.terrainMaterial.needsUpdate = true; p.skirtMaterial.needsUpdate = true;
+    });
+    root.dataset.mapBase = mode; applyEffective();
+  }
   gapRange.addEventListener('input', () => { state.gap = Number(gapRange.value); layout(); });
 
   function setContours(on, fromPanel) {
@@ -464,7 +561,7 @@ function boot() {
   foot.append(topBtn, sideBtn, streetBtn); drop.append(foot);
   const note = document.createElement('div'); note.className = 'mapnote';
   note.textContent = 'Every level is its own flattened terrain model with its real map photograph on it, '
-    + 'house-anchored on the vertical house line. Opacity 0 peels a level away to reveal the one below. '
+    + 'registered on two skewers — house and Ely bend (church where the river is off-frame) — so house, church, barn/courtyard and river align as you fade. Left rail 1–'+planes.length+' (oldest first): tap solos that map in aerial view, long-press for its opacity slider. Years sit at clock positions round the house. Opacity 0 peels a level away. '
     + 'Street view stands on the closest visible level (pause the tour first; while it plays, the tour '
     + 'overrides these controls and jumps to the narrated era). Alignment is a photograph estimate, not georeferenced.';
   drop.append(note);
@@ -489,6 +586,58 @@ function boot() {
     if (!drop.hidden && !drop.contains(e.target) && !btn.contains(e.target)) setOpen(false);
   }, true);
 
+  // ---- left rail toggles 1..N, oldest first ----
+  const railStyle=document.createElement('style');
+  railStyle.textContent=`#w3dmaprail{position:absolute;left:calc(env(safe-area-inset-left) + 10px);top:calc(env(safe-area-inset-top) + 66px);z-index:49;display:flex;flex-direction:column;gap:5px}
+  #w3dmaprail button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(194,216,245,.55);background:rgba(8,14,24,.88);color:#fff;font:800 15px system-ui,sans-serif;cursor:pointer;padding:0;touch-action:none;-webkit-user-select:none;user-select:none}
+  #w3dmaprail button[aria-pressed="true"]{background:#ffe9a8;color:#101722;border-color:#ffe9a8}
+  #w3dmaprail button.dim{opacity:.45}
+  #w3drailslider{position:absolute;left:calc(env(safe-area-inset-left) + 58px);z-index:51;background:rgba(10,16,26,.97);color:#eef;border:1px solid #3a4a61;border-radius:12px;padding:10px 12px;font:600 12px system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  #w3drailslider[hidden]{display:none!important}
+  #w3drailslider input[type=range]{width:170px;display:block;margin-top:6px}`;
+  document.head.append(railStyle);
+  const rail=document.createElement('div'); rail.id='w3dmaprail';
+  rail.setAttribute('role','group'); rail.setAttribute('aria-label','Map level toggles, oldest first. Tap to solo in aerial view, long-press for opacity.');
+  const railSlider=document.createElement('div'); railSlider.id='w3drailslider'; railSlider.hidden=true;
+  const railSliderLabel=document.createElement('span');
+  const railRange=document.createElement('input'); railRange.type='range'; railRange.min='0'; railRange.max='1'; railRange.step='0.01';
+  railSlider.append(railSliderLabel, railRange); root.append(rail, railSlider);
+  let railTarget=null;
+  railRange.addEventListener('input',()=>{ if(!railTarget) return;
+    setUserOpacity(railTarget, Number(railRange.value)); });
+  function setUserOpacity(p,v){ p.userOpacity=clamp01(v); p.shown=true;
+    if(p.showInput)p.showInput.checked=true;
+    if(p.opacityInput){p.opacityInput.value=String(p.userOpacity);p.opacityOut.textContent=p.userOpacity.toFixed(2).replace(/0$/,'');}
+    state.tourTouched=true; applyEffective(); syncRail(); }
+  function soloLevel(p){ planes.forEach(q=>{ q.shown=true; q.userOpacity=q===p?1:0;
+      if(q.showInput)q.showInput.checked=true;
+      if(q.opacityInput){q.opacityInput.value=String(q.userOpacity);q.opacityOut.textContent=q.userOpacity?'1.0':'0';} });
+    state.soloId=p.id; state.tourTouched=true; railSlider.hidden=true;
+    applyEffective(); syncRail(); focusLevel(p,true); }
+  function syncRail(){ rail.querySelectorAll('button').forEach(b=>{ const p=planes.find(x=>x.id===b.dataset.id);
+    b.setAttribute('aria-pressed', String(state.soloId===p.id));
+    b.classList.toggle('dim', p.userOpacity<0.03); }); }
+  [...planes].sort((a,b)=>a.chrono-b.chrono).forEach(p=>{
+    const b=document.createElement('button'); b.type='button'; b.dataset.id=p.id;
+    b.textContent=String(p.chrono+1);
+    b.title=(p.chrono+1)+' · '+(p.year??'Undated')+' '+p.label+' — tap solo aerial, long-press opacity';
+    b.setAttribute('aria-label',b.title); b.setAttribute('aria-pressed','false');
+    let timer=null, longFired=false;
+    b.addEventListener('pointerdown',e=>{ longFired=false;
+      timer=setTimeout(()=>{ longFired=true; railTarget=p;
+        railSliderLabel.textContent=(p.chrono+1)+' · '+(p.year??'Undated')+' opacity — fade to see below';
+        railRange.value=String(p.userOpacity);
+        railSlider.style.top=(66+(p.chrono)*45)+'px'; railSlider.hidden=false; railRange.focus(); },480); });
+    const cancel=()=>{ if(timer)clearTimeout(timer); timer=null; };
+    b.addEventListener('pointerup',e=>{ cancel(); if(!longFired) soloLevel(p); });
+    b.addEventListener('pointerleave',cancel); b.addEventListener('pointercancel',cancel);
+    b.addEventListener('contextmenu',e=>{ e.preventDefault(); railTarget=p;
+      railSliderLabel.textContent=(p.chrono+1)+' · '+(p.year??'Undated')+' opacity — fade to see below';
+      railRange.value=String(p.userOpacity); railSlider.style.top=(66+p.chrono*45)+'px'; railSlider.hidden=false; });
+    rail.append(b);
+  });
+  document.addEventListener('pointerdown',e=>{ if(!railSlider.hidden&&!railSlider.contains(e.target)&&!rail.contains(e.target)) railSlider.hidden=true; },true);
+  syncRail();
   // ---- tour override: while playing, the narrated era owns the stack ----
   const eraLevelId = year => {
     if (year == null) return null;
@@ -561,6 +710,8 @@ function boot() {
       if (Math.abs(p.reliefTarget - p.relief) < 0.002) p.relief = p.reliefTarget;
       p.layer.scale.y = p.relief;
       p.marker.scale.y = 1 / Math.max(0.05, p.relief);
+      p.yearMesh.position.set(hx + p.yearMesh.userData.clock[0],
+        (state.streetLevel===p ? houseY : p.y) + 9, hz + p.yearMesh.userData.clock[1]);
     });
   })();
 
@@ -569,7 +720,7 @@ function boot() {
     get mode() { return state.streetLevel ? 'street' : window.__tl?.playing ? 'tour' : 'sandwich'; },
     get gap() { return state.gap; },
     setGap(v) { state.gap = Math.max(0, Math.min(90, Number(v) || 0)); gapRange.value = String(state.gap); layout(); },
-    setContours: on => setContours(on, true),
+    setContours: on => setContours(on, true), setBaseMode, soloLevel: id=>{const p=planes.find(x=>x.id===id); if(p)soloLevel(p);}, alignment:()=>planes.map(p=>({id:p.id,year:p.year,chrono:p.chrono+1,width:Math.round(p.solvedWidth),rotDeg:Math.round(p.solvedRotDeg*10)/10,pin:p.pin.type})),
     get contours() { return state.contours; },
     closestVisibleLevel: () => { const p = closestVisibleLevel(); return { id: p.id, level: p.level, label: p.label }; },
     focusLevel: id => { const p = planes.find(x => x.id === id); if (p) focusLevel(p, true); },
@@ -591,8 +742,8 @@ function boot() {
     houseAnchor: [hx, houseY, hz],
   };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.43.0';
-  root.setAttribute('data-version', '0.43.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.45.0';
+  root.setAttribute('data-version', '0.45.0');
   return true;
 }
 const iv = setInterval(() => { try { if (boot()) clearInterval(iv); } catch (e) { clearInterval(iv); console.warn('map layers:', e); } }, 300);

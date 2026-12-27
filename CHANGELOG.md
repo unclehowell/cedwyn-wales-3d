@@ -1,3 +1,8 @@
+## 0.45.0 — 27 December 2026
+- Two-skewer map alignment: every level's scale and rotation are now solved from house pin -> house anchor plus a second pin (Ely U-bend apex where the river is in frame, church where it is not), so fading between levels keeps house, church, barn/courtyard west of the house and the Ely bend registered instead of drifting. Several house pins that sat on the church or midway were corrected. Crisp vector silhouettes (house, church cross, barn/courtyard, Ely ring) and cylinder parcel edges stay sharp over the enlarged photographs; texture anisotropy is maxed. Still a photograph estimate, not georeferenced — church/river genuinely moved historically.
+- Year overlays at clock positions round the house skewer (oldest 12 o'clock, next 1, ...), big in aerial view, never overlapping. Left rail toggles 1-N oldest first: tap solos that map in aerial view (others opacity 0), long-press/right-click reveals its opacity slider to fade the map below in.
+- Green contour base can be green / black / white / invisible (panel select); contours keep their own all-levels toggle.
+
 ## 0.44.0 — 27 December 2026
 - DataMapWales LiDAR test added to the existing single selector: DTM (bare-earth terrain), DSM (surface features) and hillshade, real Welsh Government LiDAR 2020-2023 1 m COGs clipped to a 3 km Llandough/Dinas Powys window (EPSG:27700 x315500-318500, y170500-173500), OGL v3.0, source links shown with each layer.
 - White-polygon test: nodata is 0.0% in all three products in this clip, so the pale polygon in the earlier viewer screenshot was missing/unrendered viewer segments — absence of data, not terrain and not a structure. Missing data renders magenta-hatched, never terrain-coloured; claimed giant structures remain unproved.
