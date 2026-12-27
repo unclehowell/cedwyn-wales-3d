@@ -1,14 +1,11 @@
-// Wales 3D v0.40.0 — real map layers on the terrain (owner 26 Dec 2026).
-// The green contoured terrain is the base level. Every layer above it is
-// the owner's actual uploaded map photograph (cropped of phone/browser
-// chrome), draped over the terrain and aligned on St Dochdwy's church,
-// with each parcel picked out in a different fluorescent colour.
-// Zooming out explodes the stack so every map is visible at once.
-// Selecting a layer (top-left map icon dropdown) drops it onto the
-// terrain stack and pushes every layer above it far up out of sight.
+// Wales 3D v0.41.1 — stacked map layers and independent controls (27 Dec 2026).
+// The green contoured terrain is the base level. Each available owner map is
+// an uploaded photograph draped over the same town area and aligned on
+// St Dochdwy's church. Dated plans are stacked newest above oldest; LiDAR
+// remains the bottom reference. Each layer has its own visibility and opacity.
 // Alignment is by church anchor + estimated scale: photographs, not
 // georeferenced scans — do not measure from them.
-import { MAP_IMAGES } from './maps-data.js?v=0.40.0';
+import { MAP_IMAGES } from './maps-data.js?v=0.41.1';
 
 const FLUORO = [0x39ff14,0xff10f0,0x00e5ff,0xffe600,0xff6d00,0x7c4dff,0x00ffa3,0xff1744,0x76ff03,0x18ffff,0xffea00,0xd500f9,0x64dd17,0x00b0ff,0xff3d00,0xaeea00];
 // parcels: [u,v] polygons in cropped-image space (v from top), traced
@@ -43,7 +40,7 @@ const MAPS = [
  { id:'pink1939', year:1939, label:'1939 DBDT/123/7 · pink 5.30 acres', width:950, church:[.36,.50], parcels:[
    [[.42,.16],[.66,.10],[.86,.34],[.62,.46],[.44,.38]],[[.20,.30],[.42,.26],[.44,.48],[.24,.54]],
    [[.44,.48],[.62,.46],[.66,.62],[.46,.66]],[[.06,.46],[.24,.54],[.22,.74],[.04,.68]] ]},
- { id:'redoutline', year:1970, label:'Red-outline plan · Ty mawr 70=.800, 46=2.500', width:480, church:[.55,.71], parcels:[
+ { id:'redoutline', year:null, label:'Red-outline plan · Ty mawr 70=.800, 46=2.500', width:480, church:[.55,.71], parcels:[
    [[.34,.34],[.62,.30],[.78,.44],[.60,.60],[.38,.58]],[[.55,.02],[.92,.10],[.80,.34],[.52,.26]],
    [[.04,.40],[.34,.34],[.38,.58],[.10,.66]] ]},
  { id:'wa231076', year:1989, label:'WA231076 title plan · subdivided plots', width:560, church:[.67,.48], parcels:[
@@ -143,13 +140,12 @@ function boot() {
     overflow:auto;box-sizing:border-box;font:500 13px system-ui,sans-serif}
   #w3dmapdrop[hidden]{display:none!important}
   #w3dmapdrop .maprow{display:grid;grid-template-columns:28px minmax(0,1fr) 92px;gap:8px;align-items:center;
-    min-height:48px;padding:4px 0;border-bottom:1px solid rgba(160,180,210,.16)}
+    min-height:48px;padding:4px 0;border-bottom:1px solid rgba(160,180,210,.16);box-sizing:border-box}
   #w3dmapdrop .maprow input[type=checkbox]{width:20px;height:20px;margin:0}
   #w3dmapdrop .mapname{min-width:0;line-height:1.2}
   #w3dmapdrop .mapyear{display:block;color:#b9c9df;font-size:11px;font-weight:700}
   #w3dmapdrop select{width:100%;min-width:0;min-height:38px;background:#2b3648;color:#fff;border:1px solid #5f708c;border-radius:7px;padding:5px;font:600 12px system-ui,sans-serif}
-  #w3dmapdrop .mapclose{position:sticky;bottom:0;width:100%;margin-top:8px;min-height:40px;background:#2b3648;color:#fff;border:1px solid #5f708c;border-radius:8px}
-  @media(max-height:560px){#w3dmapdrop{padding:7px}#w3dmapdrop .maprow{min-height:38px;padding:2px 0}}
+  @media(max-height:560px){#w3dmapdrop{padding:7px}#w3dmapdrop .maprow{min-height:34px;padding:0;gap:6px}#w3dmapdrop .mapname{font-size:11px;line-height:1.05}#w3dmapdrop .mapyear{font-size:10px}#w3dmapdrop select{min-height:32px}}
   #w3dyearflash{left:74px!important}`;
   document.head.append(style);
   const btn = document.createElement('button');
@@ -166,7 +162,7 @@ function boot() {
     show.addEventListener('change', () => { p.shown = show.checked; p.layer.visible = p.shown; syncLayers(); });
     const name = document.createElement('div'); name.className = 'mapname';
     const year = document.createElement('span'); year.className = 'mapyear';
-    year.textContent = 'Level ' + (idx + 1) + ' · ' + p.year;
+    year.textContent = 'Level ' + (idx + 1) + ' · ' + (p.year == null ? 'Undated' : p.year);
     const title = document.createElement('span'); title.textContent = p.label.replace(/^\d{4}\s*/, '');
     name.append(year, title);
     const opacity = document.createElement('select'); opacity.setAttribute('aria-label','Opacity for ' + p.label);
@@ -179,6 +175,8 @@ function boot() {
   root.append(btn,drop);
   const setOpen = open => { drop.hidden=!open; btn.setAttribute('aria-expanded',String(open)); };
   btn.addEventListener('click',()=>setOpen(drop.hidden));
+  // The panel itself is the backdrop: tapping unused space dismisses it on touch screens.
+  drop.addEventListener('click',e=>{if(e.target===drop)setOpen(false);});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});
   function syncLayers() {
     root.dataset.mapLayers = planes.filter(p=>p.shown).map(p=>p.id).join(',');
@@ -205,12 +203,8 @@ function boot() {
     setActive(id){const p=planes.find(x=>x.id===id);if(p){p.shown=true;p.layer.visible=true;syncLayers();}},
     heights:()=>planes.map(p=>[p.id,Math.round(p.targetY*100)/100]) };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.41.0';
-  root.setAttribute('data-version', '0.41.0');
-  window.__w3dSandwich = { maps: MAPS, planes, select: sel, button: btn,
-    get active() { return activeId; }, get mode() { return mode; },
-    setActive(id) { sel.value = id; sel.dispatchEvent(new Event('change')); targets(); },
-    heights: () => planes.map(p => [p.id, Math.round(p.targetY)]) };
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.41.1';
+  root.setAttribute('data-version', '0.41.1');
   return true;
 }
 const iv = setInterval(() => { try { if (boot()) clearInterval(iv); } catch (e) { clearInterval(iv); console.warn('map layers:', e); } }, 300);
