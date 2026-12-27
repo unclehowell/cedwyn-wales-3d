@@ -1,4 +1,4 @@
-// Wales 3D v0.46.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
+// Wales 3D v0.47.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
 // Every map is its own level: its own flattened terrain model (heightfield
 // slab + skirt) with the real owner map photograph draped on it, fluorescent
 // parcels and contour lines. Levels stack newest (Level 1) above oldest,
@@ -13,7 +13,7 @@
 // hides its terrain model with it. Street view (paused tour) isolates the
 // closest visible level; while the tour plays it overrides these controls
 // and jumps to the narrated era's level.
-import { MAP_IMAGES } from './maps-data.js?v=0.46.0';
+import { MAP_IMAGES } from './maps-data.js?v=0.47.0';
 
 const FLUORO = [0x39ff14,0xff10f0,0x00e5ff,0xffe600,0xff6d00,0x7c4dff,0x00ffa3,0xff1744,0x76ff03,0x18ffff,0xffea00,0xd500f9,0x64dd17,0x00b0ff,0xff3d00,0xaeea00];
 // parcels: [u,v] polygons in cropped-image space (v from top), traced
@@ -64,7 +64,7 @@ const MAPS = [
    [[.12,.72],[.44,.66],[.48,.96],[.16,.98]],[[.44,.66],[.62,.70],[.60,.98],[.48,.96]] ]},
 ];
 const RELIEF = 0.14;          // flattened relief while levels form the sandwich
-const DEFAULT_GAP = 46;       // metres between exploded levels
+const DEFAULT_GAP = 4;        // minimal sandwich expansion on load: stack sits close to the green ground
 const clamp01 = v => Math.max(0, Math.min(1, v));
 
 function boot() {
@@ -79,7 +79,7 @@ function boot() {
 
   const state = {
     gap: DEFAULT_GAP, contours: W.state?.contours !== false,
-    streetLevel: null, tourLevelId: null, tourTouched: false, groupY: 0, groupTargetY: 0, baseMode: 'green', presetId: 'stewart1824',
+    streetLevel: null, tourLevelId: null, tourTouched: false, groupY: 0, groupTargetY: 0, baseMode: 'green', presetId: 'lidar2022', polesShown: false,
   };
 
   // Newest dated map on top (Level 1); LiDAR is the bottom reference level.
@@ -324,7 +324,7 @@ function boot() {
     group.add(layer);
     return { ...m, layer, terrain, contourGroup, parcelGroup, mapMaterial, terrainMaterial, ox, oz, rot,
       skirtMaterial, edgeMat, marker, PW, PH, i, level: i + 1,
-      shown: true, userOpacity: 1, opacity: 1, y: 0, targetY: 0, relief: RELIEF, reliefTarget: RELIEF, glyphMats, yearMesh, yearMat, chrono: ci, solvedWidth: PW, solvedRotDeg: rot*180/Math.PI };
+      shown: true, userOpacity: m.id === 'lidar2022' ? 1 : 0, opacity: m.id === 'lidar2022' ? 1 : 0, y: 0, targetY: 0, relief: RELIEF, reliefTarget: RELIEF, glyphMats, yearMesh, yearMat, chrono: ci, solvedWidth: PW, solvedRotDeg: rot*180/Math.PI };
   });
 
   // Vertical house line through every level's house (disappears under the
@@ -368,7 +368,7 @@ function boot() {
   function layout() {
     planes.forEach(p => { p.targetY = levelY(p); });
     const top = levelY(planes[0]), bottom = levelY(planes[planes.length - 1]);
-    baseGroup.position.y = bottom - Math.max(18, state.gap);
+    baseGroup.position.y = bottom - 2; // minimal expansion: lowest map sits just above the green ground
     pole.scale.y = Math.max(1, top - bottom + 90);
     pole.position.y = (top + bottom) / 2;
     elyPole.scale.y = pole.scale.y; elyPole.position.y = pole.position.y;
@@ -381,7 +381,7 @@ function boot() {
       if (state.streetLevel) {
         vis = p === state.streetLevel; eff = vis ? 1 : 0;
       } else if (playing && state.tourLevelId) {
-        vis = true; eff = p.id === state.tourLevelId ? 1 : 0.07;
+        vis = true; eff = p.id === state.tourLevelId ? 1 : 0; // playback: only the narrated/latest layer shows, no ghost stack
       }
       p.opacity = eff;
       p.layer.visible = vis && eff > 0.003;
@@ -400,7 +400,7 @@ function boot() {
       const depth = eff > 0.95;
       p.terrainMaterial.depthWrite = depth; p.skirtMaterial.depthWrite = depth;
     });
-    pole.visible = !state.streetLevel; elyPole.visible = !state.streetLevel;
+    pole.visible = state.polesShown && !state.streetLevel; elyPole.visible = state.polesShown && !state.streetLevel; // poles hidden on load until a preset is chosen
     baseGroup.visible = !state.streetLevel && state.baseMode !== 'invisible';
     root.dataset.mapLayers = planes.filter(p => p.layer.visible).map(p => p.id).join(',');
     root.dataset.mapActive = state.streetLevel ? state.streetLevel.id
@@ -563,9 +563,9 @@ function boot() {
     name.append(year, label);
     const opWrap = document.createElement('span'); opWrap.className = 'mapop';
     const opacity = document.createElement('input');
-    opacity.type = 'range'; opacity.min = '0'; opacity.max = '1'; opacity.step = '0.05'; opacity.value = '1';
+    opacity.type = 'range'; opacity.min = '0'; opacity.max = '1'; opacity.step = '0.05'; opacity.value = String(p.userOpacity);
     opacity.setAttribute('aria-label', 'Opacity for level ' + p.level + ' ' + p.label);
-    const out = document.createElement('output'); out.textContent = '1.0';
+    const out = document.createElement('output'); out.textContent = p.userOpacity ? '1.0' : '0';
     opacity.addEventListener('input', () => {
       p.userOpacity = clamp01(Number(opacity.value));
       out.textContent = p.userOpacity.toFixed(2).replace(/0$/, '');
@@ -646,7 +646,7 @@ function boot() {
     planes.forEach(q=>{ q.shown=true; q.userOpacity=q.chrono>=p.chrono?1:0;
       if(q.showInput)q.showInput.checked=true;
       if(q.opacityInput){q.opacityInput.value=String(q.userOpacity);q.opacityOut.textContent=q.userOpacity?'1.0':'0';} });
-    state.presetId=p.id; state.tourTouched=true; railSlider.hidden=true;
+    state.presetId=p.id; state.tourTouched=true; state.polesShown=true; railSlider.hidden=true;
     root.dataset.mapPreset=String(p.chrono+1);
     applyEffective(); syncRail(); focusLevel(p,true);
     // Year big top-left (standard size, fades after 10 s) + description subtitle,
@@ -741,8 +741,8 @@ function boot() {
 
   layout();
   planes.forEach(p => { p.y = p.targetY; p.layer.position.y = p.y; });
-  root.dataset.mapPreset='1'; applyEffective(); syncRail();
-  if (!window.__w3dStreet?.active) stackView(true); // default: aerial, top of skewer looking down
+  root.dataset.mapPreset=String(planes.length); applyEffective(); syncRail();
+  if (!window.__w3dStreet?.active) { const latest=planes.find(p=>p.id==='lidar2022'); if(latest) focusLevel(latest,true); } // load: latest map only, aerial, poles hidden, minimal gap
   (function animate() {
     requestAnimationFrame(animate);
     planes.forEach(p => {
@@ -763,7 +763,7 @@ function boot() {
     get mode() { return state.streetLevel ? 'street' : window.__tl?.playing ? 'tour' : 'sandwich'; },
     get gap() { return state.gap; },
     setGap(v) { state.gap = Math.max(0, Math.min(90, Number(v) || 0)); gapRange.value = String(state.gap); layout(); },
-    setContours: on => setContours(on, true), setBaseMode, presetLevel: id=>{const p=planes.find(x=>x.id===id); if(p)presetLevel(p);}, soloLevel: id=>{const p=planes.find(x=>x.id===id); if(p)presetLevel(p);}, get preset(){return state.presetId;}, alignment:()=>planes.map(p=>({id:p.id,year:p.year,chrono:p.chrono+1,width:Math.round(p.solvedWidth),rotDeg:Math.round(p.solvedRotDeg*10)/10,pin:p.pin.type})),
+    setContours: on => setContours(on, true), setBaseMode, presetLevel: id=>{const p=planes.find(x=>x.id===id); if(p)presetLevel(p);}, soloLevel: id=>{const p=planes.find(x=>x.id===id); if(p)presetLevel(p);}, get preset(){return state.presetId;}, get polesShown(){return state.polesShown;}, get visibleLayers(){return planes.filter(p=>p.layer.visible).map(p=>p.id);}, alignment:()=>planes.map(p=>({id:p.id,year:p.year,chrono:p.chrono+1,width:Math.round(p.solvedWidth),rotDeg:Math.round(p.solvedRotDeg*10)/10,pin:p.pin.type})),
     get contours() { return state.contours; },
     closestVisibleLevel: () => { const p = closestVisibleLevel(); return { id: p.id, level: p.level, label: p.label }; },
     focusLevel: id => { const p = planes.find(x => x.id === id); if (p) focusLevel(p, true); },
@@ -785,8 +785,8 @@ function boot() {
     houseAnchor: [hx, houseY, hz],
   };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.46.0';
-  root.setAttribute('data-version', '0.46.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.47.0';
+  root.setAttribute('data-version', '0.47.0');
   return true;
 }
 const iv = setInterval(() => { try { if (boot()) clearInterval(iv); } catch (e) { clearInterval(iv); console.warn('map layers:', e); } }, 300);

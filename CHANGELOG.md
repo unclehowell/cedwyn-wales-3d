@@ -1,3 +1,8 @@
+## 0.47.0 — 27 December 2026
+- Playback pinch-zoom locked: a pinch (or ctrl-wheel) in playback no longer zooms the page or camera; it opens a modal — “It looks like you want to interact. Switch modes?” Yes switches to Interactive, No stays in playback.
+- On load every map layer is hidden (opacity 0) and both skewer poles are hidden, except the latest/most recent map (2020–22 LiDAR) at opacity 1. Choosing a preset brings the poles back. Playback shows only the narrated era layer, no ghost stack.
+- Sandwich expansion is minimal by default (4 m between levels, lowest map 2 m above the green ground) so the map sits as close to the green terrain as possible; Explode slider still opens it up.
+
 ## 0.46.0 — 27 December 2026
 - Map presets replace solo: left rail 1–9 oldest first, tap preset N shows that map and every higher-numbered (newer) map at opacity 1 with lower numbers at opacity 0, aerial from the top of the house skewer looking straight down, house as universal centre. Long-press still gives that map's opacity slider to fade river/church/farmhouse against the level below.
 - Clean terrain base under the stack with no map data on it at all — no parcel silhouettes or outlines, plain green / black / white / invisible only; every map remains aligned/scaled/oriented on the house skewer plus the Ely U-bend skewer (church where the river is off-frame). Church/river may have moved historically — labelled in the panel and preset subtitle; alignment remains a photograph estimate, not georeferenced.

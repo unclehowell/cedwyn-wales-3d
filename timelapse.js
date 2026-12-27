@@ -707,6 +707,34 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     if (mode === 'interactive') { window.__w3dStreet?.exit?.(); setExploreMode(true); return; }
     if (mode === 'street') { setExploreMode(true); window.__w3dStreet?.enter?.(); window.__w3dMode = 'street'; }
   };
+  // Playback pinch-zoom lock (owner 27 Dec): pinch / ctrl-wheel in playback
+  // must not zoom page or camera. Offer to switch to Interactive instead.
+  if (controls) controls.enableZoom = false; // playback on load
+  const pinchDlg = document.createElement('dialog'); pinchDlg.id = 'w3dpinchdlg';
+  pinchDlg.setAttribute('aria-label', 'Switch to interactive mode?');
+  pinchDlg.innerHTML = '<p>It looks like you want to interact. Switch modes?</p><div><button type="button" id="w3dpinchyes">Yes</button><button type="button" id="w3dpinchno">No</button></div>';
+  const pinchStyle = document.createElement('style');
+  pinchStyle.textContent = '#w3dpinchdlg{border:1px solid #7d90ad;border-radius:16px;background:rgba(10,16,26,.97);color:#fff;padding:22px;max-width:min(340px,calc(100vw - 40px));text-align:center;font:600 17px system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.6)}#w3dpinchdlg::backdrop{background:rgba(0,0,0,.45)}#w3dpinchdlg p{margin:0 0 18px;line-height:1.35}#w3dpinchdlg div{display:flex;gap:12px;justify-content:center}#w3dpinchdlg button{min-width:104px;min-height:52px;border-radius:12px;border:1px solid #7d90ad;font:800 16px system-ui,sans-serif;cursor:pointer}#w3dpinchyes{background:#ffe9a8;color:#101722}#w3dpinchno{background:#e8eef7;color:#101722}';
+  document.head.append(pinchStyle); root.append(pinchDlg);
+  let pinchSuppressUntil = 0;
+  const inPlayback = () => !document.body.classList.contains('w3d-interactive');
+  function offerInteract(e) {
+    if (!inPlayback()) return;
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    if (pinchDlg.open || performance.now() < pinchSuppressUntil) return;
+    try { pinchDlg.showModal(); } catch { pinchDlg.setAttribute('open',''); }
+    pinchDlg.querySelector('#w3dpinchyes')?.focus();
+  }
+  pinchDlg.querySelector('#w3dpinchyes').addEventListener('click', () => { pinchDlg.close(); if (controls) controls.enableZoom = true; setExploreMode(true); });
+  pinchDlg.querySelector('#w3dpinchno').addEventListener('click', () => { pinchDlg.close(); pinchSuppressUntil = performance.now() + 2500; if (controls) controls.enableZoom = false; });
+  pinchDlg.addEventListener('cancel', () => { pinchSuppressUntil = performance.now() + 2500; });
+  const onPinchTouch = e => { if (e.touches && e.touches.length >= 2 && root.contains(e.target)) offerInteract(e); };
+  document.addEventListener('touchstart', onPinchTouch, { passive: false, capture: true });
+  document.addEventListener('touchmove', onPinchTouch, { passive: false, capture: true });
+  document.addEventListener('gesturestart', e => { if (root.contains(e.target)) offerInteract(e); }, { passive: false, capture: true });
+  document.addEventListener('wheel', e => { if (e.ctrlKey && root.contains(e.target)) offerInteract(e); }, { passive: false, capture: true });
+  new MutationObserver(() => { if (controls) controls.enableZoom = !inPlayback(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  window.__w3dPinchLock = { dialog: pinchDlg, offer: offerInteract, get locked() { return inPlayback() && controls?.enableZoom === false; } };
   const cc = el('button','tl-cc'); cc.type = 'button'; cc.id = 'tlcc';
   cc.setAttribute('aria-label', 'Subtitles'); cc.setAttribute('aria-controls', 'tlsubtitle');
   const ccMark = el('span', null, 'CC'); ccMark.setAttribute('aria-hidden', 'true'); cc.append(ccMark);
