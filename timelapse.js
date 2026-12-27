@@ -47,6 +47,12 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     'Family testimony recalls a Land Registry letter after Mary Williams\u2019s death.': 'A Land Registry letter is believed from family testimony to have arrived after Mary Williams\u2019s death.'
   };
   const oneLine = e => ONE_LINE[e.id] || ONE_LINE_TEXT[(episode(e).summary || '').trim()] || episode(e).summary || e.title || '';
+  // Owner 27 Dec: subtitles and playback narration strip initial year numbers;
+  // the year itself is shown big top-left at the one standard size.
+  const stripInitialYear = s => String(s || '')
+    .replace(/^\s*(?:By\s+)?(?:c\.\s*)?\d{3,4}(?:\s*[–-]\s*\d{2,4})?\s*(?:[·.:\-—]\s*)?/i, '')
+    .replace(/^\s*(?:in|of)\s+\d{3,4}\b\s*(?:[·.:\-—]\s*)?/i, '')
+    .trim().replace(/^([a-z])/, (m, c) => c.toUpperCase());
 
   // v0.37.0: subtitle colour-coding by track. Four tracks centred on occupancy
   // of the manor, plus other/multiple. Primary track drives the colour; every
@@ -688,6 +694,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     bar.classList.toggle('tl-interactive', interactive);
     if (interactive) {
       pauseTourForExplore();
+      window.__w3dNarrationChrome?.flashYear?.(year.textContent?.trim());
       if (window.__w3dStreet?.active) { /* street view stays inside interactive */ }
     } else if (window.__w3dStreet?.active) {
       window.__w3dStreet.exit();
@@ -780,7 +787,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const subtitleDate = el('span','tl-subtitle-date');
   const subtitleSummary = el('span','tl-subtitle-summary');
   const subtitleTracks = el('span','tl-subtitle-tracks'); subtitleTracks.setAttribute('aria-hidden','true');
-  banner.append(subtitleTracks, subtitleDate, document.createTextNode(' · '), subtitleSummary); nfBottom.prepend(banner);
+  subtitleDate.hidden = true; banner.append(subtitleTracks, subtitleDate, subtitleSummary); nfBottom.prepend(banner);
 
   function updateLegend() {
     legendBody.replaceChildren();
@@ -825,8 +832,8 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     if (e) {
       const date = displayDate(e);
       const localizedTitle = cyOf(e)?.title_cy || esOf(e)?.title_es;
-      const subtitle = { text: oneLine(e), lang: 'en' };
-      subtitleDate.textContent = date;
+      const subtitle = { text: stripInitialYear(oneLine(e)), lang: 'en' };
+      subtitleDate.textContent = ''; // year shown big top-left, not in the subtitle
       subtitleSummary.textContent = subtitle.text;
       const tr = trackOf(e);
       banner.dataset.track = tr.primary;
@@ -849,8 +856,8 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     const row = episode(event);
     resetVoice();
     const lang = tourLang, clip = null; // v0.33.0: recorded clips carry more than the one-liner; device voice reads year + one line only
-    const body = oneLine(event).trim();
-    const speech = [displayDate(event), body].filter(Boolean).join('. ');
+    const body = stripInitialYear(oneLine(event));
+    const speech = body; // no initial year number in narration; year is on screen
     if (!clip && !speech) {
       narrationStatus.textContent = 'Written record · no narration for this event';
       hearNowBtn.textContent = 'Hear';

@@ -279,7 +279,7 @@ main.w3dw:has(#w3d[data-engine="unavailable"]){height:250px;min-height:0}
 <noscript><header class="bfe-header"><a class="bfe-brand" href="https://bucklerfamily.estate/">bucklerfamily.estate</a><nav class="bfe-nav" aria-label="Webapps"><a href="https://bucklerfamily.estate/wales-3d/" aria-current="page">Wales 3D</a><a href="https://bucklerfamily.estate/catalogue/">Catalogue</a><a href="https://bucklerfamily.estate/chronology/">Chronology</a><a href="https://bucklerfamily.estate/familytree/">Family tree</a><a href="https://bucklerfamily.estate/theories/">Theories</a><a href="https://bucklerfamily.estate/preservation/">Preservation</a></nav></header></noscript>
 
 <main class="w3dw" data-scope="wales online">
-<div id="w3d" data-version="0.45.0">
+<div id="w3d" data-version="0.46.0">
   <canvas id="w3dc" aria-label="3D view of Llandough and Leckwith"></canvas>
   <div id="w3dtop">
     <button id="w3dsettingsbtn" type="button" aria-haspopup="dialog" aria-controls="w3dsettings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L14.9 3h-4l-.4 3a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 3h4l.4-3a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg></button>
@@ -1522,9 +1522,9 @@ let backend;
 
 
 </script>
-<script type="module" src="timelapse.js?v=0.37.1"></script>
-<script type="module" src="timelapse-extras.js?v=0.45.0"></script>
-<script type="module" src="levels.js?v=0.45.0"></script>
+<script type="module" src="timelapse.js?v=0.46.0"></script>
+<script type="module" src="timelapse-extras.js?v=0.46.0"></script>
+<script type="module" src="levels.js?v=0.46.0"></script>
 <script type="module" src="house-model.js?v=1.0.2"></script>
 
 <script>(function(){var bar,timer;function playing(){var p=document.getElementById('tlplay');return p&&p.getAttribute('aria-pressed')==='true';}function show(){if(!bar)return;bar.classList.remove('tl-idle');clearTimeout(timer);timer=setTimeout(function(){if(playing()&&!bar.querySelector('.tlnf-stops:not([hidden])')&&!document.getElementById('w3dsettings')?.open&&!bar.querySelector(':focus-visible'))bar.classList.add('tl-idle');},3000);}function init(){bar=document.getElementById('tlbar');if(!bar){setTimeout(init,400);return;}['pointerdown','pointermove','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,show,{passive:true});});new MutationObserver(show).observe(document.getElementById('tlplay'),{attributes:true,attributeFilter:['aria-pressed']});show();}init();})();</script><script>(function(){function sync(){var v=window.visualViewport,h=v?v.height:window.innerHeight,o=v?v.offsetTop:0,r=document.documentElement;r.style.setProperty('--w3d-vvh',Math.round(h)+'px');r.style.setProperty('--w3d-vv-bottom',Math.round(Math.max(0,window.innerHeight-h-o))+'px');}if(window.visualViewport){visualViewport.addEventListener('resize',sync);visualViewport.addEventListener('scroll',sync);}addEventListener('resize',sync);addEventListener('orientationchange',sync);sync();})();</script><section class="bfe-share" id="bfe-share"><h2>Share this page</h2><div id="bfe-share-slot"><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbucklerfamily.estate%2Fwales-3d%2F">Facebook</a><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fbucklerfamily.estate%2Fwales-3d%2F">X</a><a target="_blank" rel="noopener" href="https://wa.me/?text=https%3A%2F%2Fbucklerfamily.estate%2Fwales-3d%2F">WhatsApp</a><a href="mailto:?body=https%3A%2F%2Fbucklerfamily.estate%2Fwales-3d%2F">Email</a><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='Copied'">Copy link</button></div></section><footer class="bfe-footer"><span>Great House Farm · Tŷ Mawr · Cedwyn estate</span><a href="https://bucklerfamily.estate/">Home</a></footer>

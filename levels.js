@@ -211,27 +211,33 @@ waitTl(tl => {
 
 // v0.43.0: exploded sandwich of per-map terrain levels, house pole, opacity
 // peel to 0, contours on all levels, fit-to-content panel with close button.
-import('./map-sandwich.js?v=0.45.0').catch(e => console.warn('map sandwich failed to load:', e));
+import('./map-sandwich.js?v=0.46.0').catch(e => console.warn('map sandwich failed to load:', e));
 
-// v0.39.1 (owner 26 Dec): top toggle fades after 3s untouched; year flashes
-// top-left on narration start, fades after 4s; description reveals
+// v0.46.0 (owner 27 Dec): one standard big year size in playback, interactive
+// and map-preset modes, top-left, fades after 10s; description as subtitle.
+// Top toggle fades after 3s untouched; description reveals
 // word-by-word bottom-middle as narrated (timing estimate, current highlighted).
 (function narrationChrome() {
   const style = document.createElement('style');
   style.textContent = `
   .w3d-mode-toggle{transition:opacity .6s ease}
   .w3d-mode-toggle.w3d-idle-fade{opacity:0!important;pointer-events:none!important}
-  #w3dyearflash{position:absolute;inset:calc(env(safe-area-inset-top) + 12px) auto auto 14px;z-index:48;
-    font-size:clamp(28px,6vw,54px);font-weight:800;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.75);
+  :root{--w3d-year-size:clamp(34px,7vw,64px)}
+  #w3dyearflash{position:absolute;inset:calc(env(safe-area-inset-top) + 12px) auto auto 74px;z-index:48;
+    font-size:var(--w3d-year-size);line-height:1;font-weight:800;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.75);
     opacity:0;transition:opacity .45s ease;pointer-events:none}
   #w3dyearflash.on{opacity:1}
+  #w3dmapsubtitle{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:48;
+    max-width:min(660px,92vw);padding:5px 9px;background:#0b1118ed;border-radius:5px;color:#fff;text-align:center;
+    font:600 clamp(14px,1.8vw,19px)/1.32 system-ui,sans-serif;opacity:0;transition:opacity .45s ease;pointer-events:none}
+  #w3dmapsubtitle.on{opacity:1}
   #w3d #tlsubtitle{text-align:center}
   #w3d #tlsubtitle .w3d-word{opacity:0;transition:opacity .18s ease}
   #w3d #tlsubtitle .w3d-word.shown{opacity:.82}
   #w3d #tlsubtitle .w3d-word.current{opacity:1;font-weight:800;text-decoration:underline;text-underline-offset:3px}`;
   document.head.append(style);
   const root = () => document.getElementById('w3d') || document.body;
-  let yearEl = null, idleTimer = null, yearTimer = null, wordTimer = null, lastText = '', lastYear = '';
+  let yearEl = null, subEl = null, idleTimer = null, yearTimer = null, wordTimer = null, lastText = '', lastYear = '';
   function ensureYear() {
     if (!yearEl || !yearEl.isConnected) {
       yearEl = document.createElement('div'); yearEl.id = 'w3dyearflash'; yearEl.setAttribute('aria-hidden', 'true');
@@ -239,10 +245,17 @@ import('./map-sandwich.js?v=0.45.0').catch(e => console.warn('map sandwich faile
     }
     return yearEl;
   }
-  function flashYear(y) {
+  function flashYear(y, subtitle) {
     if (!y) return;
     const el = ensureYear(); el.textContent = y; el.classList.add('on');
-    clearTimeout(yearTimer); yearTimer = setTimeout(() => el.classList.remove('on'), 4000);
+    if (!subEl || !subEl.isConnected) {
+      subEl = document.createElement('div'); subEl.id = 'w3dmapsubtitle'; subEl.setAttribute('aria-live', 'polite');
+      root().append(subEl);
+    }
+    if (subtitle) { subEl.textContent = subtitle; subEl.classList.add('on'); }
+    else subEl.classList.remove('on');
+    clearTimeout(yearTimer);
+    yearTimer = setTimeout(() => { el.classList.remove('on'); subEl?.classList.remove('on'); }, 10000);
   }
   function revealWords(summary) {
     const text = (summary.dataset.w3dText || summary.textContent || '').trim();
@@ -268,8 +281,8 @@ import('./map-sandwich.js?v=0.45.0').catch(e => console.warn('map sandwich faile
     wordTimer = setInterval(step, 370);
   }
   function narrationStart() {
-    const y = document.querySelector('#tlsubtitle .tl-subtitle-date')?.textContent?.trim()
-      || document.getElementById('tlyear')?.textContent?.trim();
+    const y = document.getElementById('tlyear')?.textContent?.trim()
+      || document.querySelector('#tlsubtitle .tl-subtitle-date')?.textContent?.trim();
     if (y && y !== '—') { flashYear(y); lastYear = y; }
     const summary = document.querySelector('#tlsubtitle .tl-subtitle-summary');
     if (summary) revealWords(summary);
@@ -317,4 +330,4 @@ import('./map-sandwich.js?v=0.45.0').catch(e => console.warn('map sandwich faile
 import('./os-opendata.js?v=0.42.0').catch(e => console.warn('OS OpenData map failed to load:', e));
 
 // v0.45.0: DataMapWales LiDAR DTM/DSM/hillshade test layers in the same selector.
-import('./lidar.js?v=0.45.0').catch(e => console.warn('LiDAR layers failed to load:', e));
+import('./lidar.js?v=0.46.0').catch(e => console.warn('LiDAR layers failed to load:', e));

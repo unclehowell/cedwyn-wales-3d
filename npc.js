@@ -37,7 +37,7 @@ async function loadData() {
 #w3dstreetbtn{display:none;align-items:center;gap:6px;color:#fff;background:#131923e8;border:1px solid #ffffff55;border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer;box-shadow:0 3px 16px #0006;white-space:nowrap}
 body.w3d-interactive #w3dstreetbtn{display:inline-flex}
 #w3dstreetbtn[aria-pressed="true"]{background:#e8eef7!important;color:#141a22!important;border-color:#fff!important;font-weight:700}
-#w3djoy{position:absolute;left:16px;bottom:calc(env(safe-area-inset-bottom) + 26px);z-index:49;display:flex;flex-direction:column;align-items:center;gap:6px;touch-action:none;user-select:none;-webkit-user-select:none}
+#w3djoy{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:49;display:flex;flex-direction:column;align-items:center;gap:6px;touch-action:none;user-select:none;-webkit-user-select:none}
 #w3djoy[hidden]{display:none!important}
 #w3djoy small{color:#fff;font-size:11px;text-shadow:0 1px 4px #000;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:6px}
 .w3djoy-base{width:124px;height:124px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.22),rgba(20,26,34,.72));border:2px solid rgba(255,255,255,.75);position:relative;touch-action:none}
@@ -45,7 +45,7 @@ body.w3d-interactive #w3dstreetbtn{display:inline-flex}
 body.w3d-street #w3dtop{display:none!important}
 body.w3d-interactive #w3d #w3dpersoncap{top:calc(env(safe-area-inset-top) + 113px)}
 body.w3d-street #w3dpersoncap{display:none!important}
-#w3dhud{position:absolute;right:10px;bottom:calc(env(safe-area-inset-bottom) + 26px);z-index:49;display:flex;flex-direction:column;gap:8px;align-items:stretch;max-width:46%}
+#w3dhud{display:none!important;position:absolute;right:10px;bottom:calc(env(safe-area-inset-bottom) + 26px);z-index:49;flex-direction:column;gap:8px;align-items:stretch;max-width:46%}
 #w3dhud[hidden],#w3dnear[hidden]{display:none!important}
 #w3dhud button{min-height:44px;color:#fff;background:#131923e8;border:1px solid #ffffff55;border-radius:999px;padding:6px 12px;font:600 13px system-ui,sans-serif;cursor:pointer}
 #w3dhud .row{display:flex;gap:8px}#w3dhud .row button{flex:1}
@@ -356,7 +356,7 @@ body.w3d-street #w3dpersoncap{display:none!important}
     document.body.classList.add('w3d-street');
     street.active = true; streetBtn.setAttribute('aria-pressed', 'true');
     streetBtn.innerHTML = '<span>Street view' + (street.level ? ' · Level ' + street.level.level : '') + ' — exit</span>';
-    joy.hidden = false; hud.hidden = false;
+    joy.hidden = false; hud.hidden = true; // no bottom-right controls; joystick bottom-middle only
     camera.rotation.order = 'YXZ';
     goTo(0);
     streetUpdate(0, performance.now());
