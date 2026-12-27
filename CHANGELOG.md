@@ -1,3 +1,6 @@
+## 0.42.0 — 27 December 2026
+- OS OpenData current-day base map added to the existing levels/maps selector: OS Open Zoomstack 2026-12 PMTiles from the Portolan mirror (https://source.coop/portolan-mirrors/os-opendata), OGL v3.0, attribution "Contains OS data © Crown copyright and database right 2026" shown on the map. Lazy-loaded only when selected; tiles are range-read directly from Source Cooperative, bypassing the Cloudflare Worker quota. Historic real-map layers, tour, track colours and UK H3 preserved. Levels cache key bumped so the new selector actually serves.
+
 ## 0.41.1 — 27 December 2026
 - Corrected the red-outline plan's date to **Undated**; the previous 1970 label was unsupported.
 - Removed the stale single-select reference that caused a boot-time error after the new layer controls were created.

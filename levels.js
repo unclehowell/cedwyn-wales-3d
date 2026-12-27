@@ -1,4 +1,4 @@
-// Wales 3D v0.40.0 — Levels / maps dropdown (owner 25 Dec 2026).
+// Wales 3D v0.42.0 — Levels / maps dropdown (owner 25 Dec 2026).
 // v0.39.0 (owner 26 Dec): no settings gear on the loading screen. Hide it
 // until the loader reports done (or the engine reports unavailable, so the
 // error screen is not left gearless); it appears once the world is ready.
@@ -81,7 +81,7 @@ waitTl(tl => {
   const sel = document.createElement('select');
   sel.id = 'w3dlevels'; sel.setAttribute('aria-label', 'Tour level or map');
   const gMap = document.createElement('optgroup'); gMap.label = 'Maps';
-  gMap.innerHTML = '<option value="detail">Map · Llandough / Leckwith detail</option><option value="uk">Map · UK Uber H3 cells (camera)</option>';
+  gMap.innerHTML = '<option value="detail">Map · Llandough / Leckwith detail</option><option value="uk">Map · UK Uber H3 cells (camera)</option><option value="os">Map · OS OpenData today (PMTiles)</option>';
   const gLvl = document.createElement('optgroup'); gLvl.label = 'Levels (latest → earliest)';
   LEVELS.forEach(l => { const o = document.createElement('option'); o.value = 'level:' + l.n; o.textContent = l.label; gLvl.append(o); });
   sel.append(gMap, gLvl);
@@ -186,8 +186,10 @@ waitTl(tl => {
   cv.addEventListener('wheel', e => { e.preventDefault(); cam.scale = Math.max(25, Math.min(6000, (cam.scale || 60) * (e.deltaY < 0 ? 1.18 : 1 / 1.18))); drawUK(); }, { passive: false });
 
   sel.addEventListener('change', () => {
-    if (sel.value === 'uk') { uk.classList.add('on'); drawUK(); return; }
+    if (sel.value === 'uk') { window.__w3dOS?.hide(); uk.classList.add('on'); drawUK(); return; }
     uk.classList.remove('on');
+    if (sel.value === 'os') { window.__w3dOS?.show(); return; }
+    window.__w3dOS?.hide();
     if (sel.value.startsWith('level:')) {
       const l = LEVELS.find(x => x.n === Number(sel.value.slice(6)));
       const ev = tl.events;
@@ -197,7 +199,7 @@ waitTl(tl => {
   });
   addEventListener('resize', () => { if (uk.classList.contains('on')) drawUK(); });
   setInterval(() => {
-    if (uk.classList.contains('on') || document.activeElement === sel) return;
+    if (uk.classList.contains('on') || sel.value === 'os' || document.activeElement === sel) return;
     const y = tl.currentYear; if (y == null) return;
     const v = 'level:' + levelForYear(y).n;
     if (sel.value !== v) sel.value = v;
@@ -207,7 +209,7 @@ waitTl(tl => {
 
 // v0.40.0: real uploaded map photographs draped on the terrain, fluorescent
 // parcels, exploded stack on zoom-out, top-left map-icon dropdown (owner 26 Dec).
-import('./map-sandwich.js?v=0.40.0').catch(e => console.warn('map sandwich failed to load:', e));
+import('./map-sandwich.js?v=0.41.1').catch(e => console.warn('map sandwich failed to load:', e));
 
 // v0.39.1 (owner 26 Dec): top toggle fades after 3s untouched; year flashes
 // top-left on narration start, fades after 4s; description reveals
@@ -308,3 +310,6 @@ import('./map-sandwich.js?v=0.40.0').catch(e => console.warn('map sandwich faile
   new MutationObserver(watch).observe(document.documentElement, { childList: true, subtree: true });
   window.__w3dNarrationChrome = { flashYear, narrationStart, armIdle };
 })();
+
+// v0.42.0: OS OpenData current-day PMTiles base map, lazy-loaded on selection only.
+import('./os-opendata.js?v=0.42.0').catch(e => console.warn('OS OpenData map failed to load:', e));
