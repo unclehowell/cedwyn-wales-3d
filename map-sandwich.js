@@ -1,4 +1,4 @@
-// Wales 3D v0.52.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
+// Wales 3D v0.53.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
 // Every map is its own level: its own flattened terrain model (heightfield
 // slab + skirt) with the real owner map photograph draped on it, fluorescent
 // parcels and contour lines. Levels stack newest (Level 1) above oldest,
@@ -13,13 +13,13 @@
 // hides its terrain model with it. Street view (paused tour) isolates the
 // closest visible level; while the tour plays it overrides these controls
 // and jumps to the narrated era's level.
-import { MAP_IMAGES } from './maps-data.js?v=0.52.0';
+import { MAP_IMAGES } from './maps-data.js?v=0.53.0';
 
 const FLUORO = [0x39ff14,0xff10f0,0x00e5ff,0xffe600,0xff6d00,0x7c4dff,0x00ffa3,0xff1744,0x76ff03,0x18ffff,0xffea00,0xd500f9,0x64dd17,0x00b0ff,0xff3d00,0xaeea00];
 // parcels: [u,v] polygons in cropped-image space (v from top), traced
 // approximately from the visible parcel boundaries in each photograph.
 const MAPS = [
- { id:'stewart1824', year:1824, label:'1824 Stewart survey plan 19 · Cedfin/Tŷ Mawr', width:1500, house:[.635,.600], pin:{type:'ely',at:[.80,.270],world:[650,-450]}, rot:0, parcels:[
+ { id:'stewart1824', year:1824, label:'1824 Stewart survey plan 19 · Cedfin/Tŷ Mawr', width:1500, house:[.632,.637], pin:{type:'church',at:[.638,.671],world:[8,56]}, rot:0, parcels:[
    [[.06,.38],[.17,.34],[.18,.48],[.08,.52]],[[.17,.34],[.30,.30],[.31,.45],[.18,.48]],
    [[.30,.30],[.42,.30],[.42,.44],[.31,.45]],[[.42,.30],[.54,.33],[.53,.46],[.42,.44]],
    [[.18,.48],[.31,.45],[.32,.58],[.20,.60]],[[.31,.45],[.42,.44],[.43,.57],[.32,.58]],
@@ -27,7 +27,7 @@ const MAPS = [
    [[.08,.52],[.20,.60],[.19,.72],[.09,.68]],[[.20,.60],[.32,.58],[.33,.72],[.19,.72]],
    [[.32,.58],[.43,.57],[.44,.73],[.33,.72]],[[.43,.57],[.52,.58],[.52,.72],[.44,.73]],
    [[.74,.28],[.90,.30],[.88,.48],[.74,.55]],[[.52,.58],[.64,.60],[.63,.72],[.52,.72]] ]},
- { id:'tithe1841', year:1841, label:'c.1841 tithe copy D/D Xif 61/13/1 · Great House Farm', width:1700, house:[.671,.354], pin:{type:'ely',at:[.85,.680],world:[650,-450]}, rot:0, parcels:[
+ { id:'tithe1841', year:1841, label:'c.1841 tithe copy D/D Xif 61/13/1 · Great House Farm', width:1700, house:[.657,.352], pin:{type:'ely',at:[.85,.680],world:[650,-450]}, rot:0, parcels:[
    [[.38,.10],[.52,.08],[.55,.20],[.42,.24]],[[.52,.08],[.66,.12],[.64,.24],[.55,.20]],
    [[.30,.24],[.42,.24],[.44,.36],[.32,.38]],[[.42,.24],[.55,.20],[.58,.34],[.44,.36]],
    [[.55,.20],[.64,.24],[.66,.36],[.58,.34]],[[.10,.38],[.30,.36],[.32,.52],[.14,.56]],
@@ -35,7 +35,7 @@ const MAPS = [
    [[.14,.56],[.32,.52],[.34,.66],[.20,.68]],[[.32,.52],[.45,.52],[.46,.66],[.34,.66]],
    [[.45,.52],[.60,.50],[.62,.64],[.46,.66]],[[.60,.50],[.72,.48],[.74,.62],[.62,.64]],
    [[.34,.70],[.58,.68],[.60,.84],[.40,.86]],[[.72,.48],[.84,.56],[.92,.72],[.78,.70]] ]},
- { id:'glebe1890', year:1890, label:'1890 glebe plan 27651 · OS 160/162/163 = 7.51 acres', width:460, house:[-0.15,.30], pin:{type:'junction',at:[.905,.455],world:[260,90]}, rot:0, parcels:[
+ { id:'glebe1890', year:1890, label:'1890 glebe plan 27651 · OS 160/162/163 = 7.51 acres', width:460, house:[-0.15,.30], pin:{type:'junction',at:[.785,.475],world:[645,25]}, rot:0, parcels:[
    [[.16,.46],[.33,.45],[.40,.72],[.27,.78]],[[.33,.45],[.46,.38],[.52,.62],[.40,.72]],
    [[.46,.38],[.55,.30],[.68,.45],[.52,.62]] ]},
  { id:'os25', year:1900, label:'OS 25-inch · Ty-mawr 70/71/72', width:250, house:[.308,.220], pin:{type:'church',at:[.308,.433],world:[8,56]}, rot:0, parcels:[
@@ -349,6 +349,45 @@ function boot() {
   const elyPoleMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 });
   const elyPole = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 1, 10), elyPoleMat);
   elyPole.name = 'ely-bend-pole'; elyPole.position.set(hx + 650, houseY, hz - 450); group.add(elyPole);
+
+  // Numbered boundary marker flags (owner 28 Dec 2026): equally spaced on
+  // the Llandough and Leckwith silhouettes, the markers for working
+  // inwards parcel by parcel. Owner-directed numbered markers, not
+  // national flags. Data: data/parcel-elimination.json (register of 38:
+  // 36 parcels on the 1824 map + Coed Sion Hywel + Leckwith Common).
+  // Working presumption, labelled as hypothesis in the register: each
+  // parcel stands as presumed estate until disproved by an instrument.
+  const flagGroup = new THREE.Group(); flagGroup.name = 'boundary-marker-flags';
+  scene.add(flagGroup);
+  fetch(new URL('data/parcel-elimination.json?v=0.53.0', import.meta.url).href)
+    .then(r => r.ok ? r.json() : null).then(reg => {
+      if (!reg || !Array.isArray(reg.flags)) return;
+      const poleGeo = new THREE.CylinderGeometry(0.35, 0.35, 16, 6);
+      const poleMatF = new THREE.MeshBasicMaterial({ color: 0xf5f0e1 });
+      for (const f of reg.flags) {
+        const [fx, fz] = f.xz;
+        const fy = hAt ? hAt(fx, fz) : 0;
+        const poleF = new THREE.Mesh(poleGeo, poleMatF);
+        poleF.position.set(fx, fy + 8, fz);
+        poleF.name = 'marker-flag-pole-' + f.number;
+        flagGroup.add(poleF);
+        const cv = document.createElement('canvas'); cv.width = 128; cv.height = 80;
+        const g = cv.getContext('2d');
+        g.fillStyle = f.silhouette.startsWith('Leckwith') ? '#7c2d12' : '#14532d';
+        g.fillRect(0, 0, 128, 80);
+        g.strokeStyle = '#ffe9a8'; g.lineWidth = 6; g.strokeRect(3, 3, 122, 74);
+        g.fillStyle = '#ffffff'; g.font = '800 52px system-ui,sans-serif';
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText(String(f.number), 64, 44);
+        const tex = new THREE.CanvasTexture(cv);
+        const flag = new THREE.Mesh(new THREE.PlaneGeometry(11, 6.9),
+          new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide }));
+        flag.position.set(fx + 5.5, fy + 13.5, fz);
+        flag.name = 'marker-flag-' + f.number;
+        flagGroup.add(flag);
+      }
+      window.__w3dMarkerFlags = reg.flags.length;
+    }).catch(() => {});
 
 
   // Clean terrain base under the whole stack (owner 27 Dec): NO map data on
@@ -801,8 +840,8 @@ function boot() {
     houseAnchor: [hx, houseY, hz],
   };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.52.0 · as of 28 December 2026';
-  root.setAttribute('data-version', '0.52.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.53.0 · as of 28 December 2026';
+  root.setAttribute('data-version', '0.53.0');
   return true;
 }
 const iv = setInterval(() => { try { if (boot()) clearInterval(iv); } catch (e) { clearInterval(iv); console.warn('map layers:', e); } }, 300);

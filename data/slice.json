@@ -2,7 +2,7 @@
  "webapp": "wales-3d",
  "canonical": "https://bucklerfamily.estate/wales-3d/",
  "mirror": "https://unclehowell.github.io/cedwyn-wales-3d/",
- "version": "0.51.0",
+ "version": "0.53.0",
  "as_at": "2026-12-28",
  "centre": "catalogue records (bucklerfamily.estate catalogue)",
  "sync": "symlink-type: catalogue ID + content hash + as-at date; read from centre, never fork text; hash mismatch = stale, flywheel re-syncs",
@@ -1637,5 +1637,12 @@
    "line": "Family accounts, maps and public records bring the story of Cedwyn together.",
    "sha256": "de68361fdf60b2667a13d0f35907742de994d1ea35c1902878be2a2bc92cf9f9"
   }
- ]
+ ],
+ "parcel_elimination_register": {
+  "file": "data/parcel-elimination.json",
+  "entries": 38,
+  "flags": 40,
+  "presumption": "working hypothesis, not a finding; each parcel presumed estate until disproved by an instrument",
+  "gap": "32 of 38 parcel names unread; Leckwith silhouette approximate, boundary record not held"
+ }
 }

@@ -1,0 +1,985 @@
+{
+ "title": "Parcel elimination register — Leckwith and Llandough",
+ "as_at": "2026-12-28",
+ "version": "0.53.0",
+ "working_presumption": "Family working presumption to be tested parcel by parcel (owner direction 28 Dec 2026; hypothesis, not a finding): Leckwith and Llandough were once manorial estate land, acquired 1667 and taken parcel by parcel thereafter. Each parcel stands as presumed estate until disproved by an instrument. Suspected, not alleged; no fraud or racket is asserted as fact.",
+ "method": "Process of elimination. Reconstruct root title for the farmhouse parcel and two degrees out, and simultaneously work backwards (reverse entropy) from the outermost boundaries of Leckwith and Llandough inwards to the manor house, one degree of separation at a time. Numbered marker flags, equally spaced on both silhouettes, are the markers.",
+ "count_note": "Owner count: 36 parcels on the 1824 map, plus Coed Sion Hywel and Leckwith Common = 38. Held geometry draws 44 outlines from up to 59 apparent references (handwritten numbering not fully verified); the 36 here are the outermost drawn parcels, ordered outer-first. Reconciling 36 vs 44/59 is a GAP — settling record: the 1824 Stewart plan schedule read in full.",
+ "silhouettes": {
+  "Llandough": {
+   "basis": "convex hull of outermost held 1824 parcel extents (parcels59.json)",
+   "perimeter_m": 3768,
+   "flags": 24,
+   "status": "approximate outer extent, not parish boundary — GAP: true boundary record not held"
+  },
+  "Leckwith": {
+   "basis": "approximate ellipse west across the Ely; no Leckwith boundary geometry held in repo",
+   "flags": 16,
+   "status": "GAP — approximate silhouette only; settling record: Leckwith parish/manorial boundary plan"
+  }
+ },
+ "entries": [
+  {
+   "number": 1,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "16",
+   "tithe_plot": "270",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 3,
+   "distance_from_farmhouse_m": 822,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -929.8,
+    299.5
+   ]
+  },
+  {
+   "number": 2,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "15",
+   "tithe_plot": "269",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 3,
+   "distance_from_farmhouse_m": 810,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -813.8,
+    160.8
+   ]
+  },
+  {
+   "number": 3,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "39",
+   "tithe_plot": "250a",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 3,
+   "distance_from_farmhouse_m": 794,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -984.3,
+    908.7
+   ]
+  },
+  {
+   "number": 4,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "13",
+   "tithe_plot": "288 (by overlap, label outside)",
+   "name": "Salt marsh",
+   "name_status": "held",
+   "degree_of_separation": 3,
+   "distance_from_farmhouse_m": 772,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -647.0,
+    67.5
+   ]
+  },
+  {
+   "number": 5,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "20",
+   "tithe_plot": "268",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 3,
+   "distance_from_farmhouse_m": 724,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -730.3,
+    197.9
+   ]
+  },
+  {
+   "number": 6,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "14",
+   "tithe_plot": "266",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 3,
+   "distance_from_farmhouse_m": 706,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -655.8,
+    155.8
+   ]
+  },
+  {
+   "number": 7,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "17",
+   "tithe_plot": "272; 273; 274; 271",
+   "name": "Parsonage",
+   "name_status": "held",
+   "degree_of_separation": 3,
+   "distance_from_farmhouse_m": 641,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -756.9,
+    364.0
+   ]
+  },
+  {
+   "number": 8,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "19",
+   "tithe_plot": "272 (by overlap, label outside)",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 3,
+   "distance_from_farmhouse_m": 638,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -711.3,
+    305.2
+   ]
+  },
+  {
+   "number": 9,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "40",
+   "tithe_plot": "252",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 3,
+   "distance_from_farmhouse_m": 637,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -850.9,
+    659.0
+   ]
+  },
+  {
+   "number": 10,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "12",
+   "tithe_plot": "265",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 3,
+   "distance_from_farmhouse_m": 613,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -438.6,
+    136.2
+   ]
+  },
+  {
+   "number": 11,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "21",
+   "tithe_plot": "267",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 3,
+   "distance_from_farmhouse_m": 581,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -577.9,
+    253.5
+   ]
+  },
+  {
+   "number": 12,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "43",
+   "tithe_plot": "258",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 3,
+   "distance_from_farmhouse_m": 539,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -735.3,
+    563.5
+   ]
+  },
+  {
+   "number": 13,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "42",
+   "tithe_plot": "258 (by overlap, label outside)",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 2,
+   "distance_from_farmhouse_m": 510,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -720.8,
+    633.5
+   ]
+  },
+  {
+   "number": 14,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "25",
+   "tithe_plot": "263",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 2,
+   "distance_from_farmhouse_m": 505,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -565.7,
+    343.3
+   ]
+  },
+  {
+   "number": 15,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "44",
+   "tithe_plot": "259",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 2,
+   "distance_from_farmhouse_m": 500,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -685.2,
+    535.1
+   ]
+  },
+  {
+   "number": 16,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "22",
+   "tithe_plot": "264",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 2,
+   "distance_from_farmhouse_m": 494,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -427.7,
+    261.3
+   ]
+  },
+  {
+   "number": 17,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "45",
+   "tithe_plot": "257",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 2,
+   "distance_from_farmhouse_m": 485,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -695.8,
+    635.1
+   ]
+  },
+  {
+   "number": 18,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "37",
+   "tithe_plot": "245 (by overlap, label outside)",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 2,
+   "distance_from_farmhouse_m": 480,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -654.9,
+    902.1
+   ]
+  },
+  {
+   "number": 19,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "10",
+   "tithe_plot": "216",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 2,
+   "distance_from_farmhouse_m": 475,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    25.4,
+    298.1
+   ]
+  },
+  {
+   "number": 20,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "38",
+   "tithe_plot": "245 (by overlap, label outside)",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 2,
+   "distance_from_farmhouse_m": 468,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -662.5,
+    846.9
+   ]
+  },
+  {
+   "number": 21,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "41",
+   "tithe_plot": "255",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 2,
+   "distance_from_farmhouse_m": 467,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -682.9,
+    704.7
+   ]
+  },
+  {
+   "number": 22,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "23",
+   "tithe_plot": "263 (by overlap, label outside)",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 2,
+   "distance_from_farmhouse_m": 436,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -409.2,
+    317.0
+   ]
+  },
+  {
+   "number": 23,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "36",
+   "tithe_plot": "204",
+   "name": "Old land",
+   "name_status": "held",
+   "degree_of_separation": 2,
+   "distance_from_farmhouse_m": 392,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -548.9,
+    913.6
+   ]
+  },
+  {
+   "number": 24,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "9",
+   "tithe_plot": "214a (by overlap, label outside)",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 2,
+   "distance_from_farmhouse_m": 387,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    119.5,
+    515.1
+   ]
+  },
+  {
+   "number": 25,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "26",
+   "tithe_plot": "260",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 1,
+   "distance_from_farmhouse_m": 383,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -546.9,
+    515.6
+   ]
+  },
+  {
+   "number": 26,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "24",
+   "tithe_plot": "263 (by overlap, label outside)",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 1,
+   "distance_from_farmhouse_m": 377,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -441.3,
+    404.6
+   ]
+  },
+  {
+   "number": 27,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "34",
+   "tithe_plot": "256",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 1,
+   "distance_from_farmhouse_m": 367,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -580.3,
+    663.8
+   ]
+  },
+  {
+   "number": 28,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "35",
+   "tithe_plot": "246",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 1,
+   "distance_from_farmhouse_m": 348,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -560.3,
+    759.7
+   ]
+  },
+  {
+   "number": 29,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "11",
+   "tithe_plot": "217; 262",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 1,
+   "distance_from_farmhouse_m": 331,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -210.5,
+    376.9
+   ]
+  },
+  {
+   "number": 30,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "27",
+   "tithe_plot": "261",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 1,
+   "distance_from_farmhouse_m": 290,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -393.8,
+    477.7
+   ]
+  },
+  {
+   "number": 31,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "8",
+   "tithe_plot": "215; 218",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 1,
+   "distance_from_farmhouse_m": 238,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -38.3,
+    549.9
+   ]
+  },
+  {
+   "number": 32,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "28",
+   "tithe_plot": "220",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 1,
+   "distance_from_farmhouse_m": 230,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -402.0,
+    572.8
+   ]
+  },
+  {
+   "number": 33,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "33",
+   "tithe_plot": "223",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 1,
+   "distance_from_farmhouse_m": 218,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -400.3,
+    824.0
+   ]
+  },
+  {
+   "number": 34,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "29",
+   "tithe_plot": "221",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 1,
+   "distance_from_farmhouse_m": 171,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -378.3,
+    654.7
+   ]
+  },
+  {
+   "number": 35,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "6",
+   "tithe_plot": "193",
+   "name": null,
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "degree_of_separation": 1,
+   "distance_from_farmhouse_m": 139,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -77.3,
+    705.8
+   ]
+  },
+  {
+   "number": 36,
+   "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
+   "plan_reference": "32",
+   "tithe_plot": "207",
+   "name": "Cottage & garden",
+   "name_status": "held",
+   "degree_of_separation": 1,
+   "distance_from_farmhouse_m": 135,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
+   "centroid_xz": [
+    -283.1,
+    824.3
+   ]
+  },
+  {
+   "number": 37,
+   "source": "owner direction 28 Dec 2026",
+   "plan_reference": null,
+   "tithe_plot": null,
+   "name": "Coed Sion Hywel",
+   "name_status": "owner-named; record not yet held — GAP",
+   "degree_of_separation": 3,
+   "distance_from_farmhouse_m": null,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; settling record: earliest instrument naming Coed Sion Hywel",
+   "centroid_xz": null
+  },
+  {
+   "number": 38,
+   "source": "owner direction 28 Dec 2026; Leckwith Common orders 1958 held in catalogue",
+   "plan_reference": null,
+   "tithe_plot": null,
+   "name": "Leckwith Common",
+   "name_status": "held (1958 Commons/Gazette records)",
+   "degree_of_separation": 3,
+   "distance_from_farmhouse_m": null,
+   "status": "presumed estate (working presumption, to be tested — not a finding)",
+   "disproof_instrument": null,
+   "root_title_state": "not yet reconstructed; settling record: commoners' rights / manorial waste instrument for Leckwith Common",
+   "centroid_xz": null
+  }
+ ],
+ "flags": [
+  {
+   "number": 1,
+   "silhouette": "Llandough",
+   "xz": [
+    -1020.1,
+    909.7
+   ]
+  },
+  {
+   "number": 2,
+   "silhouette": "Llandough",
+   "xz": [
+    -1019.7,
+    752.7
+   ]
+  },
+  {
+   "number": 3,
+   "silhouette": "Llandough",
+   "xz": [
+    -1019.4,
+    595.7
+   ]
+  },
+  {
+   "number": 4,
+   "silhouette": "Llandough",
+   "xz": [
+    -1019.0,
+    438.7
+   ]
+  },
+  {
+   "number": 5,
+   "silhouette": "Llandough",
+   "xz": [
+    -1018.7,
+    281.6
+   ]
+  },
+  {
+   "number": 6,
+   "silhouette": "Llandough",
+   "xz": [
+    -961.7,
+    144.6
+   ]
+  },
+  {
+   "number": 7,
+   "silhouette": "Llandough",
+   "xz": [
+    -850.2,
+    34.0
+   ]
+  },
+  {
+   "number": 8,
+   "silhouette": "Llandough",
+   "xz": [
+    -697.2,
+    17.5
+   ]
+  },
+  {
+   "number": 9,
+   "silhouette": "Llandough",
+   "xz": [
+    -541.6,
+    38.9
+   ]
+  },
+  {
+   "number": 10,
+   "silhouette": "Llandough",
+   "xz": [
+    -386.1,
+    60.3
+   ]
+  },
+  {
+   "number": 11,
+   "silhouette": "Llandough",
+   "xz": [
+    -230.5,
+    81.7
+   ]
+  },
+  {
+   "number": 12,
+   "silhouette": "Llandough",
+   "xz": [
+    -75.0,
+    103.0
+   ]
+  },
+  {
+   "number": 13,
+   "silhouette": "Llandough",
+   "xz": [
+    80.6,
+    124.4
+   ]
+  },
+  {
+   "number": 14,
+   "silhouette": "Llandough",
+   "xz": [
+    145.9,
+    248.9
+   ]
+  },
+  {
+   "number": 15,
+   "silhouette": "Llandough",
+   "xz": [
+    164.9,
+    404.8
+   ]
+  },
+  {
+   "number": 16,
+   "silhouette": "Llandough",
+   "xz": [
+    183.6,
+    560.7
+   ]
+  },
+  {
+   "number": 17,
+   "silhouette": "Llandough",
+   "xz": [
+    106.0,
+    676.8
+   ]
+  },
+  {
+   "number": 18,
+   "silhouette": "Llandough",
+   "xz": [
+    -20.6,
+    769.7
+   ]
+  },
+  {
+   "number": 19,
+   "silhouette": "Llandough",
+   "xz": [
+    -162.8,
+    834.4
+   ]
+  },
+  {
+   "number": 20,
+   "silhouette": "Llandough",
+   "xz": [
+    -310.1,
+    887.6
+   ]
+  },
+  {
+   "number": 21,
+   "silhouette": "Llandough",
+   "xz": [
+    -464.2,
+    917.7
+   ]
+  },
+  {
+   "number": 22,
+   "silhouette": "Llandough",
+   "xz": [
+    -619.1,
+    942.8
+   ]
+  },
+  {
+   "number": 23,
+   "silhouette": "Llandough",
+   "xz": [
+    -775.2,
+    959.3
+   ]
+  },
+  {
+   "number": 24,
+   "silhouette": "Llandough",
+   "xz": [
+    -931.4,
+    975.7
+   ]
+  },
+  {
+   "number": 25,
+   "silhouette": "Leckwith (approximate — GAP)",
+   "xz": [
+    -550.0,
+    300.0
+   ]
+  },
+  {
+   "number": 26,
+   "silhouette": "Leckwith (approximate — GAP)",
+   "xz": [
+    -603.3,
+    483.7
+   ]
+  },
+  {
+   "number": 27,
+   "silhouette": "Leckwith (approximate — GAP)",
+   "xz": [
+    -755.0,
+    639.4
+   ]
+  },
+  {
+   "number": 28,
+   "silhouette": "Leckwith (approximate — GAP)",
+   "xz": [
+    -982.1,
+    743.5
+   ]
+  },
+  {
+   "number": 29,
+   "silhouette": "Leckwith (approximate — GAP)",
+   "xz": [
+    -1250.0,
+    780.0
+   ]
+  },
+  {
+   "number": 30,
+   "silhouette": "Leckwith (approximate — GAP)",
+   "xz": [
+    -1517.9,
+    743.5
+   ]
+  },
+  {
+   "number": 31,
+   "silhouette": "Leckwith (approximate — GAP)",
+   "xz": [
+    -1745.0,
+    639.4
+   ]
+  },
+  {
+   "number": 32,
+   "silhouette": "Leckwith (approximate — GAP)",
+   "xz": [
+    -1896.7,
+    483.7
+   ]
+  },
+  {
+   "number": 33,
+   "silhouette": "Leckwith (approximate — GAP)",
+   "xz": [
+    -1950.0,
+    300.0
+   ]
+  },
+  {
+   "number": 34,
+   "silhouette": "Leckwith (approximate — GAP)",
+   "xz": [
+    -1896.7,
+    116.3
+   ]
+  },
+  {
+   "number": 35,
+   "silhouette": "Leckwith (approximate — GAP)",
+   "xz": [
+    -1745.0,
+    -39.4
+   ]
+  },
+  {
+   "number": 36,
+   "silhouette": "Leckwith (approximate — GAP)",
+   "xz": [
+    -1517.9,
+    -143.5
+   ]
+  },
+  {
+   "number": 37,
+   "silhouette": "Leckwith (approximate — GAP)",
+   "xz": [
+    -1250.0,
+    -180.0
+   ]
+  },
+  {
+   "number": 38,
+   "silhouette": "Leckwith (approximate — GAP)",
+   "xz": [
+    -982.1,
+    -143.5
+   ]
+  },
+  {
+   "number": 39,
+   "silhouette": "Leckwith (approximate — GAP)",
+   "xz": [
+    -755.0,
+    -39.4
+   ]
+  },
+  {
+   "number": 40,
+   "silhouette": "Leckwith (approximate — GAP)",
+   "xz": [
+    -603.3,
+    116.3
+   ]
+  }
+ ]
+}
