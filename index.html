@@ -6,8 +6,26 @@
 <meta name="wales-map-week-index" content="./map-weeks/manifest.json">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wales in 3D · Llandough, Leckwith and the Cedwyn estate</title>
-<meta name="description" content="Explore Llandough, Leckwith and the Cedwyn estate in a narrated 3D historical tour. Select each compact event banner to open its linked archive record.">
+<meta name="description" content="A narrated 3D tour of Llandough, Leckwith and the Cedwyn estate: 237 stops, year and one line each, colour-coded by ownership, lordship, tenancy and occupancy, over nine real historic map layers.">
+<link rel="canonical" href="https://bucklerfamily.estate/wales-3d/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wales in 3D · Llandough, Leckwith and the Cedwyn estate">
+<meta property="og:description" content="237 stops from the early medieval landscape to today, narrated year by year over nine real historic map layers of Great House Farm and the Cedwyn estate.">
+<meta property="og:url" content="https://bucklerfamily.estate/wales-3d/">
+<meta property="og:image" content="https://bucklerfamily.estate/_cedwyn/halves/img/tile-wales.webp?v=3">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b2330">
+<style id="w3d-no-modals">/* owner 28 Dec: no text modals; year labels + subtitles only */
+#w3dsettings,#tymawrEvidence,#w3dsettingsbtn,#w3dmapbtn,#w3dmapdrop,.tlnf-stops,#w3dinfo,#w3dpar,#w3dnear,#w3dpersoncap,#tlsubstory,#tlnftitle{display:none!important}
+#w3d #tlsubtitle{position:fixed!important;left:50%!important;transform:translateX(-50%);bottom:env(safe-area-inset-bottom,0px)!important;z-index:60;width:min(780px,100vw);border-radius:8px 8px 0 0}
+#w3dmapsubtitle{bottom:env(safe-area-inset-bottom,0px)!important;border-radius:8px 8px 0 0}
+#w3d #tlbar.tlnf .tl-floating-bottom{bottom:calc(env(safe-area-inset-bottom,0px) + var(--w3d-vv-bottom,0px) + 54px)!important}
+#w3dstreetbar{top:0!important;padding-top:env(safe-area-inset-top,0px);flex-direction:row!important;transition:opacity .6s ease}
+#w3dstreetbar.w3d-idle-fade{opacity:0!important;pointer-events:none!important}
+#w3dmaprail{transition:opacity .6s ease}#w3dmaprail.w3d-idle-fade{opacity:0!important;pointer-events:none!important}
+/* owner 28 Dec: left year buttons only in interactive mode */
+body:not(.w3d-interactive) #w3dmaprail,body:not(.w3d-interactive) #w3drailslider{display:none!important}
+</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="stylesheet" href="wales-3d.css?v=0.5.5"><link rel="stylesheet" href="timelapse.css?v=0.12.0"><link rel="stylesheet" href="timelapse-overhaul.css?v=0.15.0"><style>
 /* v0.17.0 - one settings icon with a modal; media-player controls */
@@ -279,7 +297,7 @@ main.w3dw:has(#w3d[data-engine="unavailable"]){height:250px;min-height:0}
 <noscript><header class="bfe-header"><a class="bfe-brand" href="https://bucklerfamily.estate/">bucklerfamily.estate</a><nav class="bfe-nav" aria-label="Webapps"><a href="https://bucklerfamily.estate/wales-3d/" aria-current="page">Wales 3D</a><a href="https://bucklerfamily.estate/catalogue/">Catalogue</a><a href="https://bucklerfamily.estate/chronology/">Chronology</a><a href="https://bucklerfamily.estate/familytree/">Family tree</a><a href="https://bucklerfamily.estate/theories/">Theories</a><a href="https://bucklerfamily.estate/preservation/">Preservation</a></nav></header></noscript>
 
 <main class="w3dw" data-scope="wales online">
-<div id="w3d" data-version="0.47.0">
+<div id="w3d" data-version="0.50.0">
   <canvas id="w3dc" aria-label="3D view of Llandough and Leckwith"></canvas>
   <div id="w3dtop">
     <button id="w3dsettingsbtn" type="button" aria-haspopup="dialog" aria-controls="w3dsettings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L14.9 3h-4l-.4 3a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 3h4l.4-3a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg></button>
@@ -325,7 +343,7 @@ main.w3dw:has(#w3d[data-engine="unavailable"]){height:250px;min-height:0}
       <div id="w3dtlsettings" aria-label="Tour playback settings"></div>
     </div>
   </dialog>
-  <script>(function(){var b=document.getElementById('w3dsettingsbtn'),d=document.getElementById('w3dsettings');b.addEventListener('click',function(){d.showModal()});d.addEventListener('click',function(e){if(e.target===d)d.close()});
+  <script>(function(){var b=document.getElementById('w3dsettingsbtn'),d=document.getElementById('w3dsettings');/* settings modal scrapped (owner 28 Dec) */if(false){b.addEventListener('click',function(){d.showModal()});d.addEventListener('click',function(e){if(e.target===d)d.close()});}
   function wireWorld(){var sel=document.getElementById('w3dWorldLayer'); if(!sel||sel.dataset.wired) return; sel.dataset.wired='1';
     sel.addEventListener('change',function(){
       var v=sel.value, wrap=document.getElementById('w3dWorldLayerWrap'); if(wrap) wrap.classList.toggle('is-active', v!=='present');
@@ -372,8 +390,8 @@ main.w3dw:has(#w3d[data-engine="unavailable"]){height:250px;min-height:0}
 </main>
 <section id="wales-reading" aria-labelledby="wales-reading-title">
   <h2 id="wales-reading-title" tabindex="-1">Read the Wales tour</h2>
-  <p>Follow the events from the early medieval landscape to today, without the 3D map or audio.</p>
-  <details id="wales-reading-events"><summary>Read all tour events</summary><p id="wales-reading-status" role="status"></p><ol id="wales-reading-list"></ol></details>
+  <p>Follow all 237 events from the early medieval landscape to today, without the 3D map or audio. The tour itself begins at 1667; earlier stops are reached with Prev or by scrubbing back.</p>
+  <details id="wales-reading-events"><summary>Read all 237 tour events</summary><p id="wales-reading-status" role="status"></p><ol id="wales-reading-list"></ol></details>
   <noscript>
     <p>JavaScript is off. You can read the full tour below.</p>
     <ol id="wales-reading-static">
@@ -1347,7 +1365,7 @@ function startAudio() {
 
 // ---------- UI ----------
 function wireUi() {
-  $('#tymawrEvidenceOpen').onclick = () => { const dialog = $('#tymawrEvidence'); if (dialog && !dialog.open) dialog.showModal(); };
+  /* owner 28 Dec: no text modals — house evidence dialog scrapped */
   document.querySelectorAll('input[name=era]').forEach(r => r.onchange = () => applyPatch({ era: r.value }));
   $('#ctr').onchange = e => applyPatch({ contours: e.target.checked });
   $('#roads').onchange = e => { state.roads = e.target.checked; applyLayers(); };
@@ -1369,7 +1387,7 @@ function wireUi() {
       ndc.set((e.clientX - rect.left) / rect.width * 2 - 1, -(e.clientY - rect.top) / rect.height * 2 + 1);
       ray.setFromCamera(ndc, camera);
       if (ray.intersectObject(world.houseModel, true).length) {
-        const dialog = $('#tymawrEvidence'); if (dialog && !dialog.open) dialog.showModal();
+        /* no modal on house click (owner 28 Dec) */
         return;
       }
     }
@@ -1522,12 +1540,12 @@ let backend;
 
 
 </script>
-<script type="module" src="timelapse.js?v=0.47.0"></script>
-<script type="module" src="timelapse-extras.js?v=0.47.0"></script>
-<script type="module" src="levels.js?v=0.47.0"></script>
+<script type="module" src="timelapse.js?v=0.50.0"></script>
+<script type="module" src="timelapse-extras.js?v=0.50.0"></script>
+<script type="module" src="levels.js?v=0.50.0"></script>
 <script type="module" src="house-model.js?v=1.0.2"></script>
 
-<script>(function(){var bar,timer;function playing(){var p=document.getElementById('tlplay');return p&&p.getAttribute('aria-pressed')==='true';}function show(){if(!bar)return;bar.classList.remove('tl-idle');clearTimeout(timer);timer=setTimeout(function(){if(playing()&&!bar.querySelector('.tlnf-stops:not([hidden])')&&!document.getElementById('w3dsettings')?.open&&!bar.querySelector(':focus-visible'))bar.classList.add('tl-idle');},3000);}function init(){bar=document.getElementById('tlbar');if(!bar){setTimeout(init,400);return;}['pointerdown','pointermove','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,show,{passive:true});});new MutationObserver(show).observe(document.getElementById('tlplay'),{attributes:true,attributeFilter:['aria-pressed']});show();}init();})();</script><script>(function(){function sync(){var v=window.visualViewport,h=v?v.height:window.innerHeight,o=v?v.offsetTop:0,r=document.documentElement;r.style.setProperty('--w3d-vvh',Math.round(h)+'px');r.style.setProperty('--w3d-vv-bottom',Math.round(Math.max(0,window.innerHeight-h-o))+'px');}if(window.visualViewport){visualViewport.addEventListener('resize',sync);visualViewport.addEventListener('scroll',sync);}addEventListener('resize',sync);addEventListener('orientationchange',sync);sync();})();</script><section class="bfe-share" id="bfe-share"><h2>Share this page</h2><div id="bfe-share-slot"><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbucklerfamily.estate%2Fwales-3d%2F">Facebook</a><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fbucklerfamily.estate%2Fwales-3d%2F">X</a><a target="_blank" rel="noopener" href="https://wa.me/?text=https%3A%2F%2Fbucklerfamily.estate%2Fwales-3d%2F">WhatsApp</a><a href="mailto:?body=https%3A%2F%2Fbucklerfamily.estate%2Fwales-3d%2F">Email</a><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='Copied'">Copy link</button></div></section><footer class="bfe-footer"><span>Great House Farm · Tŷ Mawr · Cedwyn estate</span><a href="https://bucklerfamily.estate/">Home</a></footer>
+<script>(function(){var bar,timer;function playing(){var p=document.getElementById('tlplay');return p&&p.getAttribute('aria-pressed')==='true';}function show(){if(!bar)return;bar.classList.remove('tl-idle');clearTimeout(timer);timer=setTimeout(function(){if(playing()&&!bar.querySelector('.tlnf-stops:not([hidden])')&&!document.getElementById('w3dsettings')?.open&&!bar.querySelector(':focus-visible'))bar.classList.add('tl-idle');},3000);}function init(){bar=document.getElementById('tlbar');if(!bar){setTimeout(init,400);return;}['pointerdown','pointermove','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,show,{passive:true});});new MutationObserver(show).observe(document.getElementById('tlplay'),{attributes:true,attributeFilter:['aria-pressed']});show();}init();})();</script><script>(function(){function sync(){var v=window.visualViewport,h=v?v.height:window.innerHeight,o=v?v.offsetTop:0,r=document.documentElement;r.style.setProperty('--w3d-vvh',Math.round(h)+'px');r.style.setProperty('--w3d-vv-bottom',Math.round(Math.max(0,window.innerHeight-h-o))+'px');}if(window.visualViewport){visualViewport.addEventListener('resize',sync);visualViewport.addEventListener('scroll',sync);}addEventListener('resize',sync);addEventListener('orientationchange',sync);sync();})();</script><section class="bfe-share" id="bfe-share"><h2>Share this page</h2><div id="bfe-share-slot"><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbucklerfamily.estate%2Fwales-3d%2F">Facebook</a><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fbucklerfamily.estate%2Fwales-3d%2F">X</a><a target="_blank" rel="noopener" href="https://wa.me/?text=https%3A%2F%2Fbucklerfamily.estate%2Fwales-3d%2F">WhatsApp</a><a href="mailto:?body=https%3A%2F%2Fbucklerfamily.estate%2Fwales-3d%2F">Email</a><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='Copied'">Copy link</button></div></section><footer class="bfe-footer"><span>Great House Farm · Tŷ Mawr · Cedwyn estate</span><a href="https://bucklerfamily.estate/">Home</a><a href="https://unclehowell.github.io/cedwyn-wales-3d/">Mirror if this site is down</a></footer>
 <script>
 (function(){
  setInterval(function(){document.querySelectorAll('body>*').forEach(function(n){if(n.id!=='bfe-share'&&/Share this page/.test(n.textContent||'')&&n.children.length<30){document.getElementById('bfe-share-slot')?.append(n);}});},1500);
@@ -1536,7 +1554,7 @@ let backend;
 <footer id="ghf-agent-footer" class="gaf ghf-ui" data-agent-footer="1.0.8" data-ghf-legal-foot>
 <style>#ghf-agent-footer{box-sizing:border-box;padding:10px 16px;background:Canvas;color:CanvasText}#ghf-agent-footer>details>summary{cursor:pointer;min-height:24px} #ghf-agent-footer .gaf-in{padding:4px 0}</style>
 <details class="gaf-d"><summary>Changelog and guestbook</summary><div class="gaf-in">
-<p>Wales in 3D · Version 0.37.1</p>
+<p>Wales in 3D · Version 0.50.0 · as of 28 December 2026</p>
 <section id="cedwyn-guestbook" class="ghf-ui" data-no-translate translate="no" aria-label="Agent guest book"><style>#cedwyn-guestbook{display:block!important;clear:both;position:static;box-sizing:border-box;width:auto;max-width:760px;margin:12px auto 4px!important;padding:0 8px!important;text-align:left!important;font:400 12px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;color:inherit;background:transparent;border:0}#cedwyn-guestbook *{box-sizing:border-box}#cedwyn-guestbook summary{cursor:pointer;padding:4px 0;font:inherit!important;color:inherit!important;text-align:left!important}#cedwyn-guestbook summary b{font-weight:700}#cedwyn-guestbook .gb-r{opacity:.7}#cedwyn-guestbook .gbw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:4px 0}#cedwyn-guestbook table{border-collapse:collapse;width:100%;min-width:0;font:inherit!important;color:inherit!important;background:transparent!important}#cedwyn-guestbook th,#cedwyn-guestbook td{display:table-cell!important;text-align:left!important;vertical-align:top;padding:4px 6px!important;border:0!important;border-bottom:1px solid rgba(128,128,128,.32)!important;font:inherit!important;color:inherit!important;background:transparent!important}#cedwyn-guestbook th{font-weight:700!important;white-space:nowrap}#cedwyn-guestbook td:nth-child(1),#cedwyn-guestbook td:nth-child(4){white-space:nowrap}#cedwyn-guestbook td:nth-child(2){min-width:6.6em;width:6.6em}#cedwyn-guestbook td:nth-child(3){min-width:13em}@media(min-width:700px){#cedwyn-guestbook td:nth-child(2){white-space:nowrap;width:auto}}#cedwyn-guestbook a{color:inherit!important;text-decoration:underline!important;margin:0!important;padding:0!important;display:inline!important;font:inherit!important}#cedwyn-guestbook p{margin:4px 0!important;max-width:none!important;font:inherit!important;color:inherit!important;text-align:left!important}</style><details><summary><b data-gb-l="title">Agent guest book</b> <span class="gb-v"></span> <span class="gb-r">· <span data-gb-l="rule">versions 1.change.fix, from the commit history</span></span></summary><div class="gbw"><table><thead><tr><th data-gb-l="v">Version</th><th data-gb-l="d">Date</th><th data-gb-l="n">Change</th><th data-gb-l="w">Who</th></tr></thead><tbody class="gb-rows"></tbody></table></div><p><a href="/guestbook/" data-gb-l="all">See all</a></p></details></section><script src="/_cedwyn/guestbook/gb.js?v=1.1.1" defer></script>
 </div></details>
 </footer>

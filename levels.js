@@ -211,9 +211,9 @@ waitTl(tl => {
 
 // v0.43.0: exploded sandwich of per-map terrain levels, house pole, opacity
 // peel to 0, contours on all levels, fit-to-content panel with close button.
-import('./map-sandwich.js?v=0.47.0').catch(e => console.warn('map sandwich failed to load:', e));
+import('./map-sandwich.js?v=0.50.0').catch(e => console.warn('map sandwich failed to load:', e));
 
-// v0.47.0 (owner 27 Dec): one standard big year size in playback, interactive
+// v0.50.0 (owner 27 Dec): one standard big year size in playback, interactive
 // and map-preset modes, top-left, fades after 10s; description as subtitle.
 // Top toggle fades after 3s untouched; description reveals
 // word-by-word bottom-middle as narrated (timing estimate, current highlighted).
@@ -227,7 +227,7 @@ import('./map-sandwich.js?v=0.47.0').catch(e => console.warn('map sandwich faile
     font-size:var(--w3d-year-size);line-height:1;font-weight:800;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.75);
     opacity:0;transition:opacity .45s ease;pointer-events:none}
   #w3dyearflash.on{opacity:1}
-  #w3dmapsubtitle{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:48;
+  #w3dmapsubtitle{position:absolute;left:50%;transform:translateX(-50%);bottom:env(safe-area-inset-bottom,0px);z-index:60;border-radius:8px 8px 0 0;
     max-width:min(660px,92vw);padding:5px 9px;background:#0b1118ed;border-radius:5px;color:#fff;text-align:center;
     font:600 clamp(14px,1.8vw,19px)/1.32 system-ui,sans-serif;opacity:0;transition:opacity .45s ease;pointer-events:none}
   #w3dmapsubtitle.on{opacity:1}
@@ -288,17 +288,45 @@ import('./map-sandwich.js?v=0.47.0').catch(e => console.warn('map sandwich faile
     if (summary) revealWords(summary);
   }
   function armIdle() {
-    const t = document.querySelector('.w3d-mode-toggle');
-    if (t) t.classList.remove('w3d-idle-fade');
+    // Owner 28 Dec: playback/interactive, street view and the left year
+    // buttons all disappear together when nothing is being selected.
+    const els = () => document.querySelectorAll(
+      '.w3d-mode-toggle, #w3dstreetbar');
+    els().forEach(t => t.classList.remove('w3d-idle-fade'));
     clearTimeout(idleTimer);
     idleTimer = setTimeout(() => {
-      const t2 = document.querySelector('.w3d-mode-toggle');
-      if (t2 && !t2.matches(':focus-within')) t2.classList.add('w3d-idle-fade');
+      if (document.querySelector('#w3drailslider:not([hidden])')) return;
+      els().forEach(t => {
+        if (!t.matches(':focus-within') && !t.matches(':hover'))
+          t.classList.add('w3d-idle-fade');
+      });
     }, 3000);
   }
   for (const ev of ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'wheel'])
     addEventListener(ev, armIdle, { passive: true });
   armIdle();
+  // Owner 28 Dec: left year buttons only in interactive mode, and only for
+  // up to 5 seconds after the screen is touched.
+  let railTimer = null;
+  function armRail() {
+    const rail = document.getElementById('w3dmaprail');
+    if (!rail) return;
+    if (!document.body.classList.contains('w3d-interactive')) {
+      rail.classList.add('w3d-idle-fade'); return;
+    }
+    rail.classList.remove('w3d-idle-fade');
+    clearTimeout(railTimer);
+    railTimer = setTimeout(() => {
+      if (document.querySelector('#w3drailslider:not([hidden])')) { armRail(); return; }
+      if (!rail.matches(':focus-within') && !rail.matches(':hover'))
+        rail.classList.add('w3d-idle-fade');
+    }, 5000);
+  }
+  for (const ev of ['pointerdown', 'touchstart', 'keydown'])
+    addEventListener(ev, () => setTimeout(armRail, 0), { passive: true });
+  new MutationObserver(armRail).observe(document.body,
+    { attributes: true, attributeFilter: ['class'] });
+  armRail();
   // Narration start signals: status text, voice audio playing, subtitle change.
   const seen = new WeakSet();
   function watch() {
@@ -330,4 +358,4 @@ import('./map-sandwich.js?v=0.47.0').catch(e => console.warn('map sandwich faile
 import('./os-opendata.js?v=0.42.0').catch(e => console.warn('OS OpenData map failed to load:', e));
 
 // v0.45.0: DataMapWales LiDAR DTM/DSM/hillshade test layers in the same selector.
-import('./lidar.js?v=0.47.0').catch(e => console.warn('LiDAR layers failed to load:', e));
+import('./lidar.js?v=0.50.0').catch(e => console.warn('LiDAR layers failed to load:', e));

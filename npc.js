@@ -32,7 +32,7 @@ async function loadData() {
   // ---------- styles injected here so index.html stays untouched ----------
   const css = document.createElement('style');
   css.textContent = `
-#w3dstreetbar{position:absolute;top:calc(env(safe-area-inset-top) + 61px);left:50%;transform:translateX(-50%);z-index:48;display:flex;flex-direction:column;gap:8px;align-items:center;width:max-content;max-width:calc(100% - 18px)}
+#w3dstreetbar{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:48;display:flex;flex-direction:column;gap:8px;align-items:center;width:max-content;max-width:calc(100% - 18px)}
 #w3d #w3dstreetbar .w3d-mode-toggle{position:static!important;inset:auto!important;transform:none!important;min-height:44px;margin:0}
 #w3dstreetbtn{display:none;align-items:center;gap:6px;color:#fff;background:#131923e8;border:1px solid #ffffff55;border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer;box-shadow:0 3px 16px #0006;white-space:nowrap}
 body.w3d-interactive #w3dstreetbtn{display:inline-flex}

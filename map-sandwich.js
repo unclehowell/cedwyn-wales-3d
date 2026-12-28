@@ -1,4 +1,4 @@
-// Wales 3D v0.47.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
+// Wales 3D v0.50.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
 // Every map is its own level: its own flattened terrain model (heightfield
 // slab + skirt) with the real owner map photograph draped on it, fluorescent
 // parcels and contour lines. Levels stack newest (Level 1) above oldest,
@@ -13,7 +13,7 @@
 // hides its terrain model with it. Street view (paused tour) isolates the
 // closest visible level; while the tour plays it overrides these controls
 // and jumps to the narrated era's level.
-import { MAP_IMAGES } from './maps-data.js?v=0.47.0';
+import { MAP_IMAGES } from './maps-data.js?v=0.50.0';
 
 const FLUORO = [0x39ff14,0xff10f0,0x00e5ff,0xffe600,0xff6d00,0x7c4dff,0x00ffa3,0xff1744,0x76ff03,0x18ffff,0xffea00,0xd500f9,0x64dd17,0x00b0ff,0xff3d00,0xaeea00];
 // parcels: [u,v] polygons in cropped-image space (v from top), traced
@@ -82,9 +82,10 @@ function boot() {
     streetLevel: null, tourLevelId: null, tourTouched: false, groupY: 0, groupTargetY: 0, baseMode: 'green', presetId: 'lidar2022', polesShown: false,
   };
 
-  // Newest dated map on top (Level 1); LiDAR is the bottom reference level.
-  const ordered = [...MAPS].sort((a, b) =>
-    a.id === 'lidar2022' ? 1 : b.id === 'lidar2022' ? -1 : (b.year ?? 1900) - (a.year ?? 1900));
+  // Owner 28 Dec: maps ordered 1 = top to 9 = bottom, newest on top
+  // (2022 LiDAR is 1, 1824 Stewart is 9; undated red-outline sits by its
+  // c.1950 position). Level number = position in this order.
+  const ordered = [...MAPS].sort((a, b) => (b.year ?? 1950) - (a.year ?? 1950));
 
   // Chronological order (oldest = toggle 1 / 12 o'clock) for the left rail
   // and the clock-position year overlays. Undated red-outline sits after 1939.
@@ -103,7 +104,11 @@ function boot() {
     // Layer origin is the house itself, on every level: the house in each
     // photograph is placed exactly over the house anchor, so the vertical
     // house line passes through every level's house. No church kink.
-    const ox = -(m.house[0] - 0.5) * PW, oz = (m.house[1] - 0.5) * PH;
+    // Image v runs top-to-bottom and local +z is south, so the house point
+    // in the photograph is at ((u-.5)PW, (v-.5)PH); the mesh offset must be
+    // the negative of that or the house misses the skewer by 2(v-.5)PH
+    // (owner 28 Dec: maps did not align — he was right, up to ~660 m).
+    const ox = -(m.house[0] - 0.5) * PW, oz = -(m.house[1] - 0.5) * PH;
     const layer = new THREE.Group();
     layer.name = 'map-level-' + m.id;
     layer.position.set(hx, houseY, hz);
@@ -261,17 +266,29 @@ function boot() {
     const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(PW, PH)), edgeMat);
     edge.rotation.x = -Math.PI / 2; edge.position.set(ox, 5.5, oz); layer.add(edge);
     const marker = new THREE.Group(); marker.name = 'house-marker-' + m.id;
-    const mScale = Math.max(6, Math.min(26, PW * 0.045));
-    const mBody = new THREE.Mesh(new THREE.BoxGeometry(mScale, mScale * 0.62, mScale * 0.8),
-      new THREE.MeshBasicMaterial({ color: 0xffffff }));
-    mBody.position.y = mScale * 0.31;
-    const mRoof = new THREE.Mesh(new THREE.ConeGeometry(mScale * 0.72, mScale * 0.5, 4),
-      new THREE.MeshBasicMaterial({ color: 0xc0392b }));
-    mRoof.position.y = mScale * 0.87; mRoof.rotation.y = Math.PI / 4;
-    const mRing = new THREE.Mesh(new THREE.RingGeometry(mScale * 0.85, mScale * 1.05, 40),
+    // Owner 28 Dec: no alternate farm/farmhouse models. Every level repeats
+    // the one longstanding farmhouse (the tour stage house: 12 x 6 x 6.2 m
+    // walls, pitched slate roof, chimney, barn west) at exactly the same
+    // shape and size — never scaled to the map photograph.
+    const mMat = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95, flatShading: true });
+    const mBox = (w, h, d, c) => { const g = new THREE.BoxGeometry(w, h, d);
+      g.translate(0, h / 2, 0); return new THREE.Mesh(g, mMat(c)); };
+    const mGable = (w, d, h, c) => { const sh = new THREE.Shape();
+      sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(0, h); sh.closePath();
+      const g = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false });
+      g.translate(0, 0, -d / 2); return new THREE.Mesh(g, mMat(c)); };
+    const mWalls = mBox(12, 6, 6.2, 0xe6dfcc); mWalls.position.y = -2;
+    const mRoof = mGable(7.6, 12.8, 3.2, 0x4a4f57);
+    mRoof.rotation.y = Math.PI / 2; mRoof.position.y = 4;
+    const mChim = mBox(1, 3, 1, 0x8a5a44); mChim.position.set(4.5, 4, 0);
+    const mBarn = mBox(8, 4, 5, 0xe6dfcc); mBarn.position.set(-10, -2, 6);
+    const mBarnRoof = mGable(6, 8.6, 2, 0x4a4f57);
+    mBarnRoof.rotation.y = Math.PI / 2; mBarnRoof.position.set(-10, 2, 6);
+    const mRing = new THREE.Mesh(new THREE.RingGeometry(9, 11, 40),
       new THREE.MeshBasicMaterial({ color: 0xffe9a8, side: THREE.DoubleSide, transparent: true, opacity: 0.95, depthWrite: false }));
     mRing.rotation.x = -Math.PI / 2; mRing.position.y = 6;
-    marker.add(mBody, mRoof, mRing);
+    marker.add(mWalls, mRoof, mChim, mBarn, mBarnRoof, mRing);
+    marker.rotation.y = -0.3; // same orientation as the stage farmhouse
     // Marker sits on the flattened terrain at the house; counter-scale so the
     // house glyph itself is not squashed by the relief flattening.
     marker.scale.y = 1 / RELIEF;
@@ -288,17 +305,13 @@ function boot() {
       g.position.set(lx, sampleY(lx,lz)+7, lz); g.scale.y=1/RELIEF; g.rotation.y=-rot;
       build(g); layer.add(g); };
     const gMat = c => { const mm=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0.95,depthWrite:false}); glyphMats.push(mm); return mm; };
-    glyph(m.pin.type==='church'?m.pin.world:[0,58], g => { const sc=Math.max(5,Math.min(20,PW*0.035));
+    glyph(m.pin.type==='church'?m.pin.world:[0,58], g => { const sc=10; // fixed size on every level
       const nave=new THREE.Mesh(new THREE.BoxGeometry(sc*1.5,sc*0.55,sc*0.8),gMat(0xffffff)); nave.position.y=sc*0.28;
       const roof=new THREE.Mesh(new THREE.ConeGeometry(sc*0.62,sc*0.5,4),gMat(0x334155)); roof.position.y=sc*0.8; roof.rotation.y=Math.PI/4; roof.scale.x=1.7;
       const crossV=new THREE.Mesh(new THREE.BoxGeometry(sc*0.12,sc*0.85,sc*0.12),gMat(0xffe9a8)); crossV.position.y=sc*1.25;
       const crossH=new THREE.Mesh(new THREE.BoxGeometry(sc*0.5,sc*0.12,sc*0.12),gMat(0xffe9a8)); crossH.position.y=sc*1.32;
       g.add(nave,roof,crossV,crossH); });
-    glyph([-58,4], g => { const sc=Math.max(5,Math.min(20,PW*0.035));
-      const barn=new THREE.Mesh(new THREE.BoxGeometry(sc*1.7,sc*0.5,sc*0.75),gMat(0xd6c39a)); barn.position.y=sc*0.25;
-      const roof=new THREE.Mesh(new THREE.ConeGeometry(sc*0.6,sc*0.45,4),gMat(0x7c4a21)); roof.position.y=sc*0.72; roof.rotation.y=Math.PI/4; roof.scale.x=2.0;
-      const yard=new THREE.Mesh(new THREE.RingGeometry(sc*0.95,sc*1.12,4),gMat(0xffffff));
-      yard.rotation.x=-Math.PI/2; yard.rotation.z=Math.PI/4; yard.position.y=1; g.add(barn,roof,yard); });
+    /* barn glyph scrapped (owner 28 Dec): the barn is part of the one farmhouse model above */
     glyph([650,-450], g => { const ring=new THREE.Mesh(new THREE.RingGeometry(26,34,48),gMat(0x38bdf8));
       ring.rotation.x=-Math.PI/2; ring.position.y=2; g.add(ring); });
     // Year overlay at clock position round the house skewer: oldest at
@@ -621,7 +634,7 @@ function boot() {
   // ---- left rail toggles 1..N, oldest first ----
   const railStyle=document.createElement('style');
   railStyle.textContent=`#w3dmaprail{position:absolute;left:calc(env(safe-area-inset-left) + 10px);top:calc(env(safe-area-inset-top) + 66px);z-index:49;display:flex;flex-direction:column;gap:5px}
-  #w3dmaprail button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(194,216,245,.55);background:rgba(8,14,24,.88);color:#fff;font:800 15px system-ui,sans-serif;cursor:pointer;padding:0;touch-action:none;-webkit-user-select:none;user-select:none}
+  #w3dmaprail button{min-width:56px;height:40px;border-radius:999px;border:1px solid rgba(194,216,245,.55);background:rgba(8,14,24,.88);color:#fff;font:800 15px system-ui,sans-serif;cursor:pointer;padding:0;touch-action:none;-webkit-user-select:none;user-select:none}
   #w3dmaprail button[aria-pressed="true"]{background:#ffe9a8;color:#101722;border-color:#ffe9a8}
   #w3dmaprail button.dim{opacity:.45}
   #w3dmaprail button.in-preset{border-color:#ffe9a8;color:#ffe9a8}
@@ -630,7 +643,7 @@ function boot() {
   #w3drailslider input[type=range]{width:170px;display:block;margin-top:6px}`;
   document.head.append(railStyle);
   const rail=document.createElement('div'); rail.id='w3dmaprail';
-  rail.setAttribute('role','group'); rail.setAttribute('aria-label','Map presets, oldest first. Tap preset N to show that map and every higher-numbered map at opacity 1, lower numbers hidden, aerial from the top of the skewer. Long-press for opacity.');
+  rail.setAttribute('role','group'); rail.setAttribute('aria-label','Map years, newest at the top (1) to oldest at the bottom (9), interactive mode only. Click a year for its opacity. Long-hold a year to select it: every map above it disappears, it and every map below stay, aerial from the top of the skewer.');
   const railSlider=document.createElement('div'); railSlider.id='w3drailslider'; railSlider.hidden=true;
   const railSliderLabel=document.createElement('span');
   const railRange=document.createElement('input'); railRange.type='range'; railRange.min='0'; railRange.max='1'; railRange.step='0.01';
@@ -642,40 +655,41 @@ function boot() {
     if(p.showInput)p.showInput.checked=true;
     if(p.opacityInput){p.opacityInput.value=String(p.userOpacity);p.opacityOut.textContent=p.userOpacity.toFixed(2).replace(/0$/,'');}
     state.tourTouched=true; applyEffective(); syncRail(); }
-  function presetLevel(p){ // preset N: N and every higher number opacity 1, lower numbers opacity 0
-    planes.forEach(q=>{ q.shown=true; q.userOpacity=q.chrono>=p.chrono?1:0;
+  function presetLevel(p){ // owner 28 Dec: select N, numbers below N (above it in the stack) disappear; N and below stay
+    planes.forEach(q=>{ q.shown=true; q.userOpacity=q.level>=p.level?1:0;
       if(q.showInput)q.showInput.checked=true;
       if(q.opacityInput){q.opacityInput.value=String(q.userOpacity);q.opacityOut.textContent=q.userOpacity?'1.0':'0';} });
     state.presetId=p.id; state.tourTouched=true; state.polesShown=true; railSlider.hidden=true;
-    root.dataset.mapPreset=String(p.chrono+1);
+    root.dataset.mapPreset=String(p.level);
     applyEffective(); syncRail(); focusLevel(p,true);
     // Year big top-left (standard size, fades after 10 s) + description subtitle,
     // initial year number stripped from the description.
     const desc=p.label.replace(/^(?:c\.\s*)?\d{4}(?:[–-]\d{2,4})?\s*[·\-:]?\s*/,'');
-    window.__w3dNarrationChrome?.flashYear?.(p.year==null?'Undated':String(p.year),
-      desc+' · preset '+(p.chrono+1)+' and higher visible · house + Ely bend skewers; church/river may have moved historically'); }
+    // Year label + brief description only (owner 28 Dec: no text modals).
+    window.__w3dNarrationChrome?.flashYear?.(p.year==null?'Undated':String(p.year), desc); }
   function syncRail(){ const sel=planes.find(x=>x.id===state.presetId);
     rail.querySelectorAll('button').forEach(b=>{ const p=planes.find(x=>x.id===b.dataset.id);
     b.setAttribute('aria-pressed', String(state.presetId===p.id));
-    b.classList.toggle('in-preset', !!sel && p.chrono>=sel.chrono && p.userOpacity>0.03);
+    b.classList.toggle('in-preset', !!sel && p.level>=sel.level && p.userOpacity>0.03);
     b.classList.toggle('dim', p.userOpacity<0.03); }); }
-  [...planes].sort((a,b)=>a.chrono-b.chrono).forEach(p=>{
+  [...planes].sort((a,b)=>a.level-b.level).forEach(p=>{ // 1 (2022) top, 9 (1824) bottom
     const b=document.createElement('button'); b.type='button'; b.dataset.id=p.id;
-    b.textContent=String(p.chrono+1);
-    b.title='Preset '+(p.chrono+1)+' · '+(p.year??'Undated')+' '+p.label+' — tap: this and every higher number visible opacity 1, aerial top of skewer; long-press opacity';
+    b.textContent=p.year==null?'Undated':String(p.year);
+    b.title=p.level+' · '+(p.year??'Undated')+' — click: opacity; long-hold: select (maps above disappear)';
     b.setAttribute('aria-label',b.title); b.setAttribute('aria-pressed','false');
+    // Owner 28 Dec, inverse of before: one click = opacity slider,
+    // long hold = selection.
     let timer=null, longFired=false;
+    const openOpacity=()=>{ railTarget=p;
+      railSliderLabel.textContent=(p.year??'Undated')+' · opacity';
+      railRange.value=String(p.userOpacity);
+      railSlider.style.top=(66+(p.level-1)*45)+'px'; railSlider.hidden=false; railRange.focus(); };
     b.addEventListener('pointerdown',e=>{ longFired=false;
-      timer=setTimeout(()=>{ longFired=true; railTarget=p;
-        railSliderLabel.textContent=(p.chrono+1)+' · '+(p.year??'Undated')+' opacity — fade to see below';
-        railRange.value=String(p.userOpacity);
-        railSlider.style.top=(66+(p.chrono)*45)+'px'; railSlider.hidden=false; railRange.focus(); },480); });
+      timer=setTimeout(()=>{ longFired=true; presetLevel(p); },480); });
     const cancel=()=>{ if(timer)clearTimeout(timer); timer=null; };
-    b.addEventListener('pointerup',e=>{ cancel(); if(!longFired) presetLevel(p); });
+    b.addEventListener('pointerup',e=>{ cancel(); if(!longFired) openOpacity(); });
     b.addEventListener('pointerleave',cancel); b.addEventListener('pointercancel',cancel);
-    b.addEventListener('contextmenu',e=>{ e.preventDefault(); railTarget=p;
-      railSliderLabel.textContent=(p.chrono+1)+' · '+(p.year??'Undated')+' opacity — fade to see below';
-      railRange.value=String(p.userOpacity); railSlider.style.top=(66+p.chrono*45)+'px'; railSlider.hidden=false; });
+    b.addEventListener('contextmenu',e=>{ e.preventDefault(); cancel(); presetLevel(p); });
     rail.append(b);
   });
   document.addEventListener('pointerdown',e=>{ if(!railSlider.hidden&&!railSlider.contains(e.target)&&!rail.contains(e.target)) railSlider.hidden=true; },true);
@@ -741,7 +755,7 @@ function boot() {
 
   layout();
   planes.forEach(p => { p.y = p.targetY; p.layer.position.y = p.y; });
-  root.dataset.mapPreset=String(planes.length); applyEffective(); syncRail();
+  root.dataset.mapPreset='1'; applyEffective(); syncRail();
   if (!window.__w3dStreet?.active) { const latest=planes.find(p=>p.id==='lidar2022'); if(latest) focusLevel(latest,true); } // load: latest map only, aerial, poles hidden, minimal gap
   (function animate() {
     requestAnimationFrame(animate);
@@ -785,8 +799,8 @@ function boot() {
     houseAnchor: [hx, houseY, hz],
   };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.47.0';
-  root.setAttribute('data-version', '0.47.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.50.0 · as of 28 December 2026';
+  root.setAttribute('data-version', '0.50.0');
   return true;
 }
 const iv = setInterval(() => { try { if (boot()) clearInterval(iv); } catch (e) { clearInterval(iv); console.warn('map layers:', e); } }, 300);
