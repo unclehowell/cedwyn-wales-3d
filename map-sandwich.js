@@ -1,4 +1,4 @@
-// Wales 3D v0.51.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
+// Wales 3D v0.52.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
 // Every map is its own level: its own flattened terrain model (heightfield
 // slab + skirt) with the real owner map photograph draped on it, fluorescent
 // parcels and contour lines. Levels stack newest (Level 1) above oldest,
@@ -13,13 +13,13 @@
 // hides its terrain model with it. Street view (paused tour) isolates the
 // closest visible level; while the tour plays it overrides these controls
 // and jumps to the narrated era's level.
-import { MAP_IMAGES } from './maps-data.js?v=0.51.0';
+import { MAP_IMAGES } from './maps-data.js?v=0.52.0';
 
 const FLUORO = [0x39ff14,0xff10f0,0x00e5ff,0xffe600,0xff6d00,0x7c4dff,0x00ffa3,0xff1744,0x76ff03,0x18ffff,0xffea00,0xd500f9,0x64dd17,0x00b0ff,0xff3d00,0xaeea00];
 // parcels: [u,v] polygons in cropped-image space (v from top), traced
 // approximately from the visible parcel boundaries in each photograph.
 const MAPS = [
- { id:'stewart1824', year:1824, label:'1824 Stewart survey plan 19 · Cedfin/Tŷ Mawr', width:1500, house:[.605,.655], pin:{type:'ely',at:[.82,.285],world:[650,-450]}, rot:0, parcels:[
+ { id:'stewart1824', year:1824, label:'1824 Stewart survey plan 19 · Cedfin/Tŷ Mawr', width:1500, house:[.635,.600], pin:{type:'ely',at:[.80,.270],world:[650,-450]}, rot:0, parcels:[
    [[.06,.38],[.17,.34],[.18,.48],[.08,.52]],[[.17,.34],[.30,.30],[.31,.45],[.18,.48]],
    [[.30,.30],[.42,.30],[.42,.44],[.31,.45]],[[.42,.30],[.54,.33],[.53,.46],[.42,.44]],
    [[.18,.48],[.31,.45],[.32,.58],[.20,.60]],[[.31,.45],[.42,.44],[.43,.57],[.32,.58]],
@@ -27,7 +27,7 @@ const MAPS = [
    [[.08,.52],[.20,.60],[.19,.72],[.09,.68]],[[.20,.60],[.32,.58],[.33,.72],[.19,.72]],
    [[.32,.58],[.43,.57],[.44,.73],[.33,.72]],[[.43,.57],[.52,.58],[.52,.72],[.44,.73]],
    [[.74,.28],[.90,.30],[.88,.48],[.74,.55]],[[.52,.58],[.64,.60],[.63,.72],[.52,.72]] ]},
- { id:'tithe1841', year:1841, label:'c.1841 tithe copy D/D Xif 61/13/1 · Great House Farm', width:1700, house:[.685,.365], pin:{type:'ely',at:[.48,.67],world:[650,-450]}, rot:0, parcels:[
+ { id:'tithe1841', year:1841, label:'c.1841 tithe copy D/D Xif 61/13/1 · Great House Farm', width:1700, house:[.671,.354], pin:{type:'ely',at:[.85,.680],world:[650,-450]}, rot:0, parcels:[
    [[.38,.10],[.52,.08],[.55,.20],[.42,.24]],[[.52,.08],[.66,.12],[.64,.24],[.55,.20]],
    [[.30,.24],[.42,.24],[.44,.36],[.32,.38]],[[.42,.24],[.55,.20],[.58,.34],[.44,.36]],
    [[.55,.20],[.64,.24],[.66,.36],[.58,.34]],[[.10,.38],[.30,.36],[.32,.52],[.14,.56]],
@@ -38,20 +38,20 @@ const MAPS = [
  { id:'glebe1890', year:1890, label:'1890 glebe plan 27651 · OS 160/162/163 = 7.51 acres', width:460, house:[-0.15,.30], pin:{type:'junction',at:[.905,.455],world:[260,90]}, rot:0, parcels:[
    [[.16,.46],[.33,.45],[.40,.72],[.27,.78]],[[.33,.45],[.46,.38],[.52,.62],[.40,.72]],
    [[.46,.38],[.55,.30],[.68,.45],[.52,.62]] ]},
- { id:'os25', year:1900, label:'OS 25-inch · Ty-mawr 70/71/72', width:250, house:[.255,.235], pin:{type:'church',at:[.275,.445],world:[6,58]}, rot:0, parcels:[
+ { id:'os25', year:1900, label:'OS 25-inch · Ty-mawr 70/71/72', width:250, house:[.308,.220], pin:{type:'church',at:[.308,.433],world:[8,56]}, rot:0, parcels:[
    [[.28,.04],[.58,.02],[.60,.30],[.30,.34]],[[.10,.34],[.34,.30],[.36,.58],[.12,.62]],
    [[.60,.28],[.92,.24],[.94,.54],[.62,.58]],[[.12,.62],[.36,.58],[.38,.86],[.14,.90]] ]},
- { id:'os25k', year:1937, label:'OS 1:25,000 1937–1961 · NLS', width:380, house:[.385,.305], pin:{type:'church',at:[.39,.435],world:[2,58]}, rot:0, parcels:[
+ { id:'os25k', year:1937, label:'OS 1:25,000 1937–1961 · NLS', width:380, house:[.471,.305], pin:{type:'church',at:[.471,.425],world:[8,56]}, rot:0, parcels:[
    [[.06,.10],[.34,.04],[.40,.34],[.12,.42]],[[.40,.04],[.70,.10],[.66,.40],[.40,.34]],
    [[.12,.42],[.40,.34],[.44,.66],[.16,.74]],[[.40,.34],[.66,.40],[.62,.70],[.44,.66]],
    [[.16,.74],[.44,.66],[.48,.96],[.20,.98]],[[.44,.66],[.62,.70],[.60,.98],[.48,.96]] ]},
- { id:'pink1939', year:1939, label:'1939 DBDT/123/7 · pink 5.30 acres', width:480, house:[.435,.395], pin:{type:'church',at:[.365,.475],world:[-30,50]}, rot:0, parcels:[
+ { id:'pink1939', year:1939, label:'1939 DBDT/123/7 · pink 5.30 acres', width:480, house:[.473,.414], pin:{type:'church',at:[.441,.480],world:[8,56]}, rot:0, parcels:[
    [[.42,.16],[.66,.10],[.86,.34],[.62,.46],[.44,.38]],[[.20,.30],[.42,.26],[.44,.48],[.24,.54]],
    [[.44,.48],[.62,.46],[.66,.62],[.46,.66]],[[.06,.46],[.24,.54],[.22,.74],[.04,.68]] ]},
  { id:'redoutline', year:null, label:'Red-outline plan · Ty mawr 70=.800, 46=2.500', width:150, house:[.525,.715], pin:{type:'church',at:[.575,.845],world:[18,55]}, rot:0, parcels:[
    [[.34,.34],[.62,.30],[.78,.44],[.60,.60],[.38,.58]],[[.55,.02],[.92,.10],[.80,.34],[.52,.26]],
    [[.04,.40],[.34,.34],[.38,.58],[.10,.66]] ]},
- { id:'wa231076', year:1989, label:'WA231076 title plan · subdivided plots', width:220, house:[.56,.39], pin:{type:'church',at:[.645,.485],world:[35,45]}, rot:0, parcels:[
+ { id:'wa231076', year:1989, label:'WA231076 title plan · subdivided plots', width:220, house:[.605,.445], pin:{type:'church',at:[.627,.508],world:[8,56]}, rot:0, parcels:[
    [[.34,.16],[.52,.12],[.54,.24],[.36,.27]],[[.52,.12],[.72,.16],[.70,.28],[.54,.24]],
    [[.34,.27],[.54,.24],[.54,.34],[.35,.37]],[[.35,.37],[.54,.34],[.53,.44],[.36,.47]],
    [[.36,.47],[.53,.44],[.52,.54],[.37,.57]],[[.37,.57],[.52,.54],[.51,.64],[.38,.67]],
@@ -144,8 +144,8 @@ function boot() {
     geo.computeVertexNormals();
     const terrainMaterial = new THREE.MeshStandardMaterial({
       vertexColors: true, roughness: 0.95, metalness: 0, side: THREE.DoubleSide,
-      transparent: true, opacity: 1 });
-    const terrain = new THREE.Mesh(geo, terrainMaterial);
+      transparent: true, opacity: 1, depthWrite: false });
+    const terrain = new THREE.Mesh(geo, terrainMaterial); terrain.renderOrder = 10 + i;
     terrain.position.set(ox, -0.6, oz); terrain.name = 'terrain-' + m.id;
     layer.add(terrain);
     // Skirt so each level reads as a solid model of the ground from the side.
@@ -356,7 +356,7 @@ function boot() {
   // Plain green / black / white / invisible only (see setBaseMode).
   const baseGroup = new THREE.Group(); baseGroup.name = 'green-terrain-base'; group.add(baseGroup);
   const baseMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0,
-    side: THREE.DoubleSide, transparent: true, opacity: 1 });
+    side: THREE.DoubleSide, transparent: true, opacity: 1, depthWrite: false });
   {
     const BW = 2600, seg = phone ? 40 : 56;
     const bg = new THREE.PlaneGeometry(BW, BW, seg, seg); bg.rotateX(-Math.PI / 2);
@@ -374,14 +374,14 @@ function boot() {
     }
     bg.setAttribute('color', new THREE.BufferAttribute(bc, 3)); bg.computeVertexNormals();
     const baseMesh = new THREE.Mesh(bg, baseMat); baseMesh.name = 'green-base-terrain';
-    baseMesh.position.set(hx, 0, hz); baseGroup.add(baseMesh);
+    baseMesh.position.set(hx, 0, hz); baseMesh.renderOrder = -10; baseGroup.add(baseMesh);
   }
 
   const levelY = p => houseY + (planes.length - 1 - p.i) * state.gap;
   function layout() {
     planes.forEach(p => { p.targetY = levelY(p); });
     const top = levelY(planes[0]), bottom = levelY(planes[planes.length - 1]);
-    baseGroup.position.y = bottom - 2; // minimal expansion: lowest map sits just above the green ground
+    baseGroup.position.y = bottom - 90; // well below the lowest map: its hills must never rise through the stack and hide river/contours
     pole.scale.y = Math.max(1, top - bottom + 90);
     pole.position.y = (top + bottom) / 2;
     elyPole.scale.y = pole.scale.y; elyPole.position.y = pole.position.y;
@@ -801,8 +801,8 @@ function boot() {
     houseAnchor: [hx, houseY, hz],
   };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.51.0 · as of 28 December 2026';
-  root.setAttribute('data-version', '0.51.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.52.0 · as of 28 December 2026';
+  root.setAttribute('data-version', '0.52.0');
   return true;
 }
 const iv = setInterval(() => { try { if (boot()) clearInterval(iv); } catch (e) { clearInterval(iv); console.warn('map layers:', e); } }, 300);

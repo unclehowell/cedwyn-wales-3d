@@ -1,3 +1,7 @@
+## 0.52.0 — 28 December 2026
+- Map alignment re-measured on the farm buildings, which do not change: house and church pins moved onto the building centres in the 1824, c.1841, OS 25-inch, OS 1:25,000, 1939 and WA231076 photographs; one house-to-church offset (8 m east, 56 m south) used on every church-pinned map so scale and orientation trace across levels. The c.1841 tithe Ely pin was on the wrong bend (its north arrow points right); moved to the Ely loop south-east of the village in the image. Pins remain photograph estimates, not georeferenced.
+- Green square fixed: the 2.6 km green terrain base sat 2 m under the lowest map and its hills rose through the stack, hiding the river and contour lines. It now sits well below the stack, writes no depth, and draws first; per-level green terrain likewise draws under its photograph. River and contours stay visible.
+
 ## 0.51.0 — 28 December 2026
 - Every chronology event held is now a stop: 32 added, 269 total (was 237), including GAP stops where the missing record itself matters (1667, 1877, 1916, 1928, c.1951, 1971), Knapp June 1950 and the 11 May 1950 sale, Penarth rating records conflict, Cardiff Castle furniture family account dated 28 Dec 2026, Alfred probate 8 Mar 1928, Mountjoy incorporated 27 Feb 1922. Track colours and dots kept; surface unchanged: 1667 start, year + one line, no modals, Interactive stops playback.
 
