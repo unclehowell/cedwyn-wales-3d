@@ -1,3 +1,6 @@
+## 0.50.3 — 28 December 2026
+- Selected year button label readable again (was cream on cream); left buttons vanish completely after 5 seconds, no sliver; Street view button no longer overlaps the Playback/Interactive pill on a phone.
+
 ## 0.50.2 — 28 December 2026
 - Owner direction: toggling to Interactive stops playback; toggling back to Playback resumes where it stopped.
 

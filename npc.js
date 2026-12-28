@@ -238,7 +238,7 @@ body.w3d-street #w3dpersoncap{display:none!important}
   const modeWrap = root.querySelector('.w3d-mode-toggle');
   if (modeWrap) barTop.append(modeWrap);
   const streetBtn = document.createElement('button'); streetBtn.id = 'w3dstreetbtn'; streetBtn.type = 'button';
-  streetBtn.className = 'w3d-mode-toggle'; streetBtn.innerHTML = '<span>Street view</span>'; streetBtn.setAttribute('aria-pressed', 'false');
+   streetBtn.innerHTML = '<span>Street view</span>'; streetBtn.setAttribute('aria-pressed', 'false');
   streetBtn.title = 'Walk the site at street level behind your own guide'; barTop.append(streetBtn);
 
   const joy = document.createElement('div'); joy.id = 'w3djoy'; joy.hidden = true;
