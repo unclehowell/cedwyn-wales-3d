@@ -1,4 +1,4 @@
-// Wales 3D v0.50.1 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
+// Wales 3D v0.50.2 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
 // Every map is its own level: its own flattened terrain model (heightfield
 // slab + skirt) with the real owner map photograph draped on it, fluorescent
 // parcels and contour lines. Levels stack newest (Level 1) above oldest,
@@ -13,7 +13,7 @@
 // hides its terrain model with it. Street view (paused tour) isolates the
 // closest visible level; while the tour plays it overrides these controls
 // and jumps to the narrated era's level.
-import { MAP_IMAGES } from './maps-data.js?v=0.50.1';
+import { MAP_IMAGES } from './maps-data.js?v=0.50.2';
 
 const FLUORO = [0x39ff14,0xff10f0,0x00e5ff,0xffe600,0xff6d00,0x7c4dff,0x00ffa3,0xff1744,0x76ff03,0x18ffff,0xffea00,0xd500f9,0x64dd17,0x00b0ff,0xff3d00,0xaeea00];
 // parcels: [u,v] polygons in cropped-image space (v from top), traced
@@ -800,8 +800,8 @@ function boot() {
     houseAnchor: [hx, houseY, hz],
   };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.50.1 · as of 28 December 2026';
-  root.setAttribute('data-version', '0.50.1');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.50.2 · as of 28 December 2026';
+  root.setAttribute('data-version', '0.50.2');
   return true;
 }
 const iv = setInterval(() => { try { if (boot()) clearInterval(iv); } catch (e) { clearInterval(iv); console.warn('map layers:', e); } }, 300);

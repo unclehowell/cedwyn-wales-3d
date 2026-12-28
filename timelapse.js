@@ -682,10 +682,12 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   nextStopBtn.setAttribute('aria-label', 'Next Event'); nextStopBtn.title = 'Next event (right arrow)'; prevStopBtn.title = 'Previous event (left arrow)'; nextStopBtn.lastChild.textContent = 'Next';
   /* settings gear scrapped (owner 28 Dec: no text modals) */
   const modeWrap=el('label','w3d-mode-toggle'); modeWrap.innerHTML='<span>Playback</span><input type="checkbox" id="w3dmode" aria-label="Interactive mode"><span class="w3d-mode-track"><span class="w3d-mode-thumb"></span></span><span>Interactive</span>';
+  let wasPlayingBeforeExplore = false;
   function pauseTourForExplore() {
-    // v0.37.0 owner fix: toggling Interactive never stops narration or
-    // playback progression. The tour keeps playing underneath exploration;
-    // returning to Playback is seamless because nothing was paused.
+    // Owner 28 Dec: toggling to Interactive stops playback — same outcome,
+    // less fuss. Returning to Playback resumes where it stopped.
+    wasPlayingBeforeExplore = playing;
+    if (playing) setPlaying(false);
   }
   function setExploreMode(interactive) {
     const input = modeWrap.querySelector('input');
@@ -696,8 +698,9 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       pauseTourForExplore();
       window.__w3dNarrationChrome?.flashYear?.(year.textContent?.trim());
       if (window.__w3dStreet?.active) { /* street view stays inside interactive */ }
-    } else if (window.__w3dStreet?.active) {
-      window.__w3dStreet.exit();
+    } else {
+      if (window.__w3dStreet?.active) window.__w3dStreet.exit();
+      if (wasPlayingBeforeExplore) { wasPlayingBeforeExplore = false; setPlaying(true); }
     }
     window.__w3dMode = interactive ? (window.__w3dStreet?.active ? 'street' : 'interactive') : 'guided';
   }

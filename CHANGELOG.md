@@ -1,3 +1,6 @@
+## 0.50.2 — 28 December 2026
+- Owner direction: toggling to Interactive stops playback; toggling back to Playback resumes where it stopped.
+
 ## 0.50.1 — 28 December 2026
 - Interactive toggle fixed: the tour layer override was forcing Playback back on every 600 ms while playing, so Interactive could never be switched on. Interactive now stays on while the tour plays; the narrated era still owns which map layer shows.
 - Year label moved below the top options so it no longer overlaps the Playback/Interactive pill on a phone.
