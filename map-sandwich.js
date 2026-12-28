@@ -1,4 +1,4 @@
-// Wales 3D v0.59.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
+// Wales 3D v0.60.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
 // Every map is its own level: its own flattened terrain model (heightfield
 // slab + skirt) with the real owner map photograph draped on it, fluorescent
 // parcels and contour lines. Levels stack newest (Level 1) above oldest,
@@ -13,7 +13,7 @@
 // hides its terrain model with it. Street view (paused tour) isolates the
 // closest visible level; while the tour plays it overrides these controls
 // and jumps to the narrated era's level.
-import { MAP_IMAGES } from './maps-data.js?v=0.59.0';
+import { MAP_IMAGES } from './maps-data.js?v=0.60.0';
 
 const FLUORO = [0x39ff14,0xff10f0,0x00e5ff,0xffe600,0xff6d00,0x7c4dff,0x00ffa3,0xff1744,0x76ff03,0x18ffff,0xffea00,0xd500f9,0x64dd17,0x00b0ff,0xff3d00,0xaeea00];
 // parcels: [u,v] polygons in cropped-image space (v from top), traced
@@ -202,12 +202,18 @@ function boot() {
           // Selected layer: genuinely bold — wider dilation ring so parcel,
           // building and river lines thicken, not just brighten.
           if (uBold > 0.5) {
-            for (int k = 2; k <= 4; k++) {
-              float r = float(k);
-              ink = max(ink, max(inkAt(vUv+vec2(tx.x*r,0.0)), inkAt(vUv-vec2(tx.x*r,0.0))));
-              ink = max(ink, max(inkAt(vUv+vec2(0.0,tx.y*r)), inkAt(vUv-vec2(0.0,tx.y*r))));
-              ink = max(ink, max(inkAt(vUv+vec2(tx.x*r,tx.y*r)), inkAt(vUv-vec2(tx.x*r,tx.y*r))));
-              ink = max(ink, max(inkAt(vUv+vec2(tx.x*r,-tx.y*r)), inkAt(vUv-vec2(tx.x*r,-tx.y*r))));
+            // Screen-space bold: dilation step scales with pixels-per-UV
+            // (fwidth), so selected parcel/building/river lines stay
+            // ~7-9 px wide even at pulled-back framing, not a fixed
+            // 4-texel ring that shrinks to a hairline when zoomed out.
+            float pxUv = length(fwidth(vUv));
+            float step = clamp(1.1 * pxUv, tx.x, 16.0 * tx.x);
+            for (int k = 1; k <= 4; k++) {
+              float r = step * float(k);
+              ink = max(ink, max(inkAt(vUv+vec2(r,0.0)), inkAt(vUv-vec2(r,0.0))));
+              ink = max(ink, max(inkAt(vUv+vec2(0.0,r)), inkAt(vUv-vec2(0.0,r))));
+              ink = max(ink, max(inkAt(vUv+vec2(r,r)), inkAt(vUv-vec2(r,r))));
+              ink = max(ink, max(inkAt(vUv+vec2(r,-r)), inkAt(vUv-vec2(r,-r))));
             }
           }
           // Edge-only wireframe: interior of a coloured/dark fill has ink
@@ -215,14 +221,15 @@ function boot() {
           // true linework has paper beside it and stays bold.
           vec2 wx = vec2(7.0/900.0, 0.0), wy = vec2(0.0, 7.0/900.0);
           float fill = 0.25 * (inkAt(vUv+wx) + inkAt(vUv-wx) + inkAt(vUv+wy) + inkAt(vUv-wy));
-          float edge = ink * (uBold > 0.5 ? (0.35 + 0.65 * (1.0 - fill)) : (0.03 + 0.97 * (1.0 - fill)));
-          edge = clamp(edge * (uBold > 0.5 ? 1.6 : 1.0), 0.0, 1.0);
+          float edge = ink * (uBold > 0.5 ? (0.85 + 0.15 * (1.0 - fill)) : (0.03 + 0.97 * (1.0 - fill)));
+          edge = clamp(edge * (uBold > 0.5 ? 2.4 : 1.0), 0.0, 1.0);
           vec3 col = uColour; // river in layer colour; no blue wash sheets
           float a = edge * uOpacity;
           if (a < 0.02) discard;
           gl_FragColor = vec4(col, a); }`,
       side: THREE.DoubleSide, transparent: true, depthWrite: false,
       polygonOffset: true, polygonOffsetFactor: -2 });
+    mapMaterial.extensions = { derivatives: true }; // fwidth in shader
     mapMaterial.userData.layerColour = layerColour;
     const mesh = new THREE.Mesh(geo, mapMaterial);
     mesh.position.set(ox, 0.5, oz); mesh.renderOrder = 20 + i; mesh.name = 'map-' + m.id;
@@ -410,13 +417,24 @@ function boot() {
   const flagGroup = new THREE.Group(); flagGroup.name = 'boundary-marker-flags';
   const flagMeshes = [];
   scene.add(flagGroup);
-  fetch(new URL('data/parcel-elimination.json?v=0.59.0', import.meta.url).href)
+  fetch(new URL('data/parcel-elimination.json?v=0.60.0', import.meta.url).href)
     .then(r => r.ok ? r.json() : null).then(reg => {
       if (!reg || !Array.isArray(reg.flags)) return;
       const poleGeo = new THREE.CylinderGeometry(0.9, 0.9, 40, 6);
       const poleMatF = new THREE.MeshBasicMaterial({ color: 0xf5f0e1 });
+      const centroids = {};
+      for (const f of reg.flags) { const c = centroids[f.silhouette] ||= [0,0,0]; c[0]+=f.xz[0]; c[1]+=f.xz[1]; c[2]++; }
+      const seenPer = {};
       for (const f of reg.flags) {
         const fx = hx + f.xz[0], fz = hz + f.xz[1]; // register xz are offsets from the house anchor
+        // Alternate radial stagger: every second flag sits 60 m further
+        // out from its silhouette centroid and 26 m higher, so numerals
+        // stop hiding each other. Angular spacing stays equal.
+        const idx = seenPer[f.silhouette] = (seenPer[f.silhouette] || 0) + 1;
+        const c = centroids[f.silhouette];
+        let dx = f.xz[0] - c[0]/c[2], dz = f.xz[1] - c[1]/c[2];
+        const dl = Math.hypot(dx, dz) || 1; dx/=dl; dz/=dl;
+        const stagger = idx % 2 === 0 ? 60 : 0, lift = idx % 2 === 0 ? 26 : 0;
         const fy = hAt ? hAt(fx, fz) : 0;
         const poleF = new THREE.Mesh(poleGeo, poleMatF);
         poleF.position.set(fx, fy + 20, fz); poleF.renderOrder = 94;
@@ -433,7 +451,7 @@ function boot() {
         const tex = new THREE.CanvasTexture(cv);
         const flag = new THREE.Mesh(new THREE.PlaneGeometry(64, 40),
           new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, depthTest: false, transparent: true })); flag.renderOrder = 95;
-        flag.rotation.x = -Math.PI/2; flag.position.set(fx, fy + 42, fz);
+        flag.rotation.x = -Math.PI/2; flag.position.set(fx + dx*stagger, fy + 42 + lift, fz + dz*stagger);
         flag.name = 'marker-flag-' + f.number;
         flagGroup.add(flag); flagMeshes.push(flag);
       }
@@ -828,12 +846,12 @@ function boot() {
     let downAt=0, downX=0, downY=0;
     b.addEventListener('pointerdown',e=>{ longFired=false; downAt=performance.now(); downX=e.clientX; downY=e.clientY;
       try{ b.setPointerCapture(e.pointerId); }catch(_){}
-      timer=setTimeout(()=>{ longFired=true; presetLevel(p); },400); });
+      timer=setTimeout(()=>{ longFired=true; presetLevel(p); },350); });
     b.addEventListener('pointermove',e=>{ // drift tolerance: small finger drift keeps the hold; only a real drag cancels
       if (timer && Math.hypot(e.clientX-downX, e.clientY-downY) > 28) cancel(); });
     const cancel=()=>{ if(timer)clearTimeout(timer); timer=null; };
     b.addEventListener('pointerup',e=>{ cancel();
-      if(!longFired && performance.now()-downAt>=400){ longFired=true; presetLevel(p); return; }
+      if(!longFired && performance.now()-downAt>=350){ longFired=true; presetLevel(p); return; }
       if(!longFired) openOpacity(); });
     b.addEventListener('pointercancel',cancel);
     b.addEventListener('contextmenu',e=>{ e.preventDefault(); cancel(); presetLevel(p); });
@@ -953,8 +971,8 @@ function boot() {
     houseAnchor: [hx, houseY, hz],
   };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.59.0 · as of 28 December 2026';
-  root.setAttribute('data-version', '0.59.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.60.0 · as of 28 December 2026';
+  root.setAttribute('data-version', '0.60.0');
   return true;
 }
 const iv = setInterval(() => { try { if (boot()) clearInterval(iv); } catch (e) { clearInterval(iv); console.warn('map layers:', e); } }, 300);

@@ -1,3 +1,8 @@
+## 0.60.0 — 28 December 2026
+- Selected map layer linework now screen-space bold: dilation scales with zoom so parcel, building and river lines stay about 7-9 px wide at pulled-back framing instead of thinning to a hairline; selected edge alpha strengthened.
+- Long-hold to select a year: 400 ms to 350 ms.
+- Boundary marker flags: alternate radial stagger (60 m out, 26 m higher) so numerals no longer hide each other; equal angular spacing kept.
+
 ## 0.59.0 — 28 December 2026
 - Boundary flags: bright yellow/pink grounds with bold black numerals, screen-space sizing so numbers stay legible at pulled-back portrait framing; stack framing margin widened so both silhouettes stay in frame.
 - Selected layer linework genuinely bold: wider dilation ring plus alpha boost for the selected layer only (parcel, building and river lines thicken).
