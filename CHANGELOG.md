@@ -1,3 +1,6 @@
+## 0.57.0 — 28 December 2026
+- Saturated fills removed: map ink shader is edge-only (fill interiors fade to a faint tint, linework bold in layer colour, river blue only on the line); occupancy parcel overlay defaults to 0 on load and its fills are near-zero with outlines kept; terrain overlay gain and water sky-reflection reduced so no blue wash covers playback; parcel/terrain/base fills near-zero. Calibration 0.1–0.9 stacks faintly looking down.
+
 ## 0.56.0 — 28 December 2026
 - Wireframe fix: photograph ink threshold tightened so coloured parcel fills and LiDAR hillshade no longer flood as solid colour; only parcel lines, buildings and river read, in layer colour. Terrain slab capped at 0.05, skirt invisible, parcel fill 0.015, year labels half strength, farmhouse marker follows level opacity — calibration 0.1–0.9 now applies to everything on the level. Tree blobs off in Interactive. Numbered boundary flags laid flat and enlarged (120 m) so numbers read looking down, with a self-test count/bounding box.
 

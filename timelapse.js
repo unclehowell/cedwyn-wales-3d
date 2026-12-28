@@ -202,7 +202,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       histDrawn.forEach(p => {
         path(p);
         const fill = !historyInfo ? TL.holders.unknown.col : p.familyOccupier ? '#21864e' : p.mixedFamily ? '#a78a44' : '#778493';
-        g.fillStyle = rgba(fill, historyInfo ? (p.familyOccupier ? 0.34 : 0.13) : 0.055);
+        g.fillStyle = rgba(fill, historyInfo ? (p.familyOccupier ? 0.05 : 0.025) : 0.015);
         g.fill('evenodd');
         g.lineJoin = 'round'; g.lineWidth = historyInfo ? 2.8 : 2.0;
         g.strokeStyle = historyInfo ? p.ownerColour : 'rgba(220,230,240,.8)';
@@ -222,10 +222,10 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       }
     } else if (!split) {
       polys.forEach(p => { path(p); const hot = litParcels.includes(p.id);
-        g.fillStyle = hot ? 'rgba(109,236,255,0.72)' : rgba(TL.holders.unknown.col, 0.28); g.fill('evenodd');
+        g.fillStyle = hot ? 'rgba(109,236,255,0.10)' : rgba(TL.holders.unknown.col, 0.04); g.fill('evenodd');
         if (hot) { g.lineJoin='round'; g.lineWidth=9; g.strokeStyle='#d4fbff'; g.stroke(); } });
     } else polys.forEach(p => {
-      const c = cur[p.id], H = TL.holders[c.h]; path(p); const hot0 = litParcels.includes(p.id); g.fillStyle = hot0 ? 'rgba(109,236,255,0.78)' : rgba(H.col, 0.52); g.fill('evenodd');
+      const c = cur[p.id], H = TL.holders[c.h]; path(p); const hot0 = litParcels.includes(p.id); g.fillStyle = hot0 ? 'rgba(109,236,255,0.10)' : rgba(H.col, 0.06); g.fill('evenodd');
       const hot = hot0;
       g.lineJoin = 'round'; g.lineWidth = hot ? 9 : 5; g.strokeStyle = hot ? '#d4fbff' : dark(H.col); g.setLineDash(c.s === 'dashed' ? [24, 15] : []); g.stroke(); g.setLineDash([]);
     });
@@ -469,7 +469,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const speed = el('select'); speed.id = 'tlspd'; speed.setAttribute('aria-label', 'Speed'); [['1', '1×'], ['2', '2×'], ['4', '4×'], ['5', '5×']].forEach(([v, t]) => { const o = el('option', null, t); o.value = v; if (v === '1') o.selected = true; speed.append(o); }); speed.value = '1';
   const speedL = el('label', 'tloption'); speedL.append(el('span', null, 'Speed'), speed);
   const loopL = el('label', 'tloption'); const loop = el('input'); loop.type = 'checkbox'; loop.checked = false; loopL.append(loop, 'Loop');
-  const parL = el('label', 'tloption'); const parOn = el('input'); parOn.type = 'checkbox'; parOn.checked = true; parL.append(parOn, 'Parcels');
+  const parL = el('label', 'tloption'); const parOn = el('input'); parOn.type = 'checkbox'; parOn.checked = false; // owner: default occupancy overlay 0 on load parL.append(parOn, 'Parcels');
   let narrationOn = true, audioUnlocked = false, currentEvent = -1, voiceSequence = 0, voiceCue = null;
   const currentCue = cue => !!(on && cue && cue === voiceCue && cue.seq === voiceSequence && EV[currentEvent]?.id === cue.id);
   // v0.30.0: device speech synthesis narrates every stop that has no recorded clip, including all English stops.

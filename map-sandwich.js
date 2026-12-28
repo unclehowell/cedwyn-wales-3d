@@ -1,4 +1,4 @@
-// Wales 3D v0.56.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
+// Wales 3D v0.57.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
 // Every map is its own level: its own flattened terrain model (heightfield
 // slab + skirt) with the real owner map photograph draped on it, fluorescent
 // parcels and contour lines. Levels stack newest (Level 1) above oldest,
@@ -13,7 +13,7 @@
 // hides its terrain model with it. Street view (paused tour) isolates the
 // closest visible level; while the tour plays it overrides these controls
 // and jumps to the narrated era's level.
-import { MAP_IMAGES } from './maps-data.js?v=0.56.0';
+import { MAP_IMAGES } from './maps-data.js?v=0.57.0';
 
 const FLUORO = [0x39ff14,0xff10f0,0x00e5ff,0xffe600,0xff6d00,0x7c4dff,0x00ffa3,0xff1744,0x76ff03,0x18ffff,0xffea00,0xd500f9,0x64dd17,0x00b0ff,0xff3d00,0xaeea00];
 // parcels: [u,v] polygons in cropped-image space (v from top), traced
@@ -199,9 +199,15 @@ function boot() {
           float ink = inkAt(vUv);
           ink = max(ink, max(inkAt(vUv+vec2(tx.x,0.0)), inkAt(vUv-vec2(tx.x,0.0))));
           ink = max(ink, max(inkAt(vUv+vec2(0.0,tx.y)), inkAt(vUv-vec2(0.0,tx.y))));
-          float blue = smoothstep(0.22, 0.40, c.b - c.r);
+          // Edge-only wireframe: interior of a coloured/dark fill has ink
+          // on every side at a wider offset, so it fades to a faint tint;
+          // true linework has paper beside it and stays bold.
+          vec2 wx = vec2(7.0/900.0, 0.0), wy = vec2(0.0, 7.0/900.0);
+          float fill = 0.25 * (inkAt(vUv+wx) + inkAt(vUv-wx) + inkAt(vUv+wy) + inkAt(vUv-wy));
+          float edge = ink * (0.10 + 0.90 * (1.0 - fill));
+          float blue = smoothstep(0.22, 0.40, c.b - c.r) * (1.0 - fill);
           vec3 col = mix(uColour, vec3(0.10,0.55,1.0), blue);
-          float a = ink * uOpacity;
+          float a = edge * uOpacity;
           if (a < 0.02) discard;
           gl_FragColor = vec4(col, a); }`,
       side: THREE.DoubleSide, transparent: true, depthWrite: false,
@@ -268,7 +274,7 @@ function boot() {
         pp.setY(k, sampleY(pp.getX(k), pp.getZ(k)) + 3.4);
       const col = mapMaterial.userData.layerColour.getHex();
       const fillMat = new THREE.MeshBasicMaterial({
-        color: col, transparent: true, opacity: 0.015, side: THREE.DoubleSide, depthWrite: false });
+        color: col, transparent: true, opacity: 0.004, side: THREE.DoubleSide, depthWrite: false });
       const fill = new THREE.Mesh(pg, fillMat); fill.renderOrder = 40 + i;
       parcelGroup.add(fill);
       const pts = poly.map(([u, v]) => {
@@ -287,7 +293,7 @@ function boot() {
         seg.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), b.clone().sub(a).normalize());
         seg.renderOrder = 41 + i; parcelGroup.add(seg);
       }
-      (parcelGroup.userData.mats ||= []).push([fillMat, 0.015], [lineMat, 0.95]);
+      (parcelGroup.userData.mats ||= []).push([fillMat, 0.004], [lineMat, 0.95]);
     });
     layer.add(parcelGroup);
 
@@ -392,7 +398,7 @@ function boot() {
   new MutationObserver(syncTrees).observe(document.body,{attributes:true,attributeFilter:['class']}); syncTrees();
   const flagGroup = new THREE.Group(); flagGroup.name = 'boundary-marker-flags';
   scene.add(flagGroup);
-  fetch(new URL('data/parcel-elimination.json?v=0.56.0', import.meta.url).href)
+  fetch(new URL('data/parcel-elimination.json?v=0.57.0', import.meta.url).href)
     .then(r => r.ok ? r.json() : null).then(reg => {
       if (!reg || !Array.isArray(reg.flags)) return;
       const poleGeo = new THREE.CylinderGeometry(1.2, 1.2, 70, 6);
@@ -433,7 +439,7 @@ function boot() {
   // Plain green / black / white / invisible only (see setBaseMode).
   const baseGroup = new THREE.Group(); baseGroup.name = 'green-terrain-base'; group.add(baseGroup);
   const baseMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0,
-    side: THREE.DoubleSide, transparent: true, opacity: 0.45, depthWrite: false });
+    side: THREE.DoubleSide, transparent: true, opacity: 0.30, depthWrite: false });
   {
     const BW = 2600, seg = phone ? 40 : 56;
     const bg = new THREE.PlaneGeometry(BW, BW, seg, seg); bg.rotateX(-Math.PI / 2);
@@ -477,7 +483,7 @@ function boot() {
       p.layer.visible = vis && eff > 0.003;
       p.mapMaterial.opacity = eff; if (p.mapMaterial.uniforms) p.mapMaterial.uniforms.uOpacity.value = eff;
       const baseOff = state.baseMode === 'invisible';
-      p.terrainMaterial.opacity = baseOff ? 0 : eff * 0.05;
+      p.terrainMaterial.opacity = baseOff ? 0 : eff * 0.02;
       p.skirtMaterial.opacity = 0; p.layer.traverse(o=>{ if(o.material===p.skirtMaterial) o.visible=false; });
       p.terrain.visible = !baseOff; p.yearMesh.visible = vis && eff > 0.03;
       p.yearMat.opacity = eff * 0.5; (p.markerMats||[]).forEach(mm=>{ mm.opacity = eff; });
@@ -878,8 +884,8 @@ function boot() {
     houseAnchor: [hx, houseY, hz],
   };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.56.0 · as of 28 December 2026';
-  root.setAttribute('data-version', '0.56.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.57.0 · as of 28 December 2026';
+  root.setAttribute('data-version', '0.57.0');
   return true;
 }
 const iv = setInterval(() => { try { if (boot()) clearInterval(iv); } catch (e) { clearInterval(iv); console.warn('map layers:', e); } }, 300);
