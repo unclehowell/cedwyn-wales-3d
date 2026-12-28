@@ -1,3 +1,9 @@
+## 0.59.0 — 28 December 2026
+- Boundary flags: bright yellow/pink grounds with bold black numerals, screen-space sizing so numbers stay legible at pulled-back portrait framing; stack framing margin widened so both silhouettes stay in frame.
+- Selected layer linework genuinely bold: wider dilation ring plus alpha boost for the selected layer only (parcel, building and river lines thicken).
+- Aerial ground fades translucent (0.22) in Interactive stack view; opaque restored in playback and street view.
+- Year-button long-hold 480ms → 400ms with 28px drift tolerance.
+
 ## 0.58.0 — 28 December 2026
 - Interactive and year selection frame the whole stack and both flag silhouettes straight down (portrait fit), instead of staying in playback close-up.
 - Selected layer bold; every other layer capped at a quarter strength and at most its calibration opacity. Calibration 0.1–0.9 applies when nothing is selected. Ground translucent in interactive stack view.
