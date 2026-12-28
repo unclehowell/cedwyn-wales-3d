@@ -8,7 +8,7 @@
 //   5. Export the whole chronology, with status and archive links, as CSV for lawyers and researchers (Options).
 // v0.32.2: also loads the institution NPC / street-view layer (npc.js), the documented people layer (people-npcs.js)
 // and the idle pottering layer for the symbolic standard-bearers (people-idle.js).
-import('./npc.js?v=0.55.0').catch(e => console.warn('npc layer failed to load:', e));
+import('./npc.js?v=0.56.0').catch(e => console.warn('npc layer failed to load:', e));
 import('./people-npcs.js?v=0.37.1').catch(e => console.warn('documented people layer failed to load:', e));
 import('./historic-maps.js?v=0.37.1').catch(e => console.warn('historic map selector failed to load:', e));
 import('./map-week-loader.js?v=0.37.1').catch(e => console.warn('map-week flywheel loader failed to load:', e));

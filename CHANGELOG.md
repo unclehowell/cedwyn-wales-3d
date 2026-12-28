@@ -1,3 +1,6 @@
+## 0.56.0 — 28 December 2026
+- Wireframe fix: photograph ink threshold tightened so coloured parcel fills and LiDAR hillshade no longer flood as solid colour; only parcel lines, buildings and river read, in layer colour. Terrain slab capped at 0.05, skirt invisible, parcel fill 0.015, year labels half strength, farmhouse marker follows level opacity — calibration 0.1–0.9 now applies to everything on the level. Tree blobs off in Interactive. Numbered boundary flags laid flat and enlarged (120 m) so numbers read looking down, with a self-test count/bounding box.
+
 ## 0.55.0 — 28 December 2026
 - Wireframe shader fixed: white and coloured parcel fills are transparent; only dark linework, buildings and river render bold in the layer colour (dilated), calibration opacities 0.1-0.9 stack faintly. Terrain/skirt/parcel fill no longer wash solid colour; occupancy overlay clean on load.
 - Numbered boundary flags fixed: register coordinates are offsets from the house anchor (were plotted absolute, off-terrain); flags larger, depth-test off, portrait framing pulls back to show terrain and both silhouettes.

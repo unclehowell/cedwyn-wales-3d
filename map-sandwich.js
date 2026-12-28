@@ -1,4 +1,4 @@
-// Wales 3D v0.55.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
+// Wales 3D v0.56.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
 // Every map is its own level: its own flattened terrain model (heightfield
 // slab + skirt) with the real owner map photograph draped on it, fluorescent
 // parcels and contour lines. Levels stack newest (Level 1) above oldest,
@@ -13,7 +13,7 @@
 // hides its terrain model with it. Street view (paused tour) isolates the
 // closest visible level; while the tour plays it overrides these controls
 // and jumps to the narrated era's level.
-import { MAP_IMAGES } from './maps-data.js?v=0.55.0';
+import { MAP_IMAGES } from './maps-data.js?v=0.56.0';
 
 const FLUORO = [0x39ff14,0xff10f0,0x00e5ff,0xffe600,0xff6d00,0x7c4dff,0x00ffa3,0xff1744,0x76ff03,0x18ffff,0xffea00,0xd500f9,0x64dd17,0x00b0ff,0xff3d00,0xaeea00];
 // parcels: [u,v] polygons in cropped-image space (v from top), traced
@@ -190,16 +190,16 @@ function boot() {
         float inkAt(vec2 uv){ vec4 c = texture2D(map, uv);
           float lum = dot(c.rgb, vec3(0.299,0.587,0.114));
           float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b));
-          float dark = smoothstep(0.52, 0.28, lum);
-          float river = smoothstep(0.10, 0.28, c.b - c.r) * smoothstep(0.85, 0.55, lum);
-          float satLine = smoothstep(0.45, 0.75, mx - mn) * smoothstep(0.72, 0.45, lum);
+          float dark = smoothstep(0.36, 0.20, lum);
+          float river = smoothstep(0.22, 0.40, c.b - c.r) * smoothstep(0.80, 0.50, lum);
+          float satLine = smoothstep(0.55, 0.80, mx - mn) * smoothstep(0.55, 0.35, lum);
           return max(dark, max(river, satLine * 0.85)); }
         void main(){ vec4 c = texture2D(map, vUv);
           vec2 tx = vec2(1.0/900.0, 1.0/900.0);
           float ink = inkAt(vUv);
           ink = max(ink, max(inkAt(vUv+vec2(tx.x,0.0)), inkAt(vUv-vec2(tx.x,0.0))));
           ink = max(ink, max(inkAt(vUv+vec2(0.0,tx.y)), inkAt(vUv-vec2(0.0,tx.y))));
-          float blue = smoothstep(0.10, 0.28, c.b - c.r);
+          float blue = smoothstep(0.22, 0.40, c.b - c.r);
           vec3 col = mix(uColour, vec3(0.10,0.55,1.0), blue);
           float a = ink * uOpacity;
           if (a < 0.02) discard;
@@ -268,7 +268,7 @@ function boot() {
         pp.setY(k, sampleY(pp.getX(k), pp.getZ(k)) + 3.4);
       const col = mapMaterial.userData.layerColour.getHex();
       const fillMat = new THREE.MeshBasicMaterial({
-        color: col, transparent: true, opacity: 0.08, side: THREE.DoubleSide, depthWrite: false });
+        color: col, transparent: true, opacity: 0.015, side: THREE.DoubleSide, depthWrite: false });
       const fill = new THREE.Mesh(pg, fillMat); fill.renderOrder = 40 + i;
       parcelGroup.add(fill);
       const pts = poly.map(([u, v]) => {
@@ -287,7 +287,7 @@ function boot() {
         seg.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), b.clone().sub(a).normalize());
         seg.renderOrder = 41 + i; parcelGroup.add(seg);
       }
-      (parcelGroup.userData.mats ||= []).push([fillMat, 0.08], [lineMat, 0.95]);
+      (parcelGroup.userData.mats ||= []).push([fillMat, 0.015], [lineMat, 0.95]);
     });
     layer.add(parcelGroup);
 
@@ -300,7 +300,7 @@ function boot() {
     // the one longstanding farmhouse (the tour stage house: 12 x 6 x 6.2 m
     // walls, pitched slate roof, chimney, barn west) at exactly the same
     // shape and size — never scaled to the map photograph.
-    const mMat = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95, flatShading: true });
+    const markerMats=[]; const mMat = c => { const mm=new THREE.MeshStandardMaterial({ color: c, roughness: 0.95, flatShading: true, transparent:true, opacity:1, depthWrite:false }); markerMats.push(mm); return mm; };
     const mBox = (w, h, d, c) => { const g = new THREE.BoxGeometry(w, h, d);
       g.translate(0, h / 2, 0); return new THREE.Mesh(g, mMat(c)); };
     const mGable = (w, d, h, c) => { const sh = new THREE.Shape();
@@ -367,7 +367,7 @@ function boot() {
     group.add(layer);
     return { ...m, layer, terrain, contourGroup, parcelGroup, mapMaterial, terrainMaterial, ox, oz, rot,
       skirtMaterial, edgeMat, marker, PW, PH, i, level: i + 1,
-      shown: true, userOpacity: (i + 1) / 10, opacity: (i + 1) / 10, y: 0, targetY: 0, relief: RELIEF, reliefTarget: RELIEF, glyphMats, yearMesh, yearMat, chrono: ci, solvedWidth: PW, solvedRotDeg: rot*180/Math.PI };
+      shown: true, userOpacity: (i + 1) / 10, opacity: (i + 1) / 10, y: 0, targetY: 0, relief: RELIEF, reliefTarget: RELIEF, glyphMats, markerMats, yearMesh, yearMat, chrono: ci, solvedWidth: PW, solvedRotDeg: rot*180/Math.PI };
   });
 
   // Vertical house line through every level's house (disappears under the
@@ -387,18 +387,21 @@ function boot() {
   // 36 parcels on the 1824 map + Coed Sion Hywel + Leckwith Common).
   // Working presumption, labelled as hypothesis in the register: each
   // parcel stands as presumed estate until disproved by an instrument.
+  const syncTrees = () => { const off = document.body.classList.contains('w3d-interactive');
+    [W.world?.trees, W.world?.shrubs, W.world?.trunks].forEach(m=>{ if(m) m.visible = !off && W.state?.trees !== false; }); };
+  new MutationObserver(syncTrees).observe(document.body,{attributes:true,attributeFilter:['class']}); syncTrees();
   const flagGroup = new THREE.Group(); flagGroup.name = 'boundary-marker-flags';
   scene.add(flagGroup);
-  fetch(new URL('data/parcel-elimination.json?v=0.55.0', import.meta.url).href)
+  fetch(new URL('data/parcel-elimination.json?v=0.56.0', import.meta.url).href)
     .then(r => r.ok ? r.json() : null).then(reg => {
       if (!reg || !Array.isArray(reg.flags)) return;
-      const poleGeo = new THREE.CylinderGeometry(0.6, 0.6, 30, 6);
+      const poleGeo = new THREE.CylinderGeometry(1.2, 1.2, 70, 6);
       const poleMatF = new THREE.MeshBasicMaterial({ color: 0xf5f0e1 });
       for (const f of reg.flags) {
         const fx = hx + f.xz[0], fz = hz + f.xz[1]; // register xz are offsets from the house anchor
         const fy = hAt ? hAt(fx, fz) : 0;
         const poleF = new THREE.Mesh(poleGeo, poleMatF);
-        poleF.position.set(fx, fy + 15, fz); poleF.renderOrder = 94;
+        poleF.position.set(fx, fy + 35, fz); poleF.renderOrder = 94;
         poleF.name = 'marker-flag-pole-' + f.number;
         flagGroup.add(poleF);
         const cv = document.createElement('canvas'); cv.width = 128; cv.height = 80;
@@ -410,13 +413,18 @@ function boot() {
         g.textAlign = 'center'; g.textBaseline = 'middle';
         g.fillText(String(f.number), 64, 44);
         const tex = new THREE.CanvasTexture(cv);
-        const flag = new THREE.Mesh(new THREE.PlaneGeometry(24, 15),
+        const flag = new THREE.Mesh(new THREE.PlaneGeometry(120, 75),
           new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, depthTest: false, transparent: true })); flag.renderOrder = 95;
-        flag.position.set(fx + 12, fy + 24, fz);
+        flag.rotation.x = -Math.PI/2; flag.position.set(fx, fy + 72, fz);
         flag.name = 'marker-flag-' + f.number;
         flagGroup.add(flag);
       }
       window.__w3dMarkerFlags = reg.flags.length;
+      const bb = new THREE.Box3().setFromObject(flagGroup);
+      const meshes = flagGroup.children.filter(o=>o.name.startsWith('marker-flag-') && !o.name.includes('pole')).length;
+      window.__w3dFlagSelfTest = { count: meshes, bbox: {min:bb.min.toArray(), max:bb.max.toArray()},
+        inInitialFraming: bb.min.x < hx+400 && bb.max.x > hx-400 };
+      root.dataset.markerFlags = String(meshes);
     }).catch(() => {});
 
 
@@ -425,7 +433,7 @@ function boot() {
   // Plain green / black / white / invisible only (see setBaseMode).
   const baseGroup = new THREE.Group(); baseGroup.name = 'green-terrain-base'; group.add(baseGroup);
   const baseMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0,
-    side: THREE.DoubleSide, transparent: true, opacity: 1, depthWrite: false });
+    side: THREE.DoubleSide, transparent: true, opacity: 0.45, depthWrite: false });
   {
     const BW = 2600, seg = phone ? 40 : 56;
     const bg = new THREE.PlaneGeometry(BW, BW, seg, seg); bg.rotateX(-Math.PI / 2);
@@ -469,15 +477,15 @@ function boot() {
       p.layer.visible = vis && eff > 0.003;
       p.mapMaterial.opacity = eff; if (p.mapMaterial.uniforms) p.mapMaterial.uniforms.uOpacity.value = eff;
       const baseOff = state.baseMode === 'invisible';
-      p.terrainMaterial.opacity = baseOff ? 0 : eff * 0.22;
-      p.skirtMaterial.opacity = baseOff ? 0 : eff * 0.12;
+      p.terrainMaterial.opacity = baseOff ? 0 : eff * 0.05;
+      p.skirtMaterial.opacity = 0; p.layer.traverse(o=>{ if(o.material===p.skirtMaterial) o.visible=false; });
       p.terrain.visible = !baseOff; p.yearMesh.visible = vis && eff > 0.03;
-      p.yearMat.opacity = eff;
+      p.yearMat.opacity = eff * 0.5; (p.markerMats||[]).forEach(mm=>{ mm.opacity = eff; });
       p.glyphMats.forEach(mm => { mm.opacity = 0.95 * eff; });
-      p.edgeMat.opacity = 0.9 * eff;
+      p.edgeMat.opacity = 0.5 * eff;
       (p.parcelGroup.userData.mats || []).forEach(([mat, base]) => { mat.opacity = base * eff; });
       p.contourGroup.visible = state.contours;
-      p.contourGroup.children.forEach((c, ci) => { c.material.opacity = (ci === 0 ? 0.34 : 0.75) * eff; });
+      p.contourGroup.children.forEach((c, ci) => { c.material.opacity = (ci === 0 ? 0.18 : 0.40) * eff; });
       p.marker.visible = eff > 0.03 && p !== state.streetLevel;
       const depth = eff > 0.95;
       p.terrainMaterial.depthWrite = depth; p.skirtMaterial.depthWrite = depth;
@@ -870,8 +878,8 @@ function boot() {
     houseAnchor: [hx, houseY, hz],
   };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.55.0 · as of 28 December 2026';
-  root.setAttribute('data-version', '0.55.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.56.0 · as of 28 December 2026';
+  root.setAttribute('data-version', '0.56.0');
   return true;
 }
 const iv = setInterval(() => { try { if (boot()) clearInterval(iv); } catch (e) { clearInterval(iv); console.warn('map layers:', e); } }, 300);

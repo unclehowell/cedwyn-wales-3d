@@ -211,9 +211,9 @@ waitTl(tl => {
 
 // v0.43.0: exploded sandwich of per-map terrain levels, house pole, opacity
 // peel to 0, contours on all levels, fit-to-content panel with close button.
-import('./map-sandwich.js?v=0.55.0').catch(e => console.warn('map sandwich failed to load:', e));
+import('./map-sandwich.js?v=0.56.0').catch(e => console.warn('map sandwich failed to load:', e));
 
-// v0.55.0 (owner 27 Dec): one standard big year size in playback, interactive
+// v0.56.0 (owner 27 Dec): one standard big year size in playback, interactive
 // and map-preset modes, top-left, fades after 10s; description as subtitle.
 // Top toggle fades after 3s untouched; description reveals
 // word-by-word bottom-middle as narrated (timing estimate, current highlighted).
@@ -361,4 +361,4 @@ import('./map-sandwich.js?v=0.55.0').catch(e => console.warn('map sandwich faile
 import('./os-opendata.js?v=0.42.0').catch(e => console.warn('OS OpenData map failed to load:', e));
 
 // v0.45.0: DataMapWales LiDAR DTM/DSM/hillshade test layers in the same selector.
-import('./lidar.js?v=0.55.0').catch(e => console.warn('LiDAR layers failed to load:', e));
+import('./lidar.js?v=0.56.0').catch(e => console.warn('LiDAR layers failed to load:', e));
