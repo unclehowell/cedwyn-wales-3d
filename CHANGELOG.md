@@ -1,3 +1,12 @@
+## 0.61.0 — 28 December 2026
+
+- Owner 23:36: interactive mode defaults every map layer to opacity 0 with
+  the green terrain base at opacity 1 as the solid ground; click a year to
+  raise that map's opacity from 0, long-hold selects it bold with others at
+  their set opacity. Boundary flags much smaller (6.6 m total, under the
+  7.2 m farmhouse top) and standing on the green base terrain, not on any
+  map layer.
+
 ## 0.60.0 — 28 December 2026
 - Selected map layer linework now screen-space bold: dilation scales with zoom so parcel, building and river lines stay about 7-9 px wide at pulled-back framing instead of thinning to a hairline; selected edge alpha strengthened.
 - Long-hold to select a year: 400 ms to 350 ms.
