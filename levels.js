@@ -211,9 +211,9 @@ waitTl(tl => {
 
 // v0.43.0: exploded sandwich of per-map terrain levels, house pole, opacity
 // peel to 0, contours on all levels, fit-to-content panel with close button.
-import('./map-sandwich.js?v=0.50.0').catch(e => console.warn('map sandwich failed to load:', e));
+import('./map-sandwich.js?v=0.50.1').catch(e => console.warn('map sandwich failed to load:', e));
 
-// v0.50.0 (owner 27 Dec): one standard big year size in playback, interactive
+// v0.50.1 (owner 27 Dec): one standard big year size in playback, interactive
 // and map-preset modes, top-left, fades after 10s; description as subtitle.
 // Top toggle fades after 3s untouched; description reveals
 // word-by-word bottom-middle as narrated (timing estimate, current highlighted).
@@ -223,7 +223,7 @@ import('./map-sandwich.js?v=0.50.0').catch(e => console.warn('map sandwich faile
   .w3d-mode-toggle{transition:opacity .6s ease}
   .w3d-mode-toggle.w3d-idle-fade{opacity:0!important;pointer-events:none!important}
   :root{--w3d-year-size:clamp(34px,7vw,64px)}
-  #w3dyearflash{position:absolute;inset:calc(env(safe-area-inset-top) + 12px) auto auto 74px;z-index:48;
+  #w3dyearflash{position:absolute;inset:calc(env(safe-area-inset-top) + 58px) auto auto 12px;z-index:48;
     font-size:var(--w3d-year-size);line-height:1;font-weight:800;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.75);
     opacity:0;transition:opacity .45s ease;pointer-events:none}
   #w3dyearflash.on{opacity:1}
@@ -358,4 +358,4 @@ import('./map-sandwich.js?v=0.50.0').catch(e => console.warn('map sandwich faile
 import('./os-opendata.js?v=0.42.0').catch(e => console.warn('OS OpenData map failed to load:', e));
 
 // v0.45.0: DataMapWales LiDAR DTM/DSM/hillshade test layers in the same selector.
-import('./lidar.js?v=0.50.0').catch(e => console.warn('LiDAR layers failed to load:', e));
+import('./lidar.js?v=0.50.1').catch(e => console.warn('LiDAR layers failed to load:', e));

@@ -1,3 +1,7 @@
+## 0.50.1 — 28 December 2026
+- Interactive toggle fixed: the tour layer override was forcing Playback back on every 600 ms while playing, so Interactive could never be switched on. Interactive now stays on while the tour plays; the narrated era still owns which map layer shows.
+- Year label moved below the top options so it no longer overlaps the Playback/Interactive pill on a phone.
+
 ## 0.50.0 — 28 December 2026
 - Alignment fixed (owner was right: the maps did not align). The photograph offset had the wrong sign north–south, so the house in each map missed the house skewer by up to about 660 m (1841) and 607 m (1824). Now the house pin lands on the skewer and the second pin (Ely bend, or church where the river is off-frame) lands on its world offset on every level, proved map by map by tools/check_alignment.py (worst residual 0.0000 m). Pin positions in the photographs remain estimates; church-pin maps (1900, 1937, 1939, undated, 1989) align house and church exactly, Ely-pin maps (1824, 1841, 2022) align house and river bend.
 - Maps ordered 1 = top to 9 = bottom, newest on top: 2022, 1989, Undated, 1939, 1937, 1900, 1890, 1841, 1824. Selecting a year makes every map above it disappear; it and every map below stay (select 3 and 1–2 go).
