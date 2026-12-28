@@ -1,3 +1,10 @@
+## 0.58.0 — 28 December 2026
+- Interactive and year selection frame the whole stack and both flag silhouettes straight down (portrait fit), instead of staying in playback close-up.
+- Selected layer bold; every other layer capped at a quarter strength and at most its calibration opacity. Calibration 0.1–0.9 applies when nothing is selected. Ground translucent in interactive stack view.
+- Blue sheets removed: no blue wash in the wireframe shader (river in layer colour), 2022 layer pale silver not sky blue, 1900 green not cyan, Ely ring/pole cream, fill interiors near-invisible.
+- Long-hold select robust at 480 ms (pointer capture, no cancel on drift, timestamp fallback); click still opacity.
+- Marker flags smaller (64x40) for the pulled-back framing, numbers still readable.
+
 ## 0.57.0 — 28 December 2026
 - Saturated fills removed: map ink shader is edge-only (fill interiors fade to a faint tint, linework bold in layer colour, river blue only on the line); occupancy parcel overlay defaults to 0 on load and its fills are near-zero with outlines kept; terrain overlay gain and water sky-reflection reduced so no blue wash covers playback; parcel/terrain/base fills near-zero. Calibration 0.1–0.9 stacks faintly looking down.
 
