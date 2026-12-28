@@ -1,4 +1,4 @@
-// Wales 3D v0.53.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
+// Wales 3D v0.54.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
 // Every map is its own level: its own flattened terrain model (heightfield
 // slab + skirt) with the real owner map photograph draped on it, fluorescent
 // parcels and contour lines. Levels stack newest (Level 1) above oldest,
@@ -13,7 +13,7 @@
 // hides its terrain model with it. Street view (paused tour) isolates the
 // closest visible level; while the tour plays it overrides these controls
 // and jumps to the narrated era's level.
-import { MAP_IMAGES } from './maps-data.js?v=0.53.0';
+import { MAP_IMAGES } from './maps-data.js?v=0.54.0';
 
 const FLUORO = [0x39ff14,0xff10f0,0x00e5ff,0xffe600,0xff6d00,0x7c4dff,0x00ffa3,0xff1744,0x76ff03,0x18ffff,0xffea00,0xd500f9,0x64dd17,0x00b0ff,0xff3d00,0xaeea00];
 // parcels: [u,v] polygons in cropped-image space (v from top), traced
@@ -174,9 +174,30 @@ function boot() {
     tex.anisotropy = W.renderer?.capabilities?.getMaxAnisotropy?.() || 16;
     tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearMipmapLinearFilter;
     tex.generateMipmaps = true;
-    const mapMaterial = new THREE.MeshBasicMaterial({
-      map: tex, side: THREE.DoubleSide, transparent: true, opacity: 1,
-      depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+    // Wireframe treatment (owner 28 Dec): white in the photograph becomes
+    // translucent; parcel lines, buildings and river read as bold lines in
+    // this layer's colour. Retraced parcel polygons below use the same
+    // colour. Layers whose photograph cannot be retraced line-by-line get
+    // this white-to-translucent + coloured edge emphasis treatment —
+    // flagged honestly in the changelog, not claimed as retrace.
+    const LAYER_COLOURS = [0x38bdf8,0xff4fd8,0xffe600,0x39ff14,0xff6d00,0x00e5ff,0xff1744,0xb388ff,0xffea00];
+    const layerColour = new THREE.Color(LAYER_COLOURS[i % LAYER_COLOURS.length]);
+    const mapMaterial = new THREE.ShaderMaterial({
+      uniforms: { map: { value: tex }, uOpacity: { value: 1 },
+        uColour: { value: layerColour } },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: `uniform sampler2D map; uniform float uOpacity; uniform vec3 uColour; varying vec2 vUv;
+        void main(){ vec4 c = texture2D(map, vUv);
+          float lum = dot(c.rgb, vec3(0.299,0.587,0.114));
+          float ink = smoothstep(0.92, 0.55, lum);
+          float blue = smoothstep(0.08, 0.30, c.b - c.r);
+          vec3 col = mix(uColour, vec3(0.15,0.65,1.0), blue);
+          float a = ink * uOpacity;
+          if (a < 0.01) discard;
+          gl_FragColor = vec4(col, a); }`,
+      side: THREE.DoubleSide, transparent: true, depthWrite: false,
+      polygonOffset: true, polygonOffsetFactor: -2 });
+    mapMaterial.userData.layerColour = layerColour;
     const mesh = new THREE.Mesh(geo, mapMaterial);
     mesh.position.set(ox, 0.5, oz); mesh.renderOrder = 20 + i; mesh.name = 'map-' + m.id;
     layer.add(mesh);
@@ -236,7 +257,7 @@ function boot() {
       const pp = pg.attributes.position;
       for (let k = 0; k < pp.count; k++)
         pp.setY(k, sampleY(pp.getX(k), pp.getZ(k)) + 3.4);
-      const col = FLUORO[pi % FLUORO.length];
+      const col = mapMaterial.userData.layerColour.getHex();
       const fillMat = new THREE.MeshBasicMaterial({
         color: col, transparent: true, opacity: 0.30, side: THREE.DoubleSide, depthWrite: false });
       const fill = new THREE.Mesh(pg, fillMat); fill.renderOrder = 40 + i;
@@ -262,7 +283,7 @@ function boot() {
     layer.add(parcelGroup);
 
     // Edge frame + house marker at the layer origin (the house, every level).
-    const edgeMat = new THREE.LineBasicMaterial({ color: FLUORO[i % FLUORO.length], transparent: true, opacity: 0.9 });
+    const edgeMat = new THREE.LineBasicMaterial({ color: mapMaterial.userData.layerColour.getHex(), transparent: true, opacity: 0.9 });
     const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(PW, PH)), edgeMat);
     edge.rotation.x = -Math.PI / 2; edge.position.set(ox, 5.5, oz); layer.add(edge);
     const marker = new THREE.Group(); marker.name = 'house-marker-' + m.id;
@@ -337,7 +358,7 @@ function boot() {
     group.add(layer);
     return { ...m, layer, terrain, contourGroup, parcelGroup, mapMaterial, terrainMaterial, ox, oz, rot,
       skirtMaterial, edgeMat, marker, PW, PH, i, level: i + 1,
-      shown: true, userOpacity: m.id === 'lidar2022' ? 1 : 0, opacity: m.id === 'lidar2022' ? 1 : 0, y: 0, targetY: 0, relief: RELIEF, reliefTarget: RELIEF, glyphMats, yearMesh, yearMat, chrono: ci, solvedWidth: PW, solvedRotDeg: rot*180/Math.PI };
+      shown: true, userOpacity: (i + 1) / 10, opacity: (i + 1) / 10, y: 0, targetY: 0, relief: RELIEF, reliefTarget: RELIEF, glyphMats, yearMesh, yearMat, chrono: ci, solvedWidth: PW, solvedRotDeg: rot*180/Math.PI };
   });
 
   // Vertical house line through every level's house (disappears under the
@@ -359,7 +380,7 @@ function boot() {
   // parcel stands as presumed estate until disproved by an instrument.
   const flagGroup = new THREE.Group(); flagGroup.name = 'boundary-marker-flags';
   scene.add(flagGroup);
-  fetch(new URL('data/parcel-elimination.json?v=0.53.0', import.meta.url).href)
+  fetch(new URL('data/parcel-elimination.json?v=0.54.0', import.meta.url).href)
     .then(r => r.ok ? r.json() : null).then(reg => {
       if (!reg || !Array.isArray(reg.flags)) return;
       const poleGeo = new THREE.CylinderGeometry(0.35, 0.35, 16, 6);
@@ -437,7 +458,7 @@ function boot() {
       }
       p.opacity = eff;
       p.layer.visible = vis && eff > 0.003;
-      p.mapMaterial.opacity = eff;
+      p.mapMaterial.opacity = eff; if (p.mapMaterial.uniforms) p.mapMaterial.uniforms.uOpacity.value = eff;
       const baseOff = state.baseMode === 'invisible';
       p.terrainMaterial.opacity = baseOff ? 0 : eff;
       p.skirtMaterial.opacity = baseOff ? 0 : eff;
@@ -696,7 +717,7 @@ function boot() {
     if(p.opacityInput){p.opacityInput.value=String(p.userOpacity);p.opacityOut.textContent=p.userOpacity.toFixed(2).replace(/0$/,'');}
     state.tourTouched=true; applyEffective(); syncRail(); }
   function presetLevel(p){ // owner 28 Dec: select N, numbers below N (above it in the stack) disappear; N and below stay
-    planes.forEach(q=>{ q.shown=true; q.userOpacity=q.level>=p.level?1:0;
+    planes.forEach(q=>{ q.shown=true; q.userOpacity=q.level>=p.level?q.level/10:0;
       if(q.showInput)q.showInput.checked=true;
       if(q.opacityInput){q.opacityInput.value=String(q.userOpacity);q.opacityOut.textContent=q.userOpacity?'1.0':'0';} });
     state.presetId=p.id; state.tourTouched=true; state.polesShown=true; railSlider.hidden=true;
@@ -714,7 +735,7 @@ function boot() {
     b.classList.toggle('dim', p.userOpacity<0.03); }); }
   [...planes].sort((a,b)=>a.level-b.level).forEach(p=>{ // 1 (2022) top, 9 (1824) bottom
     const b=document.createElement('button'); b.type='button'; b.dataset.id=p.id;
-    b.textContent=p.year==null?'Undated':String(p.year);
+    b.textContent=p.year==null?'Undated':String(p.year); b.style.borderColor='#'+p.mapMaterial.userData.layerColour.getHexString(); b.style.color='#'+p.mapMaterial.userData.layerColour.getHexString();
     b.title=p.level+' · '+(p.year??'Undated')+' — click: opacity; long-hold: select (maps above disappear)';
     b.setAttribute('aria-label',b.title); b.setAttribute('aria-pressed','false');
     // Owner 28 Dec, inverse of before: one click = opacity slider,
@@ -840,8 +861,8 @@ function boot() {
     houseAnchor: [hx, houseY, hz],
   };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.53.0 · as of 28 December 2026';
-  root.setAttribute('data-version', '0.53.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.54.0 · as of 28 December 2026';
+  root.setAttribute('data-version', '0.54.0');
   return true;
 }
 const iv = setInterval(() => { try { if (boot()) clearInterval(iv); } catch (e) { clearInterval(iv); console.warn('map layers:', e); } }, 300);

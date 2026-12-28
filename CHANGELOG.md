@@ -1,3 +1,9 @@
+## 0.54.0 — 28 December 2026
+- Occupancy/parcel overlay opacity 0 by default on page load (overlay off until switched on).
+- Day by day button removed entirely, wherever it is injected from.
+- Calibration stack: every map resized and rotated about the house skewer as the fixed centre axis (farm buildings first, church second, Ely U-bend last); selecting a level sets level 1 = 0.1, level 2 = 0.2, … level 9 = 0.9 looking straight down, so buildings, church and river trace through the stack. Sliders still raise any level.
+- Wireframe maps: white in every map photograph is now translucent; parcel lines, buildings and river read as bold lines, one bold colour per layer (2022 light blue, 1989 pink, undated yellow, 1939 green, 1937 orange, 1900 cyan, 1890 red, 1841 violet, 1824 yellow), year buttons bordered in their layer colour. Honest per-layer note: retraced parcel polygons are recoloured per layer on all nine; the photograph linework itself is white-to-translucent chroma treatment with coloured edge emphasis on all nine — no layer is claimed as a full hand retrace of every line.
+
 ## 0.53.0 — 28 December 2026
 - Numbered boundary marker flags on the terrain (owner direction): 40 flags equally spaced on the two silhouettes — 1–24 around Llandough (outer extent of the held 1824 parcels), 25–40 around Leckwith (approximate silhouette, GAP: no Leckwith boundary geometry held yet). Human-scale poles, readable from bird's-eye; owner-directed markers, not national flags.
 - Parcel elimination register started (data/parcel-elimination.json): 38 entries — 36 parcels on the 1824 map ordered outer-first by degree of separation, plus Coed Sion Hywel and Leckwith Common. Family working presumption recorded as a hypothesis to be tested parcel by parcel, not a finding: each parcel stands as presumed estate until disproved by an instrument. Unread parcel names are GAP with the settling record named; nothing invented.

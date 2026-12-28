@@ -18,7 +18,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const { THREE, scene, camera, controls, world, ovl } = W;
   const root = $('#w3d'); if (!root) return;
   let EV = TL.events, START = TL.start, END = TL.end;
-  // v0.53.0 (owner 28 Dec): every chronology event held, GAP stops included,
+  // v0.54.0 (owner 28 Dec): every chronology event held, GAP stops included,
   // merged in date order with track colours; nothing invented.
   const EXTRA_STOPS = [
     {"id": "x1667gap", "t": 1667.5, "date": "1667 (GAP)", "title": "GAP: no 1667 instrument is held; the start of Williams occupation rests on later accounts.", "category": "chronology", "tracks": ["occupancy", "tenant"], "primaryTrack": "occupancy"},
