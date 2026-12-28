@@ -1,3 +1,6 @@
+## 0.51.0 — 28 December 2026
+- Every chronology event held is now a stop: 32 added, 269 total (was 237), including GAP stops where the missing record itself matters (1667, 1877, 1916, 1928, c.1951, 1971), Knapp June 1950 and the 11 May 1950 sale, Penarth rating records conflict, Cardiff Castle furniture family account dated 28 Dec 2026, Alfred probate 8 Mar 1928, Mountjoy incorporated 27 Feb 1922. Track colours and dots kept; surface unchanged: 1667 start, year + one line, no modals, Interactive stops playback.
+
 ## 0.50.3 — 28 December 2026
 - Selected year button label readable again (was cream on cream); left buttons vanish completely after 5 seconds, no sliver; Street view button no longer overlaps the Playback/Interactive pill on a phone.
 

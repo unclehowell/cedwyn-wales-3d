@@ -8,10 +8,10 @@ semi-federated RAID-like, so the union of all webapp slices can rebuild the
 centre if it is ever lost.
 
 What this tool does, offline and deterministically:
-- Extracts the tour's 237 stops (year label + one line) from the static
+- Extracts the tour's 269 stops (year label + one line) from the static
   reading list in index.html — the same text the tour narrates — and writes
   data/slice.json with a sha256 per stop and for the whole slice.
-- Records the slice scope: the 237 stops, the nine real map layers, and the
+- Records the slice scope: the 269 stops, the nine real map layers, and the
   catalogue records those stops cite. Stop-to-catalogue links live in the
   repo's data packs (not in this snapshot), so catalogue record bodies are
   marked pending-sync here and must be pulled whole (all fields, source,
@@ -72,7 +72,7 @@ def build():
             "tracks": {"ownership": 41, "lordship": 28, "tenant_virtual": 22,
                        "occupancy": 91, "other_multiple": 55,
                        "multi_track": 48},
-            "catalogue_records": "those cited by the 237 stops and nine map "
+            "catalogue_records": "those cited by the 269 stops and nine map "
                                  "layers; bodies pending-sync from centre "
                                  "(links live in repo data packs)",
         },
