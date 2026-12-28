@@ -1,4 +1,4 @@
-// Wales 3D v0.54.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
+// Wales 3D v0.55.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
 // Every map is its own level: its own flattened terrain model (heightfield
 // slab + skirt) with the real owner map photograph draped on it, fluorescent
 // parcels and contour lines. Levels stack newest (Level 1) above oldest,
@@ -13,7 +13,7 @@
 // hides its terrain model with it. Street view (paused tour) isolates the
 // closest visible level; while the tour plays it overrides these controls
 // and jumps to the narrated era's level.
-import { MAP_IMAGES } from './maps-data.js?v=0.54.0';
+import { MAP_IMAGES } from './maps-data.js?v=0.55.0';
 
 const FLUORO = [0x39ff14,0xff10f0,0x00e5ff,0xffe600,0xff6d00,0x7c4dff,0x00ffa3,0xff1744,0x76ff03,0x18ffff,0xffea00,0xd500f9,0x64dd17,0x00b0ff,0xff3d00,0xaeea00];
 // parcels: [u,v] polygons in cropped-image space (v from top), traced
@@ -187,13 +187,22 @@ function boot() {
         uColour: { value: layerColour } },
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
       fragmentShader: `uniform sampler2D map; uniform float uOpacity; uniform vec3 uColour; varying vec2 vUv;
-        void main(){ vec4 c = texture2D(map, vUv);
+        float inkAt(vec2 uv){ vec4 c = texture2D(map, uv);
           float lum = dot(c.rgb, vec3(0.299,0.587,0.114));
-          float ink = smoothstep(0.92, 0.55, lum);
-          float blue = smoothstep(0.08, 0.30, c.b - c.r);
-          vec3 col = mix(uColour, vec3(0.15,0.65,1.0), blue);
+          float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b));
+          float dark = smoothstep(0.52, 0.28, lum);
+          float river = smoothstep(0.10, 0.28, c.b - c.r) * smoothstep(0.85, 0.55, lum);
+          float satLine = smoothstep(0.45, 0.75, mx - mn) * smoothstep(0.72, 0.45, lum);
+          return max(dark, max(river, satLine * 0.85)); }
+        void main(){ vec4 c = texture2D(map, vUv);
+          vec2 tx = vec2(1.0/900.0, 1.0/900.0);
+          float ink = inkAt(vUv);
+          ink = max(ink, max(inkAt(vUv+vec2(tx.x,0.0)), inkAt(vUv-vec2(tx.x,0.0))));
+          ink = max(ink, max(inkAt(vUv+vec2(0.0,tx.y)), inkAt(vUv-vec2(0.0,tx.y))));
+          float blue = smoothstep(0.10, 0.28, c.b - c.r);
+          vec3 col = mix(uColour, vec3(0.10,0.55,1.0), blue);
           float a = ink * uOpacity;
-          if (a < 0.01) discard;
+          if (a < 0.02) discard;
           gl_FragColor = vec4(col, a); }`,
       side: THREE.DoubleSide, transparent: true, depthWrite: false,
       polygonOffset: true, polygonOffsetFactor: -2 });
@@ -259,7 +268,7 @@ function boot() {
         pp.setY(k, sampleY(pp.getX(k), pp.getZ(k)) + 3.4);
       const col = mapMaterial.userData.layerColour.getHex();
       const fillMat = new THREE.MeshBasicMaterial({
-        color: col, transparent: true, opacity: 0.30, side: THREE.DoubleSide, depthWrite: false });
+        color: col, transparent: true, opacity: 0.08, side: THREE.DoubleSide, depthWrite: false });
       const fill = new THREE.Mesh(pg, fillMat); fill.renderOrder = 40 + i;
       parcelGroup.add(fill);
       const pts = poly.map(([u, v]) => {
@@ -278,7 +287,7 @@ function boot() {
         seg.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), b.clone().sub(a).normalize());
         seg.renderOrder = 41 + i; parcelGroup.add(seg);
       }
-      (parcelGroup.userData.mats ||= []).push([fillMat, 0.30], [lineMat, 0.95]);
+      (parcelGroup.userData.mats ||= []).push([fillMat, 0.08], [lineMat, 0.95]);
     });
     layer.add(parcelGroup);
 
@@ -380,16 +389,16 @@ function boot() {
   // parcel stands as presumed estate until disproved by an instrument.
   const flagGroup = new THREE.Group(); flagGroup.name = 'boundary-marker-flags';
   scene.add(flagGroup);
-  fetch(new URL('data/parcel-elimination.json?v=0.54.0', import.meta.url).href)
+  fetch(new URL('data/parcel-elimination.json?v=0.55.0', import.meta.url).href)
     .then(r => r.ok ? r.json() : null).then(reg => {
       if (!reg || !Array.isArray(reg.flags)) return;
-      const poleGeo = new THREE.CylinderGeometry(0.35, 0.35, 16, 6);
+      const poleGeo = new THREE.CylinderGeometry(0.6, 0.6, 30, 6);
       const poleMatF = new THREE.MeshBasicMaterial({ color: 0xf5f0e1 });
       for (const f of reg.flags) {
-        const [fx, fz] = f.xz;
+        const fx = hx + f.xz[0], fz = hz + f.xz[1]; // register xz are offsets from the house anchor
         const fy = hAt ? hAt(fx, fz) : 0;
         const poleF = new THREE.Mesh(poleGeo, poleMatF);
-        poleF.position.set(fx, fy + 8, fz);
+        poleF.position.set(fx, fy + 15, fz); poleF.renderOrder = 94;
         poleF.name = 'marker-flag-pole-' + f.number;
         flagGroup.add(poleF);
         const cv = document.createElement('canvas'); cv.width = 128; cv.height = 80;
@@ -401,9 +410,9 @@ function boot() {
         g.textAlign = 'center'; g.textBaseline = 'middle';
         g.fillText(String(f.number), 64, 44);
         const tex = new THREE.CanvasTexture(cv);
-        const flag = new THREE.Mesh(new THREE.PlaneGeometry(11, 6.9),
-          new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide }));
-        flag.position.set(fx + 5.5, fy + 13.5, fz);
+        const flag = new THREE.Mesh(new THREE.PlaneGeometry(24, 15),
+          new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, depthTest: false, transparent: true })); flag.renderOrder = 95;
+        flag.position.set(fx + 12, fy + 24, fz);
         flag.name = 'marker-flag-' + f.number;
         flagGroup.add(flag);
       }
@@ -460,8 +469,8 @@ function boot() {
       p.layer.visible = vis && eff > 0.003;
       p.mapMaterial.opacity = eff; if (p.mapMaterial.uniforms) p.mapMaterial.uniforms.uOpacity.value = eff;
       const baseOff = state.baseMode === 'invisible';
-      p.terrainMaterial.opacity = baseOff ? 0 : eff;
-      p.skirtMaterial.opacity = baseOff ? 0 : eff;
+      p.terrainMaterial.opacity = baseOff ? 0 : eff * 0.22;
+      p.skirtMaterial.opacity = baseOff ? 0 : eff * 0.12;
       p.terrain.visible = !baseOff; p.yearMesh.visible = vis && eff > 0.03;
       p.yearMat.opacity = eff;
       p.glyphMats.forEach(mm => { mm.opacity = 0.95 * eff; });
@@ -497,7 +506,7 @@ function boot() {
   function focusLevel(p, aerial = true) {
     if (!controls) return;
     W.cancelFlight?.();
-    const y = levelY(p), d = Math.max(180, Math.min(2400, Math.max(p.PW, p.PH) * 1.12));
+    const y = levelY(p), aspect = (root.clientWidth||1)/Math.max(1,root.clientHeight||1), fit = aspect < 1 ? Math.min(2.4, 1/aspect) : 1, d = Math.max(180, Math.min(5600, Math.max(p.PW, p.PH) * 1.12 * fit)); // portrait: pull back so terrain + both flag silhouettes are in frame
     controls.target.set(hx, y, hz); // house skewer = universal centre
     if (aerial) camera.position.set(hx + 2, y + d, hz + 2); // top of the skewer, looking down
     else camera.position.set(hx, y + d * 0.16, hz + d);
@@ -694,12 +703,12 @@ function boot() {
   // ---- left rail toggles 1..N, oldest first ----
   const railStyle=document.createElement('style');
   railStyle.textContent=`#w3dmaprail{position:absolute;left:calc(env(safe-area-inset-left) + 10px);top:calc(env(safe-area-inset-top) + 66px);z-index:49;display:flex;flex-direction:column;gap:5px}
-  #w3dmaprail button{min-width:56px;height:40px;border-radius:999px;border:1px solid rgba(194,216,245,.55);background:rgba(8,14,24,.88);color:#fff;font:800 15px system-ui,sans-serif;cursor:pointer;padding:0;touch-action:none;-webkit-user-select:none;user-select:none}
+  #w3dmaprail button{width:78px;min-width:78px;height:40px;padding:0 8px;box-sizing:border-box;font-size:14px;border-radius:999px;border:1px solid rgba(194,216,245,.55);background:rgba(8,14,24,.88);color:#fff;font:800 15px system-ui,sans-serif;cursor:pointer;padding:0;touch-action:none;-webkit-user-select:none;user-select:none}
   #w3dmaprail button[aria-pressed="true"]{background:#ffe9a8;color:#101722;border-color:#ffe9a8}
   #w3dmaprail button.dim{opacity:.45}
   #w3dmaprail button.in-preset{border-color:#ffe9a8;color:#ffe9a8}
   #w3dmaprail button[aria-pressed="true"].in-preset{color:#101722}
-  #w3drailslider{position:absolute;left:calc(env(safe-area-inset-left) + 58px);z-index:51;background:rgba(10,16,26,.97);color:#eef;border:1px solid #3a4a61;border-radius:12px;padding:10px 12px;font:600 12px system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  #w3drailslider{position:absolute;left:calc(env(safe-area-inset-left) + 96px);z-index:51;background:rgba(10,16,26,.97);color:#eef;border:1px solid #3a4a61;border-radius:12px;padding:10px 12px;font:600 12px system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)}
   #w3drailslider[hidden]{display:none!important}
   #w3drailslider input[type=range]{width:170px;display:block;margin-top:6px}`;
   document.head.append(railStyle);
@@ -861,8 +870,8 @@ function boot() {
     houseAnchor: [hx, houseY, hz],
   };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.54.0 · as of 28 December 2026';
-  root.setAttribute('data-version', '0.54.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.55.0 · as of 28 December 2026';
+  root.setAttribute('data-version', '0.55.0');
   return true;
 }
 const iv = setInterval(() => { try { if (boot()) clearInterval(iv); } catch (e) { clearInterval(iv); console.warn('map layers:', e); } }, 300);

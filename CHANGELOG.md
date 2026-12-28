@@ -1,3 +1,8 @@
+## 0.55.0 — 28 December 2026
+- Wireframe shader fixed: white and coloured parcel fills are transparent; only dark linework, buildings and river render bold in the layer colour (dilated), calibration opacities 0.1-0.9 stack faintly. Terrain/skirt/parcel fill no longer wash solid colour; occupancy overlay clean on load.
+- Numbered boundary flags fixed: register coordinates are offsets from the house anchor (were plotted absolute, off-terrain); flags larger, depth-test off, portrait framing pulls back to show terrain and both silhouettes.
+- Undated year button full width inside safe area; any touch on the rail re-arms its 5 seconds.
+
 ## 0.54.0 — 28 December 2026
 - Occupancy/parcel overlay opacity 0 by default on page load (overlay off until switched on).
 - Day by day button removed entirely, wherever it is injected from.
