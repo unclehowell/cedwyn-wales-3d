@@ -1,3 +1,14 @@
+## 0.63.0 — 29 December 2026
+
+- Dual central database federation (owner 29 Dec 09:42), flag OFF by
+  default: additive Kissed Frogs quarantine slice beside the catalogue
+  slice, explicit record status (catalogue = Parcel A/B/A1/C + root-title
+  links; Kissed Frogs = quarantine, never silently mixed), dedupe by ID
+  with fingerprint-mismatch halt, counts reconciliation, rollback =
+  flag off. No visible change with flag off; playback and Interactive
+  defaults (maps 0, green base 1) untouched. Shadow/on via
+  ?dual_db=shadow|on for verification only.
+
 ## 0.62.0 — 29 December 2026
 
 - Clicking a year now visibly opens its opacity slider beside the button
