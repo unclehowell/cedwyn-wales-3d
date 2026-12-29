@@ -23,3 +23,5 @@ sentence only, no Purpose paragraph, never remove evidence. Append a
 page-bottom change-log row for any edit, preserve earlier rows.
 Confidential threshold review: private HubSpot task only, never public
 allegations, never contact counsel/third parties, owner decision first.
+
+- v0.70.0: Ely tube skewer, map-details modal with opacity slider, parcel books (38 parcels, four ledgers, status colours), alignment residuals exposed.

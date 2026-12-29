@@ -1,12 +1,9 @@
-# Wales 3D v0.69.0 — release notes (29 Dec 2026)
+# Wales 3D v0.70.0 — release notes (29 Dec 2026)
 
-Bugfixes:
-- Grey rectangular sheet in Interactive removed (14 km green-base plane beyond aerial terrain; base group and per-level slabs hidden in Interactive, landmark terrain is the ground).
-- Graduated opacity corrected: original maps solid white paper, no tint, top 2022 0.08 most transparent to bottom 1824 0.96 near-solid, bottom-first draw order.
-- Default layer spacing 70 (exploded sandwich), sliders 0-240.
-- Four thick distinct skewers: farmhouse red, barn west green, church purple, Ely bend blue, with ground rings.
-- Numbered flags larger flat planes, 6.6 m height cap kept, on the ground.
-- WebMCP joint receptionists added (manifest + agent instructions, identical payload both origins except routing).
+- Ely U-bend thick tube skewer through the island peak; farmhouse, barn-west and church skewers retained.
+- Map-year opacity selection now shows map details/source/catalogue link in a modal with the slider; view never resets.
+- Parcel books for 38 numbered parcels: lordship, freehold, tenant/virtual-freeholder and occupancy ledgers with grey/amber/green evidence status; line items open catalogue record modal.
+- Alignment residuals reported per map from held anchors; absent anchors stated, not guessed.
+- Bugfix: barn-west skewer no longer claimed as a solved anchor (pin not held); solved barn-range anchor named honestly.
 
-Kept: 256 stops, no view reset on year select, year rail, dual-db flag default off.
-Issue: #81.
+Kept: 256 stops, original maps no tint, graduated opacity, exploded spacing, dual-db flag default off.

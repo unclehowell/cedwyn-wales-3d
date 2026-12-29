@@ -58,8 +58,10 @@ Never force-push; never delete the old branch.
 
 ## Current release
 
-- Version: 0.69.0 (29 Dec 2026). See CHANGELOG.md and RELEASE-NOTES.md.
+- Version: 0.70.0 (29 Dec 2026). See CHANGELOG.md and RELEASE-NOTES.md.
 - Canonical: https://bucklerfamily.estate/wales-3d/ · Mirror: https://unclehowell.github.io/cedwyn-wales-3d/
 - 256 stops, nine original map layers (no tint, white paper intact), graduated opacity top most transparent to bottom least, exploded-sandwich spacing slider, four anchor skewers (farmhouse, barn west, church, Ely bend), numbered flags on the ground.
 - Agents: .well-known/mcp.json + agent-instructions.md (joint receptionists; humans apex, agents prefer github.io, failover both ways).
 - Dual database: catalogue slice data/slice.json + Kissed Frogs quarantine slice, status explicit, never silently mixed; flag default off.
+
+- v0.70.0: Ely tube skewer, map-details modal with opacity slider, parcel books (38 parcels, four ledgers, status colours), alignment residuals exposed.
