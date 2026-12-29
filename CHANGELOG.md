@@ -1,4 +1,19 @@
-## 0.65.0 — 29 December 2026
+## 0.66.0 — 29 December 2026
+
+- One true stop count: 256 everywhere. Three non-event stops
+  (1905 Cardiff Corporation note, 1990 probate-date disagreement,
+  2011 Mountjoy Cwmbargoed disclaimer) were slipping past the
+  fine-comb drop filter because it matched summaries, not titles;
+  dropped by id. Exact-duplicate guard added (same date + same line
+  renders once). Elias May 4 Sep 1877 appears once.
+- Farmhouse skewer always visible in playback and Interactive
+  (was hidden until a preset was chosen): thicker bright-red pole
+  through the farmhouse on every map plus a ground ring at its foot.
+- Boundary flags visible on the ground: larger flat numbered faces
+  (38 m wide, still flat at 6.6 m, under the farmhouse top) and
+  thicker poles.
+
+## 0.66.0 — 29 December 2026
 
 - Fine-comb (owner 29 Dec 11:18): tour states what exists and what is
   said, attributed plainly. Removed 13 non-event stops (7 GAP stops:

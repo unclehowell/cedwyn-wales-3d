@@ -2,7 +2,7 @@
  "webapp": "wales-3d",
  "canonical": "https://bucklerfamily.estate/wales-3d/",
  "mirror": "https://unclehowell.github.io/cedwyn-wales-3d/",
- "version": "0.65.0",
+ "version": "0.66.0",
  "as_at": "2026-12-29",
  "centre": "catalogue records (bucklerfamily.estate catalogue)",
  "sync": "symlink-type: catalogue ID + content hash + as-at date; read from centre, never fork text; hash mismatch = stale, flywheel re-syncs",
