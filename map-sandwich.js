@@ -1,4 +1,4 @@
-// Wales 3D v0.62.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
+// Wales 3D v0.65.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
 // Every map is its own level: its own flattened terrain model (heightfield
 // slab + skirt) with the real owner map photograph draped on it, fluorescent
 // parcels and contour lines. Levels stack newest (Level 1) above oldest,
@@ -19,7 +19,7 @@ const FLUORO = [0x39ff14,0xff10f0,0x00e5ff,0xffe600,0xff6d00,0x7c4dff,0x00ffa3,0
 // parcels: [u,v] polygons in cropped-image space (v from top), traced
 // approximately from the visible parcel boundaries in each photograph.
 const MAPS = [
- { id:'stewart1824', year:1824, label:'1824 Stewart survey plan 19 · Cedfin/Tŷ Mawr', width:1500, house:[.632,.637], pin:{type:'church',at:[.638,.671],world:[8,56]}, rot:0, parcels:[
+ { id:'stewart1824', year:1824, label:'1824 Stewart survey plan 19 · Cedfin/Tŷ Mawr', width:1500, house:[.657,.653], barn:[.697,.657], pin:{type:'church',at:[.679,.684],world:[8,56]}, rot:0, parcels:[
    [[.06,.38],[.17,.34],[.18,.48],[.08,.52]],[[.17,.34],[.30,.30],[.31,.45],[.18,.48]],
    [[.30,.30],[.42,.30],[.42,.44],[.31,.45]],[[.42,.30],[.54,.33],[.53,.46],[.42,.44]],
    [[.18,.48],[.31,.45],[.32,.58],[.20,.60]],[[.31,.45],[.42,.44],[.43,.57],[.32,.58]],
@@ -38,17 +38,17 @@ const MAPS = [
  { id:'glebe1890', year:1890, label:'1890 glebe plan 27651 · OS 160/162/163 = 7.51 acres', width:460, house:[-0.15,.30], pin:{type:'junction',at:[.785,.475],world:[645,25]}, rot:0, parcels:[
    [[.16,.46],[.33,.45],[.40,.72],[.27,.78]],[[.33,.45],[.46,.38],[.52,.62],[.40,.72]],
    [[.46,.38],[.55,.30],[.68,.45],[.52,.62]] ]},
- { id:'os25', year:1900, label:'OS 25-inch · Ty-mawr 70/71/72', width:250, house:[.308,.220], pin:{type:'church',at:[.308,.433],world:[8,56]}, rot:0, parcels:[
+ { id:'os25', year:1900, label:'OS 25-inch · Ty-mawr 70/71/72', width:250, house:[.280,.238], barn:[.380,.242], pin:{type:'church',at:[.288,.451],world:[8,56]}, rot:0, parcels:[
    [[.28,.04],[.58,.02],[.60,.30],[.30,.34]],[[.10,.34],[.34,.30],[.36,.58],[.12,.62]],
    [[.60,.28],[.92,.24],[.94,.54],[.62,.58]],[[.12,.62],[.36,.58],[.38,.86],[.14,.90]] ]},
- { id:'os25k', year:1937, label:'OS 1:25,000 1937–1961 · NLS', width:380, house:[.471,.305], pin:{type:'church',at:[.471,.425],world:[8,56]}, rot:0, parcels:[
+ { id:'os25k', year:1937, label:'OS 1:25,000 1937–1961 · NLS', width:380, house:[.460,.312], barn:[.514,.323], pin:{type:'church',at:[.471,.425],world:[8,56]}, rot:0, parcels:[
    [[.06,.10],[.34,.04],[.40,.34],[.12,.42]],[[.40,.04],[.70,.10],[.66,.40],[.40,.34]],
    [[.12,.42],[.40,.34],[.44,.66],[.16,.74]],[[.40,.34],[.66,.40],[.62,.70],[.44,.66]],
    [[.16,.74],[.44,.66],[.48,.96],[.20,.98]],[[.44,.66],[.62,.70],[.60,.98],[.48,.96]] ]},
- { id:'pink1939', year:1939, label:'1939 DBDT/123/7 · pink 5.30 acres', width:480, house:[.473,.414], pin:{type:'church',at:[.441,.480],world:[8,56]}, rot:0, parcels:[
+ { id:'pink1939', year:1939, label:'1939 DBDT/123/7 · pink 5.30 acres', width:480, house:[.462,.396], barn:[.491,.403], pin:{type:'church',at:[.437,.495],world:[8,56]}, rot:0, parcels:[
    [[.42,.16],[.66,.10],[.86,.34],[.62,.46],[.44,.38]],[[.20,.30],[.42,.26],[.44,.48],[.24,.54]],
    [[.44,.48],[.62,.46],[.66,.62],[.46,.66]],[[.06,.46],[.24,.54],[.22,.74],[.04,.68]] ]},
- { id:'redoutline', year:null, label:'Red-outline plan · Ty mawr 70=.800, 46=2.500', width:150, house:[.525,.715], pin:{type:'church',at:[.575,.845],world:[18,55]}, rot:0, parcels:[
+ { id:'redoutline', year:null, label:'Red-outline plan · Ty mawr 70=.800, 46=2.500', width:150, house:[.525,.636], barn:[.626,.665], pin:{type:'church',at:[.532,.758],world:[8,56]}, rot:0, parcels:[
    [[.34,.34],[.62,.30],[.78,.44],[.60,.60],[.38,.58]],[[.55,.02],[.92,.10],[.80,.34],[.52,.26]],
    [[.04,.40],[.34,.34],[.38,.58],[.10,.66]] ]},
  { id:'wa231076', year:1989, label:'WA231076 title plan · subdivided plots', width:220, house:[.605,.445], pin:{type:'church',at:[.627,.508],world:[8,56]}, rot:0, parcels:[
@@ -98,9 +98,26 @@ function boot() {
     // come from that vector, so fading between levels keeps house, church,
     // barn/courtyard and the Ely U-bend registered. Photograph estimate.
     const du = m.pin.at[0]-m.house[0], dv = (m.pin.at[1]-m.house[1])*img.aspect;
-    const PW = Math.hypot(m.pin.world[0],m.pin.world[1]) / Math.hypot(du,dv);
+    let PW = Math.hypot(m.pin.world[0],m.pin.world[1]) / Math.hypot(du,dv);
+    let rot = Math.atan2(dv,du) - Math.atan2(m.pin.world[1],m.pin.world[0]);
+    // Owner 29 Dec: skewer through the farmhouse on every map; the barn
+    // east of it is the second anchor (world offset 28 m east, 4 m south
+    // of the farmhouse, measured on the OS 25-inch). Where the barn range
+    // is drawn, solve scale+rotation by least squares over house, barn
+    // and church so no single photograph pin can twist the layer.
+    // Barn not separately drawn on tithe1841/glebe1890/wa231076/lidar2022:
+    // those keep church/Ely/junction as secondary anchor, not guessed.
+    if (m.barn) {
+      const zs = [[m.barn[0]-m.house[0], (m.barn[1]-m.house[1])*img.aspect], [du, dv]];
+      const ts = [[28, 4], m.pin.world];
+      let nr = 0, ni = 0, den = 0;
+      zs.forEach((z, k) => { const t = ts[k];
+        nr += t[0]*z[0] + t[1]*z[1]; ni += t[1]*z[0] - t[0]*z[1]; den += z[0]*z[0] + z[1]*z[1]; });
+      const wr = nr/den, wi = ni/den;
+      PW = Math.hypot(wr, wi); rot = -Math.atan2(wi, wr);
+      m.alignResiduals = zs.map((z, k) => Math.hypot(wr*z[0]-wi*z[1]-ts[k][0], wi*z[0]+wr*z[1]-ts[k][1]));
+    }
     const PH = PW * img.aspect;
-    const rot = Math.atan2(dv,du) - Math.atan2(m.pin.world[1],m.pin.world[0]);
     // Layer origin is the house itself, on every level: the house in each
     // photograph is placed exactly over the house anchor, so the vertical
     // house line passes through every level's house. No church kink.
@@ -417,7 +434,7 @@ function boot() {
   const flagGroup = new THREE.Group(); flagGroup.name = 'boundary-marker-flags';
   const flagMeshes = [];
   scene.add(flagGroup);
-  fetch(new URL('data/parcel-elimination.json?v=0.62.0', import.meta.url).href)
+  fetch(new URL('data/parcel-elimination.json?v=0.65.0', import.meta.url).href)
     .then(r => r.ok ? r.json() : null).then(reg => {
       if (!reg || !Array.isArray(reg.flags)) return;
       const poleGeo = new THREE.CylinderGeometry(0.18, 0.18, 6, 6); // total flag height 6.6 m, under farmhouse top 7.2 m
@@ -471,7 +488,7 @@ function boot() {
   const baseMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0,
     side: THREE.DoubleSide, transparent: true, opacity: 0.30, depthWrite: false });
   {
-    const BW = 4600, seg = phone ? 56 : 80; // covers both flag silhouettes (x -1950..184)
+    const BW = 14000, seg = phone ? 56 : 96; // far beyond top-down framing: no sky sheet past the base edge
     const bg = new THREE.PlaneGeometry(BW, BW, seg, seg); bg.rotateX(-Math.PI / 2);
     const bp = bg.attributes.position, bc = new Float32Array(bp.count * 3);
     const cL = new THREE.Color(0x3f6b35), cM = new THREE.Color(0x6d8a45), cH = new THREE.Color(0x9a8a5e), tc = new THREE.Color();
@@ -490,19 +507,25 @@ function boot() {
     baseMesh.position.set(hx - 850, 0, hz + 300); baseMesh.renderOrder = -10; baseGroup.add(baseMesh);
   }
 
-  flagGroup.position.set(hx, 0, hz); baseGroup.add(flagGroup); // flags stand on the green base terrain, not on any map layer
+  flagGroup.position.set(hx, houseY, hz); scene.add(flagGroup); // flags stand on the ground terrain, not on any map layer
   const levelY = p => houseY + (planes.length - 1 - p.i) * state.gap;
   function layout() {
     planes.forEach(p => { p.targetY = levelY(p); });
     const top = levelY(planes[0]), bottom = levelY(planes[planes.length - 1]);
-    baseGroup.position.y = document.body.classList.contains('w3d-interactive') ? houseY : bottom - 90; // interactive: green base is the ground (opacity 1); playback: below stack
+    baseGroup.position.y = bottom - 90; // green base below the stack in both modes (owner 29 Dec: interactive normal again)
     pole.scale.y = Math.max(1, top - bottom + 90);
     pole.position.y = (top + bottom) / 2;
     elyPole.scale.y = pole.scale.y; elyPole.position.y = pole.position.y;
   }
 
+  let skyMesh = null, dupFlags = null, dupSearch = 0;
   function applyEffective() {
-    const playing = !!window.__tl?.playing;
+    const interactiveNow = document.body.classList.contains('w3d-interactive');
+    // Interactive defaults own the stack even if a tour tick races the
+    // mode toggle: narrated-layer override is playback-only. Otherwise
+    // the pre-1824 LiDAR layer (near-white) stays at opacity 1 in
+    // Interactive and reads as a large white sheet over the base.
+    const playing = !!window.__tl?.playing && !interactiveNow;
     planes.forEach(p => {
       let eff = p.userOpacity, vis = p.shown;
       if (state.streetLevel) {
@@ -534,11 +557,22 @@ function boot() {
     pole.visible = state.polesShown && !state.streetLevel; elyPole.visible = state.polesShown && !state.streetLevel; // poles hidden on load until a preset is chosen
     baseGroup.visible = !state.streetLevel && state.baseMode !== 'invisible';
     const interactive = document.body.classList.contains('w3d-interactive');
-    baseMat.opacity = interactive ? 1 : 0.30; baseMat.depthWrite = interactive;
-    baseGroup.position.y = interactive ? houseY : levelY(planes[planes.length - 1]) - 90;
+    baseMat.opacity = 0.30; baseMat.depthWrite = false;
+    baseMat.transparent = true; baseMat.needsUpdate = true;
+    // The white sheet was sky showing past the old 4.6 km base edge once
+    // the aerial ground faded to alpha 0 in Interactive. Hide sky and
+    // clear green in Interactive; restore in playback.
+    if (!skyMesh) scene.traverse(o => { if (o.isMesh && o.scale && o.scale.x >= 10000) skyMesh = o; });
+    if (skyMesh) skyMesh.visible = true; // normal sky; white sheet was base edge, fixed by 14 km base
+    if (W.renderer?.setClearColor) W.renderer.setClearColor(0x6b99d9);
+    // Duplicate injected boundary-flag system (80 m poles) must not
+    // override the small flags on the green base.
+    if (!dupFlags && dupSearch++ < 40) scene.traverse(o => { if (o.name === 'estate-boundary-markers') dupFlags = o; });
+    if (dupFlags) dupFlags.visible = false;
+    baseGroup.position.y = levelY(planes[planes.length - 1]) - 90;
     // Aerial ground fades translucent in Interactive stack view, restored in playback.
     if (W.terrainMat?.uniforms?.uGroundAlpha) {
-      const ga = document.body.classList.contains('w3d-interactive') && !state.streetLevel ? 0 : 1; // green base is the interactive ground
+      const ga = 1; // aerial terrain with landmarks in Interactive too (owner 29 Dec)
       W.terrainMat.uniforms.uGroundAlpha.value = ga;
       W.terrainMat.depthWrite = ga > 0.95;
     }
@@ -631,12 +665,13 @@ function boot() {
   new MutationObserver(() => {
     const now = document.body.classList.contains('w3d-interactive');
     if (now && !wasInteractive && !state.streetLevel) {
-      // Owner 28 Dec 23:36: interactive default — every map opacity 0,
-      // green terrain base opacity 1. Click a year to raise its opacity.
-      planes.forEach(q => { q.shown = true; q.userOpacity = 0;
-        if (q.opacityInput) { q.opacityInput.value = '0'; q.opacityOut.textContent = '0'; }
+      // Owner 29 Dec: interactive normal again — normal map stack over
+      // aerial terrain with landmarks, no white sheet. Opacity per year.
+      planes.forEach(q => { q.shown = true; q.userOpacity = 0.85;
+        if (q.opacityInput) { q.opacityInput.value = '85'; q.opacityOut.textContent = '85'; }
         if (q.showInput) q.showInput.checked = true; });
       state.selectedId = null; state.presetId = null; root.dataset.mapPreset = 'none';
+      try { setBaseMode('green'); } catch (e) {}
       applyEffective(); if (typeof syncRail === 'function') syncRail(); stackTopView(); }
     if (!now && wasInteractive) applyEffective(); // restore opaque ground in playback
     wasInteractive = now;
@@ -735,6 +770,21 @@ function boot() {
     root.dataset.mapBase = mode; applyEffective();
   }
   gapRange.addEventListener('input', () => { state.gap = Number(gapRange.value); layout(); });
+  // Owner 29 Dec: layer-spacing control on the surface in Interactive,
+  // not buried in the map panel. Live: drag and the sandwich opens/closes.
+  const gapPanel = document.createElement('div'); gapPanel.id = 'w3dgappanel';
+  gapPanel.innerHTML = '<label for="w3dgaprange">Layer spacing</label>';
+  const gapRange2 = document.createElement('input');
+  gapRange2.id = 'w3dgaprange'; gapRange2.type = 'range'; gapRange2.min = '0'; gapRange2.max = '90'; gapRange2.step = '2';
+  gapRange2.value = String(state.gap); gapRange2.setAttribute('aria-label', 'Spacing between exploded sandwich map layers');
+  gapPanel.append(gapRange2); root.append(gapPanel);
+  const gapStyle = document.createElement('style');
+  gapStyle.textContent = `#w3dgappanel{display:none;position:absolute;left:calc(env(safe-area-inset-left) + 10px);bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:60;background:rgba(8,14,24,.88);color:#fff;border:1px solid rgba(194,216,245,.45);border-radius:10px;padding:8px 10px;font:600 12px system-ui,sans-serif}
+  body.w3d-interactive #w3dgappanel{display:block}
+  #w3dgappanel input[type=range]{display:block;width:150px;height:32px;margin-top:2px;touch-action:none}`;
+  document.head.append(gapStyle);
+  gapRange2.addEventListener('input', () => { state.gap = Number(gapRange2.value); gapRange.value = gapRange2.value; layout(); applyEffective(); });
+  gapRange.addEventListener('input', () => { gapRange2.value = gapRange.value; });
 
   function setContours(on, fromPanel) {
     state.contours = !!on; ctrBox.checked = state.contours;
@@ -961,7 +1011,12 @@ function boot() {
 
   layout();
   planes.forEach(p => { p.y = p.targetY; p.layer.position.y = p.y; });
-  root.dataset.mapPreset='none'; applyEffective(); syncRail();
+  root.dataset.mapPreset='none';
+  if (document.body.classList.contains('w3d-interactive')) {
+    planes.forEach(q => { q.shown = true; q.userOpacity = 0; });
+    state.selectedId = null; try { setBaseMode('green'); } catch (e) {}
+    applyEffective(); syncRail(); stackTopView();
+  } else { applyEffective(); syncRail(); }
   if (!window.__w3dStreet?.active) { const latest=planes.find(p=>p.id==='lidar2022'); if(latest) focusLevel(latest,true); } // load: latest map only, aerial, poles hidden, minimal gap
   (function animate() {
     requestAnimationFrame(animate);
@@ -1006,8 +1061,8 @@ function boot() {
     houseAnchor: [hx, houseY, hz],
   };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.62.0 · as of 28 December 2026';
-  root.setAttribute('data-version', '0.62.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.65.0 · as of 29 December 2026';
+  root.setAttribute('data-version', '0.65.0');
   return true;
 }
 const iv = setInterval(() => { try { if (boot()) clearInterval(iv); } catch (e) { clearInterval(iv); console.warn('map layers:', e); } }, 300);

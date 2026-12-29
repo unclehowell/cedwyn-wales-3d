@@ -1,3 +1,35 @@
+## 0.65.0 — 29 December 2026
+
+- Fine-comb (owner 29 Dec 11:18): tour states what exists and what is
+  said, attributed plainly. Removed 13 non-event stops (7 GAP stops:
+  1667/1877/1910/1916/1928/c.1951/1971; 1873 Owners of Land; July 1877
+  Adamsdown lease; 1905 research note; 1979-81 no-record; 1990 death-date
+  disagreement; 2011 Cwmbargoed disclaimer). 269 -> 256 stops. Undermining
+  riders stripped from remaining stops; later accounts record, family
+  account says. Scrutiny on dispossession, not Williams occupancy.
+- Interactive normal again: aerial terrain with landmarks like playback,
+  normal map stack (0.85 default, per-year opacity still works), white
+  sheet removed (14 km base from 0.64.0), sky normal.
+- Layer spacing slider on the Interactive surface, live.
+- Alignment: skewer through farmhouse every map; barn east of farmhouse
+  (28 m E, 4 m S) second anchor where drawn (1824, 1900, 1937, 1939,
+  red-outline), least-squares house+barn+church. Barn not separately
+  drawn on 1841/1890/1989/2022: church/Ely/junction secondary, not guessed.
+
+## 0.64.0 — 29 December 2026
+
+- Interactive white-sheet fix: the sheet was sky showing past the old
+  4.6 km green-base edge once the aerial ground faded to alpha 0 in
+  top-down Interactive framing, with the tour override also able to
+  hold the near-white pre-1824 LiDAR layer at opacity 1 across the
+  mode toggle. Green base enlarged to 14 km, sky hidden and clear
+  colour green in Interactive (restored in playback), narrated-layer
+  override is playback-only, Interactive entry (including toggled
+  before the sandwich loads) resets every map to opacity 0, green
+  base opacity 1, small flags on the base; duplicate injected 80 m
+  boundary-flag group hidden. Dual-db flag-off module untouched
+  (no rendering; not the cause).
+
 ## 0.63.0 — 29 December 2026
 
 - Dual central database federation (owner 29 Dec 09:42), flag OFF by
