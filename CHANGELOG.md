@@ -1,3 +1,13 @@
+## 0.69.0 — 29 Dec 2026
+- Grey rectangular sheet in Interactive identified as the 14 km green-base plane showing beyond the aerial terrain (with per-level terrain slabs contributing); base group and slabs now hidden in Interactive, aerial landmark terrain is the ground.
+- Original maps, solid white paper, no tint: graduated opacity strengthened, top 2022 0.08 most transparent to bottom 1824 0.96 near-solid, bottom-first draw order, near-solid layers write depth.
+- Default layer spacing 36 -> 70, visibly exploded sandwich; spacing sliders range 0-240 (was 0-90).
+- Four skewers thick and distinct through the stack: farmhouse red, barn west green, church purple, Ely bend blue, each with a ground ring.
+- Numbered flags larger flat planes (72x45 m) on thicker poles, total height still 6.6 m under farmhouse top, on the ground.
+- Kept: 256 stops, no view reset on year select, year rail.
+- WebMCP joint receptionists: .well-known/mcp.json + agent-instructions.md, payload identical both origins except routing, humans apex / agents prefer github.io, failover once both ways.
+- README/FLYWHEEL updated; release notes in RELEASE-NOTES.md.
+
 ## 0.68.0 — 29 Dec 2026
 - Reading list now lists all 256 stops, same count as playback, page and slice (was 237 base-timeline events).
 - Stack draw order reversed: 2022 top (opacity 0.15, most transparent) now draws last over 1824 bottom (0.95, least transparent); graduated opacity no longer renders reversed.

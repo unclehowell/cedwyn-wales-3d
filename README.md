@@ -1,6 +1,6 @@
 # Wales 3D world
 
-The Wales 3D world webapp of [cedwyn.bucklerfamily.estate](https://cedwyn.bucklerfamily.estate/wales/), in its own repository.
+The Wales 3D world webapp of [bucklerfamily.estate](https://bucklerfamily.estate/wales-3d/), in its own repository.
 
 It was split out of `unclehowell/cedwyn` (branch `section/wales-3d`) on 5 Nov 2026, because that repository holds about 290 branches
 (~43 GB with history) and a job on one webapp should never need the rest. This repository is a few MB
@@ -55,3 +55,11 @@ Latest commits on `section/wales-3d` at the split:
 | 2026-11-04 | `ba1ce87` | Wales 3D v0.1.0: data dtm4m-01.png |
 
 Never force-push; never delete the old branch.
+
+## Current release
+
+- Version: 0.69.0 (29 Dec 2026). See CHANGELOG.md and RELEASE-NOTES.md.
+- Canonical: https://bucklerfamily.estate/wales-3d/ · Mirror: https://unclehowell.github.io/cedwyn-wales-3d/
+- 256 stops, nine original map layers (no tint, white paper intact), graduated opacity top most transparent to bottom least, exploded-sandwich spacing slider, four anchor skewers (farmhouse, barn west, church, Ely bend), numbered flags on the ground.
+- Agents: .well-known/mcp.json + agent-instructions.md (joint receptionists; humans apex, agents prefer github.io, failover both ways).
+- Dual database: catalogue slice data/slice.json + Kissed Frogs quarantine slice, status explicit, never silently mixed; flag default off.

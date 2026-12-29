@@ -211,7 +211,7 @@ waitTl(tl => {
 
 // v0.43.0: exploded sandwich of per-map terrain levels, house pole, opacity
 // peel to 0, contours on all levels, fit-to-content panel with close button.
-import('./map-sandwich.js?v=0.68.0').catch(e => console.warn('map sandwich failed to load:', e));
+import('./map-sandwich.js?v=0.69.0').catch(e => console.warn('map sandwich failed to load:', e));
 
 // v0.62.0 (owner 27 Dec): one standard big year size in playback, interactive
 // and map-preset modes, top-left, fades after 10s; description as subtitle.
