@@ -1,4 +1,4 @@
-// Wales 3D v0.66.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
+// Wales 3D v0.67.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
 // Every map is its own level: its own flattened terrain model (heightfield
 // slab + skirt) with the real owner map photograph draped on it, fluorescent
 // parcels and contour lines. Levels stack newest (Level 1) above oldest,
@@ -64,7 +64,7 @@ const MAPS = [
    [[.12,.72],[.44,.66],[.48,.96],[.16,.98]],[[.44,.66],[.62,.70],[.60,.98],[.48,.96]] ]},
 ];
 const RELIEF = 0.14;          // flattened relief while levels form the sandwich
-const DEFAULT_GAP = 4;        // minimal sandwich expansion on load: stack sits close to the green ground
+const DEFAULT_GAP = 36; // nicely exploded sandwich from the side by default        // minimal sandwich expansion on load: stack sits close to the green ground
 const clamp01 = v => Math.max(0, Math.min(1, v));
 
 function boot() {
@@ -199,54 +199,12 @@ function boot() {
     // flagged honestly in the changelog, not claimed as retrace.
     const LAYER_COLOURS = [0xe8eef7,0xff4fd8,0xffe600,0x39ff14,0xff6d00,0x00c853,0xff1744,0xb388ff,0xffea00];
     const layerColour = new THREE.Color(LAYER_COLOURS[i % LAYER_COLOURS.length]);
-    const mapMaterial = new THREE.ShaderMaterial({
-      uniforms: { map: { value: tex }, uOpacity: { value: 1 }, uBold: { value: 0 },
-        uColour: { value: layerColour } },
-      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-      fragmentShader: `uniform sampler2D map; uniform float uOpacity; uniform float uBold; uniform vec3 uColour; varying vec2 vUv;
-        float inkAt(vec2 uv){ vec4 c = texture2D(map, uv);
-          float lum = dot(c.rgb, vec3(0.299,0.587,0.114));
-          float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b));
-          float dark = smoothstep(0.36, 0.20, lum);
-          float river = smoothstep(0.22, 0.40, c.b - c.r) * smoothstep(0.80, 0.50, lum);
-          float satLine = smoothstep(0.55, 0.80, mx - mn) * smoothstep(0.55, 0.35, lum);
-          return max(dark, max(river, satLine * 0.85)); }
-        void main(){ vec4 c = texture2D(map, vUv);
-          vec2 tx = vec2(1.0/900.0, 1.0/900.0);
-          float ink = inkAt(vUv);
-          ink = max(ink, max(inkAt(vUv+vec2(tx.x,0.0)), inkAt(vUv-vec2(tx.x,0.0))));
-          ink = max(ink, max(inkAt(vUv+vec2(0.0,tx.y)), inkAt(vUv-vec2(0.0,tx.y))));
-          // Selected layer: genuinely bold — wider dilation ring so parcel,
-          // building and river lines thicken, not just brighten.
-          if (uBold > 0.5) {
-            // Screen-space bold: dilation step scales with pixels-per-UV
-            // (fwidth), so selected parcel/building/river lines stay
-            // ~7-9 px wide even at pulled-back framing, not a fixed
-            // 4-texel ring that shrinks to a hairline when zoomed out.
-            float pxUv = length(fwidth(vUv));
-            float step = clamp(1.1 * pxUv, tx.x, 16.0 * tx.x);
-            for (int k = 1; k <= 4; k++) {
-              float r = step * float(k);
-              ink = max(ink, max(inkAt(vUv+vec2(r,0.0)), inkAt(vUv-vec2(r,0.0))));
-              ink = max(ink, max(inkAt(vUv+vec2(0.0,r)), inkAt(vUv-vec2(0.0,r))));
-              ink = max(ink, max(inkAt(vUv+vec2(r,r)), inkAt(vUv-vec2(r,r))));
-              ink = max(ink, max(inkAt(vUv+vec2(r,-r)), inkAt(vUv-vec2(r,-r))));
-            }
-          }
-          // Edge-only wireframe: interior of a coloured/dark fill has ink
-          // on every side at a wider offset, so it fades to a faint tint;
-          // true linework has paper beside it and stays bold.
-          vec2 wx = vec2(7.0/900.0, 0.0), wy = vec2(0.0, 7.0/900.0);
-          float fill = 0.25 * (inkAt(vUv+wx) + inkAt(vUv-wx) + inkAt(vUv+wy) + inkAt(vUv-wy));
-          float edge = ink * (uBold > 0.5 ? (0.85 + 0.15 * (1.0 - fill)) : (0.03 + 0.97 * (1.0 - fill)));
-          edge = clamp(edge * (uBold > 0.5 ? 2.4 : 1.0), 0.0, 1.0);
-          vec3 col = uColour; // river in layer colour; no blue wash sheets
-          float a = edge * uOpacity;
-          if (a < 0.02) discard;
-          gl_FragColor = vec4(col, a); }`,
-      side: THREE.DoubleSide, transparent: true, depthWrite: false,
+    // Owner 29 Dec 12:09: maps as originally — no tint, no white-to-
+    // translucent treatment. Original photograph colours and white
+    // paper intact; only the layer opacity applies.
+    const mapMaterial = new THREE.MeshBasicMaterial({ map: tex, transparent: true,
+      opacity: 1, depthWrite: false, side: THREE.DoubleSide,
       polygonOffset: true, polygonOffsetFactor: -2 });
-    mapMaterial.extensions = { derivatives: true }; // fwidth in shader
     mapMaterial.userData.layerColour = layerColour;
     const mesh = new THREE.Mesh(geo, mapMaterial);
     mesh.position.set(ox, 0.5, oz); mesh.renderOrder = 20 + i; mesh.name = 'map-' + m.id;
@@ -425,6 +383,21 @@ function boot() {
   const elyPoleMat = new THREE.MeshBasicMaterial({ color: 0xffe9a8, transparent: true, opacity: 0.85 });
   const elyPole = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 1, 10), elyPoleMat);
   elyPole.name = 'ely-bend-pole'; elyPole.position.set(hx + 650, houseY, hz - 450); group.add(elyPole);
+  // Anchor skewers running through every map (owner 29 Dec 12:09):
+  // 1 farmhouse (above), 2 barn buildings WEST of the farmhouse,
+  // church, and the river bend. Visible through the whole stack.
+  const mkSkewer = (name, dx, dz, colour) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 1, 12),
+      new THREE.MeshBasicMaterial({ color: colour, transparent: true, opacity: 0.95, depthTest: false }));
+    m.name = name; m.position.set(hx + dx, houseY, hz + dz); m.renderOrder = 97; group.add(m);
+    const r = new THREE.Mesh(new THREE.RingGeometry(11, 16, 36),
+      new THREE.MeshBasicMaterial({ color: colour, side: THREE.DoubleSide, depthTest: false, transparent: true, opacity: 0.95 }));
+    r.rotation.x = -Math.PI/2; r.position.set(hx + dx, houseY + 7, hz + dz); r.renderOrder = 97;
+    r.name = name + '-ring'; group.add(r); return [m, r];
+  };
+  const barnSkewer = mkSkewer('barn-west-skewer', -28, 4, 0x00c853);
+  const churchSkewer = mkSkewer('church-skewer', 8, 56, 0xb388ff);
+  elyPole.material.color.set(0x2196f3); elyPole.material.depthTest = false; elyPole.renderOrder = 97;
 
   // Numbered boundary marker flags (owner 28 Dec 2026): equally spaced on
   // the Llandough and Leckwith silhouettes, the markers for working
@@ -439,7 +412,7 @@ function boot() {
   const flagGroup = new THREE.Group(); flagGroup.name = 'boundary-marker-flags';
   const flagMeshes = [];
   scene.add(flagGroup);
-  fetch(new URL('data/parcel-elimination.json?v=0.66.0', import.meta.url).href)
+  fetch(new URL('data/parcel-elimination.json?v=0.67.0', import.meta.url).href)
     .then(r => r.ok ? r.json() : null).then(reg => {
       if (!reg || !Array.isArray(reg.flags)) return;
       const poleGeo = new THREE.CylinderGeometry(0.7, 0.7, 6, 6); // total flag height 6.6 m, under farmhouse top 7.2 m
@@ -521,6 +494,7 @@ function boot() {
     pole.scale.y = Math.max(1, top - bottom + 90);
     pole.position.y = (top + bottom) / 2;
     elyPole.scale.y = pole.scale.y; elyPole.position.y = pole.position.y;
+    [barnSkewer, churchSkewer].forEach(([m]) => { m.scale.y = pole.scale.y; m.position.y = pole.position.y; });
   }
 
   let skyMesh = null, dupFlags = null, dupSearch = 0;
@@ -559,7 +533,8 @@ function boot() {
       const depth = eff > 0.95;
       p.terrainMaterial.depthWrite = depth; p.skirtMaterial.depthWrite = depth;
     });
-    pole.visible = !state.streetLevel; skewerRing.visible = !state.streetLevel; elyPole.visible = state.polesShown && !state.streetLevel; // farmhouse skewer always visible, playback and Interactive
+    pole.visible = !state.streetLevel; skewerRing.visible = !state.streetLevel; elyPole.visible = !state.streetLevel;
+    [barnSkewer, churchSkewer].forEach(([m, r]) => { m.visible = !state.streetLevel; r.visible = !state.streetLevel; }); // farmhouse skewer always visible, playback and Interactive
     baseGroup.visible = !state.streetLevel && state.baseMode !== 'invisible';
     const interactive = document.body.classList.contains('w3d-interactive');
     baseMat.opacity = 0.30; baseMat.depthWrite = false;
@@ -672,8 +647,8 @@ function boot() {
     if (now && !wasInteractive && !state.streetLevel) {
       // Owner 29 Dec: interactive normal again — normal map stack over
       // aerial terrain with landmarks, no white sheet. Opacity per year.
-      planes.forEach(q => { q.shown = true; q.userOpacity = 0.85;
-        if (q.opacityInput) { q.opacityInput.value = '85'; q.opacityOut.textContent = '85'; }
+      planes.forEach((q, qi) => { q.shown = true; q.userOpacity = 0.15 + qi * 0.10; // graduated: top most transparent, bottom least
+        if (q.opacityInput) { q.opacityInput.value = String(Math.round(q.userOpacity*100)); q.opacityOut.textContent = String(Math.round(q.userOpacity*100)); }
         if (q.showInput) q.showInput.checked = true; });
       state.selectedId = null; state.presetId = null; root.dataset.mapPreset = 'none';
       try { setBaseMode('green'); } catch (e) {}
@@ -910,7 +885,7 @@ function boot() {
       if(q.showInput)q.showInput.checked=true; });
     state.presetId=p.id; state.selectedId=p.id; state.tourTouched=true; state.polesShown=true; railSlider.hidden=true;
     root.dataset.mapPreset=String(p.level);
-    applyEffective(); syncRail(); focusLayerExtent(p);
+    applyEffective(); syncRail(); // selecting a year never resets the view/camera
     // Year big top-left (standard size, fades after 10 s) + description subtitle,
     // initial year number stripped from the description.
     const desc=p.label.replace(/^(?:c\.\s*)?\d{4}(?:[–-]\d{2,4})?\s*[·\-:]?\s*/,'');
@@ -933,7 +908,7 @@ function boot() {
       railSliderLabel.textContent=(p.year??'Undated')+' · opacity ';
       railRange.value=String(p.userOpacity); syncSliderOut();
       railSlider.style.top=Math.min(innerHeight-130, 66+(p.level-1)*45)+'px';
-      railSlider.hidden=false; applyEffective(); focusLayerExtent(p);
+      railSlider.hidden=false; applyEffective(); // opening opacity never resets the view/camera
       railRange.focus({preventScroll:true}); };
     let downAt=0, downX=0, downY=0;
     b.addEventListener('pointerdown',e=>{ longFired=false; downAt=performance.now(); downX=e.clientX; downY=e.clientY;
@@ -1018,7 +993,7 @@ function boot() {
   planes.forEach(p => { p.y = p.targetY; p.layer.position.y = p.y; });
   root.dataset.mapPreset='none';
   if (document.body.classList.contains('w3d-interactive')) {
-    planes.forEach(q => { q.shown = true; q.userOpacity = 0; });
+    planes.forEach((q, qi) => { q.shown = true; q.userOpacity = 0.15 + qi * 0.10; });
     state.selectedId = null; try { setBaseMode('green'); } catch (e) {}
     applyEffective(); syncRail(); stackTopView();
   } else { applyEffective(); syncRail(); }
@@ -1066,8 +1041,8 @@ function boot() {
     houseAnchor: [hx, houseY, hz],
   };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.66.0 · as of 29 December 2026';
-  root.setAttribute('data-version', '0.66.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.67.0 · as of 29 December 2026';
+  root.setAttribute('data-version', '0.67.0');
   return true;
 }
 const iv = setInterval(() => { try { if (boot()) clearInterval(iv); } catch (e) { clearInterval(iv); console.warn('map layers:', e); } }, 300);

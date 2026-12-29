@@ -1,3 +1,19 @@
+## 0.67.0 — 29 December 2026
+
+- Maps as originally (owner 29 Dec 12:09): no tint, no white-to-
+  translucent wireframe treatment; original photograph colours and
+  white paper intact, only layer opacity applies.
+- Selecting a map year (or opening its opacity) never resets the
+  view/camera.
+- Anchor skewers visible through the whole stack: farmhouse, barn
+  buildings west of the farmhouse, church, and the Ely river bend.
+- Interactive opacity graduated by default: top map most transparent
+  (0.15) to bottom least transparent (0.95), so looking down the
+  stack appears to align. Default layer spacing 36 (exploded
+  sandwich from the side); spacing slider unchanged.
+- Kept: 256 count, dedupe guard, flags, 1667 wording, subtitles,
+  landmark terrain, no white sheet.
+
 ## 0.66.0 — 29 December 2026
 
 - One true stop count: 256 everywhere. Three non-event stops

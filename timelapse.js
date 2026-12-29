@@ -48,7 +48,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     {"id": "x2026cadw", "t": 2026.94, "date": "8 Dec 2026", "title": "Cadw and the Welsh Government declare the family vexatious until 8 June 2027; new issues are still to be considered.", "category": "chronology", "tracks": ["other"], "primaryTrack": "other"}
   ];
   EV = EV.concat(EXTRA_STOPS).sort((a, b) => (a.t ?? 0) - (b.t ?? 0));
-  // v0.66.0 fine-comb (owner 29 Dec): the tour states what exists and what
+  // v0.67.0 fine-comb (owner 29 Dec): the tour states what exists and what
   // is said, attributed plainly. Non-event stops that only say what does
   // not exist are removed; undermining riders are stripped from the rest.
   // Scrutiny falls on what dispossessed the Williams family, not on their
@@ -88,7 +88,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   const DROP_RE = /Owners of Land lists four|Adamsdown Square|Research note links Cardiff Corporation|disagree on Billy|disclaims Cwmbargoed|no record (?:held )?for 1979|1979–81.*no record/i;
   const DROP_IDS = new Set(['e1979','e1873owners','e1877julylease','e1905cardiff','e1990probate','e2011mountjoy']);
   EV = EV.filter(e => !DROP_IDS.has(e.id) && !DROP_TITLES.some(d => (e.title || '').includes(d)) && !DROP_RE.test(e.title || ''));
-  // v0.66.0: exact-duplicate guard (same date + same line) so no stop
+  // v0.67.0: exact-duplicate guard (same date + same line) so no stop
   // can render twice; one true count everywhere (256).
   { const seen = new Set(); EV = EV.filter(e => { const k = (e.date||'') + '|' + (e.title||'').trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }); }
   EV.forEach(e => { if (e.title) LINE_REWRITE.forEach(([re, rep]) => { e.title = e.title.replace(re, rep); }); });
