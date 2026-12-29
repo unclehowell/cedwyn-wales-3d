@@ -1,3 +1,10 @@
+## 0.70.0 — 29 Dec 2026
+- Thick Ely U-bend tube skewer (48 m radius open cylinder + rim) through the peak/island of the bend, river around it, with farmhouse centre axis, barn-west and church skewers through the stack.
+- Alignment re-solved per map from held anchors (farmhouse + barn range/church/Ely/junction where drawn); residuals exposed on the page and in the map-details modal. Barn-west pin not held on map photographs: west skewer visual only, excluded from solve, not guessed.
+- Selecting a map year for opacity pops a map-details modal (label, level, solved width/rotation, anchors, residuals, catalogue link) that disappears with the opacity slider. No view reset.
+- Parcel books: 38 numbered parcels, four ledgers each (lordship, freehold, tenant/virtual freeholder, occupancy), grey unproved / amber suspected / green confirmed. Select parcel marker/polygon -> book; select line item -> catalogue record modal. Seeded from held elimination register only, GAP/grey explicit, dual-db status explicit, no holders invented.
+- 2022 LiDAR replaced: actual 1 m DSM hillshade mosaic (2000x2000, 1 px = 1 m, E315800-317800/N172300-174300) from DataMapWales Welsh Government LiDAR 2020-2023, tile ST1673 flown 1 Apr 2022, OGL v3.0. Finest available at house point is 1 m (no 0.25/0.5 m tile covers it). Drive holds no higher-resolution map image by name.
+
 ## 0.69.0 — 29 Dec 2026
 - Grey rectangular sheet in Interactive identified as the 14 km green-base plane showing beyond the aerial terrain (with per-level terrain slabs contributing); base group and slabs now hidden in Interactive, aerial landmark terrain is the ground.
 - Original maps, solid white paper, no tint: graduated opacity strengthened, top 2022 0.08 most transparent to bottom 1824 0.96 near-solid, bottom-first draw order, near-solid layers write depth.

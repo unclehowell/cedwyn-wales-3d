@@ -45,4 +45,6 @@ Catalogue links from the mirror still point at the main address and will
 fail while it is down; the tour itself, its stops and maps run from the
 mirror.
 
-- v0.69.0 (29 Dec 2026): grey-sheet fix, graduation 0.08-0.96, spacing default 70, skewers/flags, WebMCP joint receptionists. Alignment flywheel daily: farmhouse+barn west anchors first, church second, river last.
+- v0.70.0 (29 Dec 2026): grey-sheet fix, graduation 0.08-0.96, spacing default 70, skewers/flags, WebMCP joint receptionists. Alignment flywheel daily: farmhouse+barn west anchors first, church second, river last.
+
+- v0.70.0: Ely tube skewer, map-details modal with opacity slider, parcel books (38 parcels, four ledgers, status colours), alignment residuals exposed.
