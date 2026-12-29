@@ -6,7 +6,7 @@ Repo:      unclehowell/cedwyn-wales-3d (root index; Pages serves main)
 
 ## The slice
 - Centre: catalogue records. This webapp's backend slice is only what the
-  tour uses: its 237 stops, nine real map layers, and the catalogue records
+  tour uses: its 256 stops, nine real map layers, and the catalogue records
   those stops/maps cite.
 - Symlink-type sync: slice holds catalogue ID + content hash + as-at date
   and reads from the centre; no forked record text in this repo. Hash
@@ -18,7 +18,7 @@ Repo:      unclehowell/cedwyn-wales-3d (root index; Pages serves main)
   (since v0.29.0) and assets carry versioned cache keys. No service worker,
   deliberately: a stale tour must never pin itself.
 - Build/check: `python3 tools/build_slice.py` writes `data/slice.json`
-  (237 stops extracted from the reading list, sha256 per stop and whole);
+  (256 stops extracted from the reading list, sha256 per stop and whole);
   `--check` fails if stale. Catalogue record bodies are pending-sync until
   pulled whole from the centre using the stop links in the repo data packs.
 
@@ -44,3 +44,5 @@ repo can do — queued for whoever owns the router, one rule per webapp.
 Catalogue links from the mirror still point at the main address and will
 fail while it is down; the tour itself, its stops and maps run from the
 mirror.
+
+- v0.69.0 (29 Dec 2026): grey-sheet fix, graduation 0.08-0.96, spacing default 70, skewers/flags, WebMCP joint receptionists. Alignment flywheel daily: farmhouse+barn west anchors first, church second, river last.

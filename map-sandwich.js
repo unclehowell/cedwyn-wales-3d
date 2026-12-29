@@ -1,4 +1,4 @@
-// Wales 3D v0.68.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
+// Wales 3D v0.69.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
 // Every map is its own level: its own flattened terrain model (heightfield
 // slab + skirt) with the real owner map photograph draped on it, fluorescent
 // parcels and contour lines. Levels stack newest (Level 1) above oldest,
@@ -64,7 +64,7 @@ const MAPS = [
    [[.12,.72],[.44,.66],[.48,.96],[.16,.98]],[[.44,.66],[.62,.70],[.60,.98],[.48,.96]] ]},
 ];
 const RELIEF = 0.14;          // flattened relief while levels form the sandwich
-const DEFAULT_GAP = 36; // nicely exploded sandwich from the side by default        // minimal sandwich expansion on load: stack sits close to the green ground
+const DEFAULT_GAP = 70; // v0.69 visibly exploded by default // nicely exploded sandwich from the side by default        // minimal sandwich expansion on load: stack sits close to the green ground
 const clamp01 = v => Math.max(0, Math.min(1, v));
 
 function boot() {
@@ -372,32 +372,33 @@ function boot() {
   // Vertical house line through every level's house (disappears under the
   // top house marker when viewed from directly above, as it should).
   const poleMat = new THREE.MeshBasicMaterial({ color: 0xff2d55, transparent: true, opacity: 0.95, depthTest: false });
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 1, 12), poleMat);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 1, 14), poleMat);
   pole.name = 'house-pole'; pole.position.set(hx, houseY, hz); pole.renderOrder = 97; group.add(pole);
   // Ground ring at the skewer foot so it reads looking straight down too.
-  const skewerRing = new THREE.Mesh(new THREE.RingGeometry(14, 20, 40),
+  const skewerRing = new THREE.Mesh(new THREE.RingGeometry(24, 36, 44),
     new THREE.MeshBasicMaterial({ color: 0xff2d55, side: THREE.DoubleSide, depthTest: false, transparent: true, opacity: 0.95 }));
   skewerRing.rotation.x = -Math.PI/2; skewerRing.position.set(hx, houseY + 7, hz); skewerRing.renderOrder = 97;
   skewerRing.name = 'house-skewer-ring'; group.add(skewerRing);
   // Second skewer through the Ely U-bend apex, same stack height.
   const elyPoleMat = new THREE.MeshBasicMaterial({ color: 0xffe9a8, transparent: true, opacity: 0.85 });
-  const elyPole = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 1, 10), elyPoleMat);
+  const elyPole = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, 1, 14), elyPoleMat);
   elyPole.name = 'ely-bend-pole'; elyPole.position.set(hx + 650, houseY, hz - 450); group.add(elyPole);
   // Anchor skewers running through every map (owner 29 Dec 12:09):
   // 1 farmhouse (above), 2 barn buildings WEST of the farmhouse,
   // church, and the river bend. Visible through the whole stack.
   const mkSkewer = (name, dx, dz, colour) => {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 1, 12),
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, 1, 14),
       new THREE.MeshBasicMaterial({ color: colour, transparent: true, opacity: 0.95, depthTest: false }));
     m.name = name; m.position.set(hx + dx, houseY, hz + dz); m.renderOrder = 97; group.add(m);
-    const r = new THREE.Mesh(new THREE.RingGeometry(11, 16, 36),
+    const r = new THREE.Mesh(new THREE.RingGeometry(20, 30, 40),
       new THREE.MeshBasicMaterial({ color: colour, side: THREE.DoubleSide, depthTest: false, transparent: true, opacity: 0.95 }));
     r.rotation.x = -Math.PI/2; r.position.set(hx + dx, houseY + 7, hz + dz); r.renderOrder = 97;
     r.name = name + '-ring'; group.add(r); return [m, r];
   };
   const barnSkewer = mkSkewer('barn-west-skewer', -28, 4, 0x00c853);
   const churchSkewer = mkSkewer('church-skewer', 8, 56, 0xb388ff);
-  elyPole.material.color.set(0x2196f3); elyPole.material.depthTest = false; elyPole.renderOrder = 97;
+  elyPole.material.color.set(0x2196f3); elyPole.material.opacity = 0.98; elyPole.material.depthTest = false; elyPole.renderOrder = 97;
+  const elyRing = new THREE.Mesh(new THREE.RingGeometry(20, 30, 40), new THREE.MeshBasicMaterial({ color: 0x2196f3, side: THREE.DoubleSide, depthTest: false, transparent: true, opacity: 0.98 })); elyRing.rotation.x = -Math.PI/2; elyRing.position.set(hx + 650, houseY + 7, hz - 450); elyRing.renderOrder = 97; elyRing.name = 'ely-skewer-ring'; group.add(elyRing);
 
   // Numbered boundary marker flags (owner 28 Dec 2026): equally spaced on
   // the Llandough and Leckwith silhouettes, the markers for working
@@ -412,10 +413,10 @@ function boot() {
   const flagGroup = new THREE.Group(); flagGroup.name = 'boundary-marker-flags';
   const flagMeshes = [];
   scene.add(flagGroup);
-  fetch(new URL('data/parcel-elimination.json?v=0.68.0', import.meta.url).href)
+  fetch(new URL('data/parcel-elimination.json?v=0.69.0', import.meta.url).href)
     .then(r => r.ok ? r.json() : null).then(reg => {
       if (!reg || !Array.isArray(reg.flags)) return;
-      const poleGeo = new THREE.CylinderGeometry(0.7, 0.7, 6, 6); // total flag height 6.6 m, under farmhouse top 7.2 m
+      const poleGeo = new THREE.CylinderGeometry(1.6, 1.6, 6, 8); // total flag height 6.6 m, under farmhouse top 7.2 m
       const poleMatF = new THREE.MeshBasicMaterial({ color: 0xf5f0e1, depthTest: false, transparent: true });
       const centroids = {};
       for (const f of reg.flags) { const c = centroids[f.silhouette] ||= [0,0,0]; c[0]+=f.xz[0]; c[1]+=f.xz[1]; c[2]++; }
@@ -444,7 +445,7 @@ function boot() {
         g.textAlign = 'center'; g.textBaseline = 'middle';
         g.fillText(String(f.number), 128, 86);
         const tex = new THREE.CanvasTexture(cv);
-        const flag = new THREE.Mesh(new THREE.PlaneGeometry(38, 23.75),
+        const flag = new THREE.Mesh(new THREE.PlaneGeometry(72, 45),
           new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, depthTest: false, transparent: true })); flag.renderOrder = 95;
         flag.rotation.x = -Math.PI/2; flag.position.set(f.xz[0] + dx*stagger, fy + 6.6, f.xz[1] + dz*stagger);
         flag.name = 'marker-flag-' + f.number;
@@ -518,11 +519,11 @@ function boot() {
       }
       p.opacity = eff;
       p.layer.visible = vis && eff > 0.003;
-      p.mapMaterial.opacity = eff; if (p.mapMaterial.uniforms) { p.mapMaterial.uniforms.uOpacity.value = eff; if (p.mapMaterial.uniforms.uBold) p.mapMaterial.uniforms.uBold.value = (!playing && eff > 0.03 && (p.id === state.selectedId || p.id === state.railTargetId)) ? 1 : 0; }
+      p.mapMaterial.opacity = eff; p.mapMaterial.depthWrite = eff > 0.9; // solid white paper at bottom of graduation if (p.mapMaterial.uniforms) { p.mapMaterial.uniforms.uOpacity.value = eff; if (p.mapMaterial.uniforms.uBold) p.mapMaterial.uniforms.uBold.value = (!playing && eff > 0.03 && (p.id === state.selectedId || p.id === state.railTargetId)) ? 1 : 0; }
       const baseOff = state.baseMode === 'invisible';
       p.terrainMaterial.opacity = baseOff ? 0 : eff * 0.02;
       p.skirtMaterial.opacity = 0; p.layer.traverse(o=>{ if(o.material===p.skirtMaterial) o.visible=false; });
-      p.terrain.visible = !baseOff && (!interactiveNow || !!state.streetLevel); // original map only in Interactive, no slab tint p.yearMesh.visible = vis && eff > 0.03;
+      p.terrain.visible = !baseOff && !interactiveNow; p.yearMesh.visible = vis && eff > 0.03; // v0.69 slab hidden in Interactive (grey sheet), original map only
       p.yearMat.opacity = eff * 0.5; (p.markerMats||[]).forEach(mm=>{ mm.opacity = eff; });
       p.glyphMats.forEach(mm => { mm.opacity = 0.95 * eff; });
       p.edgeMat.opacity = 0.5 * eff;
@@ -534,8 +535,8 @@ function boot() {
       p.terrainMaterial.depthWrite = depth; p.skirtMaterial.depthWrite = depth;
     });
     pole.visible = !state.streetLevel; skewerRing.visible = !state.streetLevel; elyPole.visible = !state.streetLevel;
-    [barnSkewer, churchSkewer].forEach(([m, r]) => { m.visible = !state.streetLevel; r.visible = !state.streetLevel; }); // farmhouse skewer always visible, playback and Interactive
-    baseGroup.visible = !state.streetLevel && state.baseMode !== 'invisible';
+    [barnSkewer, churchSkewer].forEach(([m, r]) => { m.visible = !state.streetLevel; r.visible = !state.streetLevel; }); elyRing.visible = !state.streetLevel; // four skewers always visible
+    baseGroup.visible = !interactiveNow && !state.streetLevel && state.baseMode !== 'invisible'; // v0.69: 14km base plane was the grey rectangular sheet beyond aerial terrain in Interactive — hidden there, aerial terrain is the ground
     const interactive = document.body.classList.contains('w3d-interactive');
     baseMat.opacity = interactive ? 0 : 0.30; baseMat.depthWrite = false; // no overlay sheet over landmark terrain in Interactive
     baseMat.transparent = true; baseMat.needsUpdate = true;
@@ -647,7 +648,7 @@ function boot() {
     if (now && !wasInteractive && !state.streetLevel) {
       // Owner 29 Dec: interactive normal again — normal map stack over
       // aerial terrain with landmarks, no white sheet. Opacity per year.
-      planes.forEach((q, qi) => { q.shown = true; q.userOpacity = 0.15 + qi * 0.10; // planes[0]=2022 top 0.15 most transparent -> planes[8]=1824 bottom 0.95 least
+      planes.forEach((q, qi) => { q.shown = true; q.userOpacity = 0.08 + qi * 0.11; // v0.69 clear graduation: top 2022 0.08 most transparent -> bottom 1824 0.96 near-solid
         if (q.opacityInput) { q.opacityInput.value = String(Math.round(q.userOpacity*100)); q.opacityOut.textContent = String(Math.round(q.userOpacity*100)); }
         if (q.showInput) q.showInput.checked = true; });
       state.selectedId = null; state.presetId = null; root.dataset.mapPreset = 'none';
@@ -718,7 +719,7 @@ function boot() {
   ctrLabel.append(ctrBox, document.createTextNode('Contours on all levels'));
   const gapLabel = document.createElement('label');
   const gapRange = document.createElement('input');
-  gapRange.type = 'range'; gapRange.min = '0'; gapRange.max = '90'; gapRange.step = '2';
+  gapRange.type = 'range'; gapRange.min = '0'; gapRange.max = '240'; gapRange.step = '2';
   gapRange.value = String(state.gap); gapRange.setAttribute('aria-label', 'Exploded sandwich spacing');
   gapLabel.append(document.createTextNode('Explode'), gapRange);
   const baseLabel = document.createElement('label');
@@ -755,7 +756,7 @@ function boot() {
   const gapPanel = document.createElement('div'); gapPanel.id = 'w3dgappanel';
   gapPanel.innerHTML = '<label for="w3dgaprange">Layer spacing</label>';
   const gapRange2 = document.createElement('input');
-  gapRange2.id = 'w3dgaprange'; gapRange2.type = 'range'; gapRange2.min = '0'; gapRange2.max = '90'; gapRange2.step = '2';
+  gapRange2.id = 'w3dgaprange'; gapRange2.type = 'range'; gapRange2.min = '0'; gapRange2.max = '240'; gapRange2.step = '2';
   gapRange2.value = String(state.gap); gapRange2.setAttribute('aria-label', 'Spacing between exploded sandwich map layers');
   gapPanel.append(gapRange2); root.append(gapPanel);
   const gapStyle = document.createElement('style');
@@ -1041,8 +1042,8 @@ function boot() {
     houseAnchor: [hx, houseY, hz],
   };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.68.0 · as of 29 December 2026';
-  root.setAttribute('data-version', '0.68.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.69.0 · as of 29 December 2026';
+  root.setAttribute('data-version', '0.69.0');
   return true;
 }
 const iv = setInterval(() => { try { if (boot()) clearInterval(iv); } catch (e) { clearInterval(iv); console.warn('map layers:', e); } }, 300);
