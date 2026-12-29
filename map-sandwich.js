@@ -1,4 +1,4 @@
-// Wales 3D v0.61.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
+// Wales 3D v0.62.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
 // Every map is its own level: its own flattened terrain model (heightfield
 // slab + skirt) with the real owner map photograph draped on it, fluorescent
 // parcels and contour lines. Levels stack newest (Level 1) above oldest,
@@ -13,7 +13,7 @@
 // hides its terrain model with it. Street view (paused tour) isolates the
 // closest visible level; while the tour plays it overrides these controls
 // and jumps to the narrated era's level.
-import { MAP_IMAGES } from './maps-data.js?v=0.61.0';
+import { MAP_IMAGES } from './maps-data.js?v=0.62.0';
 
 const FLUORO = [0x39ff14,0xff10f0,0x00e5ff,0xffe600,0xff6d00,0x7c4dff,0x00ffa3,0xff1744,0x76ff03,0x18ffff,0xffea00,0xd500f9,0x64dd17,0x00b0ff,0xff3d00,0xaeea00];
 // parcels: [u,v] polygons in cropped-image space (v from top), traced
@@ -79,7 +79,7 @@ function boot() {
 
   const state = {
     gap: DEFAULT_GAP, contours: W.state?.contours !== false,
-    streetLevel: null, tourLevelId: null, selectedId: null, tourTouched: false, groupY: 0, groupTargetY: 0, baseMode: 'green', presetId: null, polesShown: false,
+    streetLevel: null, tourLevelId: null, selectedId: null, railTargetId: null, tourTouched: false, groupY: 0, groupTargetY: 0, baseMode: 'green', presetId: null, polesShown: false,
   };
 
   // Owner 28 Dec: maps ordered 1 = top to 9 = bottom, newest on top
@@ -417,7 +417,7 @@ function boot() {
   const flagGroup = new THREE.Group(); flagGroup.name = 'boundary-marker-flags';
   const flagMeshes = [];
   scene.add(flagGroup);
-  fetch(new URL('data/parcel-elimination.json?v=0.61.0', import.meta.url).href)
+  fetch(new URL('data/parcel-elimination.json?v=0.62.0', import.meta.url).href)
     .then(r => r.ok ? r.json() : null).then(reg => {
       if (!reg || !Array.isArray(reg.flags)) return;
       const poleGeo = new THREE.CylinderGeometry(0.18, 0.18, 6, 6); // total flag height 6.6 m, under farmhouse top 7.2 m
@@ -516,7 +516,7 @@ function boot() {
       }
       p.opacity = eff;
       p.layer.visible = vis && eff > 0.003;
-      p.mapMaterial.opacity = eff; if (p.mapMaterial.uniforms) { p.mapMaterial.uniforms.uOpacity.value = eff; if (p.mapMaterial.uniforms.uBold) p.mapMaterial.uniforms.uBold.value = (state.selectedId && p.id === state.selectedId && !playing) ? 1 : 0; }
+      p.mapMaterial.opacity = eff; if (p.mapMaterial.uniforms) { p.mapMaterial.uniforms.uOpacity.value = eff; if (p.mapMaterial.uniforms.uBold) p.mapMaterial.uniforms.uBold.value = (!playing && eff > 0.03 && (p.id === state.selectedId || p.id === state.railTargetId)) ? 1 : 0; }
       const baseOff = state.baseMode === 'invisible';
       p.terrainMaterial.opacity = baseOff ? 0 : eff * 0.02;
       p.skirtMaterial.opacity = 0; p.layer.traverse(o=>{ if(o.material===p.skirtMaterial) o.visible=false; });
@@ -605,6 +605,26 @@ function boot() {
     root.dataset.stackFraming = Math.round(d) + 'm';
   }
   window.__w3dStackTopView = stackTopView;
+  // Frame one layer's full extent looking down. Small-extent layers
+  // (1900 OS crop ~260 m across) read as a tiny tile at whole-silhouette
+  // framing; selecting or raising one must fill the view with its full
+  // wireframe, house skewer still the alignment centre of the layer.
+  function focusLayerExtent(p) {
+    if (!controls) return;
+    W.cancelFlight?.();
+    const cos = Math.cos(p.rot), sin = Math.sin(p.rot);
+    const cx = hx + p.ox * cos + p.oz * sin, cz = hz - p.ox * sin + p.oz * cos;
+    const aspect = (root.clientWidth || 1) / Math.max(1, root.clientHeight || 1);
+    const fov = (camera.fov || 55) * Math.PI / 180;
+    const dH = (p.PH / 2) / Math.tan(fov / 2);
+    const dW = (p.PW / 2) / (Math.tan(fov / 2) * aspect);
+    const d = Math.max(160, Math.max(dH, dW) * 1.18);
+    const y = levelY(p);
+    controls.target.set(cx, y, cz);
+    camera.position.set(cx, y + d, cz + 2);
+    camera.up.set(0, 0, -1); controls.update(); camera.up.set(0, 1, 0);
+    root.dataset.layerFraming = p.id + ':' + Math.round(d) + 'm';
+  }
   // Switching to Interactive frames the stack from above; playback camera
   // is untouched (tourOverride owns it while playing).
   let wasInteractive = document.body.classList.contains('w3d-interactive');
@@ -808,19 +828,24 @@ function boot() {
   #w3dmaprail button.dim{opacity:.45}
   #w3dmaprail button.in-preset{border-color:#ffe9a8;color:#ffe9a8}
   #w3dmaprail button[aria-pressed="true"].in-preset{color:#101722}
-  #w3drailslider{position:absolute;left:calc(env(safe-area-inset-left) + 96px);z-index:51;background:rgba(10,16,26,.97);color:#eef;border:1px solid #3a4a61;border-radius:12px;padding:10px 12px;font:600 12px system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  #w3drailslider{position:fixed;left:calc(env(safe-area-inset-left) + 96px);z-index:1000;min-width:210px;background:rgba(10,16,26,.97);color:#eef;border:1px solid #3a4a61;border-radius:12px;padding:10px 12px;font:600 12px system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)}
   #w3drailslider[hidden]{display:none!important}
-  #w3drailslider input[type=range]{width:170px;display:block;margin-top:6px}`;
+  #w3drailslider input[type=range]{width:190px;height:36px;display:block;margin-top:6px;touch-action:none}body.w3d-interactive #w3drailslider:not([hidden]){display:block!important}`;
   document.head.append(railStyle);
   const rail=document.createElement('div'); rail.id='w3dmaprail';
   rail.setAttribute('role','group'); rail.setAttribute('aria-label','Map years, newest at the top (1) to oldest at the bottom (9), interactive mode only. Click a year for its opacity. Long-hold a year to select it: every map above it disappears, it and every map below stay, aerial from the top of the skewer.');
   const railSlider=document.createElement('div'); railSlider.id='w3drailslider'; railSlider.hidden=true;
   const railSliderLabel=document.createElement('span');
   const railRange=document.createElement('input'); railRange.type='range'; railRange.min='0'; railRange.max='1'; railRange.step='0.01';
-  railSlider.append(railSliderLabel, railRange); root.append(rail, railSlider);
+  const railSliderOut=document.createElement('output'); railSliderOut.id='w3drailsliderout'; railSlider.append(railSliderLabel, railRange, railSliderOut); root.append(rail, railSlider);
   let railTarget=null;
-  railRange.addEventListener('input',()=>{ if(!railTarget) return;
+  const syncSliderOut=()=>{ railSliderOut.textContent=Math.round(Number(railRange.value)*100)+'%'; };
+  railRange.addEventListener('input',()=>{ if(!railTarget) return; syncSliderOut();
     setUserOpacity(railTarget, Number(railRange.value)); });
+  // Slider persists while interacting: swallow pointer events so the
+  // outside-tap closer and the 5 s rail rule cannot kill it mid-drag.
+  for (const ev of ['pointerdown','pointermove','pointerup','touchstart','touchmove'])
+    railSlider.addEventListener(ev, e=>{ e.stopPropagation(); }, {passive:true});
   function setUserOpacity(p,v){ p.userOpacity=clamp01(v); p.shown=true; if(state.selectedId===p.id && p.userOpacity<1){ state.selectedId=null; state.presetId=null; root.dataset.mapPreset='none'; }
     if(p.showInput)p.showInput.checked=true;
     if(p.opacityInput){p.opacityInput.value=String(p.userOpacity);p.opacityOut.textContent=p.userOpacity.toFixed(2).replace(/0$/,'');}
@@ -830,7 +855,7 @@ function boot() {
       if(q.showInput)q.showInput.checked=true; });
     state.presetId=p.id; state.selectedId=p.id; state.tourTouched=true; state.polesShown=true; railSlider.hidden=true;
     root.dataset.mapPreset=String(p.level);
-    applyEffective(); syncRail(); stackTopView();
+    applyEffective(); syncRail(); focusLayerExtent(p);
     // Year big top-left (standard size, fades after 10 s) + description subtitle,
     // initial year number stripped from the description.
     const desc=p.label.replace(/^(?:c\.\s*)?\d{4}(?:[–-]\d{2,4})?\s*[·\-:]?\s*/,'');
@@ -849,10 +874,12 @@ function boot() {
     // Owner 28 Dec, inverse of before: one click = opacity slider,
     // long hold = selection.
     let timer=null, longFired=false;
-    const openOpacity=()=>{ railTarget=p;
-      railSliderLabel.textContent=(p.year??'Undated')+' · opacity';
-      railRange.value=String(p.userOpacity);
-      railSlider.style.top=(66+(p.level-1)*45)+'px'; railSlider.hidden=false; railRange.focus(); };
+    const openOpacity=()=>{ railTarget=p; state.railTargetId=p.id;
+      railSliderLabel.textContent=(p.year??'Undated')+' · opacity ';
+      railRange.value=String(p.userOpacity); syncSliderOut();
+      railSlider.style.top=Math.min(innerHeight-130, 66+(p.level-1)*45)+'px';
+      railSlider.hidden=false; applyEffective(); focusLayerExtent(p);
+      railRange.focus({preventScroll:true}); };
     let downAt=0, downX=0, downY=0;
     b.addEventListener('pointerdown',e=>{ longFired=false; downAt=performance.now(); downX=e.clientX; downY=e.clientY;
       try{ b.setPointerCapture(e.pointerId); }catch(_){}
@@ -864,6 +891,9 @@ function boot() {
       if(!longFired && performance.now()-downAt>=350){ longFired=true; presetLevel(p); return; }
       if(!longFired) openOpacity(); });
     b.addEventListener('pointercancel',cancel);
+    let lastPointerUp=0;
+    b.addEventListener('pointerup',()=>{ lastPointerUp=performance.now(); });
+    b.addEventListener('click',()=>{ if (performance.now()-lastPointerUp > 400 && !longFired) openOpacity(); });
     b.addEventListener('contextmenu',e=>{ e.preventDefault(); cancel(); presetLevel(p); });
     rail.append(b);
   });
@@ -976,8 +1006,8 @@ function boot() {
     houseAnchor: [hx, houseY, hz],
   };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.61.0 · as of 28 December 2026';
-  root.setAttribute('data-version', '0.61.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.62.0 · as of 28 December 2026';
+  root.setAttribute('data-version', '0.62.0');
   return true;
 }
 const iv = setInterval(() => { try { if (boot()) clearInterval(iv); } catch (e) { clearInterval(iv); console.warn('map layers:', e); } }, 300);

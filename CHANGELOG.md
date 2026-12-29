@@ -1,3 +1,17 @@
+## 0.62.0 — 29 December 2026
+
+- Clicking a year now visibly opens its opacity slider beside the button
+  (fixed position, labelled year + percentage, persists while dragging;
+  plain click/keyboard activation works as well as tap). Dragging fades
+  that full map layer in/out over the green base.
+- Selecting (long-hold) or opening a year's slider frames that layer's
+  full extent looking down, so small-extent layers such as the 1900 OS
+  crop (~260 m across) fill the view as bold parcel/building/river
+  wireframe instead of a small tile at the farmhouse in whole-silhouette
+  framing. Slider-raised layers get the same bold treatment as selected.
+- Defaults unchanged: Interactive all maps opacity 0, green base 1,
+  small flags on the base, playback unchanged.
+
 ## 0.61.0 — 28 December 2026
 
 - Owner 23:36: interactive mode defaults every map layer to opacity 0 with
