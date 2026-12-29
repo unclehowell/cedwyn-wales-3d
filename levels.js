@@ -211,7 +211,7 @@ waitTl(tl => {
 
 // v0.43.0: exploded sandwich of per-map terrain levels, house pole, opacity
 // peel to 0, contours on all levels, fit-to-content panel with close button.
-import('./map-sandwich.js?v=0.67.0').catch(e => console.warn('map sandwich failed to load:', e));
+import('./map-sandwich.js?v=0.68.0').catch(e => console.warn('map sandwich failed to load:', e));
 
 // v0.62.0 (owner 27 Dec): one standard big year size in playback, interactive
 // and map-preset modes, top-left, fades after 10s; description as subtitle.
@@ -322,8 +322,8 @@ import('./map-sandwich.js?v=0.67.0').catch(e => console.warn('map sandwich faile
         rail.classList.add('w3d-idle-fade');
     }, 5000);
   }
-  for (const ev of ['pointerdown', 'touchstart', 'keydown'])
-    addEventListener(ev, () => setTimeout(armRail, 0), { passive: true });
+  for (const ev of ['pointerdown', 'pointermove', 'touchstart', 'touchmove', 'keydown', 'wheel'])
+    addEventListener(ev, () => setTimeout(armRail, 0), { passive: true }); // any touch/move re-arms; rail never unmounts mid-interaction
   // Any touch/move on the rail itself re-arms the 5 seconds.
   for (const ev of ['pointermove', 'touchmove', 'pointerover'])
     addEventListener(ev, e => { if (e.target?.closest?.('#w3dmaprail,#w3drailslider')) armRail(); }, { passive: true });

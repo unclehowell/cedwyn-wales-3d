@@ -1,3 +1,9 @@
+## 0.68.0 — 29 Dec 2026
+- Reading list now lists all 256 stops, same count as playback, page and slice (was 237 base-timeline events).
+- Stack draw order reversed: 2022 top (opacity 0.15, most transparent) now draws last over 1824 bottom (0.95, least transparent); graduated opacity no longer renders reversed.
+- No grey/green overlay sheet in Interactive: green base and per-level terrain slabs off there, original map paper solid, landmark terrain visible around stack.
+- Year rail re-arms on any touch/move/wheel in Interactive; selecting a year does not reset the view.
+
 ## 0.67.0 — 29 December 2026
 
 - Maps as originally (owner 29 Dec 12:09): no tint, no white-to-

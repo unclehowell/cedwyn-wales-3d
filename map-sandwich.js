@@ -1,4 +1,4 @@
-// Wales 3D v0.67.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
+// Wales 3D v0.68.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
 // Every map is its own level: its own flattened terrain model (heightfield
 // slab + skirt) with the real owner map photograph draped on it, fluorescent
 // parcels and contour lines. Levels stack newest (Level 1) above oldest,
@@ -162,7 +162,7 @@ function boot() {
     const terrainMaterial = new THREE.MeshStandardMaterial({
       vertexColors: true, roughness: 0.95, metalness: 0, side: THREE.DoubleSide,
       transparent: true, opacity: 1, depthWrite: false });
-    const terrain = new THREE.Mesh(geo, terrainMaterial); terrain.renderOrder = 10 + i;
+    const terrain = new THREE.Mesh(geo, terrainMaterial); terrain.renderOrder = 10 + (8 - i) * 10; // i=0 top draws last
     terrain.position.set(ox, -0.6, oz); terrain.name = 'terrain-' + m.id;
     layer.add(terrain);
     // Skirt so each level reads as a solid model of the ground from the side.
@@ -207,7 +207,7 @@ function boot() {
       polygonOffset: true, polygonOffsetFactor: -2 });
     mapMaterial.userData.layerColour = layerColour;
     const mesh = new THREE.Mesh(geo, mapMaterial);
-    mesh.position.set(ox, 0.5, oz); mesh.renderOrder = 20 + i; mesh.name = 'map-' + m.id;
+    mesh.position.set(ox, 0.5, oz); mesh.renderOrder = 11 + (8 - i) * 10; mesh.name = 'map-' + m.id;
     layer.add(mesh);
 
     // --- contour lines over the map (marching squares on the heightfield) ---
@@ -247,7 +247,7 @@ function boot() {
       g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
       const lines = new THREE.LineSegments(g, new THREE.LineBasicMaterial({
         color: colour, transparent: true, opacity, depthWrite: false }));
-      lines.renderOrder = 60 + i;
+      lines.renderOrder = 14 + (8 - i) * 10;
       return lines;
     };
     const cThin = mkContours(2, 0xffffff, 0.34), cBold = mkContours(10, 0xffe9a8, 0.75);
@@ -268,7 +268,7 @@ function boot() {
       const col = mapMaterial.userData.layerColour.getHex();
       const fillMat = new THREE.MeshBasicMaterial({
         color: col, transparent: true, opacity: 0.004, side: THREE.DoubleSide, depthWrite: false });
-      const fill = new THREE.Mesh(pg, fillMat); fill.renderOrder = 40 + i;
+      const fill = new THREE.Mesh(pg, fillMat); fill.renderOrder = 12 + (8 - i) * 10;
       parcelGroup.add(fill);
       const pts = poly.map(([u, v]) => {
         const x = ox + (u - 0.5) * PW, z = oz + (v - 0.5) * PH;
@@ -284,7 +284,7 @@ function boot() {
         const seg = new THREE.Mesh(new THREE.CylinderGeometry(rEdge, rEdge, len, 5), lineMat);
         seg.position.copy(a).lerp(b, 0.5);
         seg.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), b.clone().sub(a).normalize());
-        seg.renderOrder = 41 + i; parcelGroup.add(seg);
+        seg.renderOrder = 13 + (8 - i) * 10; parcelGroup.add(seg);
       }
       (parcelGroup.userData.mats ||= []).push([fillMat, 0.004], [lineMat, 0.95]);
     });
@@ -359,7 +359,7 @@ function boot() {
     const yearMat=new THREE.MeshBasicMaterial({map:ytex,transparent:true,opacity:1,depthWrite:false,side:THREE.DoubleSide});
     const yearW=72; // standardised with the top-left year flash
     const yearMesh=new THREE.Mesh(new THREE.PlaneGeometry(yearW,yearW*0.375),yearMat);
-    yearMesh.rotation.x=-Math.PI/2; yearMesh.renderOrder=90+i; yearMesh.name='year-clock-'+m.id;
+    yearMesh.rotation.x=-Math.PI/2; yearMesh.renderOrder=90+(8-i); yearMesh.name='year-clock-'+m.id;
     yearMesh.userData.clock=[Math.sin(ang)*yearR, -Math.cos(ang)*yearR];
     group.add(yearMesh);
 
@@ -412,7 +412,7 @@ function boot() {
   const flagGroup = new THREE.Group(); flagGroup.name = 'boundary-marker-flags';
   const flagMeshes = [];
   scene.add(flagGroup);
-  fetch(new URL('data/parcel-elimination.json?v=0.67.0', import.meta.url).href)
+  fetch(new URL('data/parcel-elimination.json?v=0.68.0', import.meta.url).href)
     .then(r => r.ok ? r.json() : null).then(reg => {
       if (!reg || !Array.isArray(reg.flags)) return;
       const poleGeo = new THREE.CylinderGeometry(0.7, 0.7, 6, 6); // total flag height 6.6 m, under farmhouse top 7.2 m
@@ -522,13 +522,13 @@ function boot() {
       const baseOff = state.baseMode === 'invisible';
       p.terrainMaterial.opacity = baseOff ? 0 : eff * 0.02;
       p.skirtMaterial.opacity = 0; p.layer.traverse(o=>{ if(o.material===p.skirtMaterial) o.visible=false; });
-      p.terrain.visible = !baseOff; p.yearMesh.visible = vis && eff > 0.03;
+      p.terrain.visible = !baseOff && (!interactiveNow || !!state.streetLevel); // original map only in Interactive, no slab tint p.yearMesh.visible = vis && eff > 0.03;
       p.yearMat.opacity = eff * 0.5; (p.markerMats||[]).forEach(mm=>{ mm.opacity = eff; });
       p.glyphMats.forEach(mm => { mm.opacity = 0.95 * eff; });
       p.edgeMat.opacity = 0.5 * eff;
       (p.parcelGroup.userData.mats || []).forEach(([mat, base]) => { mat.opacity = base * eff; });
       p.contourGroup.visible = state.contours;
-      p.contourGroup.children.forEach((c, ci) => { c.material.opacity = (ci === 0 ? 0.18 : 0.40) * eff; });
+      p.contourGroup.children.forEach((c, ci) => { c.material.opacity = (ci === 0 ? 0.10 : 0.22) * eff; });
       p.marker.visible = eff > 0.03 && p !== state.streetLevel;
       const depth = eff > 0.95;
       p.terrainMaterial.depthWrite = depth; p.skirtMaterial.depthWrite = depth;
@@ -537,7 +537,7 @@ function boot() {
     [barnSkewer, churchSkewer].forEach(([m, r]) => { m.visible = !state.streetLevel; r.visible = !state.streetLevel; }); // farmhouse skewer always visible, playback and Interactive
     baseGroup.visible = !state.streetLevel && state.baseMode !== 'invisible';
     const interactive = document.body.classList.contains('w3d-interactive');
-    baseMat.opacity = 0.30; baseMat.depthWrite = false;
+    baseMat.opacity = interactive ? 0 : 0.30; baseMat.depthWrite = false; // no overlay sheet over landmark terrain in Interactive
     baseMat.transparent = true; baseMat.needsUpdate = true;
     // The white sheet was sky showing past the old 4.6 km base edge once
     // the aerial ground faded to alpha 0 in Interactive. Hide sky and
@@ -647,7 +647,7 @@ function boot() {
     if (now && !wasInteractive && !state.streetLevel) {
       // Owner 29 Dec: interactive normal again — normal map stack over
       // aerial terrain with landmarks, no white sheet. Opacity per year.
-      planes.forEach((q, qi) => { q.shown = true; q.userOpacity = 0.15 + qi * 0.10; // graduated: top most transparent, bottom least
+      planes.forEach((q, qi) => { q.shown = true; q.userOpacity = 0.15 + qi * 0.10; // planes[0]=2022 top 0.15 most transparent -> planes[8]=1824 bottom 0.95 least
         if (q.opacityInput) { q.opacityInput.value = String(Math.round(q.userOpacity*100)); q.opacityOut.textContent = String(Math.round(q.userOpacity*100)); }
         if (q.showInput) q.showInput.checked = true; });
       state.selectedId = null; state.presetId = null; root.dataset.mapPreset = 'none';
@@ -1041,8 +1041,8 @@ function boot() {
     houseAnchor: [hx, houseY, hz],
   };
   const vp = [...document.querySelectorAll('#ghf-agent-footer p')].find(p => /Version 0\./.test(p.textContent));
-  if (vp) vp.textContent = 'Wales in 3D · Version 0.67.0 · as of 29 December 2026';
-  root.setAttribute('data-version', '0.67.0');
+  if (vp) vp.textContent = 'Wales in 3D · Version 0.68.0 · as of 29 December 2026';
+  root.setAttribute('data-version', '0.68.0');
   return true;
 }
 const iv = setInterval(() => { try { if (boot()) clearInterval(iv); } catch (e) { clearInterval(iv); console.warn('map layers:', e); } }, 300);
