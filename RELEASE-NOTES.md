@@ -1,9 +1,8 @@
-# Wales 3D v0.70.0 — release notes (29 Dec 2026)
+# Wales 3D v0.71.0 — release notes (31 Dec 2026)
 
-- Ely U-bend thick tube skewer through the island peak; farmhouse, barn-west and church skewers retained.
-- Map-year opacity selection now shows map details/source/catalogue link in a modal with the slider; view never resets.
-- Parcel books for 38 numbered parcels: lordship, freehold, tenant/virtual-freeholder and occupancy ledgers with grey/amber/green evidence status; line items open catalogue record modal.
-- Alignment residuals reported per map from held anchors; absent anchors stated, not guessed.
-- Bugfix: barn-west skewer no longer claimed as a solved anchor (pin not held); solved barn-range anchor named honestly.
+- H3 hexagonal addresses, resolution and wireframe on every map layer; skewer pierce hexes highlighted; same hex = same place on every map.
+- 1990 redevelopment-site map layer added from planning file 92/00671. No 1972 map in those files; none invented.
+- 261 stops, written list equals playback, Today last.
+- Bugfixes: 1937/1939 alignment pins, alignment checker, flag 13 opening the wrong parcel book, parcel-book close clipped under header, flags now fade in playback.
 
-Kept: 256 stops, original maps no tint, graduated opacity, exploded spacing, dual-db flag default off.
+Kept: original maps no tint, graduated opacity, exploded spacing, four skewers, dual-db flag default off.

@@ -21,31 +21,31 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   // v0.54.0 (owner 28 Dec): every chronology event held, GAP stops included,
   // merged in date order with track colours; nothing invented.
   const EXTRA_STOPS = [
-    {"id": "x1812", "t": 1812, "date": "1812", "title": "An 1812 sale offers 43 lots totalling 2,017 acres are offered for sale.", "category": "chronology", "tracks": ["ownership", "lordship"], "primaryTrack": "ownership"},
-    {"id": "x1851", "t": 1851, "date": "1851", "title": "Daniel Thomas begins the Llandough lime works.", "category": "chronology", "tracks": ["tenant", "occupancy"], "primaryTrack": "tenant"},
-    {"id": "x1877dbdt16", "t": 1877.7, "date": "Sep 1877", "title": "The catalogue lists a second John Williams lease, September 1877, reference DBDT/1/6.", "category": "chronology", "tracks": ["tenant", "occupancy"], "primaryTrack": "tenant"},
-    {"id": "x1877dbdt18", "t": 1877.9, "date": "Nov 1877", "title": "The catalogue lists DBDT/18/1 and a William Morris lease, DBDT/18/2, November 1877.", "category": "chronology", "tracks": ["other", "tenant"], "primaryTrack": "other"},
-    {"id": "x1890furniture", "t": 1890.5, "date": "Late 1800s (family account, 28 Dec 2026)", "title": "Family account, stated 28 December 2026: the family got Cardiff Castle furniture in the late 1800s when the castle was redecorated.", "category": "chronology", "tracks": ["occupancy", "other"], "primaryTrack": "occupancy"},
-    {"id": "x1922mountjoy", "t": 1922.15, "date": "27 Feb 1922", "title": "Mountjoy Limited is incorporated on 27 February 1922, not 1926.", "category": "chronology", "tracks": ["lordship", "ownership"], "primaryTrack": "lordship"},
-    {"id": "x1927alfred", "t": 1927.95, "date": "14 Dec 1927", "title": "Alfred dies on 14 December 1927.", "category": "chronology", "tracks": ["tenant", "occupancy"], "primaryTrack": "tenant"},
-    {"id": "x1928probate", "t": 1928.18, "date": "8 Mar 1928", "title": "Alfred's probate is granted 8 March 1928; effects £37,022 8s 4d.", "category": "chronology", "tracks": ["other", "tenant"], "primaryTrack": "other"},
-    {"id": "x1937dthomas", "t": 1937, "date": "1937", "title": "D. Thomas is recorded at Llandough Farm in 1937.", "category": "chronology", "tracks": ["occupancy", "tenant"], "primaryTrack": "occupancy"},
-    {"id": "x1939pink", "t": 1939.4, "date": "May 1939", "title": "The 1939 pink plan land, Parcel B, measures 5.30 acres.", "category": "chronology", "tracks": ["ownership", "tenant"], "primaryTrack": "ownership"},
-    {"id": "x1949furniture", "t": 1949.45, "date": "Jun 1949", "title": "Cardiff Castle contents are sold by Stephenson and Alexander in June 1949.", "category": "chronology", "tracks": ["other", "occupancy"], "primaryTrack": "other"},
-    {"id": "x1950knappsale", "t": 1950.36, "date": "11 May 1950", "title": "W.C.W. Knapp and Son auction Cardiff leaseholds at the Royal Hotel to close estates.", "category": "chronology", "tracks": ["other", "ownership"], "primaryTrack": "other"},
-    {"id": "x1950knapp", "t": 1950.45, "date": "Jun 1950 (family account)", "title": "Mary's account: Mr Knapp brought Bruce Sutherland in June 1950 and blanket-box farm papers, including the farm agreement, were taken to Knapp.", "category": "chronology", "tracks": ["occupancy", "tenant", "ownership"], "primaryTrack": "occupancy"},
-    {"id": "x1958gazette", "t": 1958.83, "date": "31 Oct 1958", "title": "The Gazette records the Leckwith compulsory purchase order confirmed on 8 September 1958.", "category": "chronology", "tracks": ["ownership", "occupancy"], "primaryTrack": "ownership"},
-    {"id": "x1958commons", "t": 1958.9, "date": "25 Nov 1958", "title": "The Commons record of 25 November 1958 concerns the Leckwith common land.", "category": "chronology", "tracks": ["ownership", "lordship"], "primaryTrack": "ownership"},
-    {"id": "x1974partheard", "t": 1974.6, "date": "1974", "title": "The 1974 possession case is part-heard and never finally heard; possession is not ownership.", "category": "chronology", "tracks": ["occupancy", "ownership"], "primaryTrack": "occupancy"},
-    {"id": "x1981cefn", "t": 1981.3, "date": "Apr 1981", "title": "BP sells about 4,600 Cardiff house freeholds in April 1981.", "category": "chronology", "tracks": ["ownership"], "primaryTrack": "ownership"},
-    {"id": "x1982wa231076", "t": 1982.91, "date": "30 Nov 1982", "title": "Title WA231076 is registered on 30 November 1982.", "category": "chronology", "tracks": ["ownership", "occupancy"], "primaryTrack": "ownership"},
-    {"id": "x1983wa240304", "t": 1983.15, "date": "23 Feb 1983", "title": "Title WA240304 follows on 23 February 1983, a month before Mary Williams dies.", "category": "chronology", "tracks": ["ownership", "occupancy"], "primaryTrack": "ownership"},
-    {"id": "x1983mary", "t": 1983.23, "date": "26 Mar 1983", "title": "Mary Williams dies on 26 March 1983, still in the farmhouse story's centre.", "category": "chronology", "tracks": ["occupancy"], "primaryTrack": "occupancy"},
-    {"id": "x1987amalg", "t": 1987.09, "date": "2 Feb 1987", "title": "The land titles are amalgamated on 2 February 1987.", "category": "chronology", "tracks": ["ownership"], "primaryTrack": "ownership"},
-    {"id": "x1994s25", "t": 1994.3, "date": "21 Apr 1994", "title": "The section 25 excavation licence expires on 21 April 1994 and is not renewed.", "category": "chronology", "tracks": ["other", "ownership"], "primaryTrack": "other"},
-    {"id": "x2015gld", "t": 2015, "date": "2015", "title": "The Government Legal Department file on Western Ground Rents is destroyed in 2015.", "category": "chronology", "tracks": ["other", "ownership"], "primaryTrack": "other"},
-    {"id": "x2026glamorgan", "t": 2026.96, "date": "18 Dec 2026", "title": "Glamorgan Archives' catalogue lists Penarth rate books 1900–1972, arrears 1928–1945 and valuation lists 1927–1957, UDPE/T/30–32.", "category": "chronology", "tracks": ["other", "tenant", "occupancy"], "primaryTrack": "other"},
-    {"id": "x2026cadw", "t": 2026.94, "date": "8 Dec 2026", "title": "Cadw and the Welsh Government declare the family vexatious until 8 June 2027; new issues are still to be considered.", "category": "chronology", "tracks": ["other"], "primaryTrack": "other"}
+    {"id": "x1812", "t": 1812, "date": "1812", "title": "An 1812 sale offers 43 lots totalling 2,017 acres. Unsourced.", "category": "chronology", "tracks": ["ownership", "lordship"], "primaryTrack": "ownership"},
+    {"id": "x1851", "t": 1851, "date": "1851", "title": "Daniel Thomas begins the Llandough lime works. Unsourced.", "category": "chronology", "tracks": ["tenant", "occupancy"], "primaryTrack": "tenant"},
+    {"id": "x1877dbdt16", "t": 1877.7, "date": "Sep 1877", "title": "The catalogue lists a second John Williams lease, September 1877, reference DBDT/1/6. Unsourced.", "category": "chronology", "tracks": ["tenant", "occupancy"], "primaryTrack": "tenant"},
+    {"id": "x1877dbdt18", "t": 1877.9, "date": "Nov 1877", "title": "The catalogue lists DBDT/18/1 and a William Morris lease, DBDT/18/2, November 1877. Unsourced.", "category": "chronology", "tracks": ["other", "tenant"], "primaryTrack": "other"},
+    {"id": "x1890furniture", "t": 1890.5, "date": "Late 1800s (family account, 28 Dec 2026)", "title": "Family account, stated 28 December 2026: the family got Cardiff Castle furniture in the late 1800s when the castle was redecorated. Unsourced.", "category": "chronology", "tracks": ["occupancy", "other"], "primaryTrack": "occupancy"},
+    {"id": "x1922mountjoy", "t": 1922.15, "date": "27 Feb 1922", "title": "Mountjoy Limited is incorporated on 27 February 1922, not 1926. Unsourced.", "category": "chronology", "tracks": ["lordship", "ownership"], "primaryTrack": "lordship"},
+    {"id": "x1927alfred", "t": 1927.95, "date": "14 Dec 1927", "title": "Alfred dies on 14 December 1927. Unsourced.", "category": "chronology", "tracks": ["tenant", "occupancy"], "primaryTrack": "tenant"},
+    {"id": "x1928probate", "t": 1928.18, "date": "8 Mar 1928", "title": "Alfred's probate is granted 8 March 1928; effects £37,022 8s 4d. Unsourced.", "category": "chronology", "tracks": ["other", "tenant"], "primaryTrack": "other"},
+    {"id": "x1937dthomas", "t": 1937, "date": "1937", "title": "D. Thomas is recorded at Llandough Farm in 1937. Unsourced.", "category": "chronology", "tracks": ["occupancy", "tenant"], "primaryTrack": "occupancy"},
+    {"id": "x1939pink", "t": 1939.4, "date": "May 1939", "title": "The 1939 pink plan land, Parcel B, measures 5.30 acres. Unsourced.", "category": "chronology", "tracks": ["ownership", "tenant"], "primaryTrack": "ownership"},
+    {"id": "x1949furniture", "t": 1949.45, "date": "Jun 1949", "title": "Cardiff Castle contents are sold by Stephenson and Alexander in June 1949. Unsourced.", "category": "chronology", "tracks": ["other", "occupancy"], "primaryTrack": "other"},
+    {"id": "x1950knappsale", "t": 1950.36, "date": "11 May 1950", "title": "W.C.W. Knapp and Son auction Cardiff leaseholds at the Royal Hotel to close estates. Unsourced.", "category": "chronology", "tracks": ["other", "ownership"], "primaryTrack": "other"},
+    {"id": "x1950knapp", "t": 1950.45, "date": "Jun 1950 (family account)", "title": "Mary's account, suspected: Mr Knapp brought Bruce Sutherland in June 1950 and blanket-box farm papers, including the farm agreement, were taken to Knapp. Unsourced.", "category": "chronology", "tracks": ["occupancy", "tenant", "ownership"], "primaryTrack": "occupancy"},
+    {"id": "x1958gazette", "t": 1958.83, "date": "31 Oct 1958", "title": "The Gazette records the Leckwith compulsory purchase order confirmed on 8 September 1958. Unsourced.", "category": "chronology", "tracks": ["ownership", "occupancy"], "primaryTrack": "ownership"},
+    {"id": "x1958commons", "t": 1958.9, "date": "25 Nov 1958", "title": "The Commons record of 25 November 1958 concerns the Leckwith common land. Unsourced.", "category": "chronology", "tracks": ["ownership", "lordship"], "primaryTrack": "ownership"},
+    {"id": "x1974partheard", "t": 1974.6, "date": "1974", "title": "The 1974 possession case is part-heard and never finally heard; possession is not ownership. Unsourced.", "category": "chronology", "tracks": ["occupancy", "ownership"], "primaryTrack": "occupancy"},
+    {"id": "x1981cefn", "t": 1981.3, "date": "Apr 1981", "title": "BP sells about 4,600 Cardiff house freeholds in April 1981. Unsourced.", "category": "chronology", "tracks": ["ownership"], "primaryTrack": "ownership"},
+    {"id": "x1982wa231076", "t": 1982.91, "date": "30 Nov 1982", "title": "Title WA231076 is registered on 30 November 1982. Unsourced.", "category": "chronology", "tracks": ["ownership", "occupancy"], "primaryTrack": "ownership"},
+    {"id": "x1983wa240304", "t": 1983.15, "date": "23 Feb 1983", "title": "Title WA240304 follows on 23 February 1983, a month before Mary Williams dies. Unsourced.", "category": "chronology", "tracks": ["ownership", "occupancy"], "primaryTrack": "ownership"},
+    {"id": "x1983mary", "t": 1983.23, "date": "26 Mar 1983", "title": "Mary Williams dies on 26 March 1983, still in the farmhouse story's centre. Unsourced.", "category": "chronology", "tracks": ["occupancy"], "primaryTrack": "occupancy"},
+    {"id": "x1987amalg", "t": 1987.09, "date": "2 Feb 1987", "title": "The land titles are amalgamated on 2 February 1987. Unsourced; the catalogue lists only an application.", "category": "chronology", "tracks": ["ownership"], "primaryTrack": "ownership"},
+    {"id": "x1994s25", "t": 1994.3, "date": "21 Apr 1994", "title": "The section 25 excavation licence expires on 21 April 1994 and is not renewed. Unsourced.", "category": "chronology", "tracks": ["other", "ownership"], "primaryTrack": "other"},
+    {"id": "x2015gld", "t": 2015, "date": "2015", "title": "The Government Legal Department file on Western Ground Rents is destroyed in 2015. Unsourced.", "category": "chronology", "tracks": ["other", "ownership"], "primaryTrack": "other"},
+    {"id": "x2026glamorgan", "t": 2026.96, "date": "18 Dec 2026", "title": "Glamorgan Archives' catalogue lists Penarth rate books 1900–1972, arrears 1928–1945 and valuation lists 1927–1957, UDPE/T/30–32. Unsourced.", "category": "chronology", "tracks": ["other", "tenant", "occupancy"], "primaryTrack": "other"},
+    {"id": "x2026cadw", "t": 2026.94, "date": "8 Dec 2026", "title": "Cadw and the Welsh Government declare the family vexatious until 8 June 2027; new issues are still to be considered. Unsourced.", "category": "chronology", "tracks": ["other"], "primaryTrack": "other"}
   ];
   EV = EV.concat(EXTRA_STOPS).sort((a, b) => (a.t ?? 0) - (b.t ?? 0));
   // v0.67.0 fine-comb (owner 29 Dec): the tour states what exists and what
@@ -53,45 +53,14 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   // not exist are removed; undermining riders are stripped from the rest.
   // Scrutiny falls on what dispossessed the Williams family, not on their
   // occupancy or claim. Nothing invented; held wording kept.
-  const DROP_TITLES = [
-    '1873 Owners of Land lists four Llandough owners, none Williams or Buckler.',
-    'July 1877 lease to a John Williams is Adamsdown Square, Cardiff.',
-    'Research note links Cardiff Corporation to rights at Cedwyn.',
-    'Probate calendar and death notice disagree on Billy Buckler',
-    'Mountjoy Limited disclaims Cwmbargoed parcels',
-    'No record for 1979',
-  ];
-  const LINE_REWRITE = [
-    [/; source not attached\.?$/, '.'],
-    [/, property unstated\.?$/, '.'],
-    [/: lordship and chief rents pass, Great House freehold not named\.?$/, ': lordship and chief rents pass.'],
-    [/catalogued only\.?$/, 'catalogued.'],
-    [/, not inspected\.?$/, '.'],
-    [/^Court Leet: “the usual presentments”, none itemised, rector foreman\.$/, 'Court Leet held at Llandough, rector foreman.'],
-    [/, identity unresolved\.?$/, '.'],
-    [/^Court Leet: no freeholder deaths; /, 'Court Leet: '],
-    [/^Court Leet “of a formal character”; John Griffiths foreman, no presentments\.$/, 'Court Leet held at Llandough; John Griffiths foreman.'],
-    [/located, unread\.?$/, 'located.'],
-    [/: no presentments; /, ': '],
-    [/, no presentments\.?$/, '.'],
-    [/curtailed by the war: no presentments\.?$/, 'curtailed by the war.'],
-    [/catalogued; not held\.?$/, 'catalogued.'],
-    [/, not Great House titles\.?$/, '.'],
-    [/^It is believed from later accounts that this year of 1667 is when the Williams family’s occupation of Great House began\.$/, 'Later accounts record the Williams family at Great House from this year of 1667.'],
-    [/believed from later accounts to date from/, 'recorded in later accounts from'],
-    [/believed from later accounts to have been found/, 'recorded in later accounts as found'],
-    [/believed from family accounts/, 'recorded in family accounts'],
-    [/believed from family testimony to have arrived/, 'recorded in family testimony as arriving'],
-    [/^It is believed from later accounts that the family made its last rent payment in 1928\.$/, 'Later accounts record the family’s last rent payment in 1928.'],
-    [/^The family’s yearly Bute estate tenancy is believed from later accounts to date from 1916\.$/, 'Later accounts record the family’s yearly Bute estate tenancy from 1916.'],
-  ];
-  const DROP_RE = /Owners of Land lists four|Adamsdown Square|Research note links Cardiff Corporation|disagree on Billy|disclaims Cwmbargoed|no record (?:held )?for 1979|1979–81.*no record/i;
-  const DROP_IDS = new Set(['e1979','e1873owners','e1877julylease','e1905cardiff','e1990probate','e2011mountjoy']);
-  EV = EV.filter(e => !DROP_IDS.has(e.id) && !DROP_TITLES.some(d => (e.title || '').includes(d)) && !DROP_RE.test(e.title || ''));
+  // Verbatim wins (31 Dec 2026). Only e1877julylease stays out: the record is Adamsdown Square, Cardiff (Kissed Frogs quarantine).
+  EV = EV.filter(e => e.id !== 'e1877julylease');
+  EV.forEach(e => { if (e.id === 'e1988summons') e.t = 1988.918; if (e.id === 'now') e.t = 2026.999; });
+  EV.sort((a, b) => (a.t ?? 0) - (b.t ?? 0));
+  END = Math.max(END, 2026.999);
   // v0.67.0: exact-duplicate guard (same date + same line) so no stop
   // can render twice; one true count everywhere (256).
   { const seen = new Set(); EV = EV.filter(e => { const k = (e.date||'') + '|' + (e.title||'').trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }); }
-  EV.forEach(e => { if (e.title) LINE_REWRITE.forEach(([re, rep]) => { e.title = e.title.replace(re, rep); }); });
   window.__w3dStopCount = EV.length;
   const script = SCRIPT?.schema === 'wales-revival-tour/1' ? SCRIPT.events : {};
   const episode = e => e && Object.hasOwn(script,e.id) ? script[e.id] : {};
@@ -100,30 +69,14 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   // Later accounts about an earlier year are reworded to the event year; no detail beyond
   // marker year + one-liner is spoken or shown in a modal.
   const ONE_LINE = {
-    e1667: 'Later accounts record the Williams family at Great House from this year of 1667.',
-    e1916: 'Later accounts record the family\u2019s yearly Bute estate tenancy from 1916.',
-    e1928: 'Later accounts record the family\u2019s last rent payment in 1928.',
-    e1938: 'The eastern-fields interest is conveyed to Western Ground Rents.',
-    e1974plea: 'A possession hearing is adjourned.',
-    e1974: 'BP offers Mary Williams rent-free occupation.',
-    e1793: 'Earl of Bute buys the manors of Llandough, Cogan and Kibbor-and-Cardiff (White Friars) from Calvert Richard Jones for £19,000: lordship and chief rents pass, Great House freehold not named.'
+    e1793: 'Earl of Bute buys the manors of Llandough, Cogan and Kibbor-and-Cardiff (White Friars) from Calvert Richard Jones for \u00a319,000: lordship and chief rents pass, Great House freehold not named.',
+    e1855landfarm: '1904 report dates John Williams\u2019s Llandough Farm tenancy to 1855; Llandough Farm is a separate farm from Great House Farm. An 1886 obituary says Thomas Rees held Llandough Farm until his death.',
+    e1904audit: 'Bute rent audit reports John Williams of Llandough Farm, tenant since 1855. Matching him to Great House Farm is an inference; an 1886 obituary says Thomas Rees held Llandough Farm until his death.',
+    e1905cardiff: 'Research note links Cardiff Corporation to rights at Cedwyn; deeds not copied.',
+    e1983fire: 'The South Wales Echo reports a fire at the archaeological trust\u2019s warehouse, not a house fire.',
+    e1988s: 'BP Pension Trust reportedly sells a wider Welsh portfolio to Intercontinental Land; the reporting does not state that it included the Great House Farm site.'
   };
-  const ONE_LINE_TEXT = {
-    'Mary Williams traced her family\u2019s occupation of T\u0177 Mawr back to 1667.': ONE_LINE.e1667,
-    "Mary Williams traced her family's occupation of T\u0177 Mawr back to 1667.": ONE_LINE.e1667,
-    "1904 report dates John Williams's Llandough Farm tenancy to 1855.": 'Later accounts record John Williams\u2019s Llandough Farm tenancy from 1855.',
-    '1931 letter records spearhead, spur, six skeletons found at Church Farm.': 'Later accounts record a spearhead, spur and six skeletons found at Church Farm around 1858.',
-    'The 1987 judgment traces the family\u2019s Bute tenancy back to 1916.': ONE_LINE.e1916,
-    'The family recalls making its last rent payment in 1928.': ONE_LINE.e1928,
-    'A later contract recites the eastern fields conveyed to Western Ground Rents.': ONE_LINE.e1938,
-    'Family account records a 1954 attempt to treat Frederick Buckler as tenant.': 'An attempt is made to treat Frederick Buckler as tenant, believed from family accounts.',
-    'A possession hearing is adjourned; Mary Williams later files an adverse-possession defence.': ONE_LINE.e1974plea,
-    'BP offers rent-free occupation; the court later treats it as a licence.': ONE_LINE.e1974,
-    'Family testimony recalls a Land Registry letter after Mary Williams\u2019s death.': 'A Land Registry letter is believed from family testimony to have arrived after Mary Williams\u2019s death.'
-  };
-  const oneLine = e => ONE_LINE[e.id] || ONE_LINE_TEXT[(episode(e).summary || '').trim()] || episode(e).summary || e.title || '';
-  // Owner 27 Dec: subtitles and playback narration strip initial year numbers;
-  // the year itself is shown big top-left at the one standard size.
+  const oneLine = e => ONE_LINE[e.id] || episode(e).summary || e.title || '';
   const stripInitialYear = s => String(s || '')
     .replace(/^\s*(?:By\s+)?(?:c\.\s*)?\d{3,4}(?:\s*[–-]\s*\d{2,4})?\s*(?:[·.:\-—]\s*)?/i, '')
     .replace(/^\s*(?:in|of)\s+\d{3,4}\b\s*(?:[·.:\-—]\s*)?/i, '')

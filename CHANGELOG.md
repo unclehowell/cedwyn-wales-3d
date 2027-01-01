@@ -1,3 +1,10 @@
+## 0.71.0 — 31 Dec 2026
+- Uber H3 on every map layer (owner 31 Dec 19:19): generated data/h3-maps.json (tools/build_h3_maps.py, real computed indexes) assigns each of the ten layers a wireframe resolution for its extent (res 10-12), its covering hex set, and skewer pierce-point addresses (farmhouse centre, barn west, church, Ely U-bend) at res 11 and 12. Wireframe drawn in world space on each layer in its own colour, pierce hexes ringed in skewer colours; identical hex address = identical place on every map, proving scale/orientation. Map-details modal shows H3 resolution, hex count and pierce addresses.
+- New 1990 layer: Great House Farm redevelopment-site location map, GGAT assessment August 1990 Fig.1, from planning file 92/00671. No 1972 map and no 1990 housing layout are in those files (estate layout there is March 1992); no 1972 layer invented. 1990 scale-bar mismatch flagged in its label.
+- Verbatim wins (#845): 256 -> 261 stops, five held stops return (1873 owners, 1905 Cardiff note, 1979, 1990 probate, 2011 Mountjoy), July 1877 Adamsdown lease stays in Kissed Frogs quarantine; written list and slice rebuilt from playback lines in playback order, written = spoken, Today last, 25 unsourced marked.
+- Alignment pins: 1937 and 1939 flywheel corrections folded in (trace errors to ~0 m); checker fixed to parse barn anchors and least-squares solve all ten maps.
+- Flags fade in playback (distance + time), full and legible in Interactive. Parcel-book fixes: boundary flags are click targets (flag 13 opens Parcel 13), markers 34 -> 22 m, book close unclipped/sticky, Escape closes.
+
 ## 0.70.0 — 29 Dec 2026
 - Thick Ely U-bend tube skewer (48 m radius open cylinder + rim) through the peak/island of the bend, river around it, with farmhouse centre axis, barn-west and church skewers through the stack.
 - Alignment re-solved per map from held anchors (farmhouse + barn range/church/Ely/junction where drawn); residuals exposed on the page and in the map-details modal. Barn-west pin not held on map photographs: west skewer visual only, excluded from solve, not guessed.

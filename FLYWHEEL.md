@@ -48,3 +48,7 @@ mirror.
 - v0.70.0 (29 Dec 2026): grey-sheet fix, graduation 0.08-0.96, spacing default 70, skewers/flags, WebMCP joint receptionists. Alignment flywheel daily: farmhouse+barn west anchors first, church second, river last.
 
 - v0.70.0: Ely tube skewer, map-details modal with opacity slider, parcel books (38 parcels, four ledgers, status colours), alignment residuals exposed.
+
+## v0.71.0
+
+Alignment flywheel continues one layer per run; after any pin change regenerate `data/h3-maps.json` and run `tools/check_alignment.py`. Next layer after 1939: undated red-outline.

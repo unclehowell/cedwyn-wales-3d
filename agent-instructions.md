@@ -25,3 +25,7 @@ Confidential threshold review: private HubSpot task only, never public
 allegations, never contact counsel/third parties, owner decision first.
 
 - v0.70.0: Ely tube skewer, map-details modal with opacity slider, parcel books (38 parcels, four ledgers, status colours), alignment residuals exposed.
+
+## v0.71.0 H3
+
+Every map layer carries generated H3 data (`data/h3-maps.json`, `tools/build_h3_maps.py`): wireframe resolution per extent, covering cells, skewer pierce addresses res 11/12. Never hand-type cell indexes; regenerate. No 1972 layer exists: no 1972 map is held in planning file 92/00671.
