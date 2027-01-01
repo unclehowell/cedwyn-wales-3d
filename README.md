@@ -65,3 +65,7 @@ Never force-push; never delete the old branch.
 - Dual database: catalogue slice data/slice.json + Kissed Frogs quarantine slice, status explicit, never silently mixed; flag default off.
 
 - v0.70.0: Ely tube skewer, map-details modal with opacity slider, parcel books (38 parcels, four ledgers, status colours), alignment residuals exposed.
+
+## v0.71.0
+
+Ten map layers (1824-2022 plus 1990 redevelopment site), each with Uber H3 wireframe, resolution and skewer pierce-point hex addresses in `data/h3-maps.json` (regenerate: `python3 tools/build_h3_maps.py`, needs h3 + pyproj). 261 tour stops, written list equals playback.

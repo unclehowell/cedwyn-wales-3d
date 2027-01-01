@@ -1,4 +1,4 @@
-// Wales 3D v0.70.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
+// Wales 3D v0.71.0 — preset stack (N and higher visible) over a green terrain base, two-skewer aligned (27 Dec 2026).
 // Every map is its own level: its own flattened terrain model (heightfield
 // slab + skirt) with the real owner map photograph draped on it, fluorescent
 // parcels and contour lines. Levels stack newest (Level 1) above oldest,
@@ -13,7 +13,8 @@
 // hides its terrain model with it. Street view (paused tour) isolates the
 // closest visible level; while the tour plays it overrides these controls
 // and jumps to the narrated era's level.
-import { MAP_IMAGES } from './maps-data.js?v=0.70.0';
+import { MAP_IMAGES } from './maps-data.js?v=0.71.0';
+import { ESTATE1990 } from './estate1990-data.js?v=0.71.0';
 
 const FLUORO = [0x39ff14,0xff10f0,0x00e5ff,0xffe600,0xff6d00,0x7c4dff,0x00ffa3,0xff1744,0x76ff03,0x18ffff,0xffea00,0xd500f9,0x64dd17,0x00b0ff,0xff3d00,0xaeea00];
 // parcels: [u,v] polygons in cropped-image space (v from top), traced
@@ -41,11 +42,11 @@ const MAPS = [
  { id:'os25', year:1900, label:'OS 25-inch · Ty-mawr 70/71/72', width:250, house:[.280,.238], barn:[.380,.242], pin:{type:'church',at:[.288,.451],world:[8,56]}, rot:0, parcels:[
    [[.28,.04],[.58,.02],[.60,.30],[.30,.34]],[[.10,.34],[.34,.30],[.36,.58],[.12,.62]],
    [[.60,.28],[.92,.24],[.94,.54],[.62,.58]],[[.12,.62],[.36,.58],[.38,.86],[.14,.90]] ]},
- { id:'os25k', year:1937, label:'OS 1:25,000 1937–1961 · NLS', width:380, house:[.460,.312], barn:[.514,.323], pin:{type:'church',at:[.471,.425],world:[8,56]}, rot:0, parcels:[
+ { id:'os25k', year:1937, label:'OS 1:25,000 1937–1961 · NLS', width:380, house:[.465,.344], barn:[.510,.351], pin:{type:'church',at:[.465,.442],world:[8,56]}, rot:0, parcels:[
    [[.06,.10],[.34,.04],[.40,.34],[.12,.42]],[[.40,.04],[.70,.10],[.66,.40],[.40,.34]],
    [[.12,.42],[.40,.34],[.44,.66],[.16,.74]],[[.40,.34],[.66,.40],[.62,.70],[.44,.66]],
    [[.16,.74],[.44,.66],[.48,.96],[.20,.98]],[[.44,.66],[.62,.70],[.60,.98],[.48,.96]] ]},
- { id:'pink1939', year:1939, label:'1939 DBDT/123/7 · pink 5.30 acres', width:480, house:[.462,.396], barn:[.491,.403], pin:{type:'church',at:[.437,.495],world:[8,56]}, rot:0, parcels:[
+ { id:'pink1939', year:1939, label:'1939 DBDT/123/7 · pink 5.30 acres', width:480, house:[.453,.420], barn:[.482,.429], pin:{type:'church',at:[.450,.507],world:[8,56]}, rot:0, parcels:[
    [[.42,.16],[.66,.10],[.86,.34],[.62,.46],[.44,.38]],[[.20,.30],[.42,.26],[.44,.48],[.24,.54]],
    [[.44,.48],[.62,.46],[.66,.62],[.46,.66]],[[.06,.46],[.24,.54],[.22,.74],[.04,.68]] ]},
  { id:'redoutline', year:null, label:'Red-outline plan · Ty mawr 70=.800, 46=2.500', width:150, house:[.525,.636], barn:[.626,.665], pin:{type:'church',at:[.532,.758],world:[8,56]}, rot:0, parcels:[
@@ -58,11 +59,13 @@ const MAPS = [
    [[.30,.64],[.46,.60],[.48,.72],[.33,.77]],[[.18,.74],[.36,.70],[.38,.82],[.22,.87]],
    [[.10,.84],[.30,.80],[.32,.92],[.14,.95]],[[.46,.60],[.60,.62],[.58,.76],[.48,.72]],
    [[.32,.90],[.52,.86],[.54,.97],[.36,.99]],[[.52,.76],[.66,.78],[.64,.90],[.54,.88]] ]},
+ { id:'estate1990', year:1990, label:'1990 Great House Farm redevelopment site · GGAT Fig.1, 92/00671, scale-bar mismatch flagged', width:550, house:[.500,.470], pin:{type:'church',at:[.485,.585],world:[8,56]}, rot:0, parcels:[] },
  { id:'lidar2022', year:2022, label:'2022 LiDAR 1 m DSM hillshade · DataMapWales OGL v3.0 (ST1673 flown 1 Apr 2022)', width:2000, house:[.4985,.497], pin:{type:'ely',at:[.8235,.272],world:[650,-450]}, rot:0, parcels:[
    [[.04,.08],[.36,.04],[.40,.34],[.08,.40]],[[.36,.04],[.70,.08],[.66,.38],[.40,.34]],
    [[.08,.40],[.40,.34],[.44,.66],[.12,.72]],[[.40,.34],[.66,.38],[.62,.70],[.44,.66]],
    [[.12,.72],[.44,.66],[.48,.96],[.16,.98]],[[.44,.66],[.62,.70],[.60,.98],[.48,.96]] ]},
 ];
+const H3_SUMMARY = {"stewart1824": {"res": 10, "cells": 92, "edge": 65.9, "pierce": [["Farmhouse centre", "8b19586b038bfff", "8c19586b038b7ff"], ["Barn west", "8b19586b02a4fff", "8c19586b02a43ff"], ["Church", "8b19586b0212fff", "8c19586b02125ff"], ["Ely U-bend", "8b19586b0a1bfff", "8c19586b0a1bdff"]]}, "tithe1841": {"res": 10, "cells": 196, "edge": 65.9, "pierce": [["Farmhouse centre", "8b19586b038bfff", "8c19586b038b7ff"], ["Barn west", "8b19586b02a4fff", "8c19586b02a43ff"], ["Church", "8b19586b0212fff", "8c19586b02125ff"], ["Ely U-bend", "8b19586b0a1bfff", "8c19586b0a1bdff"]]}, "glebe1890": {"res": 11, "cells": 188, "edge": 24.9, "pierce": [["Farmhouse centre", "8b19586b038bfff", "8c19586b038b7ff"], ["Barn west", "8b19586b02a4fff", "8c19586b02a43ff"], ["Church", "8b19586b0212fff", "8c19586b02125ff"], ["Ely U-bend", "8b19586b0a1bfff", "8c19586b0a1bdff"]]}, "os25": {"res": 12, "cells": 253, "edge": 9.4, "pierce": [["Farmhouse centre", "8b19586b038bfff", "8c19586b038b7ff"], ["Barn west", "8b19586b02a4fff", "8c19586b02a43ff"], ["Church", "8b19586b0212fff", "8c19586b02125ff"], ["Ely U-bend", "8b19586b0a1bfff", "8c19586b0a1bdff"]]}, "os25k": {"res": 11, "cells": 183, "edge": 24.9, "pierce": [["Farmhouse centre", "8b19586b038bfff", "8c19586b038b7ff"], ["Barn west", "8b19586b02a4fff", "8c19586b02a43ff"], ["Church", "8b19586b0212fff", "8c19586b02125ff"], ["Ely U-bend", "8b19586b0a1bfff", "8c19586b0a1bdff"]]}, "pink1939": {"res": 11, "cells": 303, "edge": 24.9, "pierce": [["Farmhouse centre", "8b19586b038bfff", "8c19586b038b7ff"], ["Barn west", "8b19586b02a4fff", "8c19586b02a43ff"], ["Church", "8b19586b0212fff", "8c19586b02125ff"], ["Ely U-bend", "8b19586b0a1bfff", "8c19586b0a1bdff"]]}, "redoutline": {"res": 11, "cells": 51, "edge": 24.9, "pierce": [["Farmhouse centre", "8b19586b038bfff", "8c19586b038b7ff"], ["Barn west", "8b19586b02a4fff", "8c19586b02a43ff"], ["Church", "8b19586b0212fff", "8c19586b02125ff"], ["Ely U-bend", "8b19586b0a1bfff", "8c19586b0a1bdff"]]}, "wa231076": {"res": 11, "cells": 257, "edge": 24.9, "pierce": [["Farmhouse centre", "8b19586b038bfff", "8c19586b038b7ff"], ["Barn west", "8b19586b02a4fff", "8c19586b02a43ff"], ["Church", "8b19586b0212fff", "8c19586b02125ff"], ["Ely U-bend", "8b19586b0a1bfff", "8c19586b0a1bdff"]]}, "estate1990": {"res": 11, "cells": 163, "edge": 24.9, "pierce": [["Farmhouse centre", "8b19586b038bfff", "8c19586b038b7ff"], ["Barn west", "8b19586b02a4fff", "8c19586b02a43ff"], ["Church", "8b19586b0212fff", "8c19586b02125ff"], ["Ely U-bend", "8b19586b0a1bfff", "8c19586b0a1bdff"]]}, "lidar2022": {"res": 10, "cells": 288, "edge": 65.9, "pierce": [["Farmhouse centre", "8b19586b038bfff", "8c19586b038b7ff"], ["Barn west", "8b19586b02a4fff", "8c19586b02a43ff"], ["Church", "8b19586b0212fff", "8c19586b02125ff"], ["Ely U-bend", "8b19586b0a1bfff", "8c19586b0a1bdff"]]}};
 const RELIEF = 0.14;          // flattened relief while levels form the sandwich
 const DEFAULT_GAP = 70; // v0.69 visibly exploded by default // nicely exploded sandwich from the side by default        // minimal sandwich expansion on load: stack sits close to the green ground
 const clamp01 = v => Math.max(0, Math.min(1, v));
@@ -92,7 +95,7 @@ function boot() {
   const chrono = [...MAPS].sort((a,b)=>(a.year??1950)-(b.year??1950));
   const chronoIdx = id => chrono.findIndex(m=>m.id===id);
   const planes = ordered.map((m, i) => {
-    const img = MAP_IMAGES[m.id];
+    const img = MAP_IMAGES[m.id] || (m.id==='estate1990' ? ESTATE1990 : null);
     // Two-skewer similarity solve: house pin -> house anchor, second pin
     // (Ely bend / church / junction) -> its world offset. Scale AND rotation
     // come from that vector, so fading between levels keeps house, church,
@@ -420,13 +423,13 @@ function boot() {
     [W.world?.trees, W.world?.shrubs, W.world?.trunks].forEach(m=>{ if(m) m.visible = !off && W.state?.trees !== false; }); };
   new MutationObserver(syncTrees).observe(document.body,{attributes:true,attributeFilter:['class']}); syncTrees();
   const flagGroup = new THREE.Group(); flagGroup.name = 'boundary-marker-flags';
-  const flagMeshes = [];
+  const flagMeshes = []; const flagWorldTmp = new THREE.Vector3(); let poleMatF = null;
   scene.add(flagGroup);
   fetch(new URL('data/parcel-elimination.json?v=0.70.0', import.meta.url).href)
     .then(r => r.ok ? r.json() : null).then(reg => {
       if (!reg || !Array.isArray(reg.flags)) return;
       const poleGeo = new THREE.CylinderGeometry(1.6, 1.6, 6, 8); // total flag height 6.6 m, under farmhouse top 7.2 m
-      const poleMatF = new THREE.MeshBasicMaterial({ color: 0xf5f0e1, depthTest: false, transparent: true });
+      poleMatF = new THREE.MeshBasicMaterial({ color: 0xf5f0e1, depthTest: false, transparent: true });
       const centroids = {};
       for (const f of reg.flags) { const c = centroids[f.silhouette] ||= [0,0,0]; c[0]+=f.xz[0]; c[1]+=f.xz[1]; c[2]++; }
       const seenPer = {};
@@ -543,6 +546,19 @@ function boot() {
       const depth = eff > 0.95;
       p.terrainMaterial.depthWrite = depth; p.skirtMaterial.depthWrite = depth;
     });
+    // Flags fading (owner 31 Dec): playback flags fade with camera
+    // distance and gently with time; Interactive always full/readable.
+    const flagsInteractive = document.body.classList.contains('w3d-interactive');
+    const nowMs = performance.now();
+    flagMeshes.forEach((f, i) => {
+      f.getWorldPosition(flagWorldTmp);
+      const d = camera.position.distanceTo(flagWorldTmp);
+      const distFade = Math.max(0.12, Math.min(1, 1.15 - d / 2600));
+      const timeFade = 0.55 + 0.45 * Math.sin(nowMs / 2400 + i);
+      f.material.opacity = flagsInteractive ? 1 : Math.max(0.15, distFade * timeFade);
+      f.visible = f.material.opacity > 0.04;
+    });
+    if (poleMatF) poleMatF.opacity = flagsInteractive ? 1 : 0.5;
     pole.visible = !state.streetLevel; skewerRing.visible = !state.streetLevel; elyPole.visible = !state.streetLevel; elyTubeRim.visible = !state.streetLevel;
     [barnSkewer, churchSkewer].forEach(([m, r]) => { m.visible = !state.streetLevel; r.visible = !state.streetLevel; }); elyRing.visible = !state.streetLevel; // four skewers always visible
     baseGroup.visible = !interactiveNow && !state.streetLevel && state.baseMode !== 'invisible'; // v0.69: 14km base plane was the grey rectangular sheet beyond aerial terrain in Interactive — hidden there, aerial terrain is the ground
@@ -873,7 +889,7 @@ function boot() {
   #w3drailslider input[type=range]{width:190px;height:36px;display:block;margin-top:6px;touch-action:none}#w3dmapdetails{margin-top:8px;font:500 12px/1.45 system-ui,sans-serif;color:#dbe7f5;max-width:260px}#w3dmapdetails b{color:#fff}#w3dmapdetails a{color:#ffe9a8}body.w3d-interactive #w3drailslider:not([hidden]){display:block!important}`;
   document.head.append(railStyle);
   const rail=document.createElement('div'); rail.id='w3dmaprail';
-  rail.setAttribute('role','group'); rail.setAttribute('aria-label','Map years, newest at the top (1) to oldest at the bottom (9), interactive mode only. Click a year for its opacity. Long-hold a year to select it: every map above it disappears, it and every map below stay, aerial from the top of the skewer.');
+  rail.setAttribute('role','group'); rail.setAttribute('aria-label','Map years, newest at the top (1) to oldest at the bottom (10), interactive mode only. Click a year for its opacity. Long-hold a year to select it: every map above it disappears, it and every map below stay, aerial from the top of the skewer.');
   const railSlider=document.createElement('div'); railSlider.id='w3drailslider'; railSlider.hidden=true;
   const railSliderLabel=document.createElement('span');
   const railRange=document.createElement('input'); railRange.type='range'; railRange.min='0'; railRange.max='1'; railRange.step='0.01';
@@ -919,7 +935,7 @@ function boot() {
     const openOpacity=()=>{ railTarget=p; state.railTargetId=p.id;
       railSliderLabel.textContent=(p.year??'Undated')+' · opacity ';
       const res = p.alignResiduals ? p.alignResiduals.map(r=>r.toFixed(1)+' m').join(' / ') : 'single secondary pin';
-      railDetails.innerHTML = '<b>'+p.label+'</b><br>Level '+p.level+' of '+planes.length+' · solved width '+Math.round(p.solvedWidth)+' m · rotation '+(Math.round(p.solvedRotDeg*10)/10)+'°<br>Anchors: farmhouse centre axis'+(p.barn?', barn range':'')+', '+p.pin.type+' skewer; Ely U-bend tube where the map reaches it. Residuals: '+res+'.<br><a href="https://bucklerfamily.estate/records/" target="_blank" rel="noopener">Catalogue records</a>';
+      railDetails.innerHTML = '<b>'+p.label+'</b><br>Level '+p.level+' of '+planes.length+' · solved width '+Math.round(p.solvedWidth)+' m · rotation '+(Math.round(p.solvedRotDeg*10)/10)+'°<br>Anchors: farmhouse centre axis'+(p.barn?', barn range':'')+', '+p.pin.type+' skewer; Ely U-bend tube where the map reaches it. Residuals: '+res+'.<br>'+(H3_SUMMARY[p.id]?('H3 resolution '+H3_SUMMARY[p.id].res+' wireframe ('+H3_SUMMARY[p.id].cells+' hexes, ~'+H3_SUMMARY[p.id].edge+' m edge). Skewer hex addresses (res 11 / res 12):<br>'+H3_SUMMARY[p.id].pierce.map(x=>x[0]+' '+x[1]+' / '+x[2]).join('<br>')+'<br>Same hex address = same place on every map.<br>'):'')+'<a href="https://bucklerfamily.estate/records/" target="_blank" rel="noopener">Catalogue records</a>';
       railRange.value=String(p.userOpacity); syncSliderOut();
       railSlider.style.top=Math.min(innerHeight-130, 66+(p.level-1)*45)+'px';
       railSlider.hidden=false; applyEffective(); // opening opacity never resets the view/camera

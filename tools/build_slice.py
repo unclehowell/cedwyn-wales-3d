@@ -8,10 +8,10 @@ semi-federated RAID-like, so the union of all webapp slices can rebuild the
 centre if it is ever lost.
 
 What this tool does, offline and deterministically:
-- Extracts the tour's 269 stops (year label + one line) from the static
+- Extracts the tour's 261 stops (year label + one line) from the static
   reading list in index.html — the same text the tour narrates — and writes
   data/slice.json with a sha256 per stop and for the whole slice.
-- Records the slice scope: the 269 stops, the nine real map layers, and the
+- Records the slice scope: the 261 stops, the ten real map layers, and the
   catalogue records those stops cite. Stop-to-catalogue links live in the
   repo's data packs (not in this snapshot), so catalogue record bodies are
   marked pending-sync here and must be pulled whole (all fields, source,
@@ -29,7 +29,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-AS_AT = "2026-12-28"
+AS_AT = "2026-12-31"
 
 
 def stops():
@@ -39,7 +39,7 @@ def stops():
     for i, (when, line) in enumerate(items, 1):
         when = html.unescape(re.sub(r"<[^>]+>", "", when)).strip()
         line = html.unescape(re.sub(r"<[^>]+>", "", line)).strip()
-        digest = hashlib.sha256(f"{when}\n{line}".encode()).hexdigest()
+        digest = hashlib.sha256(f"{when}|{line}".encode()).hexdigest()
         out.append({"stop": i, "when": when, "line": line, "sha256": digest})
     return out
 
@@ -68,11 +68,11 @@ def build():
                         "can never pin itself",
         "scope": {
             "tour_stops": len(rows),
-            "map_layers": 9,
+            "map_layers": 10,
             "tracks": {"ownership": 41, "lordship": 28, "tenant_virtual": 22,
                        "occupancy": 91, "other_multiple": 55,
                        "multi_track": 48},
-            "catalogue_records": "those cited by the 269 stops and nine map "
+            "catalogue_records": "those cited by the 261 stops and nine map "
                                  "layers; bodies pending-sync from centre "
                                  "(links live in repo data packs)",
         },

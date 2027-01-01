@@ -1,4 +1,4 @@
-// Wales 3D v0.70.0 — parcel books (owner 29 Dec 23:22).
+// Wales 3D v0.71.0 — parcel books (owner 29 Dec 23:22).
 // Each numbered parcel has four ledgers: manorial/lordship, freehold,
 // virtual freehold/rent/tenant, occupancy. Named where held, evidence
 // status grey unproved / amber suspected / green confirmed. Select a
@@ -13,14 +13,14 @@ function boot(){
   const { THREE, scene, camera, hAt } = W;
   const [hx,hz] = W.world.anchors.tymawr, houseY = hAt?hAt(hx,hz):0;
   const style=document.createElement('style');
-  style.textContent=`#w3dparcelbook{position:fixed;right:calc(env(safe-area-inset-right) + 10px);top:calc(env(safe-area-inset-top) + 66px);z-index:1001;width:min(340px,calc(100vw - 20px));max-height:calc(100dvh - 160px);overflow:auto;background:rgba(10,16,26,.97);color:#eef;border:1px solid #3a4a61;border-radius:12px;padding:12px;font:500 13px/1.45 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  style.textContent=`#w3dparcelbook{position:fixed;right:calc(env(safe-area-inset-right) + 10px);top:calc(env(safe-area-inset-top) + 118px);z-index:1001;width:min(340px,calc(100vw - 20px));max-height:calc(100dvh - 210px);overflow:auto;background:rgba(10,16,26,.97);color:#eef;border:1px solid #3a4a61;border-radius:12px;padding:12px;font:500 13px/1.45 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)}
   #w3dparcelbook[hidden],#w3drecordmodal[hidden]{display:none!important}
   #w3dparcelbook h3{margin:0 28px 4px 0;font-size:16px}#w3dparcelbook .sub{color:#aebfd6;font-size:12px;margin-bottom:8px}
   #w3dparcelbook .ledger{margin:10px 0 4px;font-weight:800;color:#ffe9a8}
   #w3dparcelbook button.item{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:#182335;color:#fff;border:1px solid #33445e;border-radius:8px;padding:8px;margin:4px 0;cursor:pointer;font:600 13px system-ui,sans-serif}
   #w3dparcelbook .dot{flex:0 0 auto;width:14px;height:14px;border-radius:50%}
   #w3dparcelbook .era{margin-left:auto;color:#aebfd6;font-size:12px}
-  #w3dparcelbook .close,#w3drecordmodal .close{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:8px;border:1px solid #5f708c;background:#2b3648;color:#fff;font-size:20px;cursor:pointer}
+  #w3dparcelbook .close{position:sticky;float:right;z-index:2;top:0}#w3drecordmodal .close{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:8px;border:1px solid #5f708c;background:#2b3648;color:#fff;font-size:20px;cursor:pointer}
   #w3drecordmodal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1002;width:min(420px,calc(100vw - 24px));background:rgba(10,16,26,.98);color:#eef;border:1px solid #3a4a61;border-radius:12px;padding:16px;font:500 14px/1.5 system-ui,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.6)}
   #w3drecordmodal a{color:#ffe9a8}`;
   document.head.append(style);
@@ -61,7 +61,7 @@ function boot(){
     root.dataset.parcelBook=String(parcel.number);
   }
   window.__w3dParcelBook={open:(n,era)=>{const p=data?.parcels?.find(x=>x.number===n); if(p)openBook(p,era);}, get count(){return data?.parcels?.length||0;}};
-  fetch(new URL('data/parcel-books.json?v=0.70.0', import.meta.url).href)
+  fetch(new URL('data/parcel-books.json?v=0.71.0', import.meta.url).href)
     .then(r=>r.ok?r.json():null).then(d=>{
       if(!d) return; data=d; root.dataset.parcelBooks=String(d.parcels.length);
       // Numbered parcel markers at held centroids, clickable.
@@ -74,7 +74,7 @@ function boot(){
         g.strokeStyle='#ffe9a8'; g.lineWidth=8; g.stroke();
         g.fillStyle='#ffe9a8'; g.font='900 52px system-ui,sans-serif'; g.textAlign='center'; g.textBaseline='middle';
         g.fillText(String(p.number),64,68);
-        const m=new THREE.Mesh(new THREE.PlaneGeometry(34,34),
+        const m=new THREE.Mesh(new THREE.PlaneGeometry(22,22),
           new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthTest:false,side:THREE.DoubleSide}));
         m.rotation.x=-Math.PI/2;
         m.position.set(hx+p.centroid_xz[0], houseY+14, hz+p.centroid_xz[1]);
@@ -90,7 +90,8 @@ function boot(){
         const r=root.getBoundingClientRect();
         ptr.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
         ray.setFromCamera(ptr,camera);
-        const hits=ray.intersectObjects([...markers],false);
+        const flagTargets=[]; scene.traverse(o=>{const mm=/^marker-flag-(\d+)$/.exec(o.name||''); if(mm&&Number(mm[1])<=38){o.userData.parcelNumber=Number(mm[1]); flagTargets.push(o);}});
+        const hits=ray.intersectObjects([...flagTargets,...markers],false).sort((a,b)=>{const pa=a.object.getWorldPosition(new THREE.Vector3()).project(camera),pb=b.object.getWorldPosition(new THREE.Vector3()).project(camera); return Math.hypot(pa.x-ptr.x,pa.y-ptr.y)-Math.hypot(pb.x-ptr.x,pb.y-ptr.y);});
         if(hits.length){ const p=d.parcels.find(x=>x.number===hits[0].object.userData.parcelNumber); if(p) openBook(p); return; }
         // Parcel polygons on map layers: open nearest numbered parcel book for that era.
         const polys=[]; scene.traverse(o=>{if(o.userData?.parcelBook)polys.push(o);});
@@ -99,6 +100,7 @@ function boot(){
           const p=d.parcels[pb.parcelIndex-1]||d.parcels[0]; if(p) openBook(p,pb.year); }
       },{passive:true});
     }).catch(()=>{});
+  addEventListener('keydown',e=>{if(e.key==='Escape'){book.hidden=true; modal.hidden=true;}});
   return true;
 }
 const iv=setInterval(()=>{try{if(boot())clearInterval(iv);}catch(e){clearInterval(iv);console.warn('parcel books:',e);}},300);

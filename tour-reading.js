@@ -1,5 +1,5 @@
 // Reading list = the same stops as playback, page count and data/slice.json
-// (256). Previously built from the 237-event base timeline, so the expanded
+// (261). Previously built from the 237-event base timeline, so the expanded
 // list disagreed with the tour. Slice stops carry when+line for every stop.
 const host = document.querySelector('#wales-reading');
 const details = document.querySelector('#wales-reading-events');
