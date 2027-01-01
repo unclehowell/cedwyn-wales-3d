@@ -1,3 +1,6 @@
+## 0.71.1 — 1 Jan 2027
+- Map opacity modal catalogue link fixed (owner 1 Jan 00:55): each year layer links direct to that map's catalogue record (1824 EV-0211, 1841 MED-0217, 1939 EV-0023, red-outline EV-3090, WA231076 EV-0167); layers with no catalogue record state so, no generic/wrong link.
+
 ## 0.71.0 — 31 Dec 2026
 - Uber H3 on every map layer (owner 31 Dec 19:19): generated data/h3-maps.json (tools/build_h3_maps.py, real computed indexes) assigns each of the ten layers a wireframe resolution for its extent (res 10-12), its covering hex set, and skewer pierce-point addresses (farmhouse centre, barn west, church, Ely U-bend) at res 11 and 12. Wireframe drawn in world space on each layer in its own colour, pierce hexes ringed in skewer colours; identical hex address = identical place on every map, proving scale/orientation. Map-details modal shows H3 resolution, hex count and pierce addresses.
 - New 1990 layer: Great House Farm redevelopment-site location map, GGAT assessment August 1990 Fig.1, from planning file 92/00671. No 1972 map and no 1990 housing layout are in those files (estate layout there is March 1992); no 1972 layer invented. 1990 scale-bar mismatch flagged in its label.

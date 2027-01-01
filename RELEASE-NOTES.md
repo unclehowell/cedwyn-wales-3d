@@ -1,3 +1,6 @@
+## 0.71.1
+Bugfix: map catalogue links direct per map, no wrong generic link.
+
 # Wales 3D v0.71.0 — release notes (31 Dec 2026)
 
 - H3 hexagonal addresses, resolution and wireframe on every map layer; skewer pierce hexes highlighted; same hex = same place on every map.
