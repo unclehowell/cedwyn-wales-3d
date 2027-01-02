@@ -49,10 +49,10 @@ const MAPS = [
  { id:'pink1939', year:1939, label:'1939 DBDT/123/7 · pink 5.30 acres', width:480, house:[.453,.420], barn:[.482,.429], pin:{type:'church',at:[.450,.507],world:[8,56]}, rot:0, parcels:[
    [[.42,.16],[.66,.10],[.86,.34],[.62,.46],[.44,.38]],[[.20,.30],[.42,.26],[.44,.48],[.24,.54]],
    [[.44,.48],[.62,.46],[.66,.62],[.46,.66]],[[.06,.46],[.24,.54],[.22,.74],[.04,.68]] ]},
- { id:'redoutline', year:null, label:'Red-outline plan · Ty mawr 70=.800, 46=2.500', width:150, house:[.525,.636], barn:[.626,.665], pin:{type:'church',at:[.532,.758],world:[8,56]}, rot:0, parcels:[
+ { id:'redoutline', year:null, label:'Red-outline plan · Ty mawr 70=.800, 46=2.500', width:150, house:[.543,.633], barn:[.626,.660], pin:{type:'church',at:[.535,.744],world:[8,56]}, rot:0, parcels:[
    [[.34,.34],[.62,.30],[.78,.44],[.60,.60],[.38,.58]],[[.55,.02],[.92,.10],[.80,.34],[.52,.26]],
    [[.04,.40],[.34,.34],[.38,.58],[.10,.66]] ]},
- { id:'wa231076', year:1989, label:'WA231076 title plan · subdivided plots', width:220, house:[.605,.445], pin:{type:'church',at:[.627,.508],world:[8,56]}, rot:0, parcels:[
+ { id:'wa231076', year:1989, label:'WA231076 title plan · subdivided plots', width:220, house:[.613,.427], pin:{type:'church',at:[.635,.490],world:[8,56]}, rot:0, parcels:[
    [[.34,.16],[.52,.12],[.54,.24],[.36,.27]],[[.52,.12],[.72,.16],[.70,.28],[.54,.24]],
    [[.34,.27],[.54,.24],[.54,.34],[.35,.37]],[[.35,.37],[.54,.34],[.53,.44],[.36,.47]],
    [[.36,.47],[.53,.44],[.52,.54],[.37,.57]],[[.37,.57],[.52,.54],[.51,.64],[.38,.67]],
@@ -958,6 +958,17 @@ function boot() {
     rail.append(b);
   });
   document.addEventListener('pointerdown',e=>{ if(!railSlider.hidden&&!railSlider.contains(e.target)&&!rail.contains(e.target)) railSlider.hidden=true; },true);
+  // Year-rail visibility (rendered check: rail faded before selection).
+  // Interactive: rail visible, re-armed 5 s after any touch/move/wheel/key;
+  // never fades while opacity slider open or rail focused.
+  let railFadeTimer=null;
+  const armRail=()=>{ rail.classList.remove('w3d-idle-fade'); rail.style.opacity='1'; rail.style.visibility='visible'; rail.style.pointerEvents='auto';
+    clearTimeout(railFadeTimer);
+    railFadeTimer=setTimeout(()=>{ if(!railSlider.hidden||rail.contains(document.activeElement)) { armRail(); return; }
+      /* year buttons stay visible in Interactive (owner fix) */ },5000); };
+  ['pointerdown','pointermove','touchstart','wheel','keydown'].forEach(ev=>document.addEventListener(ev,armRail,{passive:true}));
+  new MutationObserver(armRail).observe(document.body,{attributes:true,attributeFilter:['class']});
+  armRail();
   syncRail();
   // ---- tour override: while playing, the narrated era owns the stack ----
   const eraLevelId = year => {

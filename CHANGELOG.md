@@ -1,3 +1,21 @@
+## 0.71.5 — 2027-01-02
+- Folds all queued increments into pending PR #90 only (branch release/v0.71.1, never parallel): 0.71.1 catalogue-link fix, 0.71.2 Parcel A/B books + year rail, 0.71.3 280 stops + undated pins, 0.71.4 close-look, 0.71.5 INSPIRE 2027 top layer + 1989 WA231076 pins (house [.613,.427], church [.635,.490], trace error 16.4 m to ~0).
+- Year buttons always visible in Interactive (no idle fade), click opens opacity + map details with direct catalogue record link.
+- INSPIRE: official HMLR Vale GML download/WFS returned 403 on 2 Jan 2027, so layer ships as labelled extent/H3/skewer scaffold, polygon_count 0, awaiting GML clip — no polygons invented. Indicative extent/general boundaries, not title.
+
+## 0.71.4 — 2027-01-02
+- Interactive close-look at current stop: camera to stop subject, parcel illuminated, direct catalogue record link where held.
+- Anomaly markers (3) only where held wording flags suspected concealment/destruction/vexatious declaration — suspected, not alleged, none invented.
+- Chain-of-custody line per stop where held; otherwise stated not held yet.
+- 280 stops unchanged. Folds queued 0.71.2/0.71.3 into PR #90.
+
+## 0.71.3 — 2027-01-01
+- Gap audit: 19 catalogue stops added (261 to 280), direct catalogue links, track colours; undated red-outline pins folded in; parcel-book centre updates EV-0009/EV-0711/EV-0007 amber. Queued update to pending PR #90, not live.
+
+## 0.71.2 — 1 Jan 2027
+- Parcel A/B books (owner 1 Jan): Cottage = Parcel B, Farmhouse = Parcel A; Bute R1 Farm rents entered in Parcel A book, Cottage rents in Parcel B book, separately, never merged. R1 volumes unread (R1/43-44 settling), so R1 entries amber-suspected; line items link direct to parcel catalogue records EV-3090 (A) / EV-0023 (B). Parcel-book modal catalogue link now direct (?id=), was generic.
+- Year rail visibility: rail re-arms 5 s after any touch in Interactive and never fades while the opacity slider is open or rail focused (rendered check: rail faded before selection).
+
 ## 0.71.1 — 1 Jan 2027
 - Map opacity modal catalogue link fixed (owner 1 Jan 00:55): each year layer links direct to that map's catalogue record (1824 EV-0211, 1841 MED-0217, 1939 EV-0023, red-outline EV-3090, WA231076 EV-0167); layers with no catalogue record state so, no generic/wrong link.
 
@@ -533,3 +551,5 @@
 - Sun and sky from the real date and time at Llandough; time slider; clear / overcast / rain / fog; fog.
 - 1841 layer: the 43 Tithe H3 parcels (Stewart plan via the 1841 tithe map) draped on the ground by land use, modern buildings faded.
 - WorldBackend interface (ThreeBackend live, Genie4Backend stub, flag off); "steer the world" text box (local parser); procedural sound (wind, rain, River Ely, church bell on the hour).
+
+- 2027 top layer (queued into PR #90 v0.71.4, never parallel): HMLR INSPIRE index polygons, indicative extent/general boundaries — not title. Official Vale of Glamorgan GML (OGL, HMLR+OS attribution in modal) clipped to 2000x2000 m tour extent by tools/build_inspire2027.py; MapMyLot checked, not used (5 free lookups/day, boundary files paid, bulk collection forbidden). H3 res10 wireframe toggle + res10/11 cell addresses stored in data/inspire2027.json; skewer pierce farmhouse/barn west/church/Ely with offsets, landmarks never moved, modern-reference drift per older layer in data. WA231076+WA240304 amalgamated 1987 noted; Parcel A/B distinct never additive; tithe 211 orchard analytical unproved.

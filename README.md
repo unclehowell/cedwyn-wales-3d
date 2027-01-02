@@ -1,3 +1,9 @@
+## v0.71.5
+- PR #90 final bundle; see CHANGELOG 0.71.1-0.71.5 increments.
+
+## v0.71.5
+Interactive close-look, anomaly markers (suspected, not alleged) and chain-of-custody lines on the 280-stop guided tour. Preview on PR #90 before deploy; auto-merge after 4h idle.
+
 # Wales 3D world
 
 The Wales 3D world webapp of [bucklerfamily.estate](https://bucklerfamily.estate/wales-3d/), in its own repository.
@@ -66,6 +72,8 @@ Never force-push; never delete the old branch.
 
 - v0.70.0: Ely tube skewer, map-details modal with opacity slider, parcel books (38 parcels, four ledgers, status colours), alignment residuals exposed.
 
-## v0.71.1
+## v0.71.3
 
-Ten map layers (1824-2022 plus 1990 redevelopment site), each with Uber H3 wireframe, resolution and skewer pierce-point hex addresses in `data/h3-maps.json` (regenerate: `python3 tools/build_h3_maps.py`, needs h3 + pyproj). 261 tour stops, written list equals playback.
+Ten map layers (1824-2022 plus 1990 redevelopment site), each with Uber H3 wireframe, resolution and skewer pierce-point hex addresses in `data/h3-maps.json` (regenerate: `python3 tools/build_h3_maps.py`, needs h3 + pyproj). 280 tour stops, written list equals playback.
+
+- 2027 top layer (queued into PR #90 v0.71.5, never parallel): HMLR INSPIRE index polygons, indicative extent/general boundaries — not title. Official Vale of Glamorgan GML (OGL, HMLR+OS attribution in modal) clipped to 2000x2000 m tour extent by tools/build_inspire2027.py; MapMyLot checked, not used (5 free lookups/day, boundary files paid, bulk collection forbidden). H3 res10 wireframe toggle + res10/11 cell addresses stored in data/inspire2027.json; skewer pierce farmhouse/barn west/church/Ely with offsets, landmarks never moved, modern-reference drift per older layer in data. WA231076+WA240304 amalgamated 1987 noted; Parcel A/B distinct never additive; tithe 211 orchard analytical unproved.
