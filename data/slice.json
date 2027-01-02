@@ -2,26 +2,26 @@
  "webapp": "wales-3d",
  "canonical": "https://bucklerfamily.estate/wales-3d/",
  "mirror": "https://unclehowell.github.io/cedwyn-wales-3d/",
- "version": "0.71.0",
- "as_at": "2026-12-31",
+ "version": "0.71.3",
+ "as_at": "2027-01-01",
  "centre": "catalogue records (bucklerfamily.estate catalogue)",
  "sync": "symlink-type: catalogue ID + content hash + as-at date; read from centre, never fork text; hash mismatch = stale, flywheel re-syncs",
  "raid_rebuild": "each sliced catalogue record stored whole (all fields, source, hash); union of webapp slices, deduped by ID + hash, rebuilds the centre",
  "client_cache": "weekly tour data packs already keep last verified client cache (v0.29.0); versioned asset cache keys; no service worker, deliberately, so a stale tour can never pin itself",
  "scope": {
-  "tour_stops": 261,
+  "tour_stops": 280,
   "map_layers": 10,
   "tracks": {
-   "ownership": 41,
-   "lordship": 28,
-   "tenant_virtual": 22,
-   "occupancy": 91,
-   "other_multiple": 55,
-   "multi_track": 48
+   "ownership": 45,
+   "lordship": 33,
+   "tenant_virtual": 23,
+   "occupancy": 95,
+   "other_multiple": 60,
+   "multi_track": 65
   },
-  "catalogue_records": "those cited by the 261 stops and ten map layers; bodies pending-sync from centre (links live in repo data packs)"
+  "catalogue_records": "those cited by the 280 stops and ten map layers; 19 stops added 1 Jan 2027 carry direct catalogue links; bodies pending-sync from centre"
  },
- "stops_sha256": "97ef591a4da99356905703b7d2b445257269e981a15dc39533e4832b233f0fa7",
+ "stops_sha256": "d3aa07c540355cd470bab00636a916b902abcea9b2fbf951edc6cfaa6c31e5f6",
  "stops": [
   {
    "stop": 1,
@@ -31,1560 +31,1886 @@
   },
   {
    "stop": 2,
-   "when": "c.1100",
-   "line": "Robert Fitzhamon grants Llandough village to Tewkesbury Abbey around 1100.",
-   "sha256": "311eb16fd211222039faff1bb95a3e054794d85657b58f2637ac8d0f130db12c"
-  },
-  {
-   "stop": 3,
-   "when": "1392",
-   "line": "A note cites a 1392 boundary record naming Cwm-Cedwyn; source not attached.",
-   "sha256": "ed752a7cf5e7456a8fdba9be4864934837bc53c409cafe480fc65525bebc13c4"
-  },
-  {
-   "stop": 4,
-   "when": "1535",
-   "line": "A church wealth survey names Tewkesbury Abbey lord of Llandough East.",
-   "sha256": "4390d120b49ed919060b480ea450f0db73585662fe36c93f0374e40522ee0cdf"
-  },
-  {
-   "stop": 5,
-   "when": "1543",
-   "line": "Henry VIII grants Llandough manor to Lord Clynton and Say and Turwitt.",
-   "sha256": "e74fe373f52688e55e1be99a10f7a0986f9c735b6fb564003d9eb2a6219674f5"
-  },
-  {
-   "stop": 6,
-   "when": "1544",
-   "line": "Cardiff Records dates a Cogan manor grant to Sir George Herbert.",
-   "sha256": "f985e78d33d5b576b1e5bbe084a5f462df4d6d57febb6dc06e9f25fdbeb542bc"
-  },
-  {
-   "stop": 7,
-   "when": "1545",
-   "line": "A rent roll places Llandough manor in Herbert's hands by 1545.",
-   "sha256": "4566a5ebd0d5107f1d49d903a1d464d97a646d5ab02cf516f92381fb55e0c1e8"
-  },
-  {
-   "stop": 8,
-   "when": "1547",
-   "line": "An assignment recites George Herbert's thousand-year lease of Cydwin to Edmund Vaughan.",
-   "sha256": "5bdff77f20cd9015b5ce87b38955496191aeb04e1d35d708baa2989f1d00b4c5"
-  },
-  {
-   "stop": 9,
-   "when": "1552",
-   "line": "National Library catalogue dates the earliest Llandough lease to 1552.",
-   "sha256": "d952d42cd022b195797ee050c3648eebc0f589be5463237b28eba74ad6a4e103"
-  },
-  {
-   "stop": 10,
-   "when": "1618–31",
-   "line": "Lease bundle lists two instruments, 1618 and 1631, property unstated.",
-   "sha256": "62e3095a13d033a02dbadbc68569e99837680a53c80fb6f92155db4e27add228"
-  },
-  {
-   "stop": 11,
    "when": "17th century",
    "line": "Most of the Great House Farm farmhouse dates to the 17th century.",
    "sha256": "16bf436421d000fe092ccd84647b952ab5dc3c494174e90888090576b920f37c"
   },
   {
+   "stop": 3,
+   "when": "c.1100",
+   "line": "Robert Fitzhamon grants Llandough village to Tewkesbury Abbey around 1100.",
+   "sha256": "311eb16fd211222039faff1bb95a3e054794d85657b58f2637ac8d0f130db12c"
+  },
+  {
+   "stop": 4,
+   "when": "1392",
+   "line": "A note cites a 1392 boundary record naming Cwm-Cedwyn; source not attached.",
+   "sha256": "ed752a7cf5e7456a8fdba9be4864934837bc53c409cafe480fc65525bebc13c4"
+  },
+  {
+   "stop": 5,
+   "when": "1535",
+   "line": "A church wealth survey names Tewkesbury Abbey lord of Llandough East.",
+   "sha256": "4390d120b49ed919060b480ea450f0db73585662fe36c93f0374e40522ee0cdf"
+  },
+  {
+   "stop": 6,
+   "when": "1536",
+   "line": "A stone bridge, Leckwith Old Bridge, crosses the Ely by 1536.",
+   "catalogue_ids": [
+    "EV-0828"
+   ],
+   "catalogue_links": [
+    "https://bucklerfamily.estate/catalogue/?id=EV-0828"
+   ],
+   "primary_track": "other",
+   "tracks": [
+    "other",
+    "occupancy"
+   ],
+   "sha256": "2951902a1f67ad91864b88251ff6820dc8561d4cb312491f2757809fe3e641f5"
+  },
+  {
+   "stop": 7,
+   "when": "1543",
+   "line": "Henry VIII grants Llandough manor to Lord Clynton and Say and Turwitt.",
+   "sha256": "e74fe373f52688e55e1be99a10f7a0986f9c735b6fb564003d9eb2a6219674f5"
+  },
+  {
+   "stop": 8,
+   "when": "1544",
+   "line": "Cardiff Records dates a Cogan manor grant to Sir George Herbert.",
+   "sha256": "f985e78d33d5b576b1e5bbe084a5f462df4d6d57febb6dc06e9f25fdbeb542bc"
+  },
+  {
+   "stop": 9,
+   "when": "1545",
+   "line": "A rent roll places Llandough manor in Herbert's hands by 1545.",
+   "sha256": "4566a5ebd0d5107f1d49d903a1d464d97a646d5ab02cf516f92381fb55e0c1e8"
+  },
+  {
+   "stop": 10,
+   "when": "1547",
+   "line": "An assignment recites George Herbert's thousand-year lease of Cydwin to Edmund Vaughan.",
+   "sha256": "5bdff77f20cd9015b5ce87b38955496191aeb04e1d35d708baa2989f1d00b4c5"
+  },
+  {
+   "stop": 11,
+   "when": "1552",
+   "line": "National Library catalogue dates the earliest Llandough lease to 1552.",
+   "sha256": "d952d42cd022b195797ee050c3648eebc0f589be5463237b28eba74ad6a4e103"
+  },
+  {
    "stop": 12,
+   "when": "1618–31",
+   "line": "Lease bundle lists two instruments, 1618 and 1631, property unstated.",
+   "sha256": "62e3095a13d033a02dbadbc68569e99837680a53c80fb6f92155db4e27add228"
+  },
+  {
+   "stop": 13,
+   "when": "1647",
+   "line": "A Chancery suit names Llandough in 1647.",
+   "catalogue_ids": [
+    "EV-0670"
+   ],
+   "catalogue_links": [
+    "https://bucklerfamily.estate/catalogue/?id=EV-0670"
+   ],
+   "primary_track": "lordship",
+   "tracks": [
+    "lordship",
+    "ownership"
+   ],
+   "sha256": "2714fd0ea31bcda722e27e5bd8ee5368a3a3502b6ef28da1945d8433696669b5"
+  },
+  {
+   "stop": 14,
+   "when": "1648",
+   "line": "A Chancery suit names Llandough in 1648.",
+   "catalogue_ids": [
+    "EV-0670"
+   ],
+   "catalogue_links": [
+    "https://bucklerfamily.estate/catalogue/?id=EV-0670"
+   ],
+   "primary_track": "lordship",
+   "tracks": [
+    "lordship",
+    "ownership"
+   ],
+   "sha256": "6e163bc9052942fd9909b54f4dc7d061e977fea15d4e4f974dc8d8e70ac137f9"
+  },
+  {
+   "stop": 15,
    "when": "1667",
    "line": "Mary Williams traced her family's occupation of Tŷ Mawr back to 1667.",
    "sha256": "05c0becc480228a3ea7ad4af2f4861a3cab3277892c9ae67498f5618cf346852"
   },
   {
-   "stop": 13,
+   "stop": 16,
+   "when": "1679–1809",
+   "line": "Llandough probate records run 1679 to 1809, including Williams entries.",
+   "catalogue_ids": [
+    "EV-0651"
+   ],
+   "catalogue_links": [
+    "https://bucklerfamily.estate/catalogue/?id=EV-0651"
+   ],
+   "primary_track": "occupancy",
+   "tracks": [
+    "occupancy",
+    "ownership"
+   ],
+   "sha256": "c37851b7a546d3019c2c2e8088872b98b8a67db3b7a3b82ea09ddb552d14f106"
+  },
+  {
+   "stop": 17,
+   "when": "1701",
+   "line": "A Chancery suit names Llandough in 1701.",
+   "catalogue_ids": [
+    "EV-0670"
+   ],
+   "catalogue_links": [
+    "https://bucklerfamily.estate/catalogue/?id=EV-0670"
+   ],
+   "primary_track": "lordship",
+   "tracks": [
+    "lordship",
+    "ownership"
+   ],
+   "sha256": "9825fec3a995b52e7793da9f314ca4cc51388ee1b3565d9ffa062b31b81043e9"
+  },
+  {
+   "stop": 18,
    "when": "1719",
    "line": "The lease series records a 1719 lease of Cydfin Farm.",
    "sha256": "3cef2de8fb0df7132dabbf5b465f676cb602ec37eb144dee23143107e6d7efc8"
   },
   {
-   "stop": 14,
-   "when": "1740",
-   "line": "The lease series records a further Cydfin Farm lease, 1740.",
-   "sha256": "2cb6f25989ffdd382a76db4c3a0498c5df07f5413ba82e7e7f5b99168a2fda0e"
-  },
-  {
-   "stop": 15,
+   "stop": 19,
    "when": "1739/40",
    "line": "The National Library catalogue records Vaughan assigning the Cydwin lease to Mathews.",
    "sha256": "bdbffcc942efffe61d56ad602e03dca2220ecbd22ed164f24980278d4e7acba6"
   },
   {
-   "stop": 16,
+   "stop": 20,
+   "when": "1740",
+   "line": "The lease series records a further Cydfin Farm lease, 1740.",
+   "sha256": "2cb6f25989ffdd382a76db4c3a0498c5df07f5413ba82e7e7f5b99168a2fda0e"
+  },
+  {
+   "stop": 21,
    "when": "1766",
    "line": "1766 Plymouth survey maps a 30-acre Llandough holding leased for three lives.",
    "sha256": "22251f54af2c593ff0633fb0f412d28a895bd1071b2c6bd451a8d6940d71fe71"
   },
   {
-   "stop": 17,
+   "stop": 22,
    "when": "1767",
    "line": "By 1767 marriages bring the manors to Hurst and Jones.",
    "sha256": "bb7fbf7c5d2e697b13870f2f4bc7cf62bb95e31a6deec61b04b4d0c54daed4de"
   },
   {
-   "stop": 18,
+   "stop": 23,
    "when": "1770",
    "line": "A Llandough memorial records Edmond Vaughan's death at 79.",
    "sha256": "b241d6efdebbd339b09078a64d45702b60895779219e69406a7550a31ef83b00"
   },
   {
-   "stop": 19,
+   "stop": 24,
    "when": "1770",
    "line": "William Thomas records Edmond Vaughan of Corner's Well being buried at Llandough-juxta-Penarth.",
    "sha256": "d54340cc99af83ef8daf5e438870034f3d62473acd635dd54ef863bcbf0e1250"
   },
   {
-   "stop": 20,
-   "when": "Late 18th century",
-   "line": "The Mathew papers list a Tŷ Mawr farm plan marked Gedrych property.",
-   "sha256": "b20b5be91483fad69dca1b1513f756dc3b960597c4fcc1f1e5bb3dd099f0578c"
-  },
-  {
-   "stop": 21,
+   "stop": 25,
    "when": "1793",
    "line": "Earl of Bute buys the manors of Llandough, Cogan and Kibbor-and-Cardiff (White Friars) from Calvert Richard Jones for £19,000: lordship and chief rents pass, Great House freehold not named.",
    "sha256": "bd0aaa67c7fb76c7ccc32900df8b11d9430467edcbc7e8efd837390e6358ce0c"
   },
   {
-   "stop": 22,
+   "stop": 26,
    "when": "c.1800",
    "line": "The Corbett papers catalogue a plan of Tŷ Mawr farm, c.1800.",
    "sha256": "9a98a8ed532d8b8b6f9a47f8b6fa9c1bd618b648660e6afcc5cb49dac323b5af"
   },
   {
-   "stop": 23,
-   "when": "1806–07",
-   "line": "Catalogue entries record an 1806–07 exchange bringing the farm to Bute.",
-   "sha256": "b45d9d7541e4a57ab4aa0f17f94acc6ea7200a1ce8a8cb81a30ac1a16d59750e"
-  },
-  {
-   "stop": 24,
-   "when": "1811",
-   "line": "Bute title deeds catalogue an 1811 dwelling house by the churchyard.",
-   "sha256": "e7972ae62f05efb3184c23d0ca7fb86fbe08b4d570f3c8ed7d7115d3d59196ac"
-  },
-  {
-   "stop": 25,
-   "when": "1812",
-   "line": "An 1812 sale offers 43 lots totalling 2,017 acres. Unsourced.",
-   "sha256": "29d0a8fa00eda098c5af4f6e59e5468ecda2f30de6f0395d9c7eead577cc8fd1"
-  },
-  {
-   "stop": 26,
-   "when": "1813",
-   "line": "Chancery sale of Hurst freehold estates in Llandough advertised, 1813.",
-   "sha256": "09eecd2e178814cfbc277d340a3c4a34e191040d7006daabf9593910188f5d9b"
-  },
-  {
    "stop": 27,
-   "when": "1815",
-   "line": "The lease series records a further Cydfin Farm lease, 1815.",
-   "sha256": "45e37bbe2efb74f5a0c78b2e68aab230acfd303498213db575684368f090ced2"
-  },
-  {
-   "stop": 28,
-   "when": "1819",
-   "line": "Bute courts baron held at John Gedrych's inn, Llandough.",
-   "sha256": "f24735759f7a3dd55583ec3dcbc031cd4b37b2e79f13312520a0b10a17f019da"
-  },
-  {
-   "stop": 29,
-   "when": "1821",
-   "line": "Bute estate rentals begin listing Llandough and Cogan, 1821.",
-   "sha256": "c6b5aa1aed2cefdd266a67c669e3b6d9b980e2967f64f6a574ed670c518ff25f"
-  },
-  {
-   "stop": 30,
-   "when": "1824",
-   "line": "David Stewart's plan 19 names Cedfin or Tŷ Mawr Farm.",
-   "sha256": "46687a011f87f9d086d0cd0e6bd389e55ed3cfd06d693fab3c1c22bbae2bb7b7"
-  },
-  {
-   "stop": 31,
-   "when": "1824",
-   "line": "1824 survey terrier reads “Late Thos. Williams now John Gedrick” at Cedfin.",
-   "sha256": "fdebb439bd233e43167455ea94018a788246818ccb7886cdc6054d168a2ee812"
-  },
-  {
-   "stop": 32,
-   "when": "1824",
-   "line": "1824 plan separates Llandough Farm, 166 acres, from Cedfin or Ty Mawr.",
-   "sha256": "9c15bf88a4c2519dbd17d6d42cf2fa2ddf3cb4fbe3eae8b1ee4d7a14f21b454e"
-  },
-  {
-   "stop": 33,
-   "when": "c.1841",
-   "line": "The tithe names John Williams occupier of 36 parcels, about 119 acres.",
-   "sha256": "366ac54e9b3a33fa5b473a5d63b02166d578acef1cf740d622773d93eb3247c3"
-  },
-  {
-   "stop": 34,
-   "when": "1847",
-   "line": "Williams's son wins a prize at the Leckwith ploughing match.",
-   "sha256": "469bc9c590af5e599f4457f3676f665063f2596b6c3c12a5e785194e28956fb9"
-  },
-  {
-   "stop": 35,
-   "when": "1851",
-   "line": "Daniel Thomas begins the Llandough lime works. Unsourced.",
-   "sha256": "5f7cbfcab5a828edacabf2169d07f080982f560784706eb472bc4eec4a8f5c07"
-  },
-  {
-   "stop": 36,
-   "when": "1852",
-   "line": "William, second son of John Williams, marries Martha Rees.",
-   "sha256": "2f8dfee78a306230bb9a619077282b4f5807b305943a6a4478a84633f0e9c32f"
-  },
-  {
-   "stop": 37,
-   "when": "1853",
-   "line": "1853 probate papers for a John Williams, Llandough, catalogued only.",
-   "sha256": "f784bea71f76daca483d93a5d451111eb97df7242a2f4de92b385968deb755c2"
-  },
-  {
-   "stop": 38,
-   "when": "1853",
-   "line": "Emilia Williams, late John Williams's daughter, marries Jenkin Rees at Ystradyfodwg.",
-   "sha256": "9982b6bd50196e8342cacbad3b2f82f89731609f1023fc90f7a4c7f162b52933"
-  },
-  {
-   "stop": 39,
-   "when": "1855",
-   "line": "1904 report dates John Williams’s Llandough Farm tenancy to 1855; Llandough Farm is a separate farm from Great House Farm. An 1886 obituary says Thomas Rees held Llandough Farm until his death.",
-   "sha256": "352261239c3e35ee0ddd255b1d28d6ea1db5d538a107a08780b584b496ea1f34"
-  },
-  {
-   "stop": 40,
-   "when": "c.1858",
-   "line": "1931 letter records spearhead, spur, six skeletons found at Church Farm.",
-   "sha256": "bbb04c008b992c95ebdeaf9bf02e1c1d50ec8aca394bfdd8c0c0bd359c518bca"
-  },
-  {
-   "stop": 41,
-   "when": "1862",
-   "line": "Two brothers fined for stealing John Williams's apples, 1862.",
-   "sha256": "4b9cbda97aafad7a15e88ba7585f63b54032c6a1f77bbdd045082d21fd76c85e"
-  },
-  {
-   "stop": 42,
-   "when": "1864",
-   "line": "A fat pig stolen from John Williams, lime-burner, Llandough.",
-   "sha256": "9e8b1119efb86835594a36bffecceca406a2f8e9b1e67711ecb2d0925eb16212"
-  },
-  {
-   "stop": 43,
-   "when": "1864",
-   "line": "Amy Williams, widow of John Williams of Great House Farm, dies.",
-   "sha256": "daea86e2532d9d52c17c0d8543562be4ddb8e458d66e1709265fb6ff969c3dab"
-  },
-  {
-   "stop": 44,
-   "when": "1865–66",
-   "line": "1865–66 directories name two John Williamses: farmer and lime burner.",
-   "sha256": "7cc8f1f63257872343e6891799e3408b2225a6a19b4d15c299f2f4338c7dc0ee"
-  },
-  {
-   "stop": 45,
-   "when": "1866",
-   "line": "Ellen Williams, John Williams's daughter, baptised at Great House Farm.",
-   "sha256": "d327ddbf6b95af3186114d7e0d1672cafa5e938033a3045bf7050c31ea0cbfbc"
-  },
-  {
-   "stop": 46,
-   "when": "1867",
-   "line": "John Williams, son of John Williams, farmer, baptised at Great House Farm.",
-   "sha256": "35774c3a430efab4776f18ab9c9b25be250c27b53b44b795e52f19bb595a7ea7"
-  },
-  {
-   "stop": 47,
-   "when": "1868",
-   "line": "Job Davies and John Williams appointed Llandough overseers of the poor.",
-   "sha256": "cfad0f6881e56edb36a8c2c1f6f4c4983729e9615d8679fae17295cd16438b15"
-  },
-  {
-   "stop": 48,
-   "when": "1868",
-   "line": "Slater's directory lists John Williams at Great House, Llandough.",
-   "sha256": "929d4dd7978616e5f3c860782027ecd03297466c38140d45ac5dd696a44f5ccd"
-  },
-  {
-   "stop": 49,
-   "when": "1869",
-   "line": "Probate Court hears Gedrych v. Davies on the Llandough parish registers.",
-   "sha256": "51fbecbbf3579bdb8708cacf6b52e08fdec72838da11506c06db40f4daa11d8b"
-  },
-  {
-   "stop": 50,
-   "when": "1870",
-   "line": "Job David and John Williams appointed Llandough overseers of the poor, 1870.",
-   "sha256": "e738544bad6ac4a19146320716aca798006e424a1b3e48b537c691c0e8465f3a"
-  },
-  {
-   "stop": 51,
-   "when": "1871",
-   "line": "1871 census: John Williams, 43, farmer of 110 acres, Great House Farm.",
-   "sha256": "a88b709ed48a4abb47a8ab8c9498e03753081ce7e1242c5fa161be17dcd2ab95"
-  },
-  {
-   "stop": 52,
-   "when": "1872",
-   "line": "David Williams, John Williams's son, baptised at Great House Farm, Llandough.",
-   "sha256": "9f95b984e2e25eaf745275b85c1b9918efbd7731d2a8a56f38b7af053a5a9ec1"
-  },
-  {
-   "stop": 53,
-   "when": "1872–76",
-   "line": "Poor-rate books record John Williams's farm under Lord Bute, 1872–76.",
-   "sha256": "cac933b42f6a34109ca7b374b4e2e35f7de8f3c10205995a5d1033376da750d4"
-  },
-  {
-   "stop": 54,
-   "when": "1873",
-   "line": "1873 Owners of Land lists four Llandough owners, none Williams or Buckler.",
-   "sha256": "0b3122b665cc7780c151cea2c073a1fe83f7e736cf1a80acaef1bb30031600ad"
-  },
-  {
-   "stop": 55,
-   "when": "1875",
-   "line": "Bute deeds catalogue 19 acres for Cogan Pill brick and tile works.",
-   "sha256": "abbd643ad28ca832d7676b412dcbbf454fc0c3dd45944a981257c79437d3a9de"
-  },
-  {
-   "stop": 56,
-   "when": "1875",
-   "line": "John Williams of Llandough takes second prize for a hunter, 1875.",
-   "sha256": "f2d28904bbe1afee32cf09e6e1f284da1221eda8c84519ff9862dc5591a435e6"
-  },
-  {
-   "stop": 57,
-   "when": "1876–1912",
-   "line": "Bute deeds catalogue 33 former Great House Farm acres for limeworks.",
-   "sha256": "4ccd7e061b195d917e5e9073a848186d309fab01d5b553129d5f218209921c33"
-  },
-  {
-   "stop": 58,
-   "when": "1876–77",
-   "line": "Bute Country rentals begin, covering Leckwith and Llandough.",
-   "sha256": "8077cde3a78b18ba4bc18ed1c0163686586dcbb61b8d5f68cc5f9df4583be309"
-  },
-  {
-   "stop": 59,
-   "when": "1877",
-   "line": "A Bute agreement with Daniel Thomas and Son is catalogued, not inspected.",
-   "sha256": "240694e57046c85e1e71d568c0848a849d956de714f9ba7071fbc670feb38be3"
-  },
-  {
-   "stop": 60,
-   "when": "1877",
-   "line": "Elias May fined for stealing apples from John Williams's garden, Llandough.",
-   "sha256": "4d55c4d7622613cff1afa29a5a4dfcc53409203391c96d4142f8d14673c09d44"
-  },
-  {
-   "stop": 61,
-   "when": "Sep 1877",
-   "line": "The catalogue lists a second John Williams lease, September 1877, reference DBDT/1/6. Unsourced.",
-   "sha256": "f106c1d197f1556447367d829ce53f67b92a451a0cbdd146f1b5b7a0ae932adb"
-  },
-  {
-   "stop": 62,
-   "when": "1877",
-   "line": "Family testimony describes a John Williams lease with quarrying clause.",
-   "sha256": "7b58de4da109eb3abe0b1a59d7f55df7a93b6c7831ab1a72ead330248456da05"
-  },
-  {
-   "stop": 63,
-   "when": "Nov 1877",
-   "line": "The catalogue lists DBDT/18/1 and a William Morris lease, DBDT/18/2, November 1877. Unsourced.",
-   "sha256": "53a27440f1b7c42a56975586bd9a2e72471480adbb991f5a7d6cc77293a1e0b0"
-  },
-  {
-   "stop": 64,
-   "when": "1878",
-   "line": "Five men fined for stealing apples from J. Williams's orchard, Llandough.",
-   "sha256": "c97e1d65e72f29e205080a6fe00a932dad1c5361b4ece441b135e9e9eda41ee2"
-  },
-  {
-   "stop": 65,
-   "when": "1880",
-   "line": "Glamorgan Archives catalogues an 1880 Llandough bowling alley deed.",
-   "sha256": "6653fd5d7ef3fd460808700310eeec5ab665607c28a467e288afe1a4707c0d8a"
-  },
-  {
-   "stop": 66,
-   "when": "1881",
-   "line": "1881 census enters the house as “Llandough Home Farm”.",
-   "sha256": "c2a910941c056f33b07cf2ae6beeb0c6377fb84c2e919783a9fce44fc7d055d4"
-  },
-  {
-   "stop": 67,
-   "when": "1881",
-   "line": "John Williams, lime-burner, of Elm Cottage, Llandough, dies December 1881.",
-   "sha256": "0458e2f48646986d7569081d40f12bd315207a1f3fd2c9754a71e2879e83e377"
-  },
-  {
-   "stop": 68,
-   "when": "1885",
-   "line": "John Payne fined £1 for stealing a measure from John Williams.",
-   "sha256": "ef6f15e8c1ed36b6badebad7008d1e1181b9032e89b8aa4533a49411b269f247"
-  },
-  {
-   "stop": 69,
-   "when": "1886",
-   "line": "Thomas Rees of Llandough Farm, a Bute tenant, dies aged 89.",
-   "sha256": "e8cec6654be136b5417eaf313d62434b0a77c042f5586ac3bc13dc70a141f93a"
-  },
-  {
-   "stop": 70,
-   "when": "1887",
-   "line": "Daniel Thomas, who began Llandough Lime Works in 1851, dies aged 81.",
-   "sha256": "e842ea19621e87f772a29dc810cca3f541612fad8195b2dafb7f9db86777735b"
-  },
-  {
-   "stop": 71,
-   "when": "1889",
-   "line": "Court report: apples taken from John Williams's Great House Farm orchard.",
-   "sha256": "92b93bf3ce7e8c2bc65c83e916d48ee806343335d39a1fc70d18e71b6db25679"
-  },
-  {
-   "stop": 72,
-   "when": "1890",
-   "line": "Rector conveys 7 acres of glebeland to Thomas Roe Thompson, £1,000.",
-   "sha256": "2fea7c544d61f630eee8b932c5047c321f0d3d0799dedf5961d88a2812353edb"
-  },
-  {
-   "stop": 73,
    "when": "Late 1800s (family account, 28 Dec 2026)",
    "line": "Family account, stated 28 December 2026: the family got Cardiff Castle furniture in the late 1800s when the castle was redecorated. Unsourced.",
    "sha256": "e4306379063bd00565caaef3dc29ffb6d6668b92e073c56fda12508f76d4c4da"
   },
   {
+   "stop": 28,
+   "when": "1806–07",
+   "line": "Catalogue entries record an 1806–07 exchange bringing the farm to Bute.",
+   "sha256": "b45d9d7541e4a57ab4aa0f17f94acc6ea7200a1ce8a8cb81a30ac1a16d59750e"
+  },
+  {
+   "stop": 29,
+   "when": "1811",
+   "line": "Bute title deeds catalogue an 1811 dwelling house by the churchyard.",
+   "sha256": "e7972ae62f05efb3184c23d0ca7fb86fbe08b4d570f3c8ed7d7115d3d59196ac"
+  },
+  {
+   "stop": 30,
+   "when": "1812",
+   "line": "An 1812 sale offers 43 lots totalling 2,017 acres. Unsourced.",
+   "sha256": "29d0a8fa00eda098c5af4f6e59e5468ecda2f30de6f0395d9c7eead577cc8fd1"
+  },
+  {
+   "stop": 31,
+   "when": "1813",
+   "line": "Chancery sale of Hurst freehold estates in Llandough advertised, 1813.",
+   "sha256": "09eecd2e178814cfbc277d340a3c4a34e191040d7006daabf9593910188f5d9b"
+  },
+  {
+   "stop": 32,
+   "when": "1815",
+   "line": "The lease series records a further Cydfin Farm lease, 1815.",
+   "sha256": "45e37bbe2efb74f5a0c78b2e68aab230acfd303498213db575684368f090ced2"
+  },
+  {
+   "stop": 33,
+   "when": "1819",
+   "line": "Bute courts baron held at John Gedrych's inn, Llandough.",
+   "sha256": "f24735759f7a3dd55583ec3dcbc031cd4b37b2e79f13312520a0b10a17f019da"
+  },
+  {
+   "stop": 34,
+   "when": "1821",
+   "line": "Bute estate rentals begin listing Llandough and Cogan, 1821.",
+   "sha256": "c6b5aa1aed2cefdd266a67c669e3b6d9b980e2967f64f6a574ed670c518ff25f"
+  },
+  {
+   "stop": 35,
+   "when": "1824",
+   "line": "David Stewart's plan 19 names Cedfin or Tŷ Mawr Farm.",
+   "sha256": "46687a011f87f9d086d0cd0e6bd389e55ed3cfd06d693fab3c1c22bbae2bb7b7"
+  },
+  {
+   "stop": 36,
+   "when": "1824",
+   "line": "1824 survey terrier reads “Late Thos. Williams now John Gedrick” at Cedfin.",
+   "sha256": "fdebb439bd233e43167455ea94018a788246818ccb7886cdc6054d168a2ee812"
+  },
+  {
+   "stop": 37,
+   "when": "1824",
+   "line": "1824 plan separates Llandough Farm, 166 acres, from Cedfin or Ty Mawr.",
+   "sha256": "9c15bf88a4c2519dbd17d6d42cf2fa2ddf3cb4fbe3eae8b1ee4d7a14f21b454e"
+  },
+  {
+   "stop": 38,
+   "when": "c.1841",
+   "line": "The tithe names John Williams occupier of 36 parcels, about 119 acres.",
+   "sha256": "366ac54e9b3a33fa5b473a5d63b02166d578acef1cf740d622773d93eb3247c3"
+  },
+  {
+   "stop": 39,
+   "when": "1847",
+   "line": "Williams's son wins a prize at the Leckwith ploughing match.",
+   "sha256": "469bc9c590af5e599f4457f3676f665063f2596b6c3c12a5e785194e28956fb9"
+  },
+  {
+   "stop": 40,
+   "when": "1851",
+   "line": "Daniel Thomas begins the Llandough lime works. Unsourced.",
+   "sha256": "5f7cbfcab5a828edacabf2169d07f080982f560784706eb472bc4eec4a8f5c07"
+  },
+  {
+   "stop": 41,
+   "when": "1852",
+   "line": "William, second son of John Williams, marries Martha Rees.",
+   "sha256": "2f8dfee78a306230bb9a619077282b4f5807b305943a6a4478a84633f0e9c32f"
+  },
+  {
+   "stop": 42,
+   "when": "1853",
+   "line": "1853 probate papers for a John Williams, Llandough, catalogued only.",
+   "sha256": "f784bea71f76daca483d93a5d451111eb97df7242a2f4de92b385968deb755c2"
+  },
+  {
+   "stop": 43,
+   "when": "1853",
+   "line": "Emilia Williams, late John Williams's daughter, marries Jenkin Rees at Ystradyfodwg.",
+   "sha256": "9982b6bd50196e8342cacbad3b2f82f89731609f1023fc90f7a4c7f162b52933"
+  },
+  {
+   "stop": 44,
+   "when": "1855",
+   "line": "1904 report dates John Williams’s Llandough Farm tenancy to 1855; Llandough Farm is a separate farm from Great House Farm. An 1886 obituary says Thomas Rees held Llandough Farm until his death.",
+   "sha256": "352261239c3e35ee0ddd255b1d28d6ea1db5d538a107a08780b584b496ea1f34"
+  },
+  {
+   "stop": 45,
+   "when": "c.1858",
+   "line": "1931 letter records spearhead, spur, six skeletons found at Church Farm.",
+   "sha256": "bbb04c008b992c95ebdeaf9bf02e1c1d50ec8aca394bfdd8c0c0bd359c518bca"
+  },
+  {
+   "stop": 46,
+   "when": "1858–66",
+   "line": "Penarth Harbour Dock and Railway conveyances take Llandough land, 1858 to 1866.",
+   "catalogue_ids": [
+    "EV-0671"
+   ],
+   "catalogue_links": [
+    "https://bucklerfamily.estate/catalogue/?id=EV-0671"
+   ],
+   "primary_track": "ownership",
+   "tracks": [
+    "ownership",
+    "lordship"
+   ],
+   "sha256": "8a84feccbb712f12a502d10269f17b2bda11936e9e254c766a84350720761c43"
+  },
+  {
+   "stop": 47,
+   "when": "1862",
+   "line": "Two brothers fined for stealing John Williams's apples, 1862.",
+   "sha256": "4b9cbda97aafad7a15e88ba7585f63b54032c6a1f77bbdd045082d21fd76c85e"
+  },
+  {
+   "stop": 48,
+   "when": "1864",
+   "line": "A fat pig stolen from John Williams, lime-burner, Llandough.",
+   "sha256": "9e8b1119efb86835594a36bffecceca406a2f8e9b1e67711ecb2d0925eb16212"
+  },
+  {
+   "stop": 49,
+   "when": "1864",
+   "line": "Amy Williams, widow of John Williams of Great House Farm, dies.",
+   "sha256": "daea86e2532d9d52c17c0d8543562be4ddb8e458d66e1709265fb6ff969c3dab"
+  },
+  {
+   "stop": 50,
+   "when": "1865–66",
+   "line": "1865–66 directories name two John Williamses: farmer and lime burner.",
+   "sha256": "7cc8f1f63257872343e6891799e3408b2225a6a19b4d15c299f2f4338c7dc0ee"
+  },
+  {
+   "stop": 51,
+   "when": "1865–67",
+   "line": "St Dochdwy's Church is rebuilt, 1865 to 1867.",
+   "catalogue_ids": [
+    "EV-0664"
+   ],
+   "catalogue_links": [
+    "https://bucklerfamily.estate/catalogue/?id=EV-0664"
+   ],
+   "primary_track": "other",
+   "tracks": [
+    "other",
+    "occupancy"
+   ],
+   "sha256": "0011acc00f153836a14538ae32e8ed93c1b939c7cd8994fae089df4f77f110d0"
+  },
+  {
+   "stop": 52,
+   "when": "1866",
+   "line": "Ellen Williams, John Williams's daughter, baptised at Great House Farm.",
+   "sha256": "d327ddbf6b95af3186114d7e0d1672cafa5e938033a3045bf7050c31ea0cbfbc"
+  },
+  {
+   "stop": 53,
+   "when": "1867",
+   "line": "John Williams, son of John Williams, farmer, baptised at Great House Farm.",
+   "sha256": "35774c3a430efab4776f18ab9c9b25be250c27b53b44b795e52f19bb595a7ea7"
+  },
+  {
+   "stop": 54,
+   "when": "1868",
+   "line": "Job Davies and John Williams appointed Llandough overseers of the poor.",
+   "sha256": "cfad0f6881e56edb36a8c2c1f6f4c4983729e9615d8679fae17295cd16438b15"
+  },
+  {
+   "stop": 55,
+   "when": "1868",
+   "line": "Slater's directory lists John Williams at Great House, Llandough.",
+   "sha256": "929d4dd7978616e5f3c860782027ecd03297466c38140d45ac5dd696a44f5ccd"
+  },
+  {
+   "stop": 56,
+   "when": "1869",
+   "line": "Probate Court hears Gedrych v. Davies on the Llandough parish registers.",
+   "sha256": "51fbecbbf3579bdb8708cacf6b52e08fdec72838da11506c06db40f4daa11d8b"
+  },
+  {
+   "stop": 57,
+   "when": "1870",
+   "line": "Job David and John Williams appointed Llandough overseers of the poor, 1870.",
+   "sha256": "e738544bad6ac4a19146320716aca798006e424a1b3e48b537c691c0e8465f3a"
+  },
+  {
+   "stop": 58,
+   "when": "1871",
+   "line": "1871 census: John Williams, 43, farmer of 110 acres, Great House Farm.",
+   "sha256": "a88b709ed48a4abb47a8ab8c9498e03753081ce7e1242c5fa161be17dcd2ab95"
+  },
+  {
+   "stop": 59,
+   "when": "1872",
+   "line": "David Williams, John Williams's son, baptised at Great House Farm, Llandough.",
+   "sha256": "9f95b984e2e25eaf745275b85c1b9918efbd7731d2a8a56f38b7af053a5a9ec1"
+  },
+  {
+   "stop": 60,
+   "when": "1872–76",
+   "line": "Poor-rate books record John Williams's farm under Lord Bute, 1872–76.",
+   "sha256": "cac933b42f6a34109ca7b374b4e2e35f7de8f3c10205995a5d1033376da750d4"
+  },
+  {
+   "stop": 61,
+   "when": "1873",
+   "line": "1873 Owners of Land lists four Llandough owners, none Williams or Buckler.",
+   "sha256": "0b3122b665cc7780c151cea2c073a1fe83f7e736cf1a80acaef1bb30031600ad"
+  },
+  {
+   "stop": 62,
+   "when": "1875",
+   "line": "Bute deeds catalogue 19 acres for Cogan Pill brick and tile works.",
+   "sha256": "abbd643ad28ca832d7676b412dcbbf454fc0c3dd45944a981257c79437d3a9de"
+  },
+  {
+   "stop": 63,
+   "when": "1875",
+   "line": "John Williams of Llandough takes second prize for a hunter, 1875.",
+   "sha256": "f2d28904bbe1afee32cf09e6e1f284da1221eda8c84519ff9862dc5591a435e6"
+  },
+  {
+   "stop": 64,
+   "when": "1876–1912",
+   "line": "Bute deeds catalogue 33 former Great House Farm acres for limeworks.",
+   "sha256": "4ccd7e061b195d917e5e9073a848186d309fab01d5b553129d5f218209921c33"
+  },
+  {
+   "stop": 65,
+   "when": "1876–77",
+   "line": "Bute Country rentals begin, covering Leckwith and Llandough.",
+   "sha256": "8077cde3a78b18ba4bc18ed1c0163686586dcbb61b8d5f68cc5f9df4583be309"
+  },
+  {
+   "stop": 66,
+   "when": "1877",
+   "line": "A Bute agreement with Daniel Thomas and Son is catalogued, not inspected.",
+   "sha256": "240694e57046c85e1e71d568c0848a849d956de714f9ba7071fbc670feb38be3"
+  },
+  {
+   "stop": 67,
+   "when": "1877",
+   "line": "Elias May fined for stealing apples from John Williams's garden, Llandough.",
+   "sha256": "4d55c4d7622613cff1afa29a5a4dfcc53409203391c96d4142f8d14673c09d44"
+  },
+  {
+   "stop": 68,
+   "when": "Sep 1877",
+   "line": "The catalogue lists a second John Williams lease, September 1877, reference DBDT/1/6. Unsourced.",
+   "sha256": "f106c1d197f1556447367d829ce53f67b92a451a0cbdd146f1b5b7a0ae932adb"
+  },
+  {
+   "stop": 69,
+   "when": "1877",
+   "line": "Family testimony describes a John Williams lease with quarrying clause.",
+   "sha256": "7b58de4da109eb3abe0b1a59d7f55df7a93b6c7831ab1a72ead330248456da05"
+  },
+  {
+   "stop": 70,
+   "when": "Nov 1877",
+   "line": "The catalogue lists DBDT/18/1 and a William Morris lease, DBDT/18/2, November 1877. Unsourced.",
+   "sha256": "53a27440f1b7c42a56975586bd9a2e72471480adbb991f5a7d6cc77293a1e0b0"
+  },
+  {
+   "stop": 71,
+   "when": "1877",
+   "line": "The Bute trustees' abstract records receipts and payments for 1877.",
+   "catalogue_ids": [
+    "EV-0007"
+   ],
+   "catalogue_links": [
+    "https://bucklerfamily.estate/catalogue/?id=EV-0007"
+   ],
+   "primary_track": "tenant",
+   "tracks": [
+    "tenant",
+    "lordship"
+   ],
+   "sha256": "6efb99a0822ebdafba4a9eab273b79e5091e0b95840491d06b877a9bd449a0db"
+  },
+  {
+   "stop": 72,
+   "when": "1878",
+   "line": "Five men fined for stealing apples from J. Williams's orchard, Llandough.",
+   "sha256": "c97e1d65e72f29e205080a6fe00a932dad1c5361b4ece441b135e9e9eda41ee2"
+  },
+  {
+   "stop": 73,
+   "when": "1880",
+   "line": "Glamorgan Archives catalogues an 1880 Llandough bowling alley deed.",
+   "sha256": "6653fd5d7ef3fd460808700310eeec5ab665607c28a467e288afe1a4707c0d8a"
+  },
+  {
    "stop": 74,
+   "when": "1881",
+   "line": "1881 census enters the house as “Llandough Home Farm”.",
+   "sha256": "c2a910941c056f33b07cf2ae6beeb0c6377fb84c2e919783a9fce44fc7d055d4"
+  },
+  {
+   "stop": 75,
+   "when": "1881",
+   "line": "John Williams, lime-burner, of Elm Cottage, Llandough, dies December 1881.",
+   "sha256": "0458e2f48646986d7569081d40f12bd315207a1f3fd2c9754a71e2879e83e377"
+  },
+  {
+   "stop": 76,
+   "when": "1885",
+   "line": "John Payne fined £1 for stealing a measure from John Williams.",
+   "sha256": "ef6f15e8c1ed36b6badebad7008d1e1181b9032e89b8aa4533a49411b269f247"
+  },
+  {
+   "stop": 77,
+   "when": "1886",
+   "line": "Thomas Rees of Llandough Farm, a Bute tenant, dies aged 89.",
+   "sha256": "e8cec6654be136b5417eaf313d62434b0a77c042f5586ac3bc13dc70a141f93a"
+  },
+  {
+   "stop": 78,
+   "when": "1886",
+   "line": "Canton and Ely Commons are compulsorily acquired in 1886, over £18,000 to commoners and the lord of the manor.",
+   "catalogue_ids": [
+    "EV-0679"
+   ],
+   "catalogue_links": [
+    "https://bucklerfamily.estate/catalogue/?id=EV-0679"
+   ],
+   "primary_track": "lordship",
+   "tracks": [
+    "lordship",
+    "ownership"
+   ],
+   "sha256": "0d28eb3799bdd9551edc78a6969e2def5d98278309c4230b2875d3556e7bf052"
+  },
+  {
+   "stop": 79,
+   "when": "1887",
+   "line": "Daniel Thomas, who began Llandough Lime Works in 1851, dies aged 81.",
+   "sha256": "e842ea19621e87f772a29dc810cca3f541612fad8195b2dafb7f9db86777735b"
+  },
+  {
+   "stop": 80,
+   "when": "1889",
+   "line": "Court report: apples taken from John Williams's Great House Farm orchard.",
+   "sha256": "92b93bf3ce7e8c2bc65c83e916d48ee806343335d39a1fc70d18e71b6db25679"
+  },
+  {
+   "stop": 81,
+   "when": "1890",
+   "line": "Rector conveys 7 acres of glebeland to Thomas Roe Thompson, £1,000.",
+   "sha256": "2fea7c544d61f630eee8b932c5047c321f0d3d0799dedf5961d88a2812353edb"
+  },
+  {
+   "stop": 82,
    "when": "1890",
    "line": "Cardiff youth charged with stealing 3d of apples, Great House Farm.",
    "sha256": "0c34efca02831124d0b2680d1a9567a15e0a6922b270b4e5bd6ee4ac2a67a23b"
   },
   {
-   "stop": 75,
+   "stop": 83,
    "when": "1891",
    "line": "John Williams and Evan Reynolds appointed Llandough overseers of the poor.",
    "sha256": "4912ed942a405c9c18ba9e01dfa35854911bacbf05016d6345828b6f5b8779d2"
   },
   {
-   "stop": 76,
+   "stop": 84,
    "when": "1891",
    "line": "Owen's directory lists John Williams as an overseer at Great House Farm.",
    "sha256": "7d2c641798b411fa4764d86122ed41474b1fbe9461fd0a3aa284e0635b6427ed"
   },
   {
-   "stop": 77,
+   "stop": 85,
    "when": "1891",
    "line": "Court report: three geese allegedly stolen from Great House Farm.",
    "sha256": "35717bbbc110aed86b28cdbd1d310681c9c93f117e9f378ad2eafc4130b686c5"
   },
   {
-   "stop": 78,
+   "stop": 86,
+   "when": "1891–1955",
+   "line": "Family tree planting and other acts of occupation on Parcel A are recorded from 1891 to 1955 and after.",
+   "catalogue_ids": [
+    "EV-0009"
+   ],
+   "catalogue_links": [
+    "https://bucklerfamily.estate/catalogue/?id=EV-0009"
+   ],
+   "primary_track": "occupancy",
+   "tracks": [
+    "occupancy",
+    "ownership"
+   ],
+   "sha256": "3d3494029079bd12a56fbdd01aec2893baeab74214bd5c3dda00247180b79dab"
+  },
+  {
+   "stop": 87,
    "when": "1893",
    "line": "Auction offers two acres of Plantation Wood in Leckwith and Llandough.",
    "sha256": "f692ffb64f8901413b3df09e9c21f8f42e933ac30834c7dc17fde77e4b14caea"
   },
   {
-   "stop": 79,
+   "stop": 88,
    "when": "1894",
    "line": "John Stuart Corbett, Bute's estate agent, dies at Cogan Pill House.",
    "sha256": "79fbcbaf678bc5fddf2a4d6029586761c8685d3cb85cbc7dbf1bb603dc2da2de"
   },
   {
-   "stop": 80,
+   "stop": 89,
    "when": "1894",
    "line": "Three boys charged with stealing a lamb from John Williams's field.",
    "sha256": "ba7e1092c7ce0904c7d50fcc8cf1dce97ef636e2c1560246fd5f0a3db0dbc39c"
   },
   {
-   "stop": 81,
+   "stop": 90,
    "when": "1894",
    "line": "Swine fever: five pigs of Mr Williams, Great House, slaughtered.",
    "sha256": "102dccd565193fe3c9fcaaef62e33ec4078f50c31f2c16265672f1757510426d"
   },
   {
-   "stop": 82,
+   "stop": 91,
    "when": "1894",
    "line": "Printed notice sets manorial courts at the Merry Harrier, Llandough.",
    "sha256": "79c7290c9ae2cda2fbc95b4f7af97836c3860cb0f7dd41bd0ed2eac28924584b"
   },
   {
-   "stop": 83,
+   "stop": 92,
    "when": "1895",
    "line": "Robert and David Williams fined 20s each for poaching on Bute land.",
    "sha256": "4b5d8476759949bdffad738c2d1b4bb331e4a9dc31cfb60f3e943da865e5bd84"
   },
   {
-   "stop": 84,
+   "stop": 93,
    "when": "1895",
    "line": "John Williams of Llandough Farm awarded £4 after dog worried sheep.",
    "sha256": "d3257e9b5308d7a00825a98f8d267c2cd78836f638a32c825711611b363c4985"
   },
   {
-   "stop": 85,
+   "stop": 94,
    "when": "1895",
    "line": "John Williams of Llandough recovers £4 11s 6d for sheep.",
    "sha256": "f3eaae525af4c3d7089b213db1dca5a72dcad3d8dcabadb49fde21be70454b2a"
   },
   {
-   "stop": 86,
+   "stop": 95,
    "when": "1898",
    "line": "Cardiff Sunday-closing case names John Williams, farmer near Llandough church.",
    "sha256": "d0e92c055a4886d888a89d5334704b33b236c51d39a43587aae73a5f1b1be00c"
   },
   {
-   "stop": 87,
+   "stop": 96,
    "when": "1899",
    "line": "Five boys fined 2s 6d each for stealing Llandough orchard apples.",
    "sha256": "e9fa72347c170d6122f80d7ad0cf9f545f3bd539bb9c0643dc2e6e13f2d84e24"
   },
   {
-   "stop": 88,
+   "stop": 97,
+   "when": "1899",
+   "line": "River Ely and Llandough Moors land conveyances are recorded in 1899.",
+   "catalogue_ids": [
+    "EV-0702"
+   ],
+   "catalogue_links": [
+    "https://bucklerfamily.estate/catalogue/?id=EV-0702"
+   ],
+   "primary_track": "ownership",
+   "tracks": [
+    "ownership"
+   ],
+   "sha256": "d777569ce391350fdab3c29385c27bd1063ccada146057a11be6124687aa04e4"
+  },
+  {
+   "stop": 98,
    "when": "1900",
    "line": "Marquess of Bute's will leaves Leckwith-with-Llandough to Crichton-Stuart.",
    "sha256": "71ca777d2dc4eb25be0a484f9f82cf91024a6fbfce8a23f63cf71e2a109bab5b"
   },
   {
-   "stop": 89,
+   "stop": 99,
    "when": "1901",
    "line": "Court Leet appoints Jabez Cosslett bailiff in place of David Morgan.",
    "sha256": "848220ff87bcf008c467eaf39012692b05e41f41d7a55ff299af748c40bc5ecb"
   },
   {
-   "stop": 90,
+   "stop": 100,
    "when": "1902",
    "line": "John Williams, “the oldest inhabitant”, plants a coronation oak.",
    "sha256": "efe03c1c42f6a2f6daf857182d5a8b4ea3e087f0bb085c5e838cdbee0cef04fb"
   },
   {
-   "stop": 91,
+   "stop": 101,
    "when": "1902",
    "line": "Court Leet: “the usual presentments”, none itemised, rector foreman.",
    "sha256": "3573b3b91024cdf6219e170fd629cfe25621c6ef6069b3cc96486906b9ff848f"
   },
   {
-   "stop": 92,
+   "stop": 102,
    "when": "1902",
    "line": "The Marquess of Bute offers Cwm Cydfin coppice woods at auction.",
    "sha256": "a7bd24dc2f1db4de235e8c6790f87c7158fad284d241718212508f8e5f24fb0c"
   },
   {
-   "stop": 93,
+   "stop": 103,
    "when": "1903",
    "line": "Poaching reports name “Cydfin Wood, Leckwith, Lord Bute's property”.",
    "sha256": "76b09c7b3111d8d12da8aa470fa9a0eff4c858db621c23325451b90b2e563744"
   },
   {
-   "stop": 94,
+   "stop": 104,
    "when": "1903",
    "line": "John Williams swears to 65 years' public use of Eastbrook footpath.",
    "sha256": "3519b951bf60e6bee4addbe703fcc7ae6977ec293378991f4c24206b9efcf249"
   },
   {
-   "stop": 95,
+   "stop": 105,
    "when": "1903–14",
    "line": "Press entries name Williams “of Llandough Farm”, identity unresolved.",
    "sha256": "f5194ec08b14433166a67c3621ee3fb4b34b28b69c7e39baa1bb7c90db302aa6"
   },
   {
-   "stop": 96,
+   "stop": 106,
    "when": "1904",
    "line": "Bute rent audit reports John Williams of Llandough Farm, tenant since 1855. Matching him to Great House Farm is an inference; an 1886 obituary says Thomas Rees held Llandough Farm until his death.",
    "sha256": "300d4780fb0ba1cafcd9cb80bfcfea2dce4378192f5efbeb2a559a012d828af8"
   },
   {
-   "stop": 97,
+   "stop": 107,
    "when": "1904–17",
    "line": "Bute Court Leet reports name John Williams on the 1910 grand jury.",
    "sha256": "984a989b99dc7d399b6b6bab2575ebf624f7f0031b219ebfc3bd3f8b35ef08f5"
   },
   {
-   "stop": 98,
+   "stop": 108,
    "when": "1904",
    "line": "John Williams, farmer, Llandough, fined 20s over traveller claim.",
    "sha256": "6189a3d9a5e9c057e9964dbac2c9a53c7bb3fed23f6e318348d5be0a5b0e38a7"
   },
   {
-   "stop": 99,
+   "stop": 109,
+   "when": "1904–05",
+   "line": "Lord Bute's representatives convey land for the Cardiff Western Sewer, 1904 to 1905.",
+   "catalogue_ids": [
+    "EV-0618"
+   ],
+   "catalogue_links": [
+    "https://bucklerfamily.estate/catalogue/?id=EV-0618"
+   ],
+   "primary_track": "ownership",
+   "tracks": [
+    "ownership",
+    "lordship"
+   ],
+   "sha256": "c3bf8a6c4e09b2478fa886acb478422397a4de14355c2f8fee1a0b234b856b22"
+  },
+  {
+   "stop": 110,
    "when": "1905",
    "line": "Research note links Cardiff Corporation to rights at Cedwyn; deeds not copied.",
    "sha256": "6db42a37b6a55b28696ea9314bc11176fa8627dae71d926d7a2bd79c9623fd4d"
   },
   {
-   "stop": 100,
+   "stop": 111,
    "when": "1905",
    "line": "Bute and Barry Railway win Eastbrook footpath trespass actions, 1905.",
    "sha256": "b81d2dd0113511e639e048cb040db4ecaff78f8eff41fa27d1ed44f5c9257022"
   },
   {
-   "stop": 101,
+   "stop": 112,
    "when": "1905",
    "line": "Court Leet: no freeholder deaths; refuse tipping on Leckwith Common continues.",
    "sha256": "ff81bc2030ff9e44d0fd3256bb804428bff74e24fa19cd4f34b088a0c6f5d928"
   },
   {
-   "stop": 102,
+   "stop": 113,
    "when": "1906",
    "line": "Milk money case: John Williams, “milk vendor”, and daughter Ellen.",
    "sha256": "b70164e01e332a0df3fba4a3fb78cfdfc605b138c03e44ef8f8eb69dd4459fcc"
   },
   {
-   "stop": 103,
+   "stop": 114,
    "when": "1906",
    "line": "Four Cardiff youths fined for stealing apples from John Williams's orchard.",
    "sha256": "71f541eadae3e0e9c5a46bea07584fcd992dbe7369a6f80c462f05aaad2dd95e"
   },
   {
-   "stop": 104,
+   "stop": 115,
    "when": "1906",
    "line": "Court Leet “of a formal character”; John Griffiths foreman, no presentments.",
    "sha256": "6ed66f9b83a976ba59cdeb080027c32be21ed32da30fe91d686bca838d5241d3"
   },
   {
-   "stop": 105,
+   "stop": 116,
+   "when": "1906",
+   "line": "The Llandough Village Bazaar is held in 1906.",
+   "catalogue_ids": [
+    "EV-0648"
+   ],
+   "catalogue_links": [
+    "https://bucklerfamily.estate/catalogue/?id=EV-0648"
+   ],
+   "primary_track": "occupancy",
+   "tracks": [
+    "occupancy",
+    "other"
+   ],
+   "sha256": "35e6b0c89feb068782f54e8251475982afbcff900425f4bbb20317327eb40efa"
+  },
+  {
+   "stop": 117,
    "when": "1907–08",
    "line": "Newspapers record an air-rifle competition and a poaching case at the farm.",
    "sha256": "a703dffa4fdb9f8d0f9a4e7a16ece581cc436e1f890636ddb5a6effd5ebacb16"
   },
   {
-   "stop": 106,
+   "stop": 118,
    "when": "1907",
    "line": "Thunderbolt strikes John Williams's barn at Llandough, July 1907.",
    "sha256": "14da1f168d01a07d880c5f9f9c3798d21b984752e0387346742576f626890077"
   },
   {
-   "stop": 107,
+   "stop": 119,
    "when": "1907",
    "line": "Only presentment is the death of Miss Constance Rous, Cwrt-yr-ala.",
    "sha256": "97b3400b55854f279c3c7496e141f5e3a1f610ef124b1197a08eddab7b1e1653"
   },
   {
-   "stop": 108,
+   "stop": 120,
    "when": "1908",
    "line": "Blanche Reynolds, late Evan Reynolds's daughter, marries Alfred Baker at Cardiff.",
    "sha256": "d3ae5beef2db08bfc455188ee07db7f95acedc77f22d55014b5bf61a9712b497"
   },
   {
-   "stop": 109,
+   "stop": 121,
    "when": "1908",
    "line": "Great House Farm farmer John Williams dies on 17 July 1908.",
    "sha256": "c441e294ca9f3af63d796083c5db997ddc9a5da337e508995be1253c3cfe38b2"
   },
   {
-   "stop": 110,
+   "stop": 122,
    "when": "1908",
    "line": "Bute's court leet records sympathy after John Williams's death.",
    "sha256": "1d83b36d126de25fa66b47900ffa6badb417d2fca7a9e01d218533a556715d7d"
   },
   {
-   "stop": 111,
+   "stop": 123,
    "when": "1909",
    "line": "Court Leet at Llandough, 7 October 1909: no presentments to make.",
    "sha256": "36429656cf7df8cc35fd9f572c27ea41000c6ec09b670d4060ef6a2339aa1ba1"
   },
   {
-   "stop": 112,
+   "stop": 124,
    "when": "1910",
    "line": "1910 Valuation Office field book entry for Great House located, unread.",
    "sha256": "5322dfba1b94db9f61f780ba097313345019ea8b8c981b9e12d7662f3829d5d9"
   },
   {
-   "stop": 113,
+   "stop": 125,
    "when": "1910",
    "line": "Court Leet: no presentments; a John Williams on grand jury.",
    "sha256": "fc2165951ddb3ed479b405b0aac11367f926630a5316a78762dd284663093b9b"
   },
   {
-   "stop": 114,
+   "stop": 126,
    "when": "1913",
    "line": "Ellen Williams of Great House Farm marries Jenkin Williams.",
    "sha256": "b935d586c74ccc89348ec6612d7c46402108d987e50727ce2e8b2bfd26410b46"
   },
   {
-   "stop": 115,
+   "stop": 127,
    "when": "1913",
    "line": "Court Leet: no presentments; Jenkin M. Williams is Llandough constable.",
    "sha256": "e85487b6d8e08f1d253a569ff88e29196aaede555e5e32a5415cbca9c989eb7e"
   },
   {
-   "stop": 116,
+   "stop": 128,
    "when": "1914",
    "line": "Heifer worth £12 reported stolen from Jenkin Morgan Williams's farm.",
    "sha256": "946eb1316c492b3c044df87bc92dfa4f388af980bca00f6f772d0a99bae8285d"
   },
   {
-   "stop": 117,
+   "stop": 129,
    "when": "1914",
    "line": "Parliamentary return records Bute estate spring water supply at Llandough.",
    "sha256": "819998c4f74e0a56a70b863452662e7c6c48b703c0a03185a480ee1d682c7722"
   },
   {
-   "stop": 118,
+   "stop": 130,
    "when": "1914",
    "line": "Court Leet, no presentments; new steward John Stuart Corbett, agent Forbes.",
    "sha256": "4c4f391a79a3b4142fd0f5878f0f18d7dfc7b4568c4d912c30e795b86d9061c5"
   },
   {
-   "stop": 119,
+   "stop": 131,
    "when": "1915",
    "line": "Court Leet held in the week of Lord Ninian Crichton-Stuart's death.",
    "sha256": "626727a2dc9ef141d1989839333ef59b7498434e590438e344bcaf82f6687cba"
   },
   {
-   "stop": 120,
+   "stop": 132,
    "when": "1915",
    "line": "Mary Williams, widow of John Williams, dies 23 December 1915.",
    "sha256": "7cf9354cd60129d3d8035c932353a4d232a33239055d5b321971c311c7614fb2"
   },
   {
-   "stop": 121,
+   "stop": 133,
    "when": "1916",
    "line": "The 1987 judgment traces the family's Bute tenancy back to 1916.",
    "sha256": "9c162679d260eb9deb073eca2dd0a55418da8463171ebf4662266744549717ef"
   },
   {
-   "stop": 122,
+   "stop": 134,
    "when": "1916",
    "line": "Court Leet at Llandough, October 1916, curtailed by the war: no presentments.",
    "sha256": "adc8a256323cbf962e0a4e4f913bd49e530b390b4c5eced7e3ad0b4f533faf39"
   },
   {
-   "stop": 123,
+   "stop": 135,
    "when": "1917",
    "line": "John Williams of Great House Farm gives evidence on sheep worrying.",
    "sha256": "846d5739ab27a66868fc04b0e97a38ac4916a35ac3925138aacdab533ad6feef"
   },
   {
-   "stop": 124,
+   "stop": 136,
    "when": "1917",
    "line": "Court Leet, October 1917: new steward W. Lewis Harries absent.",
    "sha256": "ff38c7b62224d6015556a5de2ba28f90893cab0c69e3c9c9af4db300de75b1c8"
   },
   {
-   "stop": 125,
+   "stop": 137,
    "when": "1918",
    "line": "Court Leet: Jenkin M. Williams constable; bailiff's brother acts for Coslett.",
    "sha256": "cc640ce8cc01619aff5fe5c7d9ea9c09fe0dfcacca9c8e4738a0508517c17a14"
   },
   {
-   "stop": 126,
+   "stop": 138,
    "when": "after 1918",
    "line": "War Memorial Institute register lists Llandough and Leckwith.",
    "sha256": "6ce8639ae661a54bcab20dcab66ca837e20e4f052d9b61fd4adc8b1b7d9ff33c"
   },
   {
-   "stop": 127,
+   "stop": 139,
    "when": "1919",
    "line": "Court Leet at the Manor Hotel; one presentment: T. R. Thompson's death.",
    "sha256": "42ca004865fe5070e3758a2b3964727e7b016970070fb75c52434ecf21c3bd82"
   },
   {
-   "stop": 128,
+   "stop": 140,
    "when": "1922–44",
    "line": "Ministry of Health files on the erection of Llandough Hospital begin.",
    "sha256": "56b5dc6fffcac6bb309290df6d5dae83fcdf5c98f65bc72ac0aaa4f0943bde4c"
   },
   {
-   "stop": 129,
+   "stop": 141,
    "when": "27 Feb 1922",
    "line": "Mountjoy Limited is incorporated on 27 February 1922, not 1926. Unsourced.",
    "sha256": "8697a6b5787c223c188b399c9ef27844a831511668d477bf57797c19e070be83"
   },
   {
-   "stop": 130,
+   "stop": 142,
    "when": "1922",
    "line": "Newspapers report the formation of Mountjoy Limited to manage Bute estate interests.",
    "sha256": "3ee7736701065f5d0e390221684a56d870e9d68bbb3c6ea32ad88caee99ad62f"
   },
   {
-   "stop": 131,
+   "stop": 143,
    "when": "1923–24",
    "line": "Llandough women sign the Welsh Women's Peace Petition during the 1923–24 campaign.",
    "sha256": "ed8340dd5eabf245909243ead2ee5d240d3d9a6b50a48d65165dc4db8d607abc"
   },
   {
-   "stop": 132,
+   "stop": 144,
    "when": "1924",
    "line": "Catalogue records a small Llandough land sale to Miss O. S. Corbett.",
    "sha256": "86d528a6dbfb9e4f1a7e9ec1698a85eac4c7939bf12f45a7ce57a5e72f495f5c"
   },
   {
-   "stop": 133,
+   "stop": 145,
    "when": "1924",
    "line": "Bute–Corbett drain agreement and plan of 1924 catalogued; not held.",
    "sha256": "4f719313f821868cf8f9a4764f958185beec06b1802f0ff40c10266a95950418"
   },
   {
-   "stop": 134,
+   "stop": 146,
    "when": "1925",
    "line": "John Williams of Great House Farm claims damages over sheep worrying.",
    "sha256": "2ec8b776e4a8bf775cc799cc89d1df78e7a5c21ab80db2c7bd6b2eefde292ee3"
   },
   {
-   "stop": 135,
+   "stop": 147,
    "when": "1925",
    "line": "Llandough quarry and lime works plant is catalogued for sale.",
    "sha256": "17423e4c10611ce5a65869578edc89b35296665cee5b35306afb12c27afd911e"
   },
   {
-   "stop": 136,
+   "stop": 148,
    "when": "1926",
    "line": "Glamorgan Archives describes the Bute estate reorganised under Mountjoy in 1926.",
    "sha256": "20e4b3d9e6a13077e7883f9ce3ca6e1527380958eb9b38263010b729349323a5"
   },
   {
-   "stop": 137,
+   "stop": 149,
    "when": "1926",
    "line": "Guardians add six acres to 25 at Llandough Hospital in 1926",
    "sha256": "107d9874703af9c2ab448a8cb23c8a1ef5b6886a1b8d84b98cf08f387d581f1d"
   },
   {
-   "stop": 138,
+   "stop": 150,
+   "when": "1 Jan 1926",
+   "line": "On 1 January 1926 all copyhold becomes freehold by law, manorial incidents to be extinguished within ten years.",
+   "catalogue_ids": [
+    "EV-0616"
+   ],
+   "catalogue_links": [
+    "https://bucklerfamily.estate/catalogue/?id=EV-0616"
+   ],
+   "primary_track": "lordship",
+   "tracks": [
+    "lordship",
+    "ownership",
+    "tenant"
+   ],
+   "sha256": "dc6d0686fceb5491d45a65499973f0fa8289c9be02a9914191213a8cc51ad777"
+  },
+  {
+   "stop": 151,
    "when": "14 Dec 1927",
    "line": "Alfred dies on 14 December 1927. Unsourced.",
    "sha256": "ac83830466cb184ff15966551ce4acee89cfe1d6e50da20ca6c6053904526598"
   },
   {
-   "stop": 139,
+   "stop": 152,
    "when": "8 Mar 1928",
    "line": "Alfred's probate is granted 8 March 1928; effects £37,022 8s 4d. Unsourced.",
    "sha256": "7daaa74c9d7e84554e27f711a06eeca7523b7f583134d8310c9bf24d972f4cd0"
   },
   {
-   "stop": 140,
+   "stop": 153,
    "when": "1928",
    "line": "Princess Mary lays the Llandough Hospital foundation stone",
    "sha256": "e0a44a8a293326f16fde1d6024945441cf91b2627c141181582af6bcb7b066fe"
   },
   {
-   "stop": 141,
+   "stop": 154,
    "when": "1928",
    "line": "The family recalls making its last rent payment in 1928.",
    "sha256": "1f22d74bd4c5e97a11b649e97353e7c11a90d85d92c1bf380cf9aa9b8fbe869c"
   },
   {
-   "stop": 142,
+   "stop": 155,
    "when": "1932",
    "line": "Mountjoy Ltd appears as lord of Llandough court leet, 1932.",
    "sha256": "fc30634bdae77eda0ccd40b4ce4ebc1451239a8b73ee9cfa03b8be7eaa1fdf5a"
   },
   {
-   "stop": 143,
+   "stop": 156,
    "when": "1933",
    "line": "Aerofilms photographs Llandough Hospital under construction near the farm.",
    "sha256": "e5a32a64f844b345077ccfc8ca9d251fe549f9b4b1003aef9efa848bf5565658"
   },
   {
-   "stop": 144,
+   "stop": 157,
    "when": "1933",
    "line": "Llandough Hospital opens in October 1933",
    "sha256": "ea4e413228e247df438142a2ec138e86e15ad3d37d74f170dd0f27454bb6e8ad"
   },
   {
-   "stop": 145,
+   "stop": 158,
    "when": "1936",
    "line": "Fred Buckler marries Mary Doreen (Nancy) Williams, Great House Farm.",
    "sha256": "0189b2932ba9615867e169a8fea68066ff887bfda474b40fc84d15b3b1ede4be"
   },
   {
-   "stop": 146,
+   "stop": 159,
    "when": "1937",
    "line": "D. Thomas is recorded at Llandough Farm in 1937. Unsourced.",
    "sha256": "801ea64a51c081f202eee1acec1c5df63b635c4b77442cb3dd0764b14b0dad22"
   },
   {
-   "stop": 147,
+   "stop": 160,
    "when": "1938",
    "line": "A later contract recites the eastern fields conveyed to Western Ground Rents.",
    "sha256": "fbd960c7813d7250f2c0cecb33fe9bb0badffac62bba9b4c8dd67c28e0832fd9"
   },
   {
-   "stop": 148,
+   "stop": 161,
    "when": "1939",
    "line": "A tenancy plan records Western Ground Rents letting eastern fields to Williams.",
    "sha256": "252547853c76978632f11ef58c385ebca4909065885905860452de7a6e478c59"
   },
   {
-   "stop": 149,
+   "stop": 162,
    "when": "May 1939",
    "line": "The 1939 pink plan land, Parcel B, measures 5.30 acres. Unsourced.",
    "sha256": "df6a95d472d89cfbfbfebacf53a1d6989e61b800b9ef8ac7e952127288891023"
   },
   {
-   "stop": 150,
-   "when": "1941",
-   "line": "Wartime farm return: John Williams occupies Great House Farm.",
-   "sha256": "58dc4b35d8e5c95eeb1aeff4ddf5fe37aac2e5a104c7a081b451fdb41bc7ed60"
-  },
-  {
-   "stop": 151,
+   "stop": 163,
    "when": "1940–42",
    "line": "The catalogue records Leckwith woodland gifted to Cardiff Corporation, 1940–42.",
    "sha256": "8005987f70f1215a2ac38bea9153a52c092a3661bb7edba2fd7bc37f5527d6ce"
   },
   {
-   "stop": 152,
+   "stop": 164,
+   "when": "1941",
+   "line": "Wartime farm return: John Williams occupies Great House Farm.",
+   "sha256": "58dc4b35d8e5c95eeb1aeff4ddf5fe37aac2e5a104c7a081b451fdb41bc7ed60"
+  },
+  {
+   "stop": 165,
    "when": "1942",
    "line": "Farming stock at “Great House Farm, Llandough” advertised for sale, 1942.",
    "sha256": "8861adfd3d6318db21cb10cb19b3d8ccb912d9ad20af3b21660dae538cf2795b"
   },
   {
-   "stop": 153,
+   "stop": 166,
    "when": "1944",
    "line": "The completed wartime farm survey records J. Williams as a tenant.",
    "sha256": "54ad1fea941699133f72fc57732de33c797b2c968dd634fc33d09564733b4f40"
   },
   {
-   "stop": 154,
+   "stop": 167,
    "when": "1949",
    "line": "The court records Frederick Buckler's unwritten yearly tenancy from 2 February 1949.",
    "sha256": "0de4c5f6c766549bfca087b8c1eea14569cbaa394e68c7de78d47395113a77f5"
   },
   {
-   "stop": 155,
+   "stop": 168,
    "when": "Jun 1949",
    "line": "Cardiff Castle contents are sold by Stephenson and Alexander in June 1949. Unsourced.",
    "sha256": "9fbedc6a08e1bbb3f6020af88e6114090b29a71151a3ce4b7b887071a1f993fd"
   },
   {
-   "stop": 156,
+   "stop": 169,
    "when": "11 May 1950",
    "line": "W.C.W. Knapp and Son auction Cardiff leaseholds at the Royal Hotel to close estates. Unsourced.",
    "sha256": "66b5fa177589f430ea4dc31165ba62bd9513b8aa2827a866a3187340f9ed44a7"
   },
   {
-   "stop": 157,
+   "stop": 170,
    "when": "Jun 1950 (family account)",
    "line": "Mary's account, suspected: Mr Knapp brought Bruce Sutherland in June 1950 and blanket-box farm papers, including the farm agreement, were taken to Knapp. Unsourced.",
    "sha256": "79566ab5f0aa8ffddd66cdef9f9fb2ab58935e41cf929d980dbabe2cf5e5b1b4"
   },
   {
-   "stop": 158,
+   "stop": 171,
    "when": "1953",
    "line": "The Court of Appeal records Frederick Buckler's last rent payment, in 1953.",
    "sha256": "54af96cfb09f575915706194b3a6c2e43efc5c3c2116962b4dc8a5ad5c579193"
   },
   {
-   "stop": 159,
+   "stop": 172,
    "when": "1954",
    "line": "Family account records a 1954 attempt to treat Frederick Buckler as tenant.",
    "sha256": "6b5eeb49cf84c12ce99acbd77ef801447d48e5497e3d37341878377ff1fdf3c8"
   },
   {
-   "stop": 160,
+   "stop": 173,
    "when": "1955",
    "line": "Frederick Buckler's tenancy ends when the notice to quit expires.",
    "sha256": "71bbb00669546b78c19966490e647e3a61b9e17bffe06757a789b7a01be5b4bc"
   },
   {
-   "stop": 161,
+   "stop": 174,
    "when": "1955",
    "line": "Possession is taken of the farm, except for the farmhouse and garden.",
    "sha256": "87f5912566ae8d13666e66064c1e365398e19d3f2a96ce14055afb3db0575772"
   },
   {
-   "stop": 162,
+   "stop": 175,
    "when": "1956",
    "line": "Edgar Morris, Merry Harrier Hotel licensee, Llandough, dies, 1956.",
    "sha256": "97eca9d894bc551a944f8b87e96ae89908958fcf49e95e5c6f32c8dd9878ccd2"
   },
   {
-   "stop": 163,
+   "stop": 176,
+   "when": "1957–60",
+   "line": "The River Ely is diverted at Leckwith in a £31,000 scheme, 1957 to 1960.",
+   "catalogue_ids": [
+    "EV-2050",
+    "EV-2051",
+    "EV-0673"
+   ],
+   "catalogue_links": [
+    "https://bucklerfamily.estate/catalogue/?id=EV-2050",
+    "https://bucklerfamily.estate/catalogue/?id=EV-2051",
+    "https://bucklerfamily.estate/catalogue/?id=EV-0673"
+   ],
+   "primary_track": "other",
+   "tracks": [
+    "other",
+    "ownership"
+   ],
+   "sha256": "2ad923206d90a893121db3f7102de63a1f5eb3dae4fe6e236a0500218f0398a8"
+  },
+  {
+   "stop": 177,
    "when": "1958",
    "line": "Notices name Western Ground Rents owner of record near Cogan Pill.",
    "sha256": "f356ad2eba94364fecb0d709617d8be8a31b1419b9f978eec0516f22af306b95"
   },
   {
-   "stop": 164,
+   "stop": 178,
    "when": "31 Oct 1958",
    "line": "The Gazette records the Leckwith compulsory purchase order confirmed on 8 September 1958. Unsourced.",
    "sha256": "acf3909d70fdf5020a2c38be0af1053d111923e6be6b35013bec2993a703ccc6"
   },
   {
-   "stop": 165,
+   "stop": 179,
    "when": "1958",
    "line": "Western Mail: “It's a Crichel Down, says woman farmer”.",
    "sha256": "c58b82a66af7c657c0ce8b40dda5a77565b790128d336f30fdaa4826c8a8257d"
   },
   {
-   "stop": 166,
+   "stop": 180,
    "when": "25 Nov 1958",
    "line": "The Commons record of 25 November 1958 concerns the Leckwith common land. Unsourced.",
    "sha256": "2f5c670c33c6f062e15a222bba5c993e286423404980120e4abe9542d3fcf75a"
   },
   {
-   "stop": 167,
+   "stop": 181,
    "when": "1958–59",
    "line": "Mary Williams refuses a tenancy offer for the farmhouse and garden.",
    "sha256": "2395951738391c1b7744f19d4e6f9cedac5b24a432317be4eb486fd8752ffb2a"
   },
   {
-   "stop": 168,
+   "stop": 182,
    "when": "1959",
    "line": "Five-year-old girl, printed “Mary Butler”, hurt near Great House Farm.",
    "sha256": "6f9825bb9f9d9f08c309bfb41d5c0f3688906cc03d5c05c5426cfeab8e73e168"
   },
   {
-   "stop": 169,
+   "stop": 183,
    "when": "1961",
    "line": "Woodland register cites a WGR, brick-and-tile and Cardiff deed.",
    "sha256": "91d5ad3999ab207275bc2334ec9cbed87b2f4d0c4441ea3f9eff6b1c9e92375c"
   },
   {
-   "stop": 170,
+   "stop": 184,
    "when": "1962",
    "line": "Leasehold Bill debate names Llandough Estate ground rents.",
    "sha256": "de586db641ae0e9f90282b4815228b723b1c1526a9d4243e31769974b41cfe6f"
   },
   {
-   "stop": 171,
+   "stop": 185,
    "when": "1962",
    "line": "Cardiff County Court orders possession of the farmhouse and garden.",
    "sha256": "81a0e2b39ffbf20840817176cd276c137ab01b3a56d566d9858579b67119ae59"
   },
   {
-   "stop": 172,
+   "stop": 186,
    "when": "1965",
    "line": "Western Ground Rents' agents offer Mrs Buckler a tenancy in March 1965.",
    "sha256": "1a126a69faf92f665bd93ff8dc6d51e8cad7a6d703958242b415d58c761e85b8"
   },
   {
-   "stop": 173,
+   "stop": 187,
    "when": "1965",
    "line": "Land for the Llandough school site is conveyed to Glamorgan County Council.",
    "sha256": "343d2394442ba236aa9a6cf651a4ddba64e37d8344bed5fb63a2555c723d3f1c"
   },
   {
-   "stop": 174,
+   "stop": 188,
    "when": "1965–67",
    "line": "Frederick Buckler dies 1965–67; Mary stays in the farmhouse.",
    "sha256": "3021a4ed095272fd97dfb2191cfa2a138dc76c4b31cdbe59737580d400e2096a"
   },
   {
-   "stop": 175,
+   "stop": 189,
    "when": "1969",
    "line": "Western Ground Rents conveys the eastern fields to BP Pension Trust.",
    "sha256": "29092ef636a5fea6b92a290c3273c00ad63a3598947d22bad6957f31b47328b6"
   },
   {
-   "stop": 176,
+   "stop": 190,
    "when": "1970",
    "line": "The green south of the farmhouse is registered as VG41.",
    "sha256": "52af907c52e01a72e9f768e89f4d1db423c14ab5f74592b5f208d588bd940124"
   },
   {
-   "stop": 177,
+   "stop": 191,
+   "when": "1971",
+   "line": "The Ordnance Survey sheet of 1971 reads “Ty Mawr Farm”.",
+   "catalogue_ids": [
+    "EV-2047"
+   ],
+   "catalogue_links": [
+    "https://bucklerfamily.estate/catalogue/?id=EV-2047"
+   ],
+   "primary_track": "occupancy",
+   "tracks": [
+    "occupancy",
+    "other"
+   ],
+   "sha256": "9d29d81db022b052f40a008dc57bc9fc5bcf02a41e7da3489d5d8d10b3546e0c"
+  },
+  {
+   "stop": 192,
    "when": "1972",
    "line": "Cwm Cydfin woodland is notified as a Site of Special Scientific Interest.",
    "sha256": "a8644acde047bdc7a7a8c7f64ee4406821b491aee3953c15b50e88061ddfb866"
   },
   {
-   "stop": 178,
+   "stop": 193,
    "when": "1974",
    "line": "Mary Williams opens Tŷ Mawr to the public to campaign against demolition.",
    "sha256": "d52c9ee7ca796885ec6f7de6db5f02231545502525a7e391446283189862e99d"
   },
   {
-   "stop": 179,
+   "stop": 194,
    "when": "1974",
    "line": "H. J. Thomas records cross passage, beams, hearth and vaulted cellar.",
    "sha256": "c5bc92e204633c1d8b52e0f6c8d356fdca5f8e3303cac2679789ddde2c7e8c75"
   },
   {
-   "stop": 180,
+   "stop": 195,
    "when": "1974",
    "line": "Local history: 1,700 petition signatures; National Library lists two HTV items.",
    "sha256": "441fc70dd7b48692590f8a3a58461f903b3ad6cfe963180d461dcd1f48c2997d"
   },
   {
-   "stop": 181,
+   "stop": 196,
    "when": "1974",
    "line": "A possession hearing is adjourned; Mary Williams later files an adverse-possession defence.",
    "sha256": "87e39aca9de73779572856f17950ac017412cea35100a2cd45ddf51903ccf13e"
   },
   {
-   "stop": 182,
+   "stop": 197,
    "when": "1974",
    "line": "The 1974 possession case is part-heard and never finally heard; possession is not ownership. Unsourced.",
    "sha256": "97ed8bb857e4bfdcd784e04eb88965df5c3db2e926852aaea97c59dec0526829"
   },
   {
-   "stop": 183,
+   "stop": 198,
    "when": "1974",
    "line": "BP Pension Trust gets leave to enforce the 1962 possession order.",
    "sha256": "3019ea03cb49a03116e5a72120b563a9728f5a52a27de6cd3f5fbbf40a8d4355"
   },
   {
-   "stop": 184,
+   "stop": 199,
    "when": "1974",
    "line": "BP offers rent-free occupation; the court later treats it as a licence.",
    "sha256": "4d3c392ff3e8f8f46d7fb398786e2128d2eef9ae8f0728c477db249414b04975"
   },
   {
-   "stop": 185,
+   "stop": 200,
    "when": "1974",
    "line": "Cardiff County Court stays the possession warrant while BP's offer stands.",
    "sha256": "d36c599dcff3a3cabc27f6721d1be984b7ea8444f8bc3df322317ff1d137b39a"
   },
   {
-   "stop": 186,
+   "stop": 201,
    "when": "1974",
    "line": "BP withdraws the possession warrant before Mary Williams responds to the letters.",
    "sha256": "3509be530c5c14d044f0fb7fb7efac7f11f3d51d5ef8c41a48aecf2d4e216103"
   },
   {
-   "stop": 187,
+   "stop": 202,
    "when": "1975",
    "line": "A May conveyance passes the interest to BP Properties.",
    "sha256": "1fb8bbe8a60e4e1b04b5991ea366823eb6375b6d28cc78b54c92ddd51ec1df67"
   },
   {
-   "stop": 188,
+   "stop": 203,
    "when": "c.1975",
    "line": "Penarth survey photographs list Tymawr Farm, Llandough, c.1975.",
    "sha256": "acfd63c07cb71adc5ab74d7eeca5a7833c2ab90996981e59b308cde43758f6ba"
   },
   {
-   "stop": 189,
+   "stop": 204,
    "when": "1979–81",
    "line": "No record for 1979–81; adjoining records place Mary Williams in the farmhouse.",
    "sha256": "a66f3b6831d03643c3e06ebae7234ec7dce9933e55e06f7b0d61bef55bbba81c"
   },
   {
-   "stop": 190,
+   "stop": 205,
+   "when": "17 Apr 1980",
+   "line": "The Llandough Roman villa dig is reported on 17 April 1980.",
+   "catalogue_ids": [
+    "EV-0055"
+   ],
+   "catalogue_links": [
+    "https://bucklerfamily.estate/catalogue/?id=EV-0055"
+   ],
+   "primary_track": "other",
+   "tracks": [
+    "other"
+   ],
+   "sha256": "990eb259d3f4f4344bb9a2d09ced438ccf6201855a11a8e1759a445fafe070df"
+  },
+  {
+   "stop": 206,
    "when": "Apr 1981",
    "line": "BP sells about 4,600 Cardiff house freeholds in April 1981. Unsourced.",
    "sha256": "1d20bd5d12511761a8a397533546bd8ab3ebb981e4f7d8d0ccca2ecd4d771a62"
   },
   {
-   "stop": 191,
+   "stop": 207,
    "when": "1982",
    "line": "GGAT warns of archaeological sensitivity at Great House Farm, 1982.",
    "sha256": "bb41cdb4ef68ff929da0efe036bf82bb1c9b0fecd825ac0125f8a46d5874f121"
   },
   {
-   "stop": 192,
+   "stop": 208,
    "when": "1982",
    "line": "Court of Appeal: BP Properties registered for the whole farm, November 1982.",
    "sha256": "357786b162c45ef404bb618a55c5711ec513a5efd8657da530efa626ea35d866"
   },
   {
-   "stop": 193,
+   "stop": 209,
    "when": "30 Nov 1982",
    "line": "Title WA231076 is registered on 30 November 1982. Unsourced.",
    "sha256": "fe446d0e0731e61e9bda4c673463a775e776295dd6e4641c142d59d16885be57"
   },
   {
-   "stop": 194,
+   "stop": 210,
    "when": "1983",
    "line": "The catalogue dates separate paperwork for title WA240304 to February 1983.",
    "sha256": "7525ccf8638e39639a5be43ef2f99b047a12a3322b6148edd378ea349440c542"
   },
   {
-   "stop": 195,
+   "stop": 211,
    "when": "23 Feb 1983",
    "line": "Title WA240304 follows on 23 February 1983, a month before Mary Williams dies. Unsourced.",
    "sha256": "0c7b8325c133bd8c612b8ac004f2dba007243eb770a6bcb625b89a2d7abb0e3c"
   },
   {
-   "stop": 196,
+   "stop": 212,
    "when": "1983",
    "line": "The South Wales Echo reports a fire at the archaeological trust’s warehouse, not a house fire.",
    "sha256": "5ee7778d8eb9de081daee843a7a5733c3d74308abdd90086f33842b6134889af"
   },
   {
-   "stop": 197,
+   "stop": 213,
    "when": "1983",
    "line": "The Court of Appeal records Mary Williams's death in March 1983.",
    "sha256": "67ef69b2762c69e44f3de0d55f24cc6a08c03b0eba750eda590d4aa196b0891d"
   },
   {
-   "stop": 198,
+   "stop": 214,
    "when": "26 Mar 1983",
    "line": "Mary Williams dies on 26 March 1983, still in the farmhouse story's centre. Unsourced.",
    "sha256": "7bd2c97b4acfe9fe438046f09ba8d91365979b27bb70d867361986b63f8dfb3f"
   },
   {
-   "stop": 199,
+   "stop": 215,
    "when": "1983",
    "line": "Family testimony recalls a Land Registry letter after Mary Williams's death.",
    "sha256": "b27b55737ec3d6f6ab04eed8d4d357554577bba7e714cac1492c8cb172bd7706"
   },
   {
-   "stop": 200,
+   "stop": 216,
    "when": "1983",
    "line": "Great House Farm noted in conservation reports, 1983.",
    "sha256": "fc93ffceef37cfeb1da42713cd9c2af90ad63a1f3e677d62b74a58743634a1be"
   },
   {
-   "stop": 201,
+   "stop": 217,
    "when": "1984–86",
    "line": "BP Properties seeks possession of Great House Farm.",
    "sha256": "f65e616d8975bed4974594d8c2e1152cd9022ba8380f753d74f8bcd506a3a5e4"
   },
   {
-   "stop": 202,
+   "stop": 218,
    "when": "1985",
    "line": "Cwm Cydfin woodland is notified again as an SSSI.",
    "sha256": "4ef022426993c7f9546291308a126f04ae656ecf39035757ef7726cadc8d82d2"
   },
   {
-   "stop": 203,
+   "stop": 219,
    "when": "1986",
    "line": "The High Court rules for BP Properties in its claim for possession.",
    "sha256": "6c25172f25571af4ac9d74e14982d3d5090eafe0c01d64adc6a4cc34eb88c291"
   },
   {
-   "stop": 204,
+   "stop": 220,
    "when": "1986–87",
    "line": "RCAHMW correspondence with Great House Farm occupiers lost, 1986–87.",
    "sha256": "6834ff83b33e534de9b6b52d4da4a6b3d84359cc81e281188b713127248e0a42"
   },
   {
-   "stop": 205,
+   "stop": 221,
    "when": "1987",
    "line": "The catalogue lists an amalgamation application for the land titles, February 1987.",
    "sha256": "832228e0aa5a7938b60cb4da802b2b456e2cd2d3aaec78371dacbd9b16131aa6"
   },
   {
-   "stop": 206,
+   "stop": 222,
    "when": "2 Feb 1987",
    "line": "The land titles are amalgamated on 2 February 1987. Unsourced; the catalogue lists only an application.",
    "sha256": "2f20ae136dabf65fdd623b8e00776d1862027479692cd8d3fbbadc518c439295"
   },
   {
-   "stop": 207,
+   "stop": 223,
    "when": "1987",
    "line": "Llandough Community Council minutes note the right of way, VG41, BP agents.",
    "sha256": "143600997cf1c4b11183a13b17a5d3f3a19085e9261e1d060a6d13662cabe3af"
   },
   {
-   "stop": 208,
+   "stop": 224,
    "when": "1987",
    "line": "Cambridge catalogues May 1987 aerial photographs of the farm.",
    "sha256": "a32d14d2dbb575627f3049d3cb7fad6ad52c4fb8a99aef138b5ee6c5ddbce98d"
   },
   {
-   "stop": 209,
+   "stop": 225,
    "when": "1987",
    "line": "The Court of Appeal rules on the family's right to remain.",
    "sha256": "09cde9c7cc66a05c4c3a288639bc9cfc87b208dc3373677c0dd630ea8c9e5ef9"
   },
   {
-   "stop": 210,
+   "stop": 226,
    "when": "1988",
    "line": "The House of Lords refuses leave; execution is stayed for 28 days.",
    "sha256": "b6a59516ec1cfe491f70a5a7f7d2bd6401bc66ac3575d31497eb25f0da0e9730"
   },
   {
-   "stop": 211,
+   "stop": 227,
    "when": "1988",
    "line": "Bailiffs withdraw after the April eviction attempt.",
    "sha256": "b1017b995d5a8f46875fdf12a9194ac59b58931bacdc2fcb666868ecdf792f64"
   },
   {
-   "stop": 212,
+   "stop": 228,
    "when": "1988",
    "line": "Alun Michael MP asks Lord Chancellor to look at Buckler's case.",
    "sha256": "b1f2a36db40561979d055a123ed2c0c35648f00926b680412857d10f16380a15"
   },
   {
-   "stop": 213,
+   "stop": 229,
    "when": "1988",
    "line": "Two photographs document Cadw's assessment of the farmhouse for listing.",
    "sha256": "0fa1b42536a0eb64b3f9fe19a38b29edb1835073ada5e90d52af09b7b31ddf27"
   },
   {
-   "stop": 214,
+   "stop": 230,
    "when": "1988",
    "line": "BP Pension Trust reportedly sells a wider Welsh portfolio to Intercontinental Land; the reporting does not state that it included the Great House Farm site.",
    "sha256": "e8c4d641c0016e75bb7f73742b29cbc1a2392bd2d5caf4ef273b8529bfd06c9e"
   },
   {
-   "stop": 215,
+   "stop": 231,
    "when": "1988",
    "line": "Press reports describe Land Authority purchases in Llandough, not Great House titles.",
    "sha256": "9c6f3732e949997d55222ffc953f71c404265dd867823ea7bb3881dc8fd412e6"
   },
   {
-   "stop": 216,
+   "stop": 232,
    "when": "1988",
    "line": "Press reports place the family's loss of possession in late November.",
    "sha256": "916ce38396c1507f1e1d2144c83d7653adc0e41c45715cdfb303ac1e9cd73a53"
   },
   {
-   "stop": 217,
+   "stop": 233,
    "when": "1988",
    "line": "Summons against BP; Mrs Buckler's access to collect belongings.",
    "sha256": "a9823228d48fcc4f3c04451285fd8f87983075cd26904d9953fb253b2b3f4f9f"
   },
   {
-   "stop": 218,
+   "stop": 234,
    "when": "1988",
    "line": "A judge temporarily protects the farmhouse while Cadw considers emergency listing.",
    "sha256": "a59c37baa956948a2ff9aa9715b45ae68b0b773c355db765c14a6158fa818884"
   },
   {
-   "stop": 219,
+   "stop": 235,
    "when": "1988",
    "line": "A judge refuses protection; Cadw decides against listing the farmhouse.",
    "sha256": "7edcca5db4727effab95cb9ddd1380c49fc44da4c4952664dc18952f4c7bf3f0"
   },
   {
-   "stop": 220,
+   "stop": 236,
    "when": "1988",
    "line": "The farmhouse is demolished in the early hours of 6 December.",
    "sha256": "afaa38227a6ed0d6e3ccefd94d24544ea362528ed22abde090113d81cee44ac1"
   },
   {
-   "stop": 221,
+   "stop": 237,
    "when": "1988",
    "line": "Mr Buckler freed on bail after the farm is demolished.",
    "sha256": "9811684469a484ad4a237fe028b734e34bc8998b705ba11fad9bb84d4d03171a"
   },
   {
-   "stop": 222,
+   "stop": 238,
    "when": "1988",
    "line": "Mr Buckler reported on BP Properties eviction and the demolition.",
    "sha256": "b73dc4304c99606a31ad8e0b88118b5d105897575cdbd15d31dd52690330b422"
   },
   {
-   "stop": 223,
+   "stop": 239,
    "when": "1989",
    "line": "Court report names Tŷ Mawr (Great House) as his home until demolition.",
    "sha256": "f366900447554177b5b12913af02c8722a4aed60cfc7828931020d44bd0cfca5"
   },
   {
-   "stop": 224,
+   "stop": 240,
    "when": "1989",
    "line": "Court report covers charges from the day of demolition.",
    "sha256": "45f58f5818c443fe792b0588f2c71df7f8e0bb4195d678baf8c615d283721e07"
   },
   {
-   "stop": 225,
+   "stop": 241,
    "when": "1989",
    "line": "Proceedings against BP, police and councils; Buckler vows to “fight on”.",
    "sha256": "5c7a36d68338469aff5ce845599dcde18b5870a894487700b779c6e3efd85717"
   },
   {
-   "stop": 226,
+   "stop": 242,
    "when": "1989",
    "line": "Cadw issues its listing resurvey after the farmhouse has been demolished.",
    "sha256": "741ff5911470c761b195d758737e6f0b6fc2fa17169c082094146281c3d50579"
   },
   {
-   "stop": 227,
+   "stop": 243,
    "when": "1989",
    "line": "The European Commission of Human Rights declares William Buckler's application inadmissible.",
    "sha256": "9355c442a0efa87f4cfb966047ecfe0d5ee618146f11725388c30e264c1f7824"
   },
   {
-   "stop": 228,
+   "stop": 244,
    "when": "1989",
    "line": "Outline planning application for housing on the Great House Farm site.",
    "sha256": "f098e39ddc5c66c85cd39a7f6a6c09981bad406f7a84b2ba4cc83f2d4bce64a6"
   },
   {
-   "stop": 229,
+   "stop": 245,
    "when": "1989",
    "line": "Plans for houses on the cleared site; family with relatives.",
    "sha256": "b151a6f765a79abfb93b7184a1a2fd6a3682cf2ff262b05029b097fd0069c30e"
   },
   {
-   "stop": 230,
+   "stop": 246,
    "when": "1989",
    "line": "South Wales Echo feature “From farm to a bus” profiles Billy Buckler.",
    "sha256": "656d2c8e4dcfc9cf7017882d329d09957a3b0121c07036be9db2f9cbbbd8f497"
   },
   {
-   "stop": 231,
+   "stop": 247,
    "when": "1990",
    "line": "“Company chiefs are bidding to build homes” on Great House Farm land.",
    "sha256": "e3f0b651d38b0aea2f6065dcd85b5950d614744add99d804be6b37ac7da3033b"
   },
   {
-   "stop": 232,
+   "stop": 248,
    "when": "1990",
    "line": "Residential development plans and archaeologists' call for conditions, 1990.",
    "sha256": "d6cdc16b0c6575be84268fca6c20b1f65da08561c61e45cde14906e590d55db6"
   },
   {
-   "stop": 233,
+   "stop": 249,
    "when": "1990",
    "line": "The council grants outline housing permission with three archaeology conditions.",
    "sha256": "bca901231d918b53844b73fcb1c350fa7ab4f5152f6ed37a675a3e131649a298"
   },
   {
-   "stop": 234,
+   "stop": 250,
    "when": "1990",
    "line": "Probate calendar and death notice disagree on Billy Buckler's death date.",
    "sha256": "ce00b9af37e8626ca3dd67ba61ab5307ed21001f9e7c354e36c0f78e903336e8"
   },
   {
-   "stop": 235,
+   "stop": 251,
    "when": "1990",
    "line": "Echo death notice gives Billy Buckler's death as 29 May 1990.",
    "sha256": "388d3202254b9cc9aabc33af5b9f7940a43baed45feda50ce65d0e0b084e02ad"
   },
   {
-   "stop": 236,
+   "stop": 252,
    "when": "1990",
    "line": "Front-page report on the cleared site and end of dispute.",
    "sha256": "10a15fd5560af68ba51de1870cdb94354b6373515751871801d32fe9b8b92aea"
   },
   {
-   "stop": 237,
+   "stop": 253,
    "when": "1990",
    "line": "“Billy died suddenly this week”; he avoided the Great House Farm site.",
    "sha256": "641a3e96bda96b0a49d615d5720e88b1f9b748794c780649267690c5c7829a25"
   },
   {
-   "stop": 238,
+   "stop": 254,
    "when": "1990",
    "line": "A GGAT report records disturbed human remains near the churchyard wall.",
    "sha256": "63132b7696be048decec252bd03dbe84360fd45a09c07c363f8eba56b6ec3249"
   },
   {
-   "stop": 239,
+   "stop": 255,
    "when": "1992",
    "line": "The council approves detailed plans for 20 homes at the former farm.",
    "sha256": "53c10ad7d77d56cc624f40a1f246ecd0437095787f5d539e9db0fd05cfe5c233"
   },
   {
-   "stop": 240,
+   "stop": 256,
    "when": "1993–94",
    "line": "Ideal Homes Wales takes on the redevelopment by the 1994 excavation.",
    "sha256": "52ea0566f5ac8c1e39cb446b03811fe510b7c83fa93b1bcc7bb5f08e0ed5800b"
   },
   {
-   "stop": 241,
+   "stop": 257,
    "when": "1993",
    "line": "GGAT warns the council that work has begun before safeguards are resolved.",
    "sha256": "2d40aaa400d26a791b912fb214c707253997f382c5c864af705ea685a879d863"
   },
   {
-   "stop": 242,
+   "stop": 258,
    "when": "1994",
    "line": "Archaeologists excavate an early medieval cemetery north of St Dochdwy's church.",
    "sha256": "56e40f2c046233da53b9d04ddcdb373f56d5cbebbeaa37e42531975260db032a"
   },
   {
-   "stop": 243,
+   "stop": 259,
    "when": "1994–96",
    "line": "Church View Close is built on the former farm site.",
    "sha256": "656f2be817b51d51eae71a1fd8b23d4be442f7e2e5b089630a41d18c87af01a6"
   },
   {
-   "stop": 244,
+   "stop": 260,
    "when": "21 Apr 1994",
    "line": "The section 25 excavation licence expires on 21 April 1994 and is not renewed. Unsourced.",
    "sha256": "ef2db4470a0f8fea55ee4f252286d3a2dca933b4f9642e78158da267d46007e7"
   },
   {
-   "stop": 245,
+   "stop": 261,
    "when": "1994",
    "line": "First three Church View Close homes released ahead of schedule.",
    "sha256": "f37405a7cd7ea3096a4a550c7e78a72c60790313e80bbf24bada97545e367c97"
   },
   {
-   "stop": 246,
+   "stop": 262,
    "when": "1994",
    "line": "Forest of Cardiff is registered as proprietor of the north woodland title.",
    "sha256": "61a6e838e4537f1ef68f57ca288dbb04563a4abad100e3e922973e038ca67bd4"
   },
   {
-   "stop": 247,
+   "stop": 263,
+   "when": "1994",
+   "line": "Coins, tokens and worked flint from the 1994 Great House Farm excavation are given to the museum.",
+   "catalogue_ids": [
+    "EV-0646"
+   ],
+   "catalogue_links": [
+    "https://bucklerfamily.estate/catalogue/?id=EV-0646"
+   ],
+   "primary_track": "other",
+   "tracks": [
+    "other",
+    "occupancy"
+   ],
+   "sha256": "74b71f1d7739b7af906529debd88bce9c5e61b53cbdaf394c78b19b2b8ca60b0"
+  },
+  {
+   "stop": 264,
    "when": "1995–96",
    "line": "Press reports trace sales of individual Church View Close homes through 1996.",
    "sha256": "f153250ef16138c1ffcf0b8b9701295219e32be2736a8dabbc133ef6a07ce1ab"
   },
   {
-   "stop": 248,
+   "stop": 265,
    "when": "1996",
    "line": "Persimmon acquires Ideal Homes.",
    "sha256": "11fddb11c58f00047d0fe6733008af330b844fc03165baf5c40df3e29b784533"
   },
   {
-   "stop": 249,
+   "stop": 266,
    "when": "1996",
    "line": "Western Ground Rents wound up voluntarily as a dormant company.",
    "sha256": "821683ebf96661fcfe1d6992ae41d688633de9ab56c09bef3a3567d74f150dad"
   },
   {
-   "stop": 250,
+   "stop": 267,
    "when": "1996",
    "line": "The press reports the sale of the last Church View Close house.",
    "sha256": "bbb3ede4a02009f295fadc0c6ab95ff6994582bf69a5914a705644f80c77004c"
   },
   {
-   "stop": 251,
+   "stop": 268,
    "when": "2003",
    "line": "2003 framework lists Great House Farm as a Roman key site.",
    "sha256": "dd0f12cef1c7b9c2f8741ab90c5c0945159f7ecc10abdd7f9a84937b0b7f6058"
   },
   {
-   "stop": 252,
+   "stop": 269,
    "when": "2005",
    "line": "The catalogue records part of the north woodland transferred to Goldsworthy Homes.",
    "sha256": "857c6561c57891c4810445a7ae011acefff4354ea6d6bdca616867315c41ba62"
   },
   {
-   "stop": 253,
+   "stop": 270,
    "when": "2005",
    "line": "Medieval Archaeology publishes the report on the 1994 Llandough cemetery excavation.",
    "sha256": "d29eb2f5e43a17b4bbfb10c52c5af2a75c6d0c805a36765ce6506abdcab3b5a4"
   },
   {
-   "stop": 254,
+   "stop": 271,
    "when": "2011",
    "line": "Mountjoy Limited disclaims Cwmbargoed parcels; no Llandough land named.",
    "sha256": "152f0fce47e8c9a325ea611908efb096380201316c85d69942ec3b275d0faf05"
   },
   {
-   "stop": 255,
+   "stop": 272,
    "when": "2015",
    "line": "The Government Legal Department file on Western Ground Rents is destroyed in 2015. Unsourced.",
    "sha256": "5b5633e41b6262d579b9803cf696d264252bb2f1e70dff1699a91b720f348e16"
   },
   {
-   "stop": 256,
+   "stop": 273,
    "when": "2016",
    "line": "A study uses Llandough cemetery evidence to compare early medieval diets.",
    "sha256": "704cb7aedc7f04478344ac3b3a48d9a07a8be551c39fcc1cc0c7d71139a94e5e"
   },
   {
-   "stop": 257,
+   "stop": 274,
+   "when": "8 May 2024",
+   "line": "Llandough Community Council deals with the Village Green 41 deeds on 8 May 2024.",
+   "catalogue_ids": [
+    "EV-0711"
+   ],
+   "catalogue_links": [
+    "https://bucklerfamily.estate/catalogue/?id=EV-0711"
+   ],
+   "primary_track": "ownership",
+   "tracks": [
+    "ownership",
+    "occupancy"
+   ],
+   "sha256": "912df1d4c2af1d6dab2281808212ef0954c79c0eddb9f79cd8121ff753d4c36d"
+  },
+  {
+   "stop": 275,
    "when": "2025",
    "line": "The catalogue records an online viewing copy of the eviction footage.",
    "sha256": "19c50b9082b1740ffe142b7b9fcab581aaa7511e53cf432d4e17ddb6fd227758"
   },
   {
-   "stop": 258,
+   "stop": 276,
    "when": "2026",
    "line": "The Welsh Government publishes its response on Cadw's assessment.",
    "sha256": "bc7b0adeecbdaba45e20a345b9727894cba354bf5cd39552eb4944b7e92f93e3"
   },
   {
-   "stop": 259,
+   "stop": 277,
    "when": "8 Dec 2026",
    "line": "Cadw and the Welsh Government declare the family vexatious until 8 June 2027; new issues are still to be considered. Unsourced.",
    "sha256": "1197676cd18331978cec709a1532280c540ae7d1afad959ba85d1baac7138765"
   },
   {
-   "stop": 260,
+   "stop": 278,
    "when": "18 Dec 2026",
    "line": "Glamorgan Archives' catalogue lists Penarth rate books 1900–1972, arrears 1928–1945 and valuation lists 1927–1957, UDPE/T/30–32. Unsourced.",
    "sha256": "cf593e4149fcffce39e75f198a3c7b011d3af6e4fb764571a7df971b8c58ba9f"
   },
   {
-   "stop": 261,
+   "stop": 279,
+   "when": "Late 18th century",
+   "line": "The Mathew papers list a Tŷ Mawr farm plan marked Gedrych property.",
+   "sha256": "b20b5be91483fad69dca1b1513f756dc3b960597c4fcc1f1e5bb3dd099f0578c"
+  },
+  {
+   "stop": 280,
    "when": "Today",
    "line": "Family accounts, maps and public records bring the story of Cedwyn together.",
    "sha256": "d14f4eebba8b930f8887f7f6385c79e89e7b09cc67f6332742846ac1c3b961de"

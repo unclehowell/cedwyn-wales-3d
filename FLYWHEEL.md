@@ -49,6 +49,6 @@ mirror.
 
 - v0.70.0: Ely tube skewer, map-details modal with opacity slider, parcel books (38 parcels, four ledgers, status colours), alignment residuals exposed.
 
-## v0.71.0
+## v0.71.3
 
 Alignment flywheel continues one layer per run; after any pin change regenerate `data/h3-maps.json` and run `tools/check_alignment.py`. Next layer after 1939: undated red-outline.

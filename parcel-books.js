@@ -37,7 +37,7 @@ function boot(){
     <p><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${STATUS[item.status]||STATUS.grey}"></span> ${esc(item.statusLabel||item.status||'unproved')}</p>
     <p>${esc(item.evidence||item.note||'No supporting evidence held yet — GAP.') + (item.settling_record?'<br>Settling record: '+esc(item.settling_record):'')}</p>
     <p>Source database: ${esc(item.source_db||'catalogue')} · record status: ${esc(item.record_status||'catalogue evidence')}</p>
-    ${(item.catalogue_id||item.catalogue_record_id)?`<p>Catalogue record: <a href="https://bucklerfamily.estate/records/" target="_blank" rel="noopener">${esc(item.catalogue_id||item.catalogue_record_id)}</a></p>`:'<p>No catalogue record linked yet.</p>'}`;
+    ${(item.catalogue_id||item.catalogue_record_id)?`<p>Catalogue record: <a href="https://bucklerfamily.estate/catalogue/?id=${encodeURIComponent(item.catalogue_id||item.catalogue_record_id)}" target="_blank" rel="noopener">${esc(item.catalogue_id||item.catalogue_record_id)}</a></p>`:'<p>No catalogue record linked yet.</p>'}`;
     modal.hidden=false;
     modal.querySelector('.close').onclick=()=>{modal.hidden=true;};
   }
@@ -60,10 +60,16 @@ function boot(){
     });
     root.dataset.parcelBook=String(parcel.number);
   }
-  window.__w3dParcelBook={open:(n,era)=>{const p=data?.parcels?.find(x=>x.number===n); if(p)openBook(p,era);}, get count(){return data?.parcels?.length||0;}};
-  fetch(new URL('data/parcel-books.json?v=0.71.0', import.meta.url).href)
+  window.__w3dParcelBook={open:(n,era)=>{const p=[...(data?.centre_parcels||[]),...(data?.parcels||[])].find(x=>String(x.number)===String(n)); if(p)openBook(p,era);}, get count(){return (data?.parcels?.length||0)+(data?.centre_parcels?.length||0);}};
+  fetch(new URL('data/parcel-books.json?v=0.71.2', import.meta.url).href)
     .then(r=>r.ok?r.json():null).then(d=>{
-      if(!d) return; data=d; root.dataset.parcelBooks=String(d.parcels.length);
+      if(!d) return; data=d; root.dataset.parcelBooks=String(d.parcels.length+(d.centre_parcels?.length||0));
+      const launch=document.createElement('div'); launch.id='w3dabbooks';
+      launch.style.cssText='position:fixed;right:calc(env(safe-area-inset-right) + 10px);top:calc(env(safe-area-inset-top) + 66px);z-index:1000;display:flex;gap:6px';
+      (d.centre_parcels||[]).forEach(cp=>{const btn=document.createElement('button');btn.textContent='Parcel '+cp.number+' book';
+        btn.style.cssText='min-height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,233,168,.7);background:rgba(8,14,24,.9);color:#ffe9a8;font:800 13px system-ui,sans-serif;cursor:pointer';
+        btn.onclick=()=>openBook(cp); launch.append(btn);});
+      root.append(launch);
       // Numbered parcel markers at held centroids, clickable.
       const group=new THREE.Group(); group.name='parcel-book-markers'; scene.add(group);
       const markers=[];

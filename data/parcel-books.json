@@ -1,6 +1,6 @@
 {
- "title": "Wales 3D parcel books \u2014 seed design (v0.70 preparation, NOT live)",
- "as_at": "2026-12-29",
+ "title": "Wales 3D parcel books — seed design (v0.70 preparation, NOT live)",
+ "as_at": "2027-01-01",
  "version_seed": "0.70.0-seed",
  "status_legend": {
   "grey-unproved": "GAP or named-but-unproved; no holder asserted",
@@ -13,7 +13,7 @@
    "record_status": "catalogue-evidence",
    "slice": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29)",
    "scope": "Parcel A, Parcel B, A1 woodland, C VG41, plus necessary root-title chain links only",
-   "note": "slice.json scope says 269 tour stops but the stops array inspected holds 256 entries \u2014 discrepancy flagged, neither number assumed for parcel books"
+   "note": "slice.json scope says 269 tour stops but the stops array inspected holds 256 entries — discrepancy flagged, neither number assumed for parcel books"
   },
   "kissed_frogs": {
    "source_db": "kissed_frogs",
@@ -36,7 +36,7 @@
   "~/workspace/wales-v069-release/data/slice.json parcel_elimination_register block (38 entries, 40 flags, 32 of 38 names unread)"
  ],
  "register_notes": {
-  "count": "36 outermost 1824 parcels + Coed Sion Hywel (37) + Leckwith Common (38) = 38; held geometry 44 outlines / up to 59 references unreconciled \u2014 GAP, settling record: 1824 Stewart plan schedule read in full",
+  "count": "36 outermost 1824 parcels + Coed Sion Hywel (37) + Leckwith Common (38) = 38; held geometry 44 outlines / up to 59 references unreconciled — GAP, settling record: 1824 Stewart plan schedule read in full",
   "flags": 40,
   "presumption": "Family working presumption to be tested parcel by parcel (owner direction 28 Dec 2026; hypothesis, not a finding): Leckwith and Llandough were once manorial estate land, acquired 1667 and taken parcel by parcel thereafter. Each parcel stands as presumed estate until disproved by an instrument. Suspected, not alleged; no fraud or racket is asserted as fact.",
   "method": "Process of elimination. Reconstruct root title for the farmhouse parcel and two degrees out, and simultaneously work backwards (reverse entropy) from the outermost boundaries of Leckwith and Llandough inwards to the manor house, one degree of separation at a time. Numbered marker flags, equally spaced on both silhouettes, are the markers.",
@@ -66,7 +66,7 @@
   {
    "number": 1,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "16",
    "tithe_plot": "270",
    "degree_of_separation": 3,
@@ -75,7 +75,7 @@
     -929.8,
     299.5
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -83,12 +83,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -99,12 +99,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -115,12 +115,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -131,12 +131,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -149,7 +149,7 @@
   {
    "number": 2,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "15",
    "tithe_plot": "269",
    "degree_of_separation": 3,
@@ -158,7 +158,7 @@
     -813.8,
     160.8
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -166,12 +166,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -182,12 +182,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -198,12 +198,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -214,12 +214,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -232,7 +232,7 @@
   {
    "number": 3,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "39",
    "tithe_plot": "250a",
    "degree_of_separation": 3,
@@ -241,7 +241,7 @@
     -984.3,
     908.7
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -249,12 +249,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -265,12 +265,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -281,12 +281,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -297,12 +297,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -324,7 +324,7 @@
     -647.0,
     67.5
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -332,12 +332,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -348,12 +348,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -364,12 +364,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -380,12 +380,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -398,7 +398,7 @@
   {
    "number": 5,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "20",
    "tithe_plot": "268",
    "degree_of_separation": 3,
@@ -407,7 +407,7 @@
     -730.3,
     197.9
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -415,12 +415,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -431,12 +431,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -447,12 +447,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -463,12 +463,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -481,7 +481,7 @@
   {
    "number": 6,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "14",
    "tithe_plot": "266",
    "degree_of_separation": 3,
@@ -490,7 +490,7 @@
     -655.8,
     155.8
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -498,12 +498,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -514,12 +514,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -530,12 +530,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -546,12 +546,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -573,7 +573,7 @@
     -756.9,
     364.0
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -581,12 +581,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -597,12 +597,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -613,12 +613,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -629,12 +629,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -647,7 +647,7 @@
   {
    "number": 8,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "19",
    "tithe_plot": "272 (by overlap, label outside)",
    "degree_of_separation": 3,
@@ -656,7 +656,7 @@
     -711.3,
     305.2
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -664,12 +664,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -680,12 +680,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -696,12 +696,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -712,12 +712,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -730,7 +730,7 @@
   {
    "number": 9,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "40",
    "tithe_plot": "252",
    "degree_of_separation": 3,
@@ -739,7 +739,7 @@
     -850.9,
     659.0
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -747,12 +747,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -763,12 +763,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -779,12 +779,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -795,12 +795,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -813,7 +813,7 @@
   {
    "number": 10,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "12",
    "tithe_plot": "265",
    "degree_of_separation": 3,
@@ -822,7 +822,7 @@
     -438.6,
     136.2
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -830,12 +830,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -846,12 +846,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -862,12 +862,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -878,12 +878,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -896,7 +896,7 @@
   {
    "number": 11,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "21",
    "tithe_plot": "267",
    "degree_of_separation": 3,
@@ -905,7 +905,7 @@
     -577.9,
     253.5
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -913,12 +913,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -929,12 +929,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -945,12 +945,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -961,12 +961,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -979,7 +979,7 @@
   {
    "number": 12,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "43",
    "tithe_plot": "258",
    "degree_of_separation": 3,
@@ -988,7 +988,7 @@
     -735.3,
     563.5
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -996,12 +996,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1012,12 +1012,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1028,12 +1028,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1044,12 +1044,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1062,7 +1062,7 @@
   {
    "number": 13,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "42",
    "tithe_plot": "258 (by overlap, label outside)",
    "degree_of_separation": 2,
@@ -1071,7 +1071,7 @@
     -720.8,
     633.5
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -1079,12 +1079,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1095,12 +1095,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1111,12 +1111,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1127,12 +1127,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1145,7 +1145,7 @@
   {
    "number": 14,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "25",
    "tithe_plot": "263",
    "degree_of_separation": 2,
@@ -1154,7 +1154,7 @@
     -565.7,
     343.3
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -1162,12 +1162,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1178,12 +1178,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1194,12 +1194,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1210,12 +1210,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1228,7 +1228,7 @@
   {
    "number": 15,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "44",
    "tithe_plot": "259",
    "degree_of_separation": 2,
@@ -1237,7 +1237,7 @@
     -685.2,
     535.1
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -1245,12 +1245,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1261,12 +1261,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1277,12 +1277,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1293,12 +1293,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1311,7 +1311,7 @@
   {
    "number": 16,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "22",
    "tithe_plot": "264",
    "degree_of_separation": 2,
@@ -1320,7 +1320,7 @@
     -427.7,
     261.3
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -1328,12 +1328,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1344,12 +1344,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1360,12 +1360,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1376,12 +1376,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1394,7 +1394,7 @@
   {
    "number": 17,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "45",
    "tithe_plot": "257",
    "degree_of_separation": 2,
@@ -1403,7 +1403,7 @@
     -695.8,
     635.1
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -1411,12 +1411,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1427,12 +1427,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1443,12 +1443,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1459,12 +1459,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1477,7 +1477,7 @@
   {
    "number": 18,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "37",
    "tithe_plot": "245 (by overlap, label outside)",
    "degree_of_separation": 2,
@@ -1486,7 +1486,7 @@
     -654.9,
     902.1
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -1494,12 +1494,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1510,12 +1510,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1526,12 +1526,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1542,12 +1542,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1560,7 +1560,7 @@
   {
    "number": 19,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "10",
    "tithe_plot": "216",
    "degree_of_separation": 2,
@@ -1569,7 +1569,7 @@
     25.4,
     298.1
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -1577,12 +1577,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1593,12 +1593,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1609,12 +1609,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1625,12 +1625,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1643,7 +1643,7 @@
   {
    "number": 20,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "38",
    "tithe_plot": "245 (by overlap, label outside)",
    "degree_of_separation": 2,
@@ -1652,7 +1652,7 @@
     -662.5,
     846.9
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -1660,12 +1660,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1676,12 +1676,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1692,12 +1692,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1708,12 +1708,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1726,7 +1726,7 @@
   {
    "number": 21,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "41",
    "tithe_plot": "255",
    "degree_of_separation": 2,
@@ -1735,7 +1735,7 @@
     -682.9,
     704.7
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -1743,12 +1743,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1759,12 +1759,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1775,12 +1775,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1791,12 +1791,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1809,7 +1809,7 @@
   {
    "number": 22,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "23",
    "tithe_plot": "263 (by overlap, label outside)",
    "degree_of_separation": 2,
@@ -1818,7 +1818,7 @@
     -409.2,
     317.0
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -1826,12 +1826,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1842,12 +1842,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1858,12 +1858,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1874,12 +1874,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1901,7 +1901,7 @@
     -548.9,
     913.6
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -1909,12 +1909,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1925,12 +1925,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1941,12 +1941,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1957,12 +1957,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -1975,7 +1975,7 @@
   {
    "number": 24,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "9",
    "tithe_plot": "214a (by overlap, label outside)",
    "degree_of_separation": 2,
@@ -1984,7 +1984,7 @@
     119.5,
     515.1
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -1992,12 +1992,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2008,12 +2008,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2024,12 +2024,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2040,12 +2040,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2058,7 +2058,7 @@
   {
    "number": 25,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "26",
    "tithe_plot": "260",
    "degree_of_separation": 1,
@@ -2067,7 +2067,7 @@
     -546.9,
     515.6
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -2075,12 +2075,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2091,12 +2091,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2107,12 +2107,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2123,12 +2123,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2141,7 +2141,7 @@
   {
    "number": 26,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "24",
    "tithe_plot": "263 (by overlap, label outside)",
    "degree_of_separation": 1,
@@ -2150,7 +2150,7 @@
     -441.3,
     404.6
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -2158,12 +2158,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2174,12 +2174,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2190,12 +2190,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2206,12 +2206,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2224,7 +2224,7 @@
   {
    "number": 27,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "34",
    "tithe_plot": "256",
    "degree_of_separation": 1,
@@ -2233,7 +2233,7 @@
     -580.3,
     663.8
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -2241,12 +2241,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2257,12 +2257,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2273,12 +2273,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2289,12 +2289,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2307,7 +2307,7 @@
   {
    "number": 28,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "35",
    "tithe_plot": "246",
    "degree_of_separation": 1,
@@ -2316,7 +2316,7 @@
     -560.3,
     759.7
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -2324,12 +2324,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2340,12 +2340,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2356,12 +2356,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2372,12 +2372,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2390,7 +2390,7 @@
   {
    "number": 29,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "11",
    "tithe_plot": "217; 262",
    "degree_of_separation": 1,
@@ -2399,7 +2399,7 @@
     -210.5,
     376.9
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -2407,12 +2407,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2423,12 +2423,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2439,12 +2439,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2455,12 +2455,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2473,7 +2473,7 @@
   {
    "number": 30,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "27",
    "tithe_plot": "261",
    "degree_of_separation": 1,
@@ -2482,7 +2482,7 @@
     -393.8,
     477.7
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -2490,12 +2490,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2506,12 +2506,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2522,12 +2522,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2538,12 +2538,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2556,7 +2556,7 @@
   {
    "number": 31,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "8",
    "tithe_plot": "215; 218",
    "degree_of_separation": 1,
@@ -2565,7 +2565,7 @@
     -38.3,
     549.9
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -2573,12 +2573,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2589,12 +2589,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2605,12 +2605,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2621,12 +2621,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2639,7 +2639,7 @@
   {
    "number": 32,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "28",
    "tithe_plot": "220",
    "degree_of_separation": 1,
@@ -2648,7 +2648,7 @@
     -402.0,
     572.8
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -2656,12 +2656,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2672,12 +2672,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2688,12 +2688,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2704,12 +2704,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2722,7 +2722,7 @@
   {
    "number": 33,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "33",
    "tithe_plot": "223",
    "degree_of_separation": 1,
@@ -2731,7 +2731,7 @@
     -400.3,
     824.0
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -2739,12 +2739,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2755,12 +2755,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2771,12 +2771,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2787,12 +2787,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2805,7 +2805,7 @@
   {
    "number": 34,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "29",
    "tithe_plot": "221",
    "degree_of_separation": 1,
@@ -2814,7 +2814,7 @@
     -378.3,
     654.7
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -2822,12 +2822,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2838,12 +2838,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2854,12 +2854,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2870,12 +2870,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2888,7 +2888,7 @@
   {
    "number": 35,
    "name": null,
-   "name_status": "GAP \u2014 name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
+   "name_status": "GAP — name unread/not held; settling record: 1824 Stewart plan schedule / 1841 tithe apportionment entry for this plot",
    "plan_reference_1824": "6",
    "tithe_plot": "193",
    "degree_of_separation": 1,
@@ -2897,7 +2897,7 @@
     -77.3,
     705.8
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -2905,12 +2905,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2921,12 +2921,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2937,12 +2937,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2953,12 +2953,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -2980,7 +2980,7 @@
     -283.1,
     824.3
    ],
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; work inwards from outer boundary, one degree at a time",
    "source": "1824 Stewart plan parcel (traced outline held in parcels59.json)",
@@ -2988,12 +2988,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -3004,12 +3004,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -3020,12 +3020,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -3036,12 +3036,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -3054,13 +3054,13 @@
   {
    "number": 37,
    "name": "Coed Sion Hywel",
-   "name_status": "owner-named; record not yet held \u2014 GAP",
+   "name_status": "owner-named; record not yet held — GAP",
    "plan_reference_1824": null,
    "tithe_plot": null,
    "degree_of_separation": 3,
    "distance_from_farmhouse_m": null,
    "centroid_xz": null,
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; settling record: earliest instrument naming Coed Sion Hywel",
    "source": "owner direction 28 Dec 2026",
@@ -3068,12 +3068,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -3084,12 +3084,12 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -3100,12 +3100,12 @@
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -3116,12 +3116,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -3140,7 +3140,7 @@
    "degree_of_separation": 3,
    "distance_from_farmhouse_m": null,
    "centroid_xz": null,
-   "register_status": "presumed estate (working presumption, to be tested \u2014 not a finding)",
+   "register_status": "presumed estate (working presumption, to be tested — not a finding)",
    "disproof_instrument": null,
    "root_title_state": "not yet reconstructed; settling record: commoners' rights / manorial waste instrument for Leckwith Common",
    "source": "owner direction 28 Dec 2026; Leckwith Common orders 1958 held in catalogue",
@@ -3148,12 +3148,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -3164,28 +3164,28 @@
     "freehold": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": "1958",
       "status": "grey-unproved",
       "catalogue_record_id": "EV-0038; EV-0287",
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "catalogue",
       "record_status": "catalogue-evidence (record held; holder not named in inspected data)",
       "source": "~/memory/topics/bucklerfamily-estate-27dec-evidence-legal-detail.md line 12; ~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stops 14-15",
-      "note": "Held: Gazette 31 Oct 1958, Leckwith CPO confirmed 8 Sep 1958 (EV-0287); Commons record 25 Nov 1958 re Leckwith common land (EV-0038). Acquiring holder not named in inspected data \u2014 GAP, not guessed.",
+      "note": "Held: Gazette 31 Oct 1958, Leckwith CPO confirmed 8 Sep 1958 (EV-0287); Commons record 25 Nov 1958 re Leckwith common land (EV-0038). Acquiring holder not named in inspected data — GAP, not guessed.",
       "settling_record": "commoners' rights / manorial waste instrument for Leckwith Common; CPO acquiring-authority instrument"
      }
     ],
     "virtual_freehold_tenant": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
       "catalogue_record_id": null,
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "https://raw.githubusercontent.com/unclehowell/cedwyn-wales-3d/main/data/parcel-elimination.json",
@@ -3196,12 +3196,12 @@
     "occupancy": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": "1958",
       "status": "grey-unproved",
-      "catalogue_record_id": "EV-0035 (Mary, 7 May 1958 \u2014 surname/role not stated in register line); EV-0038",
+      "catalogue_record_id": "EV-0035 (Mary, 7 May 1958 — surname/role not stated in register line); EV-0038",
       "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_link_status": "none held in inspected data — link not guessed",
       "source_db": "catalogue",
       "record_status": "catalogue-evidence (record held; holder not named in inspected data)",
       "source": "~/memory/topics/bucklerfamily-estate-27dec-evidence-legal-detail.md line 12",
@@ -3221,7 +3221,7 @@
     "status": "amber-suspected",
     "catalogue_record_id": null,
     "catalogue_link": null,
-    "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+    "catalogue_link_status": "none held in inspected data — link not guessed",
     "source_db": "catalogue",
     "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
     "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 30",
@@ -3233,7 +3233,7 @@
     "status": "amber-suspected",
     "catalogue_record_id": null,
     "catalogue_link": null,
-    "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+    "catalogue_link_status": "none held in inspected data — link not guessed",
     "source_db": "catalogue",
     "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
     "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 32",
@@ -3245,7 +3245,7 @@
     "status": "amber-suspected",
     "catalogue_record_id": null,
     "catalogue_link": null,
-    "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+    "catalogue_link_status": "none held in inspected data — link not guessed",
     "source_db": "catalogue",
     "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
     "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 42",
@@ -3257,11 +3257,11 @@
     "status": "green-confirmed",
     "catalogue_record_id": null,
     "catalogue_link": null,
-    "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+    "catalogue_link_status": "none held in inspected data — link not guessed",
     "source_db": "catalogue",
     "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
     "source": "~/memory/topics/bucklerfamily-estate-27dec-evidence-legal-detail.md line 19; ~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 46",
-    "note": "Bute acquired Llandough manor lordship 1793, \u00a319,000, NLW Bute D95/32-6; lordship and chief rents pass. Explicitly NOT proved Great House freehold."
+    "note": "Bute acquired Llandough manor lordship 1793, £19,000, NLW Bute D95/32-6; lordship and chief rents pass. Explicitly NOT proved Great House freehold."
    },
    {
     "name": "Crichton-Stuart (forename not stated)",
@@ -3269,7 +3269,7 @@
     "status": "amber-suspected",
     "catalogue_record_id": null,
     "catalogue_link": null,
-    "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+    "catalogue_link_status": "none held in inspected data — link not guessed",
     "source_db": "catalogue",
     "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
     "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 107",
@@ -3283,12 +3283,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
-      "catalogue_record_id": null,
-      "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29); ~/memory/topics/bucklerfamily-estate-27dec-evidence-legal-detail.md",
@@ -3301,9 +3301,9 @@
       "name": "Bute (via 1806-07 Mark Wood exchange)",
       "era_year": "1806-07",
       "status": "amber-suspected",
-      "catalogue_record_id": null,
-      "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
       "source_db": "catalogue",
       "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
       "source": "~/memory/topics/bucklerfamily-estate-27dec-evidence-legal-detail.md line 19; ~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 48",
@@ -3313,9 +3313,9 @@
       "name": "Mary Williams",
       "era_year": "1928",
       "status": "grey-unproved",
-      "catalogue_record_id": null,
-      "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
       "source_db": "catalogue",
       "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
       "source": "~/memory/topics/bucklerfamily-estate-27dec-evidence-legal-detail.md line 17",
@@ -3325,9 +3325,9 @@
       "name": "BP Properties (registered, WA231076; WA240304)",
       "era_year": "1982-11-30 / 1983-02-23",
       "status": "green-confirmed",
-      "catalogue_record_id": null,
-      "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
       "source_db": "catalogue",
       "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
       "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stops 18,19,197",
@@ -3336,12 +3336,25 @@
     ],
     "virtual_freehold_tenant": [
      {
+      "name": "Bute R1 Farm rents — Parcel A farmhouse",
+      "era_year": "1845-1892/93",
+      "status": "amber-suspected",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to Parcel A catalogue record; R1 volume itself unread, no R1 catalogue ID held",
+      "source_db": "catalogue",
+      "record_status": "catalogue-evidence (Parcel A root-title chain link)",
+      "source": "NLW Bute R1 scope note as held: Glamorgan Estate rentals 1728-1893, Llandough farm and cottage rents 1845-1892/93, R1/43 (1876-7), R1/44 (1877-8); no volume read",
+      "note": "Owner mapping 1 Jan 2027: in Bute R1, Farm rents are Parcel A farmhouse, Cottage rents are Parcel B, kept separate, never merged. Mapping is owner direction; the R1 rent line itself is unread, so amber suspected, not green. Payer name/amount not held — not invented.",
+      "settling_record": "NLW Bute R1/43 and R1/44 farm-rent line read in full (payer, amount, property description)"
+     },
+     {
       "name": "John Williams (lease, DBDT/1/6)",
       "era_year": "1877-09",
       "status": "amber-suspected",
-      "catalogue_record_id": null,
-      "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
       "source_db": "catalogue",
       "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
       "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 3; ~/memory/topics/bucklerfamily-estate-27dec-evidence-legal-detail.md line 13",
@@ -3351,9 +3364,9 @@
       "name": "Williams/Buckler family (yearly Bute estate tenancy)",
       "era_year": "from 1916",
       "status": "amber-suspected",
-      "catalogue_record_id": null,
-      "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
       "source_db": "catalogue",
       "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
       "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 139",
@@ -3363,9 +3376,9 @@
       "name": "Frederick Buckler (unwritten yearly tenancy)",
       "era_year": "from 1949-02-02",
       "status": "green-confirmed",
-      "catalogue_record_id": null,
-      "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
       "source_db": "catalogue",
       "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
       "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stops 167,170",
@@ -3377,9 +3390,9 @@
       "name": "Williams family",
       "era_year": "from 1667",
       "status": "amber-suspected",
-      "catalogue_record_id": null,
-      "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
       "source_db": "catalogue",
       "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
       "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 37",
@@ -3389,9 +3402,9 @@
       "name": "John Williams",
       "era_year": "1871",
       "status": "green-confirmed",
-      "catalogue_record_id": null,
-      "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
       "source_db": "catalogue",
       "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
       "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 74",
@@ -3401,9 +3414,9 @@
       "name": "Mary Williams",
       "era_year": "to 1983-03-26",
       "status": "green-confirmed",
-      "catalogue_record_id": null,
-      "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
       "source_db": "catalogue",
       "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
       "source": "~/memory/topics/bucklerfamily-estate-27dec-evidence-legal-detail.md line 17; ~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stops 20,182,186",
@@ -3419,12 +3432,12 @@
     "manorial_lordship": [
      {
       "name": null,
-      "name_status": "GAP \u2014 holder unknown/not held",
+      "name_status": "GAP — holder unknown/not held",
       "era_year": null,
       "status": "grey-unproved",
-      "catalogue_record_id": null,
-      "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_record_id": "EV-0023",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-0023",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
       "source_db": "none-held",
       "record_status": "gap-no-record-held",
       "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29); ~/memory/topics/bucklerfamily-estate-27dec-evidence-legal-detail.md",
@@ -3437,9 +3450,9 @@
       "name": "Western Ground Rents (letting eastern fields)",
       "era_year": "1939-05",
       "status": "amber-suspected",
-      "catalogue_record_id": null,
-      "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_record_id": "EV-0023",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-0023",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
       "source_db": "catalogue",
       "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
       "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 162",
@@ -3449,9 +3462,9 @@
       "name": "BP Pension Trust",
       "era_year": "1969-12-31",
       "status": "amber-suspected",
-      "catalogue_record_id": null,
-      "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_record_id": "EV-0023",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-0023",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
       "source_db": "catalogue",
       "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
       "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 183",
@@ -3461,23 +3474,36 @@
       "name": "BP Properties",
       "era_year": "1975-05",
       "status": "amber-suspected",
-      "catalogue_record_id": null,
-      "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_record_id": "EV-0023",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-0023",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
       "source_db": "catalogue",
       "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
       "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 194",
-      "note": "May conveyance passes 'the interest' to BP Properties; parcel extent not stated in stop line \u2014 do not assume whole of Parcel B."
+      "note": "May conveyance passes 'the interest' to BP Properties; parcel extent not stated in stop line — do not assume whole of Parcel B."
      }
     ],
     "virtual_freehold_tenant": [
      {
+      "name": "Bute R1 Cottage rents — Parcel B cottage",
+      "era_year": "1845-1892/93",
+      "status": "amber-suspected",
+      "catalogue_record_id": "EV-0023",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-0023",
+      "catalogue_link_status": "direct link to Parcel B catalogue record; R1 volume itself unread, no R1 catalogue ID held",
+      "source_db": "catalogue",
+      "record_status": "catalogue-evidence (Parcel B root-title chain link)",
+      "source": "NLW Bute R1 scope note as held: Glamorgan Estate rentals 1728-1893, Llandough farm and cottage rents 1845-1892/93, R1/43 (1876-7), R1/44 (1877-8); no volume read",
+      "note": "Owner mapping 1 Jan 2027: in Bute R1, Cottage rents are Parcel B, Farm rents are Parcel A farmhouse, kept separate, never merged. Mapping is owner direction; the R1 rent line itself is unread, so amber suspected, not green. Cottage occupier/payer/amount not held — not invented.",
+      "settling_record": "NLW Bute R1/43 and R1/44 cottage-rent line read in full (payer, amount, cottage description)"
+     },
+     {
       "name": "Williams (surname only as held)",
       "era_year": "1939-05",
       "status": "amber-suspected",
-      "catalogue_record_id": null,
-      "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_record_id": "EV-0023",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-0023",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
       "source_db": "catalogue",
       "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
       "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 162",
@@ -3486,12 +3512,26 @@
     ],
     "occupancy": [
      {
+      "name": null,
+      "name_status": "GAP — cottage occupier not held",
+      "era_year": "1845-1892/93",
+      "status": "grey-unproved",
+      "catalogue_record_id": "EV-0023",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-0023",
+      "catalogue_link_status": "direct link to Parcel B catalogue record",
+      "source_db": "none-held",
+      "record_status": "gap-no-record-held",
+      "source": "Bute R1 cottage rents scope note (see tenant ledger); occupier unnamed in held data",
+      "note": "Cottage rents existence is catalogue-level; who occupied the Parcel B cottage is not held. Not merged with Parcel A farmhouse occupancy.",
+      "settling_record": "R1 cottage-rent payer line; census/rate book naming the cottage occupier"
+     },
+     {
       "name": "Williams (surname only as held)",
       "era_year": "1939",
       "status": "amber-suspected",
-      "catalogue_record_id": null,
-      "catalogue_link": null,
-      "catalogue_link_status": "none held in inspected data \u2014 link not guessed",
+      "catalogue_record_id": "EV-0023",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-0023",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
       "source_db": "catalogue",
       "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
       "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 162",
@@ -3501,5 +3541,315 @@
    }
   }
  },
- "version": "0.70.0"
+ "version": "0.71.3",
+ "centre_parcels": [
+  {
+   "number": "A",
+   "name": "Parcel A — farmhouse / farm rents",
+   "source": "red outline EV-3090; Bute R1 Farm rents (owner mapping 1 Jan 2027)",
+   "ledgers": {
+    "manorial_lordship": [
+     {
+      "name": null,
+      "name_status": "GAP — holder unknown/not held",
+      "era_year": null,
+      "status": "grey-unproved",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
+      "source_db": "none-held",
+      "record_status": "gap-no-record-held",
+      "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29); ~/memory/topics/bucklerfamily-estate-27dec-evidence-legal-detail.md",
+      "note": "See manor_of_llandough_lordship reference above; not copied into Parcel A as a parcel-level entry.",
+      "settling_record": "chief-rent/manorial entry naming Parcel A"
+     }
+    ],
+    "freehold": [
+     {
+      "name": "Bute (via 1806-07 Mark Wood exchange)",
+      "era_year": "1806-07",
+      "status": "amber-suspected",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
+      "source_db": "catalogue",
+      "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
+      "source": "~/memory/topics/bucklerfamily-estate-27dec-evidence-legal-detail.md line 19; ~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 48",
+      "note": "Freehold to Bute early-19th-c. via exchange; originals to verify; not proved Great House freehold."
+     },
+     {
+      "name": "Mary Williams",
+      "era_year": "1928",
+      "status": "grey-unproved",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
+      "source_db": "catalogue",
+      "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
+      "source": "~/memory/topics/bucklerfamily-estate-27dec-evidence-legal-detail.md line 17",
+      "note": "House-parcel/Parcel A legal freehold transfer low/unproved, not disproved; 1928 receipt not held; virtual-freeholder is a working theory, not a finding."
+     },
+     {
+      "name": "BP Properties (registered, WA231076; WA240304)",
+      "era_year": "1982-11-30 / 1983-02-23",
+      "status": "green-confirmed",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
+      "source_db": "catalogue",
+      "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
+      "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stops 18,19,197",
+      "note": "Registration fact only: WA231076 registered 30 Nov 1982, WA240304 23 Feb 1983, BP Properties registered for the whole farm Nov 1982. Registration is not here asserted as root-title proof."
+     }
+    ],
+    "virtual_freehold_tenant": [
+     {
+      "name": "Bute R1 Farm rents — Parcel A farmhouse",
+      "era_year": "1845-1892/93",
+      "status": "amber-suspected",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to Parcel A catalogue record; R1 volume itself unread, no R1 catalogue ID held",
+      "source_db": "catalogue",
+      "record_status": "catalogue-evidence (Parcel A root-title chain link)",
+      "source": "NLW Bute R1 scope note as held: Glamorgan Estate rentals 1728-1893, Llandough farm and cottage rents 1845-1892/93, R1/43 (1876-7), R1/44 (1877-8); no volume read",
+      "note": "Owner mapping 1 Jan 2027: in Bute R1, Farm rents are Parcel A farmhouse, Cottage rents are Parcel B, kept separate, never merged. Mapping is owner direction; the R1 rent line itself is unread, so amber suspected, not green. Payer name/amount not held — not invented.",
+      "settling_record": "NLW Bute R1/43 and R1/44 farm-rent line read in full (payer, amount, property description)"
+     },
+     {
+      "name": "John Williams (lease, DBDT/1/6)",
+      "era_year": "1877-09",
+      "status": "amber-suspected",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
+      "source_db": "catalogue",
+      "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
+      "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 3; ~/memory/topics/bucklerfamily-estate-27dec-evidence-legal-detail.md line 13",
+      "note": "Catalogue lists a second John Williams lease Sep 1877 DBDT/1/6; no Thomas-to-Williams manor-parcel clause found; parcel identity unproved."
+     },
+     {
+      "name": "Williams/Buckler family (yearly Bute estate tenancy)",
+      "era_year": "from 1916",
+      "status": "amber-suspected",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
+      "source_db": "catalogue",
+      "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
+      "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 139",
+      "note": "Recorded in later accounts from 1916; 1916 plan is the settling record."
+     },
+     {
+      "name": "Frederick Buckler (unwritten yearly tenancy)",
+      "era_year": "from 1949-02-02",
+      "status": "green-confirmed",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
+      "source_db": "catalogue",
+      "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
+      "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stops 167,170",
+      "note": "Court records unwritten yearly tenancy from 2 Feb 1949; ends on notice-to-quit expiry 2 Feb 1955."
+     }
+    ],
+    "occupancy": [
+     {
+      "name": "Williams family",
+      "era_year": "from 1667",
+      "status": "amber-suspected",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
+      "source_db": "catalogue",
+      "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
+      "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 37",
+      "note": "Later accounts record the Williams family at Great House from 1667; 1667 instrument missing."
+     },
+     {
+      "name": "John Williams",
+      "era_year": "1871",
+      "status": "green-confirmed",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
+      "source_db": "catalogue",
+      "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
+      "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 74",
+      "note": "1871 census: John Williams, 43, farmer of 110 acres, Great House Farm."
+     },
+     {
+      "name": "Mary Williams",
+      "era_year": "to 1983-03-26",
+      "status": "green-confirmed",
+      "catalogue_record_id": "EV-3090",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-3090",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
+      "source_db": "catalogue",
+      "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
+      "source": "~/memory/topics/bucklerfamily-estate-27dec-evidence-legal-detail.md line 17; ~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stops 20,182,186",
+      "note": "Occupation continuity high; Mary stays in farmhouse after Frederick Buckler's death 1965-67; dies 26 Mar 1983."
+     }
+    ]
+   }
+  },
+  {
+   "number": "B",
+   "name": "Parcel B — cottage / cottage rents",
+   "source": "1939 pink plan EV-0023, 5.30 acres; Bute R1 Cottage rents (owner mapping 1 Jan 2027)",
+   "ledgers": {
+    "manorial_lordship": [
+     {
+      "name": null,
+      "name_status": "GAP — holder unknown/not held",
+      "era_year": null,
+      "status": "grey-unproved",
+      "catalogue_record_id": "EV-0023",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-0023",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
+      "source_db": "none-held",
+      "record_status": "gap-no-record-held",
+      "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29); ~/memory/topics/bucklerfamily-estate-27dec-evidence-legal-detail.md",
+      "note": "See manor reference; not copied in.",
+      "settling_record": "chief-rent/manorial entry naming Parcel B"
+     }
+    ],
+    "freehold": [
+     {
+      "name": "Western Ground Rents (letting eastern fields)",
+      "era_year": "1939-05",
+      "status": "amber-suspected",
+      "catalogue_record_id": "EV-0023",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-0023",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
+      "source_db": "catalogue",
+      "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
+      "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 162",
+      "note": "Tenancy plan records Western Ground Rents letting eastern fields to Williams; landlord interest only as stated."
+     },
+     {
+      "name": "BP Pension Trust",
+      "era_year": "1969-12-31",
+      "status": "amber-suspected",
+      "catalogue_record_id": "EV-0023",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-0023",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
+      "source_db": "catalogue",
+      "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
+      "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 183",
+      "note": "Western Ground Rents conveys the eastern fields to BP Pension Trust 31 Dec 1969 (stop line; instrument not inspected)."
+     },
+     {
+      "name": "BP Properties",
+      "era_year": "1975-05",
+      "status": "amber-suspected",
+      "catalogue_record_id": "EV-0023",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-0023",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
+      "source_db": "catalogue",
+      "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
+      "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 194",
+      "note": "May conveyance passes 'the interest' to BP Properties; parcel extent not stated in stop line — do not assume whole of Parcel B."
+     }
+    ],
+    "virtual_freehold_tenant": [
+     {
+      "name": "Bute R1 Cottage rents — Parcel B cottage",
+      "era_year": "1845-1892/93",
+      "status": "amber-suspected",
+      "catalogue_record_id": "EV-0023",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-0023",
+      "catalogue_link_status": "direct link to Parcel B catalogue record; R1 volume itself unread, no R1 catalogue ID held",
+      "source_db": "catalogue",
+      "record_status": "catalogue-evidence (Parcel B root-title chain link)",
+      "source": "NLW Bute R1 scope note as held: Glamorgan Estate rentals 1728-1893, Llandough farm and cottage rents 1845-1892/93, R1/43 (1876-7), R1/44 (1877-8); no volume read",
+      "note": "Owner mapping 1 Jan 2027: in Bute R1, Cottage rents are Parcel B, Farm rents are Parcel A farmhouse, kept separate, never merged. Mapping is owner direction; the R1 rent line itself is unread, so amber suspected, not green. Cottage occupier/payer/amount not held — not invented.",
+      "settling_record": "NLW Bute R1/43 and R1/44 cottage-rent line read in full (payer, amount, cottage description)"
+     },
+     {
+      "name": "Williams (surname only as held)",
+      "era_year": "1939-05",
+      "status": "amber-suspected",
+      "catalogue_record_id": "EV-0023",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-0023",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
+      "source_db": "catalogue",
+      "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
+      "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 162",
+      "note": "Eastern fields let to Williams; forename/parcel clause not in inspected line."
+     }
+    ],
+    "occupancy": [
+     {
+      "name": null,
+      "name_status": "GAP — cottage occupier not held",
+      "era_year": "1845-1892/93",
+      "status": "grey-unproved",
+      "catalogue_record_id": "EV-0023",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-0023",
+      "catalogue_link_status": "direct link to Parcel B catalogue record",
+      "source_db": "none-held",
+      "record_status": "gap-no-record-held",
+      "source": "Bute R1 cottage rents scope note (see tenant ledger); occupier unnamed in held data",
+      "note": "Cottage rents existence is catalogue-level; who occupied the Parcel B cottage is not held. Not merged with Parcel A farmhouse occupancy.",
+      "settling_record": "R1 cottage-rent payer line; census/rate book naming the cottage occupier"
+     },
+     {
+      "name": "Williams (surname only as held)",
+      "era_year": "1939",
+      "status": "amber-suspected",
+      "catalogue_record_id": "EV-0023",
+      "catalogue_link": "https://bucklerfamily.estate/catalogue/?id=EV-0023",
+      "catalogue_link_status": "direct link to the parcel catalogue record; entry instrument itself not held/inspected",
+      "source_db": "catalogue",
+      "record_status": "catalogue-evidence (Parcel A/B or necessary root-title chain link, per slice.kissed-frogs.json scope; record bodies pending-sync from centre)",
+      "source": "~/workspace/wales-v069-release/data/slice.json (v0.69.0, as_at 2026-12-29) stop 162",
+      "note": "As tenant entry above; separate occupancy beyond the letting is not held."
+     }
+    ]
+   }
+  }
+ ],
+ "owner_mapping_2027_01_01": "Cottage = Parcel B, Farmhouse = Parcel A. Bute R1 Farm rents = Parcel A, Cottage rents = Parcel B, separately, never merge. R1 volumes unread (R1/43-44 settling), so R1 entries amber-suspected.",
+ "gap_audit_2027_01_01": {
+  "method": "deterministic catalogue-gap audit vs 261 stops; fresh catalogue pull blocked 403, held 30 Dec list of 18 entries used; EV-0615 deduped against existing 1925 quarry-sale stop, not re-added",
+  "stops_added": 19,
+  "stops_total": 280,
+  "added_by_primary_track": {
+   "lordship": 5,
+   "ownership": 4,
+   "tenant": 1,
+   "occupancy": 4,
+   "other": 5
+  },
+  "wide_net_note": "Records beyond core A/B/A1/C and necessary root-title links are wide-net: tour stops carry direct catalogue links, parcel-book assignment stays explicit and unassigned to numbered parcels until plot identity is held (Kissed Frogs status explicit, never silently mixed).",
+  "centre_updates": [
+   {
+    "parcel": "A farmhouse",
+    "ledger": "occupancy",
+    "catalogue_id": "EV-0009",
+    "status": "amber-suspected",
+    "line": "Family tree planting and acts of occupation on Parcel A, 1891-1955 and after."
+   },
+   {
+    "parcel": "C VG41",
+    "ledger": "freehold",
+    "catalogue_id": "EV-0711",
+    "status": "amber-suspected",
+    "line": "Village Green 41 deeds item, Llandough Community Council 8 May 2024; deeds not read."
+   },
+   {
+    "parcel": "A farmhouse",
+    "ledger": "virtual_freehold_tenant",
+    "catalogue_id": "EV-0007",
+    "status": "amber-suspected",
+    "line": "Bute trustees receipts/payments abstract 1877; farm vs cottage split unread, not assigned between A and B until read."
+   }
+  ],
+  "gaps_remaining": {
+   "numbered_parcels_38": "152 ledger entries grey-unproved (38 x lordship/freehold/tenant/occupancy); 32 of 38 names unread; settling: 1824 schedule + 1841 tithe apportionment per plot",
+   "centre_A_B": "R1/43-44 unread, cottage occupier GAP, 1877 instrument/clause GAP, 1916 plan GAP, 1928 receipt not held",
+   "catalogue_freshness": "~382 records newer than 21 Dec held copy not audited; fresh pull blocked 403 on 1 Jan"
+  }
+ }
 }

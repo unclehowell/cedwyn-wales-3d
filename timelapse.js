@@ -45,7 +45,26 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
     {"id": "x1994s25", "t": 1994.3, "date": "21 Apr 1994", "title": "The section 25 excavation licence expires on 21 April 1994 and is not renewed. Unsourced.", "category": "chronology", "tracks": ["other", "ownership"], "primaryTrack": "other"},
     {"id": "x2015gld", "t": 2015, "date": "2015", "title": "The Government Legal Department file on Western Ground Rents is destroyed in 2015. Unsourced.", "category": "chronology", "tracks": ["other", "ownership"], "primaryTrack": "other"},
     {"id": "x2026glamorgan", "t": 2026.96, "date": "18 Dec 2026", "title": "Glamorgan Archives' catalogue lists Penarth rate books 1900–1972, arrears 1928–1945 and valuation lists 1927–1957, UDPE/T/30–32. Unsourced.", "category": "chronology", "tracks": ["other", "tenant", "occupancy"], "primaryTrack": "other"},
-    {"id": "x2026cadw", "t": 2026.94, "date": "8 Dec 2026", "title": "Cadw and the Welsh Government declare the family vexatious until 8 June 2027; new issues are still to be considered. Unsourced.", "category": "chronology", "tracks": ["other"], "primaryTrack": "other"}
+    {"id": "x2026cadw", "t": 2026.94, "date": "8 Dec 2026", "title": "Cadw and the Welsh Government declare the family vexatious until 8 June 2027; new issues are still to be considered. Unsourced.", "category": "chronology", "tracks": ["other"], "primaryTrack": "other"},
+    {"id": "c1536bridge", "t": 1536, "date": "1536", "title": "A stone bridge, Leckwith Old Bridge, crosses the Ely by 1536.", "category": "chronology", "tracks": ["other", "occupancy"], "primaryTrack": "other", "catalogue_ids": ["EV-0828"], "catalogue_links": ["https://bucklerfamily.estate/catalogue/?id=EV-0828"]},
+    {"id": "c1647chancery", "t": 1647, "date": "1647", "title": "A Chancery suit names Llandough in 1647.", "category": "chronology", "tracks": ["lordship", "ownership"], "primaryTrack": "lordship", "catalogue_ids": ["EV-0670"], "catalogue_links": ["https://bucklerfamily.estate/catalogue/?id=EV-0670"]},
+    {"id": "c1648chancery", "t": 1648, "date": "1648", "title": "A Chancery suit names Llandough in 1648.", "category": "chronology", "tracks": ["lordship", "ownership"], "primaryTrack": "lordship", "catalogue_ids": ["EV-0670"], "catalogue_links": ["https://bucklerfamily.estate/catalogue/?id=EV-0670"]},
+    {"id": "c1679probate", "t": 1679, "date": "1679–1809", "title": "Llandough probate records run 1679 to 1809, including Williams entries.", "category": "chronology", "tracks": ["occupancy", "ownership"], "primaryTrack": "occupancy", "catalogue_ids": ["EV-0651"], "catalogue_links": ["https://bucklerfamily.estate/catalogue/?id=EV-0651"]},
+    {"id": "c1701chancery", "t": 1701, "date": "1701", "title": "A Chancery suit names Llandough in 1701.", "category": "chronology", "tracks": ["lordship", "ownership"], "primaryTrack": "lordship", "catalogue_ids": ["EV-0670"], "catalogue_links": ["https://bucklerfamily.estate/catalogue/?id=EV-0670"]},
+    {"id": "c1858dock", "t": 1858, "date": "1858–66", "title": "Penarth Harbour Dock and Railway conveyances take Llandough land, 1858 to 1866.", "category": "chronology", "tracks": ["ownership", "lordship"], "primaryTrack": "ownership", "catalogue_ids": ["EV-0671"], "catalogue_links": ["https://bucklerfamily.estate/catalogue/?id=EV-0671"]},
+    {"id": "c1865church", "t": 1865, "date": "1865–67", "title": "St Dochdwy's Church is rebuilt, 1865 to 1867.", "category": "chronology", "tracks": ["other", "occupancy"], "primaryTrack": "other", "catalogue_ids": ["EV-0664"], "catalogue_links": ["https://bucklerfamily.estate/catalogue/?id=EV-0664"]},
+    {"id": "c1877receipts", "t": 1877.5, "date": "1877", "title": "The Bute trustees' abstract records receipts and payments for 1877.", "category": "chronology", "tracks": ["tenant", "lordship"], "primaryTrack": "tenant", "catalogue_ids": ["EV-0007"], "catalogue_links": ["https://bucklerfamily.estate/catalogue/?id=EV-0007"]},
+    {"id": "c1886commons", "t": 1886, "date": "1886", "title": "Canton and Ely Commons are compulsorily acquired in 1886, over £18,000 to commoners and the lord of the manor.", "category": "chronology", "tracks": ["lordship", "ownership"], "primaryTrack": "lordship", "catalogue_ids": ["EV-0679"], "catalogue_links": ["https://bucklerfamily.estate/catalogue/?id=EV-0679"]},
+    {"id": "c1891occupation", "t": 1891, "date": "1891–1955", "title": "Family tree planting and other acts of occupation on Parcel A are recorded from 1891 to 1955 and after.", "category": "chronology", "tracks": ["occupancy", "ownership"], "primaryTrack": "occupancy", "catalogue_ids": ["EV-0009"], "catalogue_links": ["https://bucklerfamily.estate/catalogue/?id=EV-0009"]},
+    {"id": "c1899moors", "t": 1899, "date": "1899", "title": "River Ely and Llandough Moors land conveyances are recorded in 1899.", "category": "chronology", "tracks": ["ownership"], "primaryTrack": "ownership", "catalogue_ids": ["EV-0702"], "catalogue_links": ["https://bucklerfamily.estate/catalogue/?id=EV-0702"]},
+    {"id": "c1904sewer", "t": 1904, "date": "1904–05", "title": "Lord Bute's representatives convey land for the Cardiff Western Sewer, 1904 to 1905.", "category": "chronology", "tracks": ["ownership", "lordship"], "primaryTrack": "ownership", "catalogue_ids": ["EV-0618"], "catalogue_links": ["https://bucklerfamily.estate/catalogue/?id=EV-0618"]},
+    {"id": "c1906bazaar", "t": 1906.5, "date": "1906", "title": "The Llandough Village Bazaar is held in 1906.", "category": "chronology", "tracks": ["occupancy", "other"], "primaryTrack": "occupancy", "catalogue_ids": ["EV-0648"], "catalogue_links": ["https://bucklerfamily.estate/catalogue/?id=EV-0648"]},
+    {"id": "c1926copyhold", "t": 1926, "date": "1 Jan 1926", "title": "On 1 January 1926 all copyhold becomes freehold by law, manorial incidents to be extinguished within ten years.", "category": "chronology", "tracks": ["lordship", "ownership", "tenant"], "primaryTrack": "lordship", "catalogue_ids": ["EV-0616"], "catalogue_links": ["https://bucklerfamily.estate/catalogue/?id=EV-0616"]},
+    {"id": "c1957ely", "t": 1957, "date": "1957–60", "title": "The River Ely is diverted at Leckwith in a £31,000 scheme, 1957 to 1960.", "category": "chronology", "tracks": ["other", "ownership"], "primaryTrack": "other", "catalogue_ids": ["EV-2050", "EV-2051", "EV-0673"], "catalogue_links": ["https://bucklerfamily.estate/catalogue/?id=EV-2050", "https://bucklerfamily.estate/catalogue/?id=EV-2051", "https://bucklerfamily.estate/catalogue/?id=EV-0673"]},
+    {"id": "c1971tymawr", "t": 1971, "date": "1971", "title": "The Ordnance Survey sheet of 1971 reads “Ty Mawr Farm”.", "category": "chronology", "tracks": ["occupancy", "other"], "primaryTrack": "occupancy", "catalogue_ids": ["EV-2047"], "catalogue_links": ["https://bucklerfamily.estate/catalogue/?id=EV-2047"]},
+    {"id": "c1980villa", "t": 1980.29, "date": "17 Apr 1980", "title": "The Llandough Roman villa dig is reported on 17 April 1980.", "category": "chronology", "tracks": ["other"], "primaryTrack": "other", "catalogue_ids": ["EV-0055"], "catalogue_links": ["https://bucklerfamily.estate/catalogue/?id=EV-0055"]},
+    {"id": "c1994finds", "t": 1994.6, "date": "1994", "title": "Coins, tokens and worked flint from the 1994 Great House Farm excavation are given to the museum.", "category": "chronology", "tracks": ["other", "occupancy"], "primaryTrack": "other", "catalogue_ids": ["EV-0646"], "catalogue_links": ["https://bucklerfamily.estate/catalogue/?id=EV-0646"]},
+    {"id": "c2024vg41", "t": 2024.35, "date": "8 May 2024", "title": "Llandough Community Council deals with the Village Green 41 deeds on 8 May 2024.", "category": "chronology", "tracks": ["ownership", "occupancy"], "primaryTrack": "ownership", "catalogue_ids": ["EV-0711"], "catalogue_links": ["https://bucklerfamily.estate/catalogue/?id=EV-0711"]},
   ];
   EV = EV.concat(EXTRA_STOPS).sort((a, b) => (a.t ?? 0) - (b.t ?? 0));
   // v0.67.0 fine-comb (owner 29 Dec): the tour states what exists and what
@@ -62,6 +81,20 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   // can render twice; one true count everywhere (256).
   { const seen = new Set(); EV = EV.filter(e => { const k = (e.date||'') + '|' + (e.title||'').trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }); }
   window.__w3dStopCount = EV.length;
+  // v0.71.5 forensic close-look (owner 2 Jan): anomaly markers ONLY where
+  // held wording itself flags suspected concealment/destruction — suspected,
+  // not alleged, nothing invented. Chain of custody only where held.
+  const ANOMALY = {
+    x1950knapp: 'Suspected concealment — family account: blanket-box farm papers taken to Knapp, June 1950',
+    x2015gld: 'Anomaly — Government Legal Department file destroyed in 2015',
+    x2026cadw: 'Anomaly — family declared vexatious until 8 June 2027; new issues still considered'
+  };
+  const CUSTODY = {
+    c1994finds: 'Chain of custody: excavation finds given to the museum (catalogue record EV-0646)',
+    x1950knapp: 'Chain of custody: farm papers to Knapp, June 1950 (family account, suspected)',
+    x2015gld: 'Chain of custody: file destroyed in 2015 — chain ends there on held wording'
+  };
+  window.__w3dAnomalyCount = Object.keys(ANOMALY).length;
   const script = SCRIPT?.schema === 'wales-revival-tour/1' ? SCRIPT.events : {};
   const episode = e => e && Object.hasOwn(script,e.id) ? script[e.id] : {};
   const displayTitle = e => cyOf(e)?.title_cy || esOf(e)?.title_es || episode(e).title || e.title.replace(/^(?:By\s+)?\d{4}(?:[–-]\d{2,4})?\s*·\s*/, '').replace(/^Today\s*·\s*/, '');
@@ -888,6 +921,37 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
   }
   function dwellFor(e) { return Math.max(readTime(e), (e.dwell || (6.5 + String(e.text || '').length / 110)) / Number(speed.value)); }
   let voicePending = false;
+
+  // v0.71.5 Interactive close-look: camera to the current stop's subject,
+  // parcel illuminated, direct catalogue record link, anomaly marker and
+  // chain-of-custody line where held.
+  const closeLook = el('section','w3d-closelook'); closeLook.id='w3dcloselook'; closeLook.hidden=true;
+  closeLook.setAttribute('aria-label','Close look at current stop');
+  const clStyle=document.createElement('style');
+  clStyle.textContent='#w3dcloselook{position:absolute;left:12px;bottom:96px;z-index:40;max-width:min(420px,calc(100vw - 24px));background:rgba(8,14,24,.92);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:12px 14px;font:500 14px/1.45 system-ui,sans-serif;box-shadow:0 10px 34px rgba(0,0,0,.5)}#w3dcloselook h3{margin:0 0 4px;font-size:16px}#w3dcloselook p{margin:4px 0}#w3dcloselook a{color:#9fd8ff;font-weight:700}.w3d-anomaly{display:inline-block;background:#7a1f1f;color:#ffd7d7;border:1px solid #ff8a8a;border-radius:999px;padding:2px 10px;font-weight:800}';
+  document.head.append(clStyle); root.append(closeLook);
+  function renderCloseLook() {
+    const interactive = document.body.classList.contains('w3d-interactive');
+    const e = currentEvent >= 0 ? EV[currentEvent] : null;
+    closeLook.hidden = !(interactive && e);
+    if (!interactive || !e) return;
+    const ids = parcelIdsFor(e);
+    if (ids.length) { showCue({parcels: ids}); const pts = polys.filter(x=>ids.includes(x.id)).flatMap(x=>x.rings[0]);
+      const xs=pts.map(q=>q[0]), zs=pts.map(q=>q[1]);
+      W.views.tl_closelook=[(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...zs)+Math.max(...zs))/2,Math.max(120,Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...zs)-Math.min(...zs))*1.5),58,20];
+    } else { W.views.tl_closelook=[ah[0],ah[1],150,42,140]; }
+    W.flyTo('tl_closelook');
+    const links=(e.catalogue_links||[]).map((u,i)=>'<a href="'+u+'">Catalogue record '+(e.catalogue_ids?.[i]||'')+'</a>').join(' · ');
+    const custody = CUSTODY[e.id] || (e.catalogue_ids?.length ? 'Chain of custody: held as catalogue record '+e.catalogue_ids.join(', ') : 'Chain of custody: no custody line held for this stop yet');
+    closeLook.innerHTML='<h3>Close look · '+displayDate(e)+' · stop '+(currentEvent+1)+' of '+EV.length+'</h3>'
+      +'<p>'+stripInitialYear(oneLine(e))+'</p>'
+      +(ANOMALY[e.id] ? '<p><span class="w3d-anomaly">⚠ '+ANOMALY[e.id]+' (suspected, not alleged)</span></p>' : '')
+      +'<p>'+custody+'</p>'
+      +(links ? '<p>'+links+'</p>' : '<p>No direct catalogue record link held for this stop yet.</p>');
+  }
+  window.__w3dCloseLook = renderCloseLook;
+  new MutationObserver(()=>renderCloseLook()).observe(document.body,{attributes:true,attributeFilter:['class']});
+
   function updateBanner(i) {
     const e = Number.isInteger(i) && i >= 0 ? EV[i] : null;
     if (e) {
@@ -908,6 +972,7 @@ const ready = () => window.__w3d ? Promise.resolve(window.__w3d) : new Promise(r
       if (nfTitle) nfTitle.textContent = date + ' · ' + displayTitle(e);
     }
     syncSubtitle();
+    if (document.body.classList.contains('w3d-interactive')) renderCloseLook();
   }
 
   function speakHeadline(eventId, force = false) {

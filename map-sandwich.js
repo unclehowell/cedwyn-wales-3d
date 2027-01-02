@@ -49,10 +49,10 @@ const MAPS = [
  { id:'pink1939', year:1939, label:'1939 DBDT/123/7 · pink 5.30 acres', width:480, house:[.453,.420], barn:[.482,.429], pin:{type:'church',at:[.450,.507],world:[8,56]}, rot:0, parcels:[
    [[.42,.16],[.66,.10],[.86,.34],[.62,.46],[.44,.38]],[[.20,.30],[.42,.26],[.44,.48],[.24,.54]],
    [[.44,.48],[.62,.46],[.66,.62],[.46,.66]],[[.06,.46],[.24,.54],[.22,.74],[.04,.68]] ]},
- { id:'redoutline', year:null, label:'Red-outline plan · Ty mawr 70=.800, 46=2.500', width:150, house:[.525,.636], barn:[.626,.665], pin:{type:'church',at:[.532,.758],world:[8,56]}, rot:0, parcels:[
+ { id:'redoutline', year:null, label:'Red-outline plan · Ty mawr 70=.800, 46=2.500', width:150, house:[.543,.633], barn:[.626,.660], pin:{type:'church',at:[.535,.744],world:[8,56]}, rot:0, parcels:[
    [[.34,.34],[.62,.30],[.78,.44],[.60,.60],[.38,.58]],[[.55,.02],[.92,.10],[.80,.34],[.52,.26]],
    [[.04,.40],[.34,.34],[.38,.58],[.10,.66]] ]},
- { id:'wa231076', year:1989, label:'WA231076 title plan · subdivided plots', width:220, house:[.605,.445], pin:{type:'church',at:[.627,.508],world:[8,56]}, rot:0, parcels:[
+ { id:'wa231076', year:1989, label:'WA231076 title plan · subdivided plots', width:220, house:[.613,.427], pin:{type:'church',at:[.635,.490],world:[8,56]}, rot:0, parcels:[
    [[.34,.16],[.52,.12],[.54,.24],[.36,.27]],[[.52,.12],[.72,.16],[.70,.28],[.54,.24]],
    [[.34,.27],[.54,.24],[.54,.34],[.35,.37]],[[.35,.37],[.54,.34],[.53,.44],[.36,.47]],
    [[.36,.47],[.53,.44],[.52,.54],[.37,.57]],[[.37,.57],[.52,.54],[.51,.64],[.38,.67]],
@@ -935,7 +935,7 @@ function boot() {
     const openOpacity=()=>{ railTarget=p; state.railTargetId=p.id;
       railSliderLabel.textContent=(p.year??'Undated')+' · opacity ';
       const res = p.alignResiduals ? p.alignResiduals.map(r=>r.toFixed(1)+' m').join(' / ') : 'single secondary pin';
-      railDetails.innerHTML = '<b>'+p.label+'</b><br>Level '+p.level+' of '+planes.length+' · solved width '+Math.round(p.solvedWidth)+' m · rotation '+(Math.round(p.solvedRotDeg*10)/10)+'°<br>Anchors: farmhouse centre axis'+(p.barn?', barn range':'')+', '+p.pin.type+' skewer; Ely U-bend tube where the map reaches it. Residuals: '+res+'.<br>'+(H3_SUMMARY[p.id]?('H3 resolution '+H3_SUMMARY[p.id].res+' wireframe ('+H3_SUMMARY[p.id].cells+' hexes, ~'+H3_SUMMARY[p.id].edge+' m edge). Skewer hex addresses (res 11 / res 12):<br>'+H3_SUMMARY[p.id].pierce.map(x=>x[0]+' '+x[1]+' / '+x[2]).join('<br>')+'<br>Same hex address = same place on every map.<br>'):'')+'<a href="https://bucklerfamily.estate/records/" target="_blank" rel="noopener">Catalogue records</a>';
+      railDetails.innerHTML = '<b>'+p.label+'</b><br>Level '+p.level+' of '+planes.length+' · solved width '+Math.round(p.solvedWidth)+' m · rotation '+(Math.round(p.solvedRotDeg*10)/10)+'°<br>Anchors: farmhouse centre axis'+(p.barn?', barn range':'')+', '+p.pin.type+' skewer; Ely U-bend tube where the map reaches it. Residuals: '+res+'.<br>'+(H3_SUMMARY[p.id]?('H3 resolution '+H3_SUMMARY[p.id].res+' wireframe ('+H3_SUMMARY[p.id].cells+' hexes, ~'+H3_SUMMARY[p.id].edge+' m edge). Skewer hex addresses (res 11 / res 12):<br>'+H3_SUMMARY[p.id].pierce.map(x=>x[0]+' '+x[1]+' / '+x[2]).join('<br>')+'<br>Same hex address = same place on every map.<br>'):'')+(()=>{const CAT={stewart1824:'EV-0211',tithe1841:'MED-0217',pink1939:'EV-0023',redoutline:'EV-3090',wa231076:'EV-0167'};const c=CAT[p.id];return c?'<a href="https://bucklerfamily.estate/catalogue/?id='+c+'" target="_blank" rel="noopener">Catalogue record '+c+' for this map</a>':'No catalogue record for this map yet.';})();
       railRange.value=String(p.userOpacity); syncSliderOut();
       railSlider.style.top=Math.min(innerHeight-130, 66+(p.level-1)*45)+'px';
       railSlider.hidden=false; applyEffective(); // opening opacity never resets the view/camera
@@ -958,6 +958,17 @@ function boot() {
     rail.append(b);
   });
   document.addEventListener('pointerdown',e=>{ if(!railSlider.hidden&&!railSlider.contains(e.target)&&!rail.contains(e.target)) railSlider.hidden=true; },true);
+  // Year-rail visibility (rendered check: rail faded before selection).
+  // Interactive: rail visible, re-armed 5 s after any touch/move/wheel/key;
+  // never fades while opacity slider open or rail focused.
+  let railFadeTimer=null;
+  const armRail=()=>{ rail.classList.remove('w3d-idle-fade'); rail.style.opacity='1'; rail.style.visibility='visible'; rail.style.pointerEvents='auto';
+    clearTimeout(railFadeTimer);
+    railFadeTimer=setTimeout(()=>{ if(!railSlider.hidden||rail.contains(document.activeElement)) { armRail(); return; }
+      /* year buttons stay visible in Interactive (owner fix) */ },5000); };
+  ['pointerdown','pointermove','touchstart','wheel','keydown'].forEach(ev=>document.addEventListener(ev,armRail,{passive:true}));
+  new MutationObserver(armRail).observe(document.body,{attributes:true,attributeFilter:['class']});
+  armRail();
   syncRail();
   // ---- tour override: while playing, the narrated era owns the stack ----
   const eraLevelId = year => {
